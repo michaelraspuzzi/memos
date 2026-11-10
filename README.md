@@ -35,6 +35,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 ## Visual essays
 
+- [We Ran a Robotics Hack at CCSF, and Here's how Grok Bot Helped.](memos/grok-bot-ccsf-hack.md): how Grok Bot took sign-ups from 4 to 40 in a week, built the student guide, and where Claude Code still won (posters), plus what's next for bots on a small team. [Originally on X](https://x.com/michaelraspuzzi/status/2119993763775107211), November 2026.
 - [I gave Claude my X bookmarks. It built 17 lab machines in 3D.](memos/3d-lab-views.md): how [3D Lab Views](https://michaelraspuzzi.github.io/labautomationin3d/) came out of an AI for Science hack, the five layers, three examples, how the sessions were run, and why self-building labs matter. Draft for an X article, November 2026.
 - [Make molecular machinery visible](molecular-machines.html): a ten-second peptoid–membrane demo with three stages, source notes, and copyable Anatomy prompts. October 2026.
 - [MCP in three films](mcp.html): what the Model Context Protocol is, how to design a server worth using, and whether your company should ship one. Three short videos plus a memo. October 2026.

@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grok Bot at the CCSF robotics hack | Memos</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #cccccc;
+  }
+  .bar .home {
+    font-size: 0.85rem;
+    margin-right: auto;
+    color: #555555;
+  }
+  button.act {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.85rem;
+    background: #f4f4f2;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  button.act:hover { background: #e8e8e4; }
+  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
+
+  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; }
+  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
+  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p { margin: 0.75rem 0 0; }
+  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: #111111; }
+  a:hover { color: #7a1c14; }
+  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f4f4f2;
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+  }
+  pre {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f4f4f2;
+    border: 1px solid #cccccc;
+    line-height: 1.45;
+  }
+  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
+  blockquote {
+    margin: 1rem 0 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid #999999;
+  }
+  blockquote p { margin-top: 0.4rem; }
+  blockquote p:first-child { margin-top: 0; }
+  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
+
+  figure { margin: 1.35rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
+  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
+  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
+  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
+  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
+  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
+  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
+  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
+  ol.footnotes li:target { background: #f4f4f2; }
+
+  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+</style>
+</head>
+<body data-slug="grok-bot-ccsf-hack">
+<div class="page">
+  <div class="bar">
+    <span class="home"><a href="../index.html">Memos</a></span>
+    <button class="act" id="btn-copy" type="button">Copy for agents</button>
+    <button class="act" id="btn-download" type="button">Download .md</button>
+  </div>
+<h1>We Ran a Robotics Hack at CCSF, and Here's how Grok Bot Helped.</h1>
+<p><strong>Originally on X:</strong> <a href="https://x.com/michaelraspuzzi/status/2119993763775107211">x.com/michaelraspuzzi/status/2119993763775107211</a> · November 2026</p>
+<figure><img src="assets/grok-bot-ccsf-hack/header.jpg" alt="Grok Bot blobs next to an SO-101 robot arm"></figure>
+<p>One week before our robotics hack at City College of San Francisco, we only had a couple of sign ups. It was a new community collab, which meant we needed to warm up the pipeline.</p>
+<p>With Grok Bot helping on outreach, we 10x'd our sign ups and hit our goal of over 40.</p>
+<p>Below: what it did for outreach, research, and what's still clunky after the first couple of weeks of use.</p>
+<h2>Some intro context: Worldwide Studios, Grok Bot and s101 Arm</h2>
+<p><em>(skip this section if you want to jump right in)</em></p>
+<blockquote>
+<p><strong>Michael Raspuzzi on X, Sep 11:</strong> trad roles make no sense for how the stack in science is shifting. Our 100-day AI for science fellowship is for people to build on the frontier. <a href="https://x.com/michaelraspuzzi/status/2098460133059862543">View post</a></p>
+</blockquote>
+<p>For some intro context, I run <a href="https://www.worldwide-studios.org/about/">Worldwide Studios</a>, an education non profit on a mission to help anyone build anything. In the age of AI, we're seeing investment in human agency lag behind AI agency. We fix that with hands on experiences, like hackathons and fellowships.</p>
+<p>This hack at CCSF was the first of <a href="https://www.worldwide-studios.org/blog/dassault-foundation-grant-physical-ai-robotic-hacks/">four community college robotics hacks</a> this fall, supported by La Fondation Dassault Systèmes.</p>
+<blockquote>
+<p><strong>Grok Bot on X, Aug 11:</strong> Introducing Grok Bot, now in early beta. Bots are AI teammates that do real work for you. <a href="https://x.com/bot/status/2087224798078517251">View post</a></p>
+</blockquote>
+<p>Grok Bot (aka <a href="https://x.com/bot">@bot</a>) is <a href="https://x.com/cursor_ai">@cursor_ai</a>'s and <a href="https://x.com/SpaceXSI">@SpaceXSI</a>'s agent product. Released in August, it's a continuation of the Open Claw style agent which is textable.</p>
+<p>Where it's different than claude code: it has it's own virtual machine, meaning it has full computer access without being tethered to a local machine.</p>
+<p>It also has a great mobile to desktop pairing because the whole communication style is through texting or voice messages for bots with their own memory, skills, and files.</p>
+<p>It's easier to set up and get going. I also find it more agentic for getting tasks done with less hand holding or managing.</p>
+<p>I still use Claude Code, but for heavier workflows and larger contexts. Grok Bot acts as a front line for the admin and operational tasks, which feel like using a blow torch to light a birthday candle in Claude Code.</p>
+<blockquote>
+<p><strong>clem on X, Apr 28, 2025:</strong> Super excited to introduce SO-101 today from @huggingface, in collaboration with @therobotstudio, Wowrobo, Seeedstudio &amp; Partabot. <a href="https://x.com/ClementDelangue/status/1916859453917241761">View post</a></p>
+</blockquote>
+<p>For robotic hardware, we used <a href="https://x.com/huggingface">@huggingface</a>'s S101 arms. They are open sourced leader and follower pair enabling for first robotic projects. 3D printed parts and low cost servos make them more accessible for about a $330 price point, compared to thousands (or tens of thousands) of dollar arms.</p>
+<p>With them being open sourced, there's also a rich community of documentation, projects, and contributors for students to connect with.</p>
+<p>Here's how we used Grok Bot to get this new hack series set up.</p>
+<h2>1. Outreach: 4 → 40 in a week</h2>
+<p>Running an event with a new community partner, can be like warming up a car after a heavy night of frost. It takes a bit of extra effort to warm things off and scrape off the zero to one inertia.</p>
+<p>We posted the link. We had faculty partners share it. Student club leaders share it. And mostly crickets.</p>
+<p>4 students signed up in the first week.</p>
+<p>For context, our goal was 40 students.</p>
+<p>CCSF is mostly remote, so flyers and club channels reach almost no one.</p>
+<p>So between meetings, I sent Grok Bot a voice note:</p>
+<pre><code>We have a robotics hack at CCSF on Nov 6 and only 4 signups.
+Find CCSF students who'd actually want this: CS, engineering,
+cybersecurity, anyone who builds things.
+Draft a short personal invite for each one. Nothing sends until I look.</code></pre>
+<p>It searched LinkedIn on its own computer, kept the prospect list in Notion, and drafted short, personal invites. I approved every one before it went out.</p>
+<p>What I was most impressed by was how the agent harness paired with a virtual machine was able to navigate LinkedIn keyword search. This used to be tedious. Manus computer was our prior benchmark and it did okay. Codex works too but it can get costly with tokens.</p>
+<p>Grok Bot was direct, fast, and token efficient. I used ~3% of a weekly budget on a $30/month plan to go through the whole workflow: get the first list of 100+ students, draft personalized notes, human in the loop approval, and send.</p>
+<figure><img src="assets/grok-bot-ccsf-hack/outreach-loop.gif" alt="The outreach loop: voice note, LinkedIn search, Notion prospect list, drafts I approve, sent"></figure>
+<p>I really liked this workflow as I could kickoff from my phone in between meetings, and it worked end to end without heavy hand holding.</p>
+<p>The two tools I gave it were authenticated browser and Notion. I used Notion for the tracker for outreach. This helped with a majority of the invites to 10x within the week.</p>
+<figure><img src="assets/grok-bot-ccsf-hack/rsvp.jpg" alt="RSVPs over time, from 4 to 40 in one week"></figure>
+<p>Students thanked me for the invite in person. A 1-1 message still lands, something that I wouldn't be able to do without being assisted by personal agents.</p>
+<p>Another line of outreach <a href="https://x.com/bot">@bot</a> helped with was emails to Faculty. We designed custom posters and copy (see below), and got messages drafted with Bot. We didn't send through bot because we wanted hyper links formatted well, and that's not supported yet. So drafts were saved in email and sent manually.</p>
+<p><strong>The bot didn't make outreach less personal. It made personal outreach accessible.</strong></p>
+<h2>2. Research → a guide students could build from</h2>
+<figure><img src="assets/grok-bot-ccsf-hack/research.jpg" alt="What Grok Bot found, and what it turned into: LeLamp, a chess robot, LeRobot Artist"></figure>
+<p>SO-101 arms and Hugging Face's LeRobot move fast. A three-month-old tutorial is already off. Grok Bot dug through what people are building now:</p>
+<ul><li><a href="https://github.com/humancomputerlab/LeLamp"><strong>LeLamp</strong></a>: proof an arm can have personality.</li><li><a href="https://medium.com/@ostapagon/nobody-will-play-chess-with-me-so-i-built-a-robot-59fd796117f2"><strong>A chess robot with a custom gripper</strong></a>: became our 3D-printing track.</li><li><a href="https://github.com/sorob/lerobot-artist"><strong>LeRobot Artist</strong></a>: inspired a team's tic-tac-toe bot that draws with a marker.</li></ul>
+<p>This was another workflow kicked off with about 10minutes of attention. A voice note describing the context and how to structure it in Notion to make it shareable.</p>
+<pre><code>Hey Grok, we're getting ready to run this hack in a week and need to create a zero to one kind of guide for students new to robotics. 
+
+There should be an intro page with latest, impactful applications of robotics for inspiration. Think Glacier, Crewline, and Physical Intelligence. Also, there should be set up guides for Claude Code and S101 arm. We should have enough information that students can get started, but not so much to be a line by line tutorial. They will be learning Claude Code and working directly with the robot to get their first live demo within the day. 
+
+You can grab extra context from the event page, and ask me if you need anything. 
+
+Keep writing short. Easy to read, about 1 page per guide, and resource rich. Embed GitHub pages, Hugging Face Docs, YouTube videos, and anything else you think helpful. </code></pre>
+<p>With it connected to Notion, it could take a voice rambly kind of prompt and make a strong set of pages that acted as a foundation for students before and after the hack.</p>
+<figure><img src="assets/grok-bot-ccsf-hack/hack-hub.jpg" alt="Screenshot of the hack hub"><figcaption>Screenshot of the hack hub.</figcaption></figure>
+<p>It took about 2 rounds of feedback to get it in a more succinct format, as well as curate resources I thought would be most helpful.</p>
+<h2>3. The night before</h2>
+<p>Midnight. New arms on my desk. Calibration ran through Claude Code, by voice:</p>
+<pre><code>Hey, Computa, we just plugged in a new leader follow arm, S101.
+Can you check and see if they're ready for calibration?
+Can you see each motor?</code></pre>
+<p>I moved the wrong arm first. A shoulder joint wrapped past its limit. My last message of the night: "Can we skip this and just start tele op!"</p>
+<p>Grok Bot could also reach Claude Code, so I checked calibration from my phone.</p>
+<p>It's a small thing, but it's the shape I want: start on one machine, see it from another.</p>
+<h2>4. Posters: same ask, two machines</h2>
+<p>Grok Bot made the first. Two short notes, two new versions. Honestly? They were pretty good.</p>
+<figure><img src="assets/grok-bot-ccsf-hack/grok-posters.jpg" alt="Grok Bot&#x27;s first three posters"></figure>
+<p>But the one we printed came from Claude Code on my desktop:</p>
+<figure><img src="assets/grok-bot-ccsf-hack/printed-poster.jpg" alt="The poster we printed, made with Claude Code"></figure>
+<p>Not because Grok Bot can't design, but because of the context files built up in Claude Code.</p>
+<p>My desktop had the brand fonts, logos, event photos, past posters, and that morning's feedback from the CS chair.</p>
+<p>It will take some time to get this set up on Grok Bot, just like it takes time to onboard a new team member fully. Even with baseline context and agent skills in GitHub, there's a bit of taste and guiding that works a bit differently with each harness.</p>
+<figure><img src="assets/grok-bot-ccsf-hack/context.jpg" alt="Same ask, two machines: what each one had as context"></figure>
+<p><strong>Grok Bot as a product wasn't the bottleneck for this one. The context was.</strong></p>
+<h2>Hack day</h2>
+<p>Then, came the hack. CCSF students from all backgrounds joined: cyber, cs, bio, and mechanical. For a majority, it was their first hardware projects.</p>
+<p>Two things surprised me:</p>
+<ol><li>When I asked, apparently, it was the first hack on campus in 2 years. I thought being in SF meant new hacks every term. But I guess larger universities get more attention.</li><li>This was the first event in SF with 105% attending to RSVp ratio. I've run 300+ events (<a href="https://luma.com/user/usr-2UOrmiN6cMQfFFs">Luma Profile here</a>), and the average is 50% attending. I don't know why it's so aspirational to go to an event for many, but this event we had more students show up than sign up. Cool to see the community-market fit, as many were hungry for an opportunity like this.</li></ol>
+<figure><img src="assets/grok-bot-ccsf-hack/hack-day.jpg" alt="Hack day at CCSF: eight demos"></figure>
+<p>Eight teams pitched. Seven calibrated their arms. One trained a policy and ran it live: a test-tube lab arm, about 75% success. Another fried three motors and still demoed.</p>
+<p>One demo that surprised people: the robot with feelings got sad when its tower fell.</p>
+<p>"Had we done this the old fashioned way, coded everything line by line, 100% sure we wouldn't have been able to do it." – a CCSF student</p>
+<p>None of the event itself was Grok Bot. That was students, mentors and a room full of robot arms.</p>
+<p>But the room was full. Students had guides, and community partners were happy with the promotion materials and turn out. That part was collabbing with the bot.</p>
+<h2>What I'd tell another founder</h2>
+<ul><li><strong>Use bots for the work around the work.</strong> Keep your hours for what you enjoy most and for the people layer. For example, once invites went out, I replied to each student one by one.</li><li><strong>Personal beats broadcast.</strong> Best case, AI amplifies a team's efforts and initiatives. Worst case, it goes generic, entering slop territory. If your remove your name and anyone can publish it, then the copy isn't personalized enough.</li><li><strong>Match the work to the context.</strong> Our drafts were Grok Bot's virtual machine. First to test it, but honestly, good enough for draft. Final poster design with Claude Code.</li></ul>
+<p>Here's something you could kick off with your own bot right now:</p>
+<pre><code>I'm running [event] on [date] at [place]. It's for [who], no experience needed.
+We have [N] signups and want [goal].
+1. Find people who'd genuinely want this. Tell me why each one fits.
+2. Draft a short, personal invite for each. Two or three sentences, no hype.
+3. Draft a two-line note for faculty or organizers, with the poster attached.
+Don't send anything until I approve it.</code></pre>
+<h2>What I'm figuring out next with Grok Bot</h2>
+<p><strong>1. Shared bots v. everyone's own?</strong> As the team onboards: should five people each build an outreach bot, or share one that already knows our voice, partners and Notion? The reason it's one to figure out is the personalization aspect. Outreach was done in less than a few back and forths, and so doesn't seem to need tempalte bot or anything crazy to set up.</p>
+<p><strong>2. Handoff to other agents when needed.</strong> With one bot doing research, prospecting, drafting, and follow ups, it's hard to get a sense of how scoped is scoped down enough for a Bot. Drafting posts seems to niche, and "successful event bot" seems a bit too directional.</p>
+<p>The bot that was most helpful was also simultanesouly running grant searches and prospects for me for the organization to get more community college hacks in the pipeline.</p>
+<p>Working in threads seemed to manage context well and handle similar kind of workflows.</p>
+<p><strong>3. Group chats.</strong></p>
+<p>With one bot being so good at different workflows as well as being able to message other bots on demand (they all share one machine), group chats don't quite make sense to me yet.</p>
+<p>If anyone has any ideas, please share below.</p>
+<h2>For us, more hacks!</h2>
+<p>We have more robotic hacks this fall!</p>
+<p>Next: Tompkins Cortland Community College (Nov 20), Madison College (Dec 5), Bergen Community College (Dec 7).</p>
+<p>Same workflows. CCSF was a setup in getting initial infrastructure together. We're running it back to see what the limits are and how to make more robust.</p>
+<h2>Bonus: Who I'm watching for Grok Bot Updates</h2>
+<p>I learned most of this by copying people a few steps ahead:</p>
+<ul><li><a href="https://x.com/mattyp"><strong>@mattyp</strong></a> ships a "What's New in Grok Bot" video almost every week. Start with his <a href="https://x.com/mattyp/status/2115111897397628974">latest roundup</a> and <a href="https://x.com/mattyp/status/2118021605544833173">Pages walkthrough</a>.</li><li><a href="https://x.com/petergyang"><strong>@petergyang</strong></a> interviews the builders. Start with <a href="https://substack.com/@petergyang/note/c-346436757">his episode with Lauren and Peng</a>, Grok Bot's engineering and design leads.</li><li><a href="https://x.com/clairevo"><strong>@clairevo</strong></a> shares the bots she actually uses, <a href="https://x.com/clairevo/status/2093496602522714362">as templates you can copy</a>.</li><li><a href="https://x.com/pengzheng_"><strong>@pengzheng_</strong></a> <a href="https://x.com/pengzheng_/status/2095570958350499868">wrote the design thinking behind Grok Bot</a>: persistent roles, scoped context, delegating instead of operating.</li><li><strong>The Grok team's <a href="https://www.youtube.com/watch?v=rOVomdnWhjQ">Grok Bot 201 workshop</a>:</strong> going from one bot to a team. Its diagram at 39 minutes inspired the outreach loop above.</li></ul>
+<p>Found other useful workflows for Grok Bot? Or think we're using the wrong tooling for the jobs.</p>
+<p>I'd love to compare notes. DMs open.</p>
+</div>
+<script type="text/plain" id="memo-src">IyBXZSBSYW4gYSBSb2JvdGljcyBIYWNrIGF0IENDU0YsIGFuZCBIZXJlJ3MgaG93IEdyb2sgQm90IEhlbHBlZC4KCioqT3JpZ2luYWxseSBvbiBYOioqIFt4LmNvbS9taWNoYWVscmFzcHV6emkvc3RhdHVzLzIxMTk5OTM3NjM3NzUxMDcyMTFdKGh0dHBzOi8veC5jb20vbWljaGFlbHJhc3B1enppL3N0YXR1cy8yMTE5OTkzNzYzNzc1MTA3MjExKSDCtyBOb3ZlbWJlciAyMDI2CgohW0dyb2sgQm90IGJsb2JzIG5leHQgdG8gYW4gU08tMTAxIHJvYm90IGFybV0oYXNzZXRzL2dyb2stYm90LWNjc2YtaGFjay9oZWFkZXIuanBnKQoKT25lIHdlZWsgYmVmb3JlIG91ciByb2JvdGljcyBoYWNrIGF0IENpdHkgQ29sbGVnZSBvZiBTYW4gRnJhbmNpc2NvLCB3ZSBvbmx5IGhhZCBhIGNvdXBsZSBvZiBzaWduIHVwcy4gSXQgd2FzIGEgbmV3IGNvbW11bml0eSBjb2xsYWIsIHdoaWNoIG1lYW50IHdlIG5lZWRlZCB0byB3YXJtIHVwIHRoZSBwaXBlbGluZS4KCldpdGggR3JvayBCb3QgaGVscGluZyBvbiBvdXRyZWFjaCwgd2UgMTB4J2Qgb3VyIHNpZ24gdXBzIGFuZCBoaXQgb3VyIGdvYWwgb2Ygb3ZlciA0MC4KCkJlbG93OiB3aGF0IGl0IGRpZCBmb3Igb3V0cmVhY2gsIHJlc2VhcmNoLCBhbmQgd2hhdCdzIHN0aWxsIGNsdW5reSBhZnRlciB0aGUgZmlyc3QgY291cGxlIG9mIHdlZWtzIG9mIHVzZS4KCiMjIFNvbWUgaW50cm8gY29udGV4dDogV29ybGR3aWRlIFN0dWRpb3MsIEdyb2sgQm90IGFuZCBzMTAxIEFybQoKKihza2lwIHRoaXMgc2VjdGlvbiBpZiB5b3Ugd2FudCB0byBqdW1wIHJpZ2h0IGluKSoKCj4gKipNaWNoYWVsIFJhc3B1enppIG9uIFgsIFNlcCAxMToqKiB0cmFkIHJvbGVzIG1ha2Ugbm8gc2Vuc2UgZm9yIGhvdyB0aGUgc3RhY2sgaW4gc2NpZW5jZSBpcyBzaGlmdGluZy4gT3VyIDEwMC1kYXkgQUkgZm9yIHNjaWVuY2UgZmVsbG93c2hpcCBpcyBmb3IgcGVvcGxlIHRvIGJ1aWxkIG9uIHRoZSBmcm9udGllci4gW1ZpZXcgcG9zdF0oaHR0cHM6Ly94LmNvbS9taWNoYWVscmFzcHV6emkvc3RhdHVzLzIwOTg0NjAxMzMwNTk4NjI1NDMpCgpGb3Igc29tZSBpbnRybyBjb250ZXh0LCBJIHJ1biBbV29ybGR3aWRlIFN0dWRpb3NdKGh0dHBzOi8vd3d3Lndvcmxkd2lkZS1zdHVkaW9zLm9yZy9hYm91dC8pLCBhbiBlZHVjYXRpb24gbm9uIHByb2ZpdCBvbiBhIG1pc3Npb24gdG8gaGVscCBhbnlvbmUgYnVpbGQgYW55dGhpbmcuIEluIHRoZSBhZ2Ugb2YgQUksIHdlJ3JlIHNlZWluZyBpbnZlc3RtZW50IGluIGh1bWFuIGFnZW5jeSBsYWcgYmVoaW5kIEFJIGFnZW5jeS4gV2UgZml4IHRoYXQgd2l0aCBoYW5kcyBvbiBleHBlcmllbmNlcywgbGlrZSBoYWNrYXRob25zIGFuZCBmZWxsb3dzaGlwcy4KClRoaXMgaGFjayBhdCBDQ1NGIHdhcyB0aGUgZmlyc3Qgb2YgW2ZvdXIgY29tbXVuaXR5IGNvbGxlZ2Ugcm9ib3RpY3MgaGFja3NdKGh0dHBzOi8vd3d3Lndvcmxkd2lkZS1zdHVkaW9zLm9yZy9ibG9nL2Rhc3NhdWx0LWZvdW5kYXRpb24tZ3JhbnQtcGh5c2ljYWwtYWktcm9ib3RpYy1oYWNrcy8pIHRoaXMgZmFsbCwgc3VwcG9ydGVkIGJ5IExhIEZvbmRhdGlvbiBEYXNzYXVsdCBTeXN0w6htZXMuCgo+ICoqR3JvayBCb3Qgb24gWCwgQXVnIDExOioqIEludHJvZHVjaW5nIEdyb2sgQm90LCBub3cgaW4gZWFybHkgYmV0YS4gQm90cyBhcmUgQUkgdGVhbW1hdGVzIHRoYXQgZG8gcmVhbCB3b3JrIGZvciB5b3UuIFtWaWV3IHBvc3RdKGh0dHBzOi8veC5jb20vYm90L3N0YXR1cy8yMDg3MjI0Nzk4MDc4NTE3MjUxKQoKR3JvayBCb3QgKGFrYSBbQGJvdF0oaHR0cHM6Ly94LmNvbS9ib3QpKSBpcyBbQGN1cnNvcl9haV0oaHR0cHM6Ly94LmNvbS9jdXJzb3JfYWkpJ3MgYW5kIFtAU3BhY2VYU0ldKGh0dHBzOi8veC5jb20vU3BhY2VYU0kpJ3MgYWdlbnQgcHJvZHVjdC4gUmVsZWFzZWQgaW4gQXVndXN0LCBpdCdzIGEgY29udGludWF0aW9uIG9mIHRoZSBPcGVuIENsYXcgc3R5bGUgYWdlbnQgd2hpY2ggaXMgdGV4dGFibGUuCgpXaGVyZSBpdCdzIGRpZmZlcmVudCB0aGFuIGNsYXVkZSBjb2RlOiBpdCBoYXMgaXQncyBvd24gdmlydHVhbCBtYWNoaW5lLCBtZWFuaW5nIGl0IGhhcyBmdWxsIGNvbXB1dGVyIGFjY2VzcyB3aXRob3V0IGJlaW5nIHRldGhlcmVkIHRvIGEgbG9jYWwgbWFjaGluZS4KCkl0IGFsc28gaGFzIGEgZ3JlYXQgbW9iaWxlIHRvIGRlc2t0b3AgcGFpcmluZyBiZWNhdXNlIHRoZSB3aG9sZSBjb21tdW5pY2F0aW9uIHN0eWxlIGlzIHRocm91Z2ggdGV4dGluZyBvciB2b2ljZSBtZXNzYWdlcyBmb3IgYm90cyB3aXRoIHRoZWlyIG93biBtZW1vcnksIHNraWxscywgYW5kIGZpbGVzLgoKSXQncyBlYXNpZXIgdG8gc2V0IHVwIGFuZCBnZXQgZ29pbmcuIEkgYWxzbyBmaW5kIGl0IG1vcmUgYWdlbnRpYyBmb3IgZ2V0dGluZyB0YXNrcyBkb25lIHdpdGggbGVzcyBoYW5kIGhvbGRpbmcgb3IgbWFuYWdpbmcuCgpJIHN0aWxsIHVzZSBDbGF1ZGUgQ29kZSwgYnV0IGZvciBoZWF2aWVyIHdvcmtmbG93cyBhbmQgbGFyZ2VyIGNvbnRleHRzLiBHcm9rIEJvdCBhY3RzIGFzIGEgZnJvbnQgbGluZSBmb3IgdGhlIGFkbWluIGFuZCBvcGVyYXRpb25hbCB0YXNrcywgd2hpY2ggZmVlbCBsaWtlIHVzaW5nIGEgYmxvdyB0b3JjaCB0byBsaWdodCBhIGJpcnRoZGF5IGNhbmRsZSBpbiBDbGF1ZGUgQ29kZS4KCj4gKipjbGVtIG9uIFgsIEFwciAyOCwgMjAyNToqKiBTdXBlciBleGNpdGVkIHRvIGludHJvZHVjZSBTTy0xMDEgdG9kYXkgZnJvbSBAaHVnZ2luZ2ZhY2UsIGluIGNvbGxhYm9yYXRpb24gd2l0aCBAdGhlcm9ib3RzdHVkaW8sIFdvd3JvYm8sIFNlZWVkc3R1ZGlvICYgUGFydGFib3QuIFtWaWV3IHBvc3RdKGh0dHBzOi8veC5jb20vQ2xlbWVudERlbGFuZ3VlL3N0YXR1cy8xOTE2ODU5NDUzOTE3MjQxNzYxKQoKRm9yIHJvYm90aWMgaGFyZHdhcmUsIHdlIHVzZWQgW0BodWdnaW5nZmFjZV0oaHR0cHM6Ly94LmNvbS9odWdnaW5nZmFjZSkncyBTMTAxIGFybXMuIFRoZXkgYXJlIG9wZW4gc291cmNlZCBsZWFkZXIgYW5kIGZvbGxvd2VyIHBhaXIgZW5hYmxpbmcgZm9yIGZpcnN0IHJvYm90aWMgcHJvamVjdHMuIDNEIHByaW50ZWQgcGFydHMgYW5kIGxvdyBjb3N0IHNlcnZvcyBtYWtlIHRoZW0gbW9yZSBhY2Nlc3NpYmxlIGZvciBhYm91dCBhICQzMzAgcHJpY2UgcG9pbnQsIGNvbXBhcmVkIHRvIHRob3VzYW5kcyAob3IgdGVucyBvZiB0aG91c2FuZHMpIG9mIGRvbGxhciBhcm1zLgoKV2l0aCB0aGVtIGJlaW5nIG9wZW4gc291cmNlZCwgdGhlcmUncyBhbHNvIGEgcmljaCBjb21tdW5pdHkgb2YgZG9jdW1lbnRhdGlvbiwgcHJvamVjdHMsIGFuZCBjb250cmlidXRvcnMgZm9yIHN0dWRlbnRzIHRvIGNvbm5lY3Qgd2l0aC4KCkhlcmUncyBob3cgd2UgdXNlZCBHcm9rIEJvdCB0byBnZXQgdGhpcyBuZXcgaGFjayBzZXJpZXMgc2V0IHVwLgoKIyMgMS4gT3V0cmVhY2g6IDQg4oaSIDQwIGluIGEgd2VlawoKUnVubmluZyBhbiBldmVudCB3aXRoIGEgbmV3IGNvbW11bml0eSBwYXJ0bmVyLCBjYW4gYmUgbGlrZSB3YXJtaW5nIHVwIGEgY2FyIGFmdGVyIGEgaGVhdnkgbmlnaHQgb2YgZnJvc3QuIEl0IHRha2VzIGEgYml0IG9mIGV4dHJhIGVmZm9ydCB0byB3YXJtIHRoaW5ncyBvZmYgYW5kIHNjcmFwZSBvZmYgdGhlIHplcm8gdG8gb25lIGluZXJ0aWEuCgpXZSBwb3N0ZWQgdGhlIGxpbmsuIFdlIGhhZCBmYWN1bHR5IHBhcnRuZXJzIHNoYXJlIGl0LiBTdHVkZW50IGNsdWIgbGVhZGVycyBzaGFyZSBpdC4gQW5kIG1vc3RseSBjcmlja2V0cy4KCjQgc3R1ZGVudHMgc2lnbmVkIHVwIGluIHRoZSBmaXJzdCB3ZWVrLgoKRm9yIGNvbnRleHQsIG91ciBnb2FsIHdhcyA0MCBzdHVkZW50cy4KCkNDU0YgaXMgbW9zdGx5IHJlbW90ZSwgc28gZmx5ZXJzIGFuZCBjbHViIGNoYW5uZWxzIHJlYWNoIGFsbW9zdCBubyBvbmUuCgpTbyBiZXR3ZWVuIG1lZXRpbmdzLCBJIHNlbnQgR3JvayBCb3QgYSB2b2ljZSBub3RlOgoKYGBgCldlIGhhdmUgYSByb2JvdGljcyBoYWNrIGF0IENDU0Ygb24gTm92IDYgYW5kIG9ubHkgNCBzaWdudXBzLgpGaW5kIENDU0Ygc3R1ZGVudHMgd2hvJ2QgYWN0dWFsbHkgd2FudCB0aGlzOiBDUywgZW5naW5lZXJpbmcsCmN5YmVyc2VjdXJpdHksIGFueW9uZSB3aG8gYnVpbGRzIHRoaW5ncy4KRHJhZnQgYSBzaG9ydCBwZXJzb25hbCBpbnZpdGUgZm9yIGVhY2ggb25lLiBOb3RoaW5nIHNlbmRzIHVudGlsIEkgbG9vay4KYGBgCgpJdCBzZWFyY2hlZCBMaW5rZWRJbiBvbiBpdHMgb3duIGNvbXB1dGVyLCBrZXB0IHRoZSBwcm9zcGVjdCBsaXN0IGluIE5vdGlvbiwgYW5kIGRyYWZ0ZWQgc2hvcnQsIHBlcnNvbmFsIGludml0ZXMuIEkgYXBwcm92ZWQgZXZlcnkgb25lIGJlZm9yZSBpdCB3ZW50IG91dC4KCldoYXQgSSB3YXMgbW9zdCBpbXByZXNzZWQgYnkgd2FzIGhvdyB0aGUgYWdlbnQgaGFybmVzcyBwYWlyZWQgd2l0aCBhIHZpcnR1YWwgbWFjaGluZSB3YXMgYWJsZSB0byBuYXZpZ2F0ZSBMaW5rZWRJbiBrZXl3b3JkIHNlYXJjaC4gVGhpcyB1c2VkIHRvIGJlIHRlZGlvdXMuIE1hbnVzIGNvbXB1dGVyIHdhcyBvdXIgcHJpb3IgYmVuY2htYXJrIGFuZCBpdCBkaWQgb2theS4gQ29kZXggd29ya3MgdG9vIGJ1dCBpdCBjYW4gZ2V0IGNvc3RseSB3aXRoIHRva2Vucy4KCkdyb2sgQm90IHdhcyBkaXJlY3QsIGZhc3QsIGFuZCB0b2tlbiBlZmZpY2llbnQuIEkgdXNlZCB+MyUgb2YgYSB3ZWVrbHkgYnVkZ2V0IG9uIGEgJDMwL21vbnRoIHBsYW4gdG8gZ28gdGhyb3VnaCB0aGUgd2hvbGUgd29ya2Zsb3c6IGdldCB0aGUgZmlyc3QgbGlzdCBvZiAxMDArIHN0dWRlbnRzLCBkcmFmdCBwZXJzb25hbGl6ZWQgbm90ZXMsIGh1bWFuIGluIHRoZSBsb29wIGFwcHJvdmFsLCBhbmQgc2VuZC4KCiFbVGhlIG91dHJlYWNoIGxvb3A6IHZvaWNlIG5vdGUsIExpbmtlZEluIHNlYXJjaCwgTm90aW9uIHByb3NwZWN0IGxpc3QsIGRyYWZ0cyBJIGFwcHJvdmUsIHNlbnRdKGFzc2V0cy9ncm9rLWJvdC1jY3NmLWhhY2svb3V0cmVhY2gtbG9vcC5naWYpCgpJIHJlYWxseSBsaWtlZCB0aGlzIHdvcmtmbG93IGFzIEkgY291bGQga2lja29mZiBmcm9tIG15IHBob25lIGluIGJldHdlZW4gbWVldGluZ3MsIGFuZCBpdCB3b3JrZWQgZW5kIHRvIGVuZCB3aXRob3V0IGhlYXZ5IGhhbmQgaG9sZGluZy4KClRoZSB0d28gdG9vbHMgSSBnYXZlIGl0IHdlcmUgYXV0aGVudGljYXRlZCBicm93c2VyIGFuZCBOb3Rpb24uIEkgdXNlZCBOb3Rpb24gZm9yIHRoZSB0cmFja2VyIGZvciBvdXRyZWFjaC4gVGhpcyBoZWxwZWQgd2l0aCBhIG1ham9yaXR5IG9mIHRoZSBpbnZpdGVzIHRvIDEweCB3aXRoaW4gdGhlIHdlZWsuCgohW1JTVlBzIG92ZXIgdGltZSwgZnJvbSA0IHRvIDQwIGluIG9uZSB3ZWVrXShhc3NldHMvZ3Jvay1ib3QtY2NzZi1oYWNrL3JzdnAuanBnKQoKU3R1ZGVudHMgdGhhbmtlZCBtZSBmb3IgdGhlIGludml0ZSBpbiBwZXJzb24uIEEgMS0xIG1lc3NhZ2Ugc3RpbGwgbGFuZHMsIHNvbWV0aGluZyB0aGF0IEkgd291bGRuJ3QgYmUgYWJsZSB0byBkbyB3aXRob3V0IGJlaW5nIGFzc2lzdGVkIGJ5IHBlcnNvbmFsIGFnZW50cy4KCkFub3RoZXIgbGluZSBvZiBvdXRyZWFjaCBbQGJvdF0oaHR0cHM6Ly94LmNvbS9ib3QpIGhlbHBlZCB3aXRoIHdhcyBlbWFpbHMgdG8gRmFjdWx0eS4gV2UgZGVzaWduZWQgY3VzdG9tIHBvc3RlcnMgYW5kIGNvcHkgKHNlZSBiZWxvdyksIGFuZCBnb3QgbWVzc2FnZXMgZHJhZnRlZCB3aXRoIEJvdC4gV2UgZGlkbid0IHNlbmQgdGhyb3VnaCBib3QgYmVjYXVzZSB3ZSB3YW50ZWQgaHlwZXIgbGlua3MgZm9ybWF0dGVkIHdlbGwsIGFuZCB0aGF0J3Mgbm90IHN1cHBvcnRlZCB5ZXQuIFNvIGRyYWZ0cyB3ZXJlIHNhdmVkIGluIGVtYWlsIGFuZCBzZW50IG1hbnVhbGx5LgoKKipUaGUgYm90IGRpZG4ndCBtYWtlIG91dHJlYWNoIGxlc3MgcGVyc29uYWwuIEl0IG1hZGUgcGVyc29uYWwgb3V0cmVhY2ggYWNjZXNzaWJsZS4qKgoKIyMgMi4gUmVzZWFyY2gg4oaSIGEgZ3VpZGUgc3R1ZGVudHMgY291bGQgYnVpbGQgZnJvbQoKIVtXaGF0IEdyb2sgQm90IGZvdW5kLCBhbmQgd2hhdCBpdCB0dXJuZWQgaW50bzogTGVMYW1wLCBhIGNoZXNzIHJvYm90LCBMZVJvYm90IEFydGlzdF0oYXNzZXRzL2dyb2stYm90LWNjc2YtaGFjay9yZXNlYXJjaC5qcGcpCgpTTy0xMDEgYXJtcyBhbmQgSHVnZ2luZyBGYWNlJ3MgTGVSb2JvdCBtb3ZlIGZhc3QuIEEgdGhyZWUtbW9udGgtb2xkIHR1dG9yaWFsIGlzIGFscmVhZHkgb2ZmLiBHcm9rIEJvdCBkdWcgdGhyb3VnaCB3aGF0IHBlb3BsZSBhcmUgYnVpbGRpbmcgbm93OgoKLSBbKipMZUxhbXAqKl0oaHR0cHM6Ly9naXRodWIuY29tL2h1bWFuY29tcHV0ZXJsYWIvTGVMYW1wKTogcHJvb2YgYW4gYXJtIGNhbiBoYXZlIHBlcnNvbmFsaXR5LgotIFsqKkEgY2hlc3Mgcm9ib3Qgd2l0aCBhIGN1c3RvbSBncmlwcGVyKipdKGh0dHBzOi8vbWVkaXVtLmNvbS9Ab3N0YXBhZ29uL25vYm9keS13aWxsLXBsYXktY2hlc3Mtd2l0aC1tZS1zby1pLWJ1aWx0LWEtcm9ib3QtNTlmZDc5NjExN2YyKTogYmVjYW1lIG91ciAzRC1wcmludGluZyB0cmFjay4KLSBbKipMZVJvYm90IEFydGlzdCoqXShodHRwczovL2dpdGh1Yi5jb20vc29yb2IvbGVyb2JvdC1hcnRpc3QpOiBpbnNwaXJlZCBhIHRlYW0ncyB0aWMtdGFjLXRvZSBib3QgdGhhdCBkcmF3cyB3aXRoIGEgbWFya2VyLgoKVGhpcyB3YXMgYW5vdGhlciB3b3JrZmxvdyBraWNrZWQgb2ZmIHdpdGggYWJvdXQgMTBtaW51dGVzIG9mIGF0dGVudGlvbi4gQSB2b2ljZSBub3RlIGRlc2NyaWJpbmcgdGhlIGNvbnRleHQgYW5kIGhvdyB0byBzdHJ1Y3R1cmUgaXQgaW4gTm90aW9uIHRvIG1ha2UgaXQgc2hhcmVhYmxlLgoKYGBgCkhleSBHcm9rLCB3ZSdyZSBnZXR0aW5nIHJlYWR5IHRvIHJ1biB0aGlzIGhhY2sgaW4gYSB3ZWVrIGFuZCBuZWVkIHRvIGNyZWF0ZSBhIHplcm8gdG8gb25lIGtpbmQgb2YgZ3VpZGUgZm9yIHN0dWRlbnRzIG5ldyB0byByb2JvdGljcy4gCgpUaGVyZSBzaG91bGQgYmUgYW4gaW50cm8gcGFnZSB3aXRoIGxhdGVzdCwgaW1wYWN0ZnVsIGFwcGxpY2F0aW9ucyBvZiByb2JvdGljcyBmb3IgaW5zcGlyYXRpb24uIFRoaW5rIEdsYWNpZXIsIENyZXdsaW5lLCBhbmQgUGh5c2ljYWwgSW50ZWxsaWdlbmNlLiBBbHNvLCB0aGVyZSBzaG91bGQgYmUgc2V0IHVwIGd1aWRlcyBmb3IgQ2xhdWRlIENvZGUgYW5kIFMxMDEgYXJtLiBXZSBzaG91bGQgaGF2ZSBlbm91Z2ggaW5mb3JtYXRpb24gdGhhdCBzdHVkZW50cyBjYW4gZ2V0IHN0YXJ0ZWQsIGJ1dCBub3Qgc28gbXVjaCB0byBiZSBhIGxpbmUgYnkgbGluZSB0dXRvcmlhbC4gVGhleSB3aWxsIGJlIGxlYXJuaW5nIENsYXVkZSBDb2RlIGFuZCB3b3JraW5nIGRpcmVjdGx5IHdpdGggdGhlIHJvYm90IHRvIGdldCB0aGVpciBmaXJzdCBsaXZlIGRlbW8gd2l0aGluIHRoZSBkYXkuIAoKWW91IGNhbiBncmFiIGV4dHJhIGNvbnRleHQgZnJvbSB0aGUgZXZlbnQgcGFnZSwgYW5kIGFzayBtZSBpZiB5b3UgbmVlZCBhbnl0aGluZy4gCgpLZWVwIHdyaXRpbmcgc2hvcnQuIEVhc3kgdG8gcmVhZCwgYWJvdXQgMSBwYWdlIHBlciBndWlkZSwgYW5kIHJlc291cmNlIHJpY2guIEVtYmVkIEdpdEh1YiBwYWdlcywgSHVnZ2luZyBGYWNlIERvY3MsIFlvdVR1YmUgdmlkZW9zLCBhbmQgYW55dGhpbmcgZWxzZSB5b3UgdGhpbmsgaGVscGZ1bC4gCmBgYAoKV2l0aCBpdCBjb25uZWN0ZWQgdG8gTm90aW9uLCBpdCBjb3VsZCB0YWtlIGEgdm9pY2UgcmFtYmx5IGtpbmQgb2YgcHJvbXB0IGFuZCBtYWtlIGEgc3Ryb25nIHNldCBvZiBwYWdlcyB0aGF0IGFjdGVkIGFzIGEgZm91bmRhdGlvbiBmb3Igc3R1ZGVudHMgYmVmb3JlIGFuZCBhZnRlciB0aGUgaGFjay4KCiFbU2NyZWVuc2hvdCBvZiB0aGUgaGFjayBodWJdKGFzc2V0cy9ncm9rLWJvdC1jY3NmLWhhY2svaGFjay1odWIuanBnKQoqU2NyZWVuc2hvdCBvZiB0aGUgaGFjayBodWIuKgoKSXQgdG9vayBhYm91dCAyIHJvdW5kcyBvZiBmZWVkYmFjayB0byBnZXQgaXQgaW4gYSBtb3JlIHN1Y2NpbmN0IGZvcm1hdCwgYXMgd2VsbCBhcyBjdXJhdGUgcmVzb3VyY2VzIEkgdGhvdWdodCB3b3VsZCBiZSBtb3N0IGhlbHBmdWwuCgojIyAzLiBUaGUgbmlnaHQgYmVmb3JlCgpNaWRuaWdodC4gTmV3IGFybXMgb24gbXkgZGVzay4gQ2FsaWJyYXRpb24gcmFuIHRocm91Z2ggQ2xhdWRlIENvZGUsIGJ5IHZvaWNlOgoKYGBgCkhleSwgQ29tcHV0YSwgd2UganVzdCBwbHVnZ2VkIGluIGEgbmV3IGxlYWRlciBmb2xsb3cgYXJtLCBTMTAxLgpDYW4geW91IGNoZWNrIGFuZCBzZWUgaWYgdGhleSdyZSByZWFkeSBmb3IgY2FsaWJyYXRpb24/CkNhbiB5b3Ugc2VlIGVhY2ggbW90b3I/CmBgYAoKSSBtb3ZlZCB0aGUgd3JvbmcgYXJtIGZpcnN0LiBBIHNob3VsZGVyIGpvaW50IHdyYXBwZWQgcGFzdCBpdHMgbGltaXQuIE15IGxhc3QgbWVzc2FnZSBvZiB0aGUgbmlnaHQ6ICJDYW4gd2Ugc2tpcCB0aGlzIGFuZCBqdXN0IHN0YXJ0IHRlbGUgb3AhIgoKR3JvayBCb3QgY291bGQgYWxzbyByZWFjaCBDbGF1ZGUgQ29kZSwgc28gSSBjaGVja2VkIGNhbGlicmF0aW9uIGZyb20gbXkgcGhvbmUuCgpJdCdzIGEgc21hbGwgdGhpbmcsIGJ1dCBpdCdzIHRoZSBzaGFwZSBJIHdhbnQ6IHN0YXJ0IG9uIG9uZSBtYWNoaW5lLCBzZWUgaXQgZnJvbSBhbm90aGVyLgoKIyMgNC4gUG9zdGVyczogc2FtZSBhc2ssIHR3byBtYWNoaW5lcwoKR3JvayBCb3QgbWFkZSB0aGUgZmlyc3QuIFR3byBzaG9ydCBub3RlcywgdHdvIG5ldyB2ZXJzaW9ucy4gSG9uZXN0bHk/IFRoZXkgd2VyZSBwcmV0dHkgZ29vZC4KCiFbR3JvayBCb3QncyBmaXJzdCB0aHJlZSBwb3N0ZXJzXShhc3NldHMvZ3Jvay1ib3QtY2NzZi1oYWNrL2dyb2stcG9zdGVycy5qcGcpCgpCdXQgdGhlIG9uZSB3ZSBwcmludGVkIGNhbWUgZnJvbSBDbGF1ZGUgQ29kZSBvbiBteSBkZXNrdG9wOgoKIVtUaGUgcG9zdGVyIHdlIHByaW50ZWQsIG1hZGUgd2l0aCBDbGF1ZGUgQ29kZV0oYXNzZXRzL2dyb2stYm90LWNjc2YtaGFjay9wcmludGVkLXBvc3Rlci5qcGcpCgpOb3QgYmVjYXVzZSBHcm9rIEJvdCBjYW4ndCBkZXNpZ24sIGJ1dCBiZWNhdXNlIG9mIHRoZSBjb250ZXh0IGZpbGVzIGJ1aWx0IHVwIGluIENsYXVkZSBDb2RlLgoKTXkgZGVza3RvcCBoYWQgdGhlIGJyYW5kIGZvbnRzLCBsb2dvcywgZXZlbnQgcGhvdG9zLCBwYXN0IHBvc3RlcnMsIGFuZCB0aGF0IG1vcm5pbmcncyBmZWVkYmFjayBmcm9tIHRoZSBDUyBjaGFpci4KCkl0IHdpbGwgdGFrZSBzb21lIHRpbWUgdG8gZ2V0IHRoaXMgc2V0IHVwIG9uIEdyb2sgQm90LCBqdXN0IGxpa2UgaXQgdGFrZXMgdGltZSB0byBvbmJvYXJkIGEgbmV3IHRlYW0gbWVtYmVyIGZ1bGx5LiBFdmVuIHdpdGggYmFzZWxpbmUgY29udGV4dCBhbmQgYWdlbnQgc2tpbGxzIGluIEdpdEh1YiwgdGhlcmUncyBhIGJpdCBvZiB0YXN0ZSBhbmQgZ3VpZGluZyB0aGF0IHdvcmtzIGEgYml0IGRpZmZlcmVudGx5IHdpdGggZWFjaCBoYXJuZXNzLgoKIVtTYW1lIGFzaywgdHdvIG1hY2hpbmVzOiB3aGF0IGVhY2ggb25lIGhhZCBhcyBjb250ZXh0XShhc3NldHMvZ3Jvay1ib3QtY2NzZi1oYWNrL2NvbnRleHQuanBnKQoKKipHcm9rIEJvdCBhcyBhIHByb2R1Y3Qgd2Fzbid0IHRoZSBib3R0bGVuZWNrIGZvciB0aGlzIG9uZS4gVGhlIGNvbnRleHQgd2FzLioqCgojIyBIYWNrIGRheQoKVGhlbiwgY2FtZSB0aGUgaGFjay4gQ0NTRiBzdHVkZW50cyBmcm9tIGFsbCBiYWNrZ3JvdW5kcyBqb2luZWQ6IGN5YmVyLCBjcywgYmlvLCBhbmQgbWVjaGFuaWNhbC4gRm9yIGEgbWFqb3JpdHksIGl0IHdhcyB0aGVpciBmaXJzdCBoYXJkd2FyZSBwcm9qZWN0cy4KClR3byB0aGluZ3Mgc3VycHJpc2VkIG1lOgoKMS4gV2hlbiBJIGFza2VkLCBhcHBhcmVudGx5LCBpdCB3YXMgdGhlIGZpcnN0IGhhY2sgb24gY2FtcHVzIGluIDIgeWVhcnMuIEkgdGhvdWdodCBiZWluZyBpbiBTRiBtZWFudCBuZXcgaGFja3MgZXZlcnkgdGVybS4gQnV0IEkgZ3Vlc3MgbGFyZ2VyIHVuaXZlcnNpdGllcyBnZXQgbW9yZSBhdHRlbnRpb24uCjIuIFRoaXMgd2FzIHRoZSBmaXJzdCBldmVudCBpbiBTRiB3aXRoIDEwNSUgYXR0ZW5kaW5nIHRvIFJTVnAgcmF0aW8uIEkndmUgcnVuIDMwMCsgZXZlbnRzIChbTHVtYSBQcm9maWxlIGhlcmVdKGh0dHBzOi8vbHVtYS5jb20vdXNlci91c3ItMlVPcm1pTjZjTVFmRkZzKSksIGFuZCB0aGUgYXZlcmFnZSBpcyA1MCUgYXR0ZW5kaW5nLiBJIGRvbid0IGtub3cgd2h5IGl0J3Mgc28gYXNwaXJhdGlvbmFsIHRvIGdvIHRvIGFuIGV2ZW50IGZvciBtYW55LCBidXQgdGhpcyBldmVudCB3ZSBoYWQgbW9yZSBzdHVkZW50cyBzaG93IHVwIHRoYW4gc2lnbiB1cC4gQ29vbCB0byBzZWUgdGhlIGNvbW11bml0eS1tYXJrZXQgZml0LCBhcyBtYW55IHdlcmUgaHVuZ3J5IGZvciBhbiBvcHBvcnR1bml0eSBsaWtlIHRoaXMuCgohW0hhY2sgZGF5IGF0IENDU0Y6IGVpZ2h0IGRlbW9zXShhc3NldHMvZ3Jvay1ib3QtY2NzZi1oYWNrL2hhY2stZGF5LmpwZykKCkVpZ2h0IHRlYW1zIHBpdGNoZWQuIFNldmVuIGNhbGlicmF0ZWQgdGhlaXIgYXJtcy4gT25lIHRyYWluZWQgYSBwb2xpY3kgYW5kIHJhbiBpdCBsaXZlOiBhIHRlc3QtdHViZSBsYWIgYXJtLCBhYm91dCA3NSUgc3VjY2Vzcy4gQW5vdGhlciBmcmllZCB0aHJlZSBtb3RvcnMgYW5kIHN0aWxsIGRlbW9lZC4KCk9uZSBkZW1vIHRoYXQgc3VycHJpc2VkIHBlb3BsZTogdGhlIHJvYm90IHdpdGggZmVlbGluZ3MgZ290IHNhZCB3aGVuIGl0cyB0b3dlciBmZWxsLgoKIkhhZCB3ZSBkb25lIHRoaXMgdGhlIG9sZCBmYXNoaW9uZWQgd2F5LCBjb2RlZCBldmVyeXRoaW5nIGxpbmUgYnkgbGluZSwgMTAwJSBzdXJlIHdlIHdvdWxkbid0IGhhdmUgYmVlbiBhYmxlIHRvIGRvIGl0LiIg4oCTIGEgQ0NTRiBzdHVkZW50CgpOb25lIG9mIHRoZSBldmVudCBpdHNlbGYgd2FzIEdyb2sgQm90LiBUaGF0IHdhcyBzdHVkZW50cywgbWVudG9ycyBhbmQgYSByb29tIGZ1bGwgb2Ygcm9ib3QgYXJtcy4KCkJ1dCB0aGUgcm9vbSB3YXMgZnVsbC4gU3R1ZGVudHMgaGFkIGd1aWRlcywgYW5kIGNvbW11bml0eSBwYXJ0bmVycyB3ZXJlIGhhcHB5IHdpdGggdGhlIHByb21vdGlvbiBtYXRlcmlhbHMgYW5kIHR1cm4gb3V0LiBUaGF0IHBhcnQgd2FzIGNvbGxhYmJpbmcgd2l0aCB0aGUgYm90LgoKIyMgV2hhdCBJJ2QgdGVsbCBhbm90aGVyIGZvdW5kZXIKCi0gKipVc2UgYm90cyBmb3IgdGhlIHdvcmsgYXJvdW5kIHRoZSB3b3JrLioqIEtlZXAgeW91ciBob3VycyBmb3Igd2hhdCB5b3UgZW5qb3kgbW9zdCBhbmQgZm9yIHRoZSBwZW9wbGUgbGF5ZXIuIEZvciBleGFtcGxlLCBvbmNlIGludml0ZXMgd2VudCBvdXQsIEkgcmVwbGllZCB0byBlYWNoIHN0dWRlbnQgb25lIGJ5IG9uZS4KLSAqKlBlcnNvbmFsIGJlYXRzIGJyb2FkY2FzdC4qKiBCZXN0IGNhc2UsIEFJIGFtcGxpZmllcyBhIHRlYW0ncyBlZmZvcnRzIGFuZCBpbml0aWF0aXZlcy4gV29yc3QgY2FzZSwgaXQgZ29lcyBnZW5lcmljLCBlbnRlcmluZyBzbG9wIHRlcnJpdG9yeS4gSWYgeW91ciByZW1vdmUgeW91ciBuYW1lIGFuZCBhbnlvbmUgY2FuIHB1Ymxpc2ggaXQsIHRoZW4gdGhlIGNvcHkgaXNuJ3QgcGVyc29uYWxpemVkIGVub3VnaC4KLSAqKk1hdGNoIHRoZSB3b3JrIHRvIHRoZSBjb250ZXh0LioqIE91ciBkcmFmdHMgd2VyZSBHcm9rIEJvdCdzIHZpcnR1YWwgbWFjaGluZS4gRmlyc3QgdG8gdGVzdCBpdCwgYnV0IGhvbmVzdGx5LCBnb29kIGVub3VnaCBmb3IgZHJhZnQuIEZpbmFsIHBvc3RlciBkZXNpZ24gd2l0aCBDbGF1ZGUgQ29kZS4KCkhlcmUncyBzb21ldGhpbmcgeW91IGNvdWxkIGtpY2sgb2ZmIHdpdGggeW91ciBvd24gYm90IHJpZ2h0IG5vdzoKCmBgYApJJ20gcnVubmluZyBbZXZlbnRdIG9uIFtkYXRlXSBhdCBbcGxhY2VdLiBJdCdzIGZvciBbd2hvXSwgbm8gZXhwZXJpZW5jZSBuZWVkZWQuCldlIGhhdmUgW05dIHNpZ251cHMgYW5kIHdhbnQgW2dvYWxdLgoxLiBGaW5kIHBlb3BsZSB3aG8nZCBnZW51aW5lbHkgd2FudCB0aGlzLiBUZWxsIG1lIHdoeSBlYWNoIG9uZSBmaXRzLgoyLiBEcmFmdCBhIHNob3J0LCBwZXJzb25hbCBpbnZpdGUgZm9yIGVhY2guIFR3byBvciB0aHJlZSBzZW50ZW5jZXMsIG5vIGh5cGUuCjMuIERyYWZ0IGEgdHdvLWxpbmUgbm90ZSBmb3IgZmFjdWx0eSBvciBvcmdhbml6ZXJzLCB3aXRoIHRoZSBwb3N0ZXIgYXR0YWNoZWQuCkRvbid0IHNlbmQgYW55dGhpbmcgdW50aWwgSSBhcHByb3ZlIGl0LgpgYGAKCiMjIFdoYXQgSSdtIGZpZ3VyaW5nIG91dCBuZXh0IHdpdGggR3JvayBCb3QKCioqMS4gU2hhcmVkIGJvdHMgdi4gZXZlcnlvbmUncyBvd24/KioKQXMgdGhlIHRlYW0gb25ib2FyZHM6IHNob3VsZCBmaXZlIHBlb3BsZSBlYWNoIGJ1aWxkIGFuIG91dHJlYWNoIGJvdCwgb3Igc2hhcmUgb25lIHRoYXQgYWxyZWFkeSBrbm93cyBvdXIgdm9pY2UsIHBhcnRuZXJzIGFuZCBOb3Rpb24/IFRoZSByZWFzb24gaXQncyBvbmUgdG8gZmlndXJlIG91dCBpcyB0aGUgcGVyc29uYWxpemF0aW9uIGFzcGVjdC4gT3V0cmVhY2ggd2FzIGRvbmUgaW4gbGVzcyB0aGFuIGEgZmV3IGJhY2sgYW5kIGZvcnRocywgYW5kIHNvIGRvZXNuJ3Qgc2VlbSB0byBuZWVkIHRlbXBhbHRlIGJvdCBvciBhbnl0aGluZyBjcmF6eSB0byBzZXQgdXAuCgoqKjIuIEhhbmRvZmYgdG8gb3RoZXIgYWdlbnRzIHdoZW4gbmVlZGVkLioqCldpdGggb25lIGJvdCBkb2luZyByZXNlYXJjaCwgcHJvc3BlY3RpbmcsIGRyYWZ0aW5nLCBhbmQgZm9sbG93IHVwcywgaXQncyBoYXJkIHRvIGdldCBhIHNlbnNlIG9mIGhvdyBzY29wZWQgaXMgc2NvcGVkIGRvd24gZW5vdWdoIGZvciBhIEJvdC4gRHJhZnRpbmcgcG9zdHMgc2VlbXMgdG8gbmljaGUsIGFuZCAic3VjY2Vzc2Z1bCBldmVudCBib3QiIHNlZW1zIGEgYml0IHRvbyBkaXJlY3Rpb25hbC4KClRoZSBib3QgdGhhdCB3YXMgbW9zdCBoZWxwZnVsIHdhcyBhbHNvIHNpbXVsdGFuZXNvdWx5IHJ1bm5pbmcgZ3JhbnQgc2VhcmNoZXMgYW5kIHByb3NwZWN0cyBmb3IgbWUgZm9yIHRoZSBvcmdhbml6YXRpb24gdG8gZ2V0IG1vcmUgY29tbXVuaXR5IGNvbGxlZ2UgaGFja3MgaW4gdGhlIHBpcGVsaW5lLgoKV29ya2luZyBpbiB0aHJlYWRzIHNlZW1lZCB0byBtYW5hZ2UgY29udGV4dCB3ZWxsIGFuZCBoYW5kbGUgc2ltaWxhciBraW5kIG9mIHdvcmtmbG93cy4KCioqMy4gR3JvdXAgY2hhdHMuKioKCldpdGggb25lIGJvdCBiZWluZyBzbyBnb29kIGF0IGRpZmZlcmVudCB3b3JrZmxvd3MgYXMgd2VsbCBhcyBiZWluZyBhYmxlIHRvIG1lc3NhZ2Ugb3RoZXIgYm90cyBvbiBkZW1hbmQgKHRoZXkgYWxsIHNoYXJlIG9uZSBtYWNoaW5lKSwgZ3JvdXAgY2hhdHMgZG9uJ3QgcXVpdGUgbWFrZSBzZW5zZSB0byBtZSB5ZXQuCgpJZiBhbnlvbmUgaGFzIGFueSBpZGVhcywgcGxlYXNlIHNoYXJlIGJlbG93LgoKIyMgRm9yIHVzLCBtb3JlIGhhY2tzIQoKV2UgaGF2ZSBtb3JlIHJvYm90aWMgaGFja3MgdGhpcyBmYWxsIQoKTmV4dDogVG9tcGtpbnMgQ29ydGxhbmQgQ29tbXVuaXR5IENvbGxlZ2UgKE5vdiAyMCksIE1hZGlzb24gQ29sbGVnZSAoRGVjIDUpLCBCZXJnZW4gQ29tbXVuaXR5IENvbGxlZ2UgKERlYyA3KS4KClNhbWUgd29ya2Zsb3dzLiBDQ1NGIHdhcyBhIHNldHVwIGluIGdldHRpbmcgaW5pdGlhbCBpbmZyYXN0cnVjdHVyZSB0b2dldGhlci4gV2UncmUgcnVubmluZyBpdCBiYWNrIHRvIHNlZSB3aGF0IHRoZSBsaW1pdHMgYXJlIGFuZCBob3cgdG8gbWFrZSBtb3JlIHJvYnVzdC4KCiMjIEJvbnVzOiBXaG8gSSdtIHdhdGNoaW5nIGZvciBHcm9rIEJvdCBVcGRhdGVzCgpJIGxlYXJuZWQgbW9zdCBvZiB0aGlzIGJ5IGNvcHlpbmcgcGVvcGxlIGEgZmV3IHN0ZXBzIGFoZWFkOgoKLSBbKipAbWF0dHlwKipdKGh0dHBzOi8veC5jb20vbWF0dHlwKSBzaGlwcyBhICJXaGF0J3MgTmV3IGluIEdyb2sgQm90IiB2aWRlbyBhbG1vc3QgZXZlcnkgd2Vlay4gU3RhcnQgd2l0aCBoaXMgW2xhdGVzdCByb3VuZHVwXShodHRwczovL3guY29tL21hdHR5cC9zdGF0dXMvMjExNTExMTg5NzM5NzYyODk3NCkgYW5kIFtQYWdlcyB3YWxrdGhyb3VnaF0oaHR0cHM6Ly94LmNvbS9tYXR0eXAvc3RhdHVzLzIxMTgwMjE2MDU1NDQ4MzMxNzMpLgotIFsqKkBwZXRlcmd5YW5nKipdKGh0dHBzOi8veC5jb20vcGV0ZXJneWFuZykgaW50ZXJ2aWV3cyB0aGUgYnVpbGRlcnMuIFN0YXJ0IHdpdGggW2hpcyBlcGlzb2RlIHdpdGggTGF1cmVuIGFuZCBQZW5nXShodHRwczovL3N1YnN0YWNrLmNvbS9AcGV0ZXJneWFuZy9ub3RlL2MtMzQ2NDM2NzU3KSwgR3JvayBCb3QncyBlbmdpbmVlcmluZyBhbmQgZGVzaWduIGxlYWRzLgotIFsqKkBjbGFpcmV2byoqXShodHRwczovL3guY29tL2NsYWlyZXZvKSBzaGFyZXMgdGhlIGJvdHMgc2hlIGFjdHVhbGx5IHVzZXMsIFthcyB0ZW1wbGF0ZXMgeW91IGNhbiBjb3B5XShodHRwczovL3guY29tL2NsYWlyZXZvL3N0YXR1cy8yMDkzNDk2NjAyNTIyNzE0MzYyKS4KLSBbKipAcGVuZ3poZW5nXyoqXShodHRwczovL3guY29tL3Blbmd6aGVuZ18pIFt3cm90ZSB0aGUgZGVzaWduIHRoaW5raW5nIGJlaGluZCBHcm9rIEJvdF0oaHR0cHM6Ly94LmNvbS9wZW5nemhlbmdfL3N0YXR1cy8yMDk1NTcwOTU4MzUwNDk5ODY4KTogcGVyc2lzdGVudCByb2xlcywgc2NvcGVkIGNvbnRleHQsIGRlbGVnYXRpbmcgaW5zdGVhZCBvZiBvcGVyYXRpbmcuCi0gKipUaGUgR3JvayB0ZWFtJ3MgW0dyb2sgQm90IDIwMSB3b3Jrc2hvcF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1yT1ZvbWRuV2hqUSk6KiogZ29pbmcgZnJvbSBvbmUgYm90IHRvIGEgdGVhbS4gSXRzIGRpYWdyYW0gYXQgMzkgbWludXRlcyBpbnNwaXJlZCB0aGUgb3V0cmVhY2ggbG9vcCBhYm92ZS4KCkZvdW5kIG90aGVyIHVzZWZ1bCB3b3JrZmxvd3MgZm9yIEdyb2sgQm90PyBPciB0aGluayB3ZSdyZSB1c2luZyB0aGUgd3JvbmcgdG9vbGluZyBmb3IgdGhlIGpvYnMuCgpJJ2QgbG92ZSB0byBjb21wYXJlIG5vdGVzLiBETXMgb3Blbi4K</script>
+<script>
+  (function () {
+    var src = document.getElementById('memo-src');
+    var raw = '';
+    try {
+      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+      raw = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { raw = ''; }
+    var name = document.body.getAttribute('data-slug') + '.md';
+
+    var copy = document.getElementById('btn-copy');
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.textContent = 'Copied';
+        copy.classList.add('done');
+        setTimeout(function () {
+          copy.textContent = 'Copy for agents';
+          copy.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        document.body.removeChild(ta);
+      }
+    });
+
+    var dl = document.getElementById('btn-download');
+
+    function flash(label) {
+      var was = dl.textContent;
+      dl.textContent = label;
+      dl.classList.add('done');
+      setTimeout(function () {
+        dl.textContent = was;
+        dl.classList.remove('done');
+      }, 1600);
+    }
+
+    function blobSave() {
+      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    dl.addEventListener('click', function () {
+      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
+      if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then(function (d) {
+          if (!d) { blobSave(); return; }
+          d.save({ filename: name, data: raw }).then(
+            function () { flash('Saved'); },
+            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
+          );
+        }, blobSave);
+        return;
+      }
+      blobSave();
+    });
+  })();
+</script>
+</body>
+</html>

@@ -39,6 +39,7 @@ MEMOS = [
     ("supercell-explorer", "Supercell Explorer"),
     # Visual essays
     ("3d-lab-views", "3D Lab Views"),
+    ("grok-bot-ccsf-hack", "Grok Bot at the CCSF robotics hack"),
 ]
 
 MEMO_SLUGS = {slug for slug, _ in MEMOS}
