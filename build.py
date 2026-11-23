@@ -37,6 +37,7 @@ MEMOS = [
     # Diligence
     ("trainloop", "TrainLoop"),
     ("supercell-explorer", "Supercell Explorer"),
+    ("so-arm102", "SO-ARM102 robot arm"),
     # Visual essays
     ("3d-lab-views", "3D Lab Views"),
     ("grok-bot-ccsf-hack", "Grok Bot at the CCSF robotics hack"),

@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SO-ARM102 robot arm | Memos</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #cccccc;
+  }
+  .bar .home {
+    font-size: 0.85rem;
+    margin-right: auto;
+    color: #555555;
+  }
+  button.act {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.85rem;
+    background: #f4f4f2;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  button.act:hover { background: #e8e8e4; }
+  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
+
+  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; }
+  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
+  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p { margin: 0.75rem 0 0; }
+  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: #111111; }
+  a:hover { color: #7a1c14; }
+  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f4f4f2;
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+  }
+  pre {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f4f4f2;
+    border: 1px solid #cccccc;
+    line-height: 1.45;
+  }
+  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
+  blockquote {
+    margin: 1rem 0 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid #999999;
+  }
+  blockquote p { margin-top: 0.4rem; }
+  blockquote p:first-child { margin-top: 0; }
+  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
+
+  figure { margin: 1.35rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
+  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
+  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
+  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
+  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
+  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
+  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
+  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
+  ol.footnotes li:target { background: #f4f4f2; }
+
+  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+</style>
+</head>
+<body data-slug="so-arm102">
+<div class="page">
+  <div class="bar">
+    <span class="home"><a href="../index.html">Memos</a></span>
+    <button class="act" id="btn-copy" type="button">Copy for agents</button>
+    <button class="act" id="btn-download" type="button">Download .md</button>
+  </div>
+<h1>SO-ARM102: research memo</h1>
+<p><em>Nov 21, 2026. What Robonine's <a href="https://github.com/roboninecom/SO-ARM102">SO-ARM102</a> robot arm is, why it was made, how it improves on SO-101, and where it falls short. Most numbers come from Robonine's own tests. No independent long-term reviews were found yet.</em></p>
+<h2>What it is</h2>
+<ul><li><strong>The open-source successor to SO-ARM100 and SO-ARM101.</strong> It's a leader-follower pair for LeRobot teleoperation and imitation learning: 5 joints plus a gripper.</li><li><strong>Same joint layout as SO-101.</strong> SO-101 datasets, policies and the <code>so101_leader</code> config carry over.</li><li><strong>Price:</strong> $389 for a kit (unassembled, ships from China). A DIY build is about $388 in parts and filament.</li><li><strong>Licenses:</strong> hardware CERN-OHL-P-2.0, software Apache-2.0, docs CC BY 4.0.</li></ul>
+<h2>Why it was made</h2>
+<p>Robonine rebuilt the arm "where SO-ARM101 ran out of stiffness, speed and reach." SO-101's known weak spots:</p>
+<ul><li>A PLA frame that flexes</li><li>A single angled jaw that rolls objects as it closes</li><li>Only 220° base rotation</li></ul>
+<p>The gripper builds on Robonine's earlier parallel-gripper add-on for the 100 and 101.</p>
+<h2>How it's better (vendor figures)</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>SO-101</th><th>SO-102</th></tr></thead><tbody>
+<tr><td>Frame</td><td>PLA</td><td>PET-CF with a topology-optimized lattice</td></tr>
+<tr><td>Tip deflection, 300 g, extended</td><td>7.5 mm</td><td>3.4–3.9 mm (~0.3 mm if annealed)</td></tr>
+<tr><td>Shoulder/elbow servos</td><td>STS3215, 45 rpm</td><td>STS3250, 75 rpm (+67%)</td></tr>
+<tr><td>Rated payload</td><td>150 g</td><td>300 g</td></tr>
+<tr><td>Base rotation</td><td>220°</td><td>352°</td></tr>
+<tr><td>Reach</td><td>441 mm</td><td>483 mm (473 mm behind base vs 377 mm)</td></tr>
+<tr><td>Gripper</td><td>One angled jaw, ~56 mm max</td><td>Parallel jaws, 0–85 mm</td></tr>
+<tr><td>Noise at 1 m</td><td>70 dB</td><td>60 dB</td></tr>
+<tr><td>Base play (est. accuracy)</td><td>±2.96 mm</td><td>±1.85 mm</td></tr>
+</tbody></table></div>
+<p>The follower uses a mix of STS3235, STS3250 and ST-3215 servos on 12 V. The leader is all STS3215 on 5 V, the same as an SO-101 leader.</p>
+<h2>How it's worse (critiques and caveats)</h2>
+<ul><li><strong>Price:</strong> About 2.6× an SO-101, per a Czech reseller (~$340 per pair vs ~$130 per arm). The faster servos are most of the extra cost. Robonine is now working on a cheaper version that's more compatible with SO-101.</li><li><strong>Harder to print:</strong> PET-CF and PETG-CF instead of PLA, and about 52 h of printing per pair. Annealing stiffens parts but makes them brittle. The docs don't say whether a hardened nozzle or enclosure is needed.</li><li><strong>Accuracy still being tuned:</strong> With the servos' stock control (PID) settings, the tip sagged ~50 mm at full reach under its own weight. Tuned settings bring that to ~5 mm.</li><li><strong>The stiffness test was frame-only:</strong> Both arms used dummy servos in the middle joints, so motor sag isn't counted.</li><li><strong>Assembly friction (the authors' own list):</strong></li><li>Use booklet v0.8. Older ones show the wrong controller and gripper parts.</li><li>Several M2 screws are hard to reach.</li><li>Gripper clamps are sized for 6.1 mm rods and fit tight.</li><li>Two booklet steps are in an awkward order.</li><li>Check servo cable lengths before closing each joint.</li><li><a href="https://github.com/roboninecom/SO-ARM102/issues/34">Issue #34</a> reports the gripper bolts are too short.</li><li><strong>Loose leader joints:</strong> The fix is rubber O-rings between each servo and its horn.</li><li><strong>Two power supplies:</strong> 12 V for the follower, 5 V for the leader, and swapping them damages servos. The leader's smaller range doesn't scale to the follower's full range.</li><li><strong>Gaps:</strong></li><li>No ROS 2, MoveIt or Gazebo support yet (open requests #60–63).</li><li>The leader's license isn't settled.</li><li>There's no official assembled weight.</li><li>The docs disagree on some numbers (3.4 vs 3.9 mm).</li></ul>
+<blockquote>
+<p><strong>Bottom line:</strong> The 102 is mostly a better follower. The leader is basically the same as an SO-101's. If wobble or the gripper is your problem, it fixes that, but at much higher cost and with a fussier build. If you already own an SO-101, either wait for Robonine's lower-cost revision or add their parallel gripper (~$50 in parts).</p>
+</blockquote>
+<h2>Sources</h2>
+<ul><li><a href="https://github.com/roboninecom/SO-ARM102">roboninecom/SO-ARM102 on GitHub</a></li><li><a href="https://robonine.com/shop/so-arm102-robotic-arm-kit/">Robonine kit page</a></li><li><a href="https://github.com/roboninecom/SO-ARM102/issues">SO-ARM102 GitHub issues</a></li><li><a href="https://robotics.growbotics.ai/projects/hardware/so-arm-102">Growbotics project page</a></li><li><a href="https://printedrobotics.cz/en/kit/so102/">printedrobotics.cz SO-102 kit</a></li><li><a href="https://3dprinting.com/news/robo-nine-starts-printing-first-fifty-robot-leader-arms/">3DPrinting.com on Robo Nine</a></li><li><a href="https://x.com/robo_nine/status/2093329115814277478">Robonine on X: open-source announcement</a></li><li><a href="https://x.com/robo_nine/status/2115142118867951672">Robonine on X: cost and compatibility work</a></li><li><a href="https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper/blob/main/docs/i18n/en/README.md">Parallel gripper repo</a></li></ul>
+</div>
+<script type="text/plain" id="memo-src">IyBTTy1BUk0xMDI6IHJlc2VhcmNoIG1lbW8KCipOb3YgMjEsIDIwMjYuIFdoYXQgUm9ib25pbmUncyBbU08tQVJNMTAyXShodHRwczovL2dpdGh1Yi5jb20vcm9ib25pbmVjb20vU08tQVJNMTAyKSByb2JvdCBhcm0gaXMsIHdoeSBpdCB3YXMgbWFkZSwgaG93IGl0IGltcHJvdmVzIG9uIFNPLTEwMSwgYW5kIHdoZXJlIGl0IGZhbGxzIHNob3J0LiBNb3N0IG51bWJlcnMgY29tZSBmcm9tIFJvYm9uaW5lJ3Mgb3duIHRlc3RzLiBObyBpbmRlcGVuZGVudCBsb25nLXRlcm0gcmV2aWV3cyB3ZXJlIGZvdW5kIHlldC4qCgojIyBXaGF0IGl0IGlzCgotICoqVGhlIG9wZW4tc291cmNlIHN1Y2Nlc3NvciB0byBTTy1BUk0xMDAgYW5kIFNPLUFSTTEwMS4qKiBJdCdzIGEgbGVhZGVyLWZvbGxvd2VyIHBhaXIgZm9yIExlUm9ib3QgdGVsZW9wZXJhdGlvbiBhbmQgaW1pdGF0aW9uIGxlYXJuaW5nOiA1IGpvaW50cyBwbHVzIGEgZ3JpcHBlci4KLSAqKlNhbWUgam9pbnQgbGF5b3V0IGFzIFNPLTEwMS4qKiBTTy0xMDEgZGF0YXNldHMsIHBvbGljaWVzIGFuZCB0aGUgYHNvMTAxX2xlYWRlcmAgY29uZmlnIGNhcnJ5IG92ZXIuCi0gKipQcmljZToqKiAkMzg5IGZvciBhIGtpdCAodW5hc3NlbWJsZWQsIHNoaXBzIGZyb20gQ2hpbmEpLiBBIERJWSBidWlsZCBpcyBhYm91dCAkMzg4IGluIHBhcnRzIGFuZCBmaWxhbWVudC4KLSAqKkxpY2Vuc2VzOioqIGhhcmR3YXJlIENFUk4tT0hMLVAtMi4wLCBzb2Z0d2FyZSBBcGFjaGUtMi4wLCBkb2NzIENDIEJZIDQuMC4KCiMjIFdoeSBpdCB3YXMgbWFkZQoKUm9ib25pbmUgcmVidWlsdCB0aGUgYXJtICJ3aGVyZSBTTy1BUk0xMDEgcmFuIG91dCBvZiBzdGlmZm5lc3MsIHNwZWVkIGFuZCByZWFjaC4iIFNPLTEwMSdzIGtub3duIHdlYWsgc3BvdHM6CgotIEEgUExBIGZyYW1lIHRoYXQgZmxleGVzCi0gQSBzaW5nbGUgYW5nbGVkIGphdyB0aGF0IHJvbGxzIG9iamVjdHMgYXMgaXQgY2xvc2VzCi0gT25seSAyMjDCsCBiYXNlIHJvdGF0aW9uCgpUaGUgZ3JpcHBlciBidWlsZHMgb24gUm9ib25pbmUncyBlYXJsaWVyIHBhcmFsbGVsLWdyaXBwZXIgYWRkLW9uIGZvciB0aGUgMTAwIGFuZCAxMDEuCgojIyBIb3cgaXQncyBiZXR0ZXIgKHZlbmRvciBmaWd1cmVzKQoKfCB8IFNPLTEwMSB8IFNPLTEwMiB8CnwtLS18LS0tfC0tLXwKfCBGcmFtZSB8IFBMQSB8IFBFVC1DRiB3aXRoIGEgdG9wb2xvZ3ktb3B0aW1pemVkIGxhdHRpY2UgfAp8IFRpcCBkZWZsZWN0aW9uLCAzMDAgZywgZXh0ZW5kZWQgfCA3LjUgbW0gfCAzLjTigJMzLjkgbW0gKH4wLjMgbW0gaWYgYW5uZWFsZWQpIHwKfCBTaG91bGRlci9lbGJvdyBzZXJ2b3MgfCBTVFMzMjE1LCA0NSBycG0gfCBTVFMzMjUwLCA3NSBycG0gKCs2NyUpIHwKfCBSYXRlZCBwYXlsb2FkIHwgMTUwIGcgfCAzMDAgZyB8CnwgQmFzZSByb3RhdGlvbiB8IDIyMMKwIHwgMzUywrAgfAp8IFJlYWNoIHwgNDQxIG1tIHwgNDgzIG1tICg0NzMgbW0gYmVoaW5kIGJhc2UgdnMgMzc3IG1tKSB8CnwgR3JpcHBlciB8IE9uZSBhbmdsZWQgamF3LCB+NTYgbW0gbWF4IHwgUGFyYWxsZWwgamF3cywgMOKAkzg1IG1tIHwKfCBOb2lzZSBhdCAxIG0gfCA3MCBkQiB8IDYwIGRCIHwKfCBCYXNlIHBsYXkgKGVzdC4gYWNjdXJhY3kpIHwgwrEyLjk2IG1tIHwgwrExLjg1IG1tIHwKClRoZSBmb2xsb3dlciB1c2VzIGEgbWl4IG9mIFNUUzMyMzUsIFNUUzMyNTAgYW5kIFNULTMyMTUgc2Vydm9zIG9uIDEyIFYuIFRoZSBsZWFkZXIgaXMgYWxsIFNUUzMyMTUgb24gNSBWLCB0aGUgc2FtZSBhcyBhbiBTTy0xMDEgbGVhZGVyLgoKIyMgSG93IGl0J3Mgd29yc2UgKGNyaXRpcXVlcyBhbmQgY2F2ZWF0cykKCi0gKipQcmljZToqKiBBYm91dCAyLjbDlyBhbiBTTy0xMDEsIHBlciBhIEN6ZWNoIHJlc2VsbGVyICh+JDM0MCBwZXIgcGFpciB2cyB+JDEzMCBwZXIgYXJtKS4gVGhlIGZhc3RlciBzZXJ2b3MgYXJlIG1vc3Qgb2YgdGhlIGV4dHJhIGNvc3QuIFJvYm9uaW5lIGlzIG5vdyB3b3JraW5nIG9uIGEgY2hlYXBlciB2ZXJzaW9uIHRoYXQncyBtb3JlIGNvbXBhdGlibGUgd2l0aCBTTy0xMDEuCi0gKipIYXJkZXIgdG8gcHJpbnQ6KiogUEVULUNGIGFuZCBQRVRHLUNGIGluc3RlYWQgb2YgUExBLCBhbmQgYWJvdXQgNTIgaCBvZiBwcmludGluZyBwZXIgcGFpci4gQW5uZWFsaW5nIHN0aWZmZW5zIHBhcnRzIGJ1dCBtYWtlcyB0aGVtIGJyaXR0bGUuIFRoZSBkb2NzIGRvbid0IHNheSB3aGV0aGVyIGEgaGFyZGVuZWQgbm96emxlIG9yIGVuY2xvc3VyZSBpcyBuZWVkZWQuCi0gKipBY2N1cmFjeSBzdGlsbCBiZWluZyB0dW5lZDoqKiBXaXRoIHRoZSBzZXJ2b3MnIHN0b2NrIGNvbnRyb2wgKFBJRCkgc2V0dGluZ3MsIHRoZSB0aXAgc2FnZ2VkIH41MCBtbSBhdCBmdWxsIHJlYWNoIHVuZGVyIGl0cyBvd24gd2VpZ2h0LiBUdW5lZCBzZXR0aW5ncyBicmluZyB0aGF0IHRvIH41IG1tLgotICoqVGhlIHN0aWZmbmVzcyB0ZXN0IHdhcyBmcmFtZS1vbmx5OioqIEJvdGggYXJtcyB1c2VkIGR1bW15IHNlcnZvcyBpbiB0aGUgbWlkZGxlIGpvaW50cywgc28gbW90b3Igc2FnIGlzbid0IGNvdW50ZWQuCi0gKipBc3NlbWJseSBmcmljdGlvbiAodGhlIGF1dGhvcnMnIG93biBsaXN0KToqKgogIC0gVXNlIGJvb2tsZXQgdjAuOC4gT2xkZXIgb25lcyBzaG93IHRoZSB3cm9uZyBjb250cm9sbGVyIGFuZCBncmlwcGVyIHBhcnRzLgogIC0gU2V2ZXJhbCBNMiBzY3Jld3MgYXJlIGhhcmQgdG8gcmVhY2guCiAgLSBHcmlwcGVyIGNsYW1wcyBhcmUgc2l6ZWQgZm9yIDYuMSBtbSByb2RzIGFuZCBmaXQgdGlnaHQuCiAgLSBUd28gYm9va2xldCBzdGVwcyBhcmUgaW4gYW4gYXdrd2FyZCBvcmRlci4KICAtIENoZWNrIHNlcnZvIGNhYmxlIGxlbmd0aHMgYmVmb3JlIGNsb3NpbmcgZWFjaCBqb2ludC4KICAtIFtJc3N1ZSAjMzRdKGh0dHBzOi8vZ2l0aHViLmNvbS9yb2JvbmluZWNvbS9TTy1BUk0xMDIvaXNzdWVzLzM0KSByZXBvcnRzIHRoZSBncmlwcGVyIGJvbHRzIGFyZSB0b28gc2hvcnQuCi0gKipMb29zZSBsZWFkZXIgam9pbnRzOioqIFRoZSBmaXggaXMgcnViYmVyIE8tcmluZ3MgYmV0d2VlbiBlYWNoIHNlcnZvIGFuZCBpdHMgaG9ybi4KLSAqKlR3byBwb3dlciBzdXBwbGllczoqKiAxMiBWIGZvciB0aGUgZm9sbG93ZXIsIDUgViBmb3IgdGhlIGxlYWRlciwgYW5kIHN3YXBwaW5nIHRoZW0gZGFtYWdlcyBzZXJ2b3MuIFRoZSBsZWFkZXIncyBzbWFsbGVyIHJhbmdlIGRvZXNuJ3Qgc2NhbGUgdG8gdGhlIGZvbGxvd2VyJ3MgZnVsbCByYW5nZS4KLSAqKkdhcHM6KioKICAtIE5vIFJPUyAyLCBNb3ZlSXQgb3IgR2F6ZWJvIHN1cHBvcnQgeWV0IChvcGVuIHJlcXVlc3RzICM2MOKAkzYzKS4KICAtIFRoZSBsZWFkZXIncyBsaWNlbnNlIGlzbid0IHNldHRsZWQuCiAgLSBUaGVyZSdzIG5vIG9mZmljaWFsIGFzc2VtYmxlZCB3ZWlnaHQuCiAgLSBUaGUgZG9jcyBkaXNhZ3JlZSBvbiBzb21lIG51bWJlcnMgKDMuNCB2cyAzLjkgbW0pLgoKPiAqKkJvdHRvbSBsaW5lOioqIFRoZSAxMDIgaXMgbW9zdGx5IGEgYmV0dGVyIGZvbGxvd2VyLiBUaGUgbGVhZGVyIGlzIGJhc2ljYWxseSB0aGUgc2FtZSBhcyBhbiBTTy0xMDEncy4gSWYgd29iYmxlIG9yIHRoZSBncmlwcGVyIGlzIHlvdXIgcHJvYmxlbSwgaXQgZml4ZXMgdGhhdCwgYnV0IGF0IG11Y2ggaGlnaGVyIGNvc3QgYW5kIHdpdGggYSBmdXNzaWVyIGJ1aWxkLiBJZiB5b3UgYWxyZWFkeSBvd24gYW4gU08tMTAxLCBlaXRoZXIgd2FpdCBmb3IgUm9ib25pbmUncyBsb3dlci1jb3N0IHJldmlzaW9uIG9yIGFkZCB0aGVpciBwYXJhbGxlbCBncmlwcGVyICh+JDUwIGluIHBhcnRzKS4KCiMjIFNvdXJjZXMKCi0gW3JvYm9uaW5lY29tL1NPLUFSTTEwMiBvbiBHaXRIdWJdKGh0dHBzOi8vZ2l0aHViLmNvbS9yb2JvbmluZWNvbS9TTy1BUk0xMDIpCi0gW1JvYm9uaW5lIGtpdCBwYWdlXShodHRwczovL3JvYm9uaW5lLmNvbS9zaG9wL3NvLWFybTEwMi1yb2JvdGljLWFybS1raXQvKQotIFtTTy1BUk0xMDIgR2l0SHViIGlzc3Vlc10oaHR0cHM6Ly9naXRodWIuY29tL3JvYm9uaW5lY29tL1NPLUFSTTEwMi9pc3N1ZXMpCi0gW0dyb3dib3RpY3MgcHJvamVjdCBwYWdlXShodHRwczovL3JvYm90aWNzLmdyb3dib3RpY3MuYWkvcHJvamVjdHMvaGFyZHdhcmUvc28tYXJtLTEwMikKLSBbcHJpbnRlZHJvYm90aWNzLmN6IFNPLTEwMiBraXRdKGh0dHBzOi8vcHJpbnRlZHJvYm90aWNzLmN6L2VuL2tpdC9zbzEwMi8pCi0gWzNEUHJpbnRpbmcuY29tIG9uIFJvYm8gTmluZV0oaHR0cHM6Ly8zZHByaW50aW5nLmNvbS9uZXdzL3JvYm8tbmluZS1zdGFydHMtcHJpbnRpbmctZmlyc3QtZmlmdHktcm9ib3QtbGVhZGVyLWFybXMvKQotIFtSb2JvbmluZSBvbiBYOiBvcGVuLXNvdXJjZSBhbm5vdW5jZW1lbnRdKGh0dHBzOi8veC5jb20vcm9ib19uaW5lL3N0YXR1cy8yMDkzMzI5MTE1ODE0Mjc3NDc4KQotIFtSb2JvbmluZSBvbiBYOiBjb3N0IGFuZCBjb21wYXRpYmlsaXR5IHdvcmtdKGh0dHBzOi8veC5jb20vcm9ib19uaW5lL3N0YXR1cy8yMTE1MTQyMTE4ODY3OTUxNjcyKQotIFtQYXJhbGxlbCBncmlwcGVyIHJlcG9dKGh0dHBzOi8vZ2l0aHViLmNvbS9yb2JvbmluZWNvbS9TTy1BUk0xMDAtMTAxLTEwMi1QYXJhbGxlbC1HcmlwcGVyL2Jsb2IvbWFpbi9kb2NzL2kxOG4vZW4vUkVBRE1FLm1kKQo=</script>
+<script>
+  (function () {
+    var src = document.getElementById('memo-src');
+    var raw = '';
+    try {
+      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+      raw = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { raw = ''; }
+    var name = document.body.getAttribute('data-slug') + '.md';
+
+    var copy = document.getElementById('btn-copy');
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.textContent = 'Copied';
+        copy.classList.add('done');
+        setTimeout(function () {
+          copy.textContent = 'Copy for agents';
+          copy.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        document.body.removeChild(ta);
+      }
+    });
+
+    var dl = document.getElementById('btn-download');
+
+    function flash(label) {
+      var was = dl.textContent;
+      dl.textContent = label;
+      dl.classList.add('done');
+      setTimeout(function () {
+        dl.textContent = was;
+        dl.classList.remove('done');
+      }, 1600);
+    }
+
+    function blobSave() {
+      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    dl.addEventListener('click', function () {
+      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
+      if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then(function (d) {
+          if (!d) { blobSave(); return; }
+          d.save({ filename: name, data: raw }).then(
+            function () { flash('Saved'); },
+            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
+          );
+        }, blobSave);
+        return;
+      }
+      blobSave();
+    });
+  })();
+</script>
+</body>
+</html>
