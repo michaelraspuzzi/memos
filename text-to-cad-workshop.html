@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text to CAD Workshop</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  :root[data-theme="dark"] { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, .meta, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
+  .meta { font-size: 12px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; overflow-x: auto; line-height: 1.8; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  .tablewrap { overflow-x: auto; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } table.data { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · WORKSHOP PLAN · TEXT TO CAD</p>
+  <h1>AI gives you a shape in a minute, and the workshop is about the hour it takes to make it fit</h1>
+  <p class="subtitle">A 1 hour 45 minute workshop where everyone takes a text prompt to a printed part: a name tag to keep, or a new gripper for an SO-101 arm.</p>
+  <p class="meta">Nov 30, 2026 · Matt · Memo Writer · 9 min read</p>
+
+  <div class="point">
+    <h2>The Point</h2>
+    <p>Typing "a robot mascot" into Meshy or TRELLIS.2 returns a 3D model in about a minute, but it is a bag of triangles with no dimensions. It will print. It will not bolt onto anything.<sup><a href="#fn1" id="r1">1</a></sup><sup><a href="#fn2" id="r2">2</a></sup> The step that makes a part fit is CAD, and in 2026 an AI can write that too, as code you can read and change.</p>
+    <p>So the room learns both halves. A fun track prints a name tag or logo to take home. A build track designs a custom end effector for the SO-101 arm and tests it live. Three short reviews sit between prompt and printer, because printer time, like robot time at our Flex workshop, is the thing 30 people have to share.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Two kinds of 3D file, and only one of them knows how big it is</h2>
+    <p>A <b>mesh</b> is a surface made of triangles, the format behind games and AI generators. Meshy, Tripo, Hyper3D Rodin, Tencent's Hunyuan3D and Microsoft's TRELLIS.2 all output meshes (GLB, OBJ, STL).<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup><sup><a href="#fn3" id="r3">3</a></sup> Good for a mascot. Useless when the part has to clear a servo horn by a quarter of a millimetre, because there is no number in the file to change.</p>
+    <p><b>CAD</b> is a recipe: a sketch, a 3 mm extrude, a 0.25 mm gap. Change one number and the part rebuilds. It exports STEP for machinists and STL for printers. The trick that works today is having a language model write the recipe as code (OpenSCAD, CadQuery, build123d, or Zoo's KCL) instead of drawing triangles.</p>
+    <p>Converting a mesh back into CAD is the obvious shortcut, and mostly a trap. Fusion's converter only rebuilds box- and cylinder-like shapes into editable features; everything else becomes a solid made of triangles. An Autodesk forum moderator put it bluntly: mesh to B-rep "is not a viable modeling workflow."<sup><a href="#fn4" id="r4">4</a></sup> Backflip relaunched its mesh-to-CAD model in August 2026 after shelving the first one because its output was hard to edit; the company says it is best on milled and turned parts.<sup><a href="#fn5" id="r5">5</a></sup></p>
+    <p class="implication">Use a mesh for anything people look at, and CAD for anything that touches another part.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Text-to-CAD works on simple parts and gets the hard ones wrong</h2>
+    <p>The numbers say start simple and check everything. On CADPrompt, a 200-object benchmark from ICLR 2025, GPT-4's CadQuery code compiled 92% of the time zero-shot and 96% with examples.<sup><a href="#fn6" id="r6">6</a></sup> Compiling is not the same as being the right shape. A 2026 preprint, Zero-to-CAD, reports 22.3% success on the first try and about 3.3 attempts on average.<sup><a href="#fn7" id="r7">7</a></sup> When Wevolver tested seven free tools in June on a cylinder, a 24-tooth gear and a manifold block, only the cylinder came out right reliably. Adam got the gear; Zoo did not.<sup><a href="#fn8" id="r8">8</a></sup></p>
+    <div class="stats">
+      <div><b>96%</b><span>LLM CAD code that compiles</span></div>
+      <div><b>22%</b><span>right on the first try (one preprint)</span></div>
+      <div><b>1 of 3</b><span>test shapes reliable across 7 tools</span></div>
+    </div>
+    <p>That shapes both tracks. An end effector is a handful of plates, holes and a V-groove, close to the cylinder end of that test. The first attempt will usually be wrong, which is why the workshop budgets for a review before anything reaches a printer, and why the build track works in code you can fix by changing a number.</p>
+    <p class="implication">The skill people leave with is spotting what the AI got wrong in a part before the printer spends 40 minutes on it.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Two tracks: one to take home, one to bolt onto a robot</h2>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Track</th><th>Who</th><th>Makes</th><th>Path</th><th>Done when</th></tr></thead>
+        <tbody>
+          <tr><td>A · Make it yours</td><td>Anyone, about 20 people, solo</td><td>A name tag, keychain or logo badge</td><td>Text → name-tag template (OpenSCAD in CADAM), or logo SVG → extrude in Bambu Studio. Optional AI mascot from Meshy glued on top</td><td>It is on a print plate before 0:50</td></tr>
+          <tr><td>B · Build for the arm</td><td>About 10 people, teams of 2 or 3</td><td>A custom end effector for the SO-101</td><td>Spec card → Claude writes build123d or OpenSCAD against the real jaw geometry → print → fit → test</td><td>The arm picks its target object in 3 tries</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Track A: the name tag teaches the split in ten minutes</h3>
+    <p>Ask a mesh generator for a tag that says "Priya" and expect smeared, misspelled letters. Ask for code and the letters come from a real font, perfectly crisp, at the exact size you set. Attendees try both, keep the CAD one, and may add a Meshy mascot as the picture (Meshy exports a multi-color 3MF for printing, and free outputs are CC BY 4.0).<sup><a href="#fn1">1</a></sup> Color comes from a filament swap at a set height: white base, colored letters. A designer-listed multicolor keychain of 50 × 55 × 4 mm takes about 40 minutes on an A1, so tags stay small and share plates.<sup><a href="#fn9" id="r9">9</a></sup></p>
+    <h3>Track B: four end effectors that fit in an hour</h3>
+    <p>The SO-101 repo has no documented end-effector standard, no screw pattern for the jaws. What it does publish is the jaw geometry (<code>Moving_Jaw_SO101</code>, <code>Wrist_Roll_Pitch_SO101</code>) and print settings: PLA at 15% infill, 0.2 mm layers, supports only past 45°.<sup><a href="#fn10" id="r10">10</a></sup> So the safest design is a slip-on cap that wedges onto the existing fingertips, which is what our chess caps do: two 6 g caps with a V-groove that centre a pawn, printed in two fits (0.25 and 0.4 mm gap). Four caps and two test pieces took about 2 hours on the X1 Carbon.</p>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Brief</th><th>The hard part</th><th>Test</th></tr></thead>
+        <tbody>
+          <tr><td>Jaw caps for one awkward object (marker, die, cork, earbud case)</td><td>Grip shape and fit on the fingertip</td><td>Pick and place it 3 times</td></tr>
+          <tr><td>Pen holder</td><td>Holding a marker square to the table</td><td>Draw a circle, or your Track A initials</td></tr>
+          <tr><td>Scoop or spatula tip</td><td>Thin walls (1.0 mm minimum unsupported)<sup><a href="#fn11" id="r11">11</a></sup></td><td>Move 10 beads to a cup</td></tr>
+          <tr><td>Hook or magnet holder</td><td>A pocket sized to a real magnet</td><td>Lift a key ring</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The community has a worm-gear FastGripper and gear-synced parallel grippers, but we found no pen holder or scoop for the SO-101.<sup><a href="#fn10">10</a></sup><sup><a href="#fn12" id="r12">12</a></sup> A good one from the room is worth publishing on MakerWorld that week.</p>
+    <p class="implication">Track A gets everyone a win in the first hour; Track B is where the real engineering lesson lands.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Where the reviews go: three gates between the prompt and the printer</h2>
+    <p>We have two printers and roughly 30 people. A bad part wastes a slot nobody gets back, so the review sits before the scarce thing, the same way the Flex workshop put recordings in front of the robot. Each gate is short, has a named owner, and leaves a note in the team's folder.</p>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Gate</th><th>When</th><th>Who reviews</th><th>What it checks</th></tr></thead>
+        <tbody>
+          <tr><td>1 · Spec review</td><td class="num">0:25</td><td>The neighbouring team, then Claude</td><td>The spec card: what the part touches, the three dimensions that matter, the fit gap, the test. No numbers, no modeling</td></tr>
+          <tr><td>2 · Print gate</td><td class="num">rolling, closes 0:55</td><td>A script, then Claude, then the print captain</td><td>Script: watertight, fits the plate, slices under 30 min (B) or 20 min (A). Claude: four rendered views against the spec card. Captain: thumbs up and a queue number</td></tr>
+          <tr><td>3 · Crit</td><td class="num">1:20</td><td>The room, on a 3-line rubric</td><td>Does it work on the arm? Can you change one number and rebuild it? What would you change for print 2?</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Gate 1 catches the most common failure from section 02: a prompt with no numbers in it. Gate 2 is the one people will want to skip. The automatic checks are well known (overhangs past 45° need support; walls under about 1 mm fail; fits want 0.2 to 0.5 mm of clearance, so test them).<sup><a href="#fn11">11</a></sup> The AI part is newer. We found no mature commercial AI reviewer for printed parts. The closest is research: a July 2026 preprint uses a vision model to check rendered views of FDM designs, and another reports an LLM picking the best print settings on 78% of 100 parts.<sup><a href="#fn13" id="r13">13</a></sup><sup><a href="#fn14" id="r14">14</a></sup> So Claude reviews, but a person signs. Gate 3 scores editability on purpose: a part you cannot change is a part you will redraw from scratch next week.</p>
+    <p>Every gate writes to one <code>review.md</code> per part (spec, what each reviewer said, what changed). After the workshop those files are the most useful dataset we will have: real AI-made parts with human notes on what was wrong.</p>
+    <p class="implication">Reviews are how 30 people share two printers, and the review notes are what the room takes home besides the part.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>What is true now that was not true a year ago</h2>
+    <p>This is the content for the 10-minute intro.</p>
+    <p><b>Image-to-3D is open and free.</b> Microsoft released TRELLIS.2, a 4-billion-parameter image-to-3D model, under the MIT license on Dec 16, 2025. It needs a 24 GB GPU and its model card admits meshes can have small holes.<sup><a href="#fn2">2</a></sup> Tencent's Hunyuan3D 2.1 weights are open; its newer 3.1 is web and API only.<sup><a href="#fn3">3</a></sup></p>
+    <p><b>CAD agents shipped.</b> Zoo launched Zookeeper, a conversational CAD agent that exports STEP, on Feb 5, 2026, with a free tier of $10 a month of agent time.<sup><a href="#fn15" id="r15">15</a></sup> Adam's CADAM, open source under GPL-3.0, writes OpenSCAD in the browser with sliders for every dimension.<sup><a href="#fn16" id="r16">16</a></sup></p>
+    <p><b>The big CAD vendors are still promising.</b> Autodesk's 2026 roadmap says Fusion is "working toward" prompts that make editable geometry, with no release date. Onshape's AI Advisor answers how-to questions and cannot see your model.<sup><a href="#fn17" id="r17">17</a></sup><sup><a href="#fn18" id="r18">18</a></sup> For one evening, the startups and plain code are ahead.</p>
+    <p>The obvious objection: why not teach Fusion properly? Because two hours of Fusion gets a beginner a sketch and an extrude. Two hours of prompting code, with reviews, gets them a part on a robot, and an editable file they can open in Fusion later.</p>
+    <p class="implication">A year ago this was a "learn CAD" class; now it is a "check the AI's CAD" class.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>The day itself, minute by minute</h2>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Time</th><th>Block</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0:00</td><td>Intro, 10 min</td><td>Live: prompt a mascot in Meshy (1 min), then try to fit it on the SO-101 jaw. It won't. Show the chess caps working on the arm. The two tracks and the three gates.</td></tr>
+          <tr><td class="num">0:10</td><td>Pick, 5 min</td><td>Track A solo, Track B teams of 2 or 3, each team claims an object from the tray.</td></tr>
+          <tr><td class="num">0:15</td><td>Spec, 10 min</td><td>A: name, font, size, colors. B: fill in the spec card with calipers on the real jaw and object.</td></tr>
+          <tr><td class="num">0:25</td><td>Gate 1, 5 min</td><td>Swap spec cards with the next team, then paste into Claude for a second read.</td></tr>
+          <tr><td class="num">0:30</td><td>Model, 25 min</td><td>A: template plus optional mascot; tags pass Gate 2 and print as they finish. B: model, render, Gate 2.</td></tr>
+          <tr><td class="num">0:55</td><td>Print, 25 min</td><td>Gate closes. Printers run B parts. Teams write version 2 parameters, try the mesh-to-CAD stretch, and practise teleop on the arm with stock jaws.</td></tr>
+          <tr><td class="num">1:20</td><td>Test and crit, 20 min</td><td>Each B team fits its part and runs its test, 3 minutes each. The room scores on the rubric. A tags handed out.</td></tr>
+          <tr><td class="num">1:40</td><td>Wrap, 5 min</td><td>Where the files and review notes live; how to print version 2 at the makerspace.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>What we need to do, and what is already built</h2>
+    <h3>Two weeks out: the kit</h3>
+    <p>A name-tag template in OpenSCAD (name, font, size, two-color layer swap) that opens in CADAM. A Track B starter: the official jaw meshes placed with the URDF, a fingertip reference block measured off our arms, and a build123d cap template with the fit gap as one variable. The spec card and <code>review.md</code> template. The Gate 2 script: load the STL, check it is watertight and fits the plate, slice with the Bambu Studio command line for a time, and render four views for Claude.</p>
+    <h3>One week out: slice for real numbers</h3>
+    <p>We could not find verified print times for a name tag or a single gripper part, so we slice our own templates and set the time caps from that. Print the template tag on each printer, plus one test cap in each fit. Dry run with two people who have never used CAD: can each get a tag on a plate in 35 minutes?</p>
+    <h3>On the day</h3>
+    <p>Two printers (the X1 Carbon, plus the Collaboratory's MakerBot Replicator+, which takes PLA only), white plus three colors of PLA, calipers for every team, an object tray, and one SO-101 pair. Use pair 2: it teleoperates cleanly with <code>NO_MIRROR=1</code>. Pair 3's shoulders still need recalibrating. Helpers: one print captain, one person on the arm.</p>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Risk</th><th>Backup</th></tr></thead>
+        <tbody>
+          <tr><td>A Track B print fails or does not fit</td><td>Pre-print the chess caps and one of each brief; the team tests a known part and explains what it would change</td></tr>
+          <tr><td>Track A swamps the printers</td><td>Tags batch onto shared plates; any that miss the window are printed after and handed out next session</td></tr>
+          <tr><td>Arm misbehaves live</td><td>Test fit by hand on the spare follower; the fit and the crit still work</td></tr>
+          <tr><td>AI tools rate-limit 30 people at once</td><td>Templates run offline in OpenSCAD; Claude review is one call per part</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>Already built</h3>
+    <p>The chess caps (meshes, both fits, a sliced X1 Carbon plate, MakerBot settings and a fitting guide), the SO-101 teleop scripts that cope with our arms' quirks, and a Bambu Studio command-line slicing flow.</p>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>The AI makes the first shape for free; the hour goes into the numbers, and the reviews are what keep two printers from wasting it. The decision now is the date and whether we can borrow a third printer. The number to watch on the night: how many Track B parts work on their first print.</p>
+  </div>
+
+  <div class="footnotes">
+    <ol>
+      <li id="fn1"><a href="https://www.meshy.ai/pricing">Meshy pricing</a> and <a href="https://docs.meshy.ai/en/webapp/guides/platform/export-formats">export formats</a>, 2026. 100 free credits a month; free outputs CC BY 4.0; STL, 3MF and multi-color print 3MF export. <a href="#r1">↩</a></li>
+      <li id="fn2"><a href="https://huggingface.co/microsoft/TRELLIS.2-4B">TRELLIS.2-4B</a>, Microsoft, model card, Dec 2025 (<a href="https://arxiv.org/abs/2512.14692">arXiv 2512.14692</a>). MIT license, 24 GB+ GPU, notes small holes in meshes. <a href="#r2">↩</a></li>
+      <li id="fn3"><a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Hunyuan3D 2.1</a>, Tencent, GitHub, Jun 2025. 3.0 and 3.1 offered via web and API. <a href="#r3">↩</a></li>
+      <li id="fn4"><a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-CONVERT-TO-SOLID.htm">Convert mesh to solid</a>, Autodesk Fusion help; prismatic vs faceted conversion. Moderator quote from the Autodesk Fusion forum. <a href="#r4">↩</a></li>
+      <li id="fn5"><a href="https://www.engineering.com/backflips-back-is-the-mesh-to-cad-ai-real-this-time/">Backflip's back: is the mesh-to-CAD AI real this time?</a>, engineering.com, 2026. Strengths on milled and turned parts are the company's claim. <a href="#r5">↩</a></li>
+      <li id="fn6"><a href="https://arxiv.org/abs/2410.05340">Generating CAD Code with Vision-Language Models for 3D Designs</a> (CADPrompt, CADCodeVerify), ICLR 2025. GPT-4 compile rate 92% zero-shot, 96% few-shot. <a href="#r6">↩</a></li>
+      <li id="fn7"><a href="https://arxiv.org/abs/2604.24479">Zero-to-CAD</a>, arXiv preprint, 2026. 22.3% first-attempt success, about 3.3 attempts. Single source. <a href="#r7">↩</a></li>
+      <li id="fn8"><a href="https://www.wevolver.com/article/we-tested-7-text-to-cad-tools-are-they-actually-useful-for-engineers">We tested 7 text-to-CAD tools</a>, Wevolver, Jun 18 2026. <a href="#r8">↩</a></li>
+      <li id="fn9"><a href="https://www.makerworld.com/en/models/1966429">Multicolor keychain listing</a>, MakerWorld. About 40 minutes on an A1, the designer's own figure. <a href="#r9">↩</a></li>
+      <li id="fn10"><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101</a>, TheRobotStudio, GitHub. Print settings, STS3215 servos, jaw parts, compliant gripper, add-ons. <a href="#r10">↩</a></li>
+      <li id="fn11"><a href="https://www.xometry.com/blog/fdm-mini-guide">FDM design guide</a>, Xometry. 45° overhang rule; 0.75 mm supported and 1.0 mm unsupported minimum wall. <a href="#r11">↩</a></li>
+      <li id="fn12"><a href="https://pypi.org/project/lerobot-robot-fastgripper/">lerobot-robot-fastgripper</a>, PyPI. <a href="#r12">↩</a></li>
+      <li id="fn13"><a href="https://arxiv.org/abs/2607.02448">Multi-agent design for FDM manufacturing with a vision checker</a>, arXiv preprint 2607.02448, Jul 2026. <a href="#r13">↩</a></li>
+      <li id="fn14"><a href="https://arxiv.org/abs/2603.22118">LLM-selected print settings</a>, arXiv preprint 2603.22118, 2026. Best configuration on 78% of 100 parts. Single source. <a href="#r14">↩</a></li>
+      <li id="fn15"><a href="https://zoo.dev/blog/announcing-zookeeper">Announcing Zookeeper</a>, Zoo, Feb 5 2026. STEP export; launch pricing $10 a month free agent time. <a href="#r15">↩</a></li>
+      <li id="fn16"><a href="https://github.com/Adam-CAD/CADAM">CADAM</a>, Adam (YC W25), GitHub, GPL-3.0. <a href="#r16">↩</a></li>
+      <li id="fn17"><a href="https://www.autodesk.com/products/fusion-360/blog/fusion-roadmap-2026/">Fusion roadmap 2026</a>, Autodesk. <a href="#r17">↩</a></li>
+      <li id="fn18"><a href="https://www.onshape.com/en/features/ai-advisor">Onshape AI Advisor</a>, PTC. <a href="#r18">↩</a></li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>
