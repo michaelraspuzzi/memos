@@ -19,6 +19,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - [TrainLoop](memos/trainloop.md): a YC W25 post-training lab for biopharma and finance. Traction, founder pedigree, durability, and why someone would (or wouldn't) work there. October 2026.
 - [Supercell Explorer](memos/supercell-explorer.md): feedback on an open-source 3D supercell airflow lab. Three moves to 10x it (simulated storms, a fixed integrator, a hodograph-to-storm emulator), five papers, and other considerations. November 2026.
 - [SO-ARM102](memos/so-arm102.md): the open-source successor to the SO-101 robot arm. Why it was made, how it compares (stiffer PET-CF frame, faster servos, parallel gripper, 352° base), and the critiques (2.6× the price, harder prints, accuracy still being tuned). November 2026.
+- [Grade the Robot Workshop](https://michaelraspuzzi.github.io/memos/grade-the-robot-workshop.html): a 1h45m Dream Labs Dream-1 workshop plan. Everyone builds a grader that says whether a robot attempt succeeded, from sim and SO-101 recordings; why grading is robotics' hidden cost (AutoEval, DemInf, VLM success detectors), three tracks and a live leaderboard. November 2026.
 
 ## Open source
 

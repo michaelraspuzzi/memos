@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade the Robot Workshop</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  :root[data-theme="dark"] { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, .meta, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
+  .meta { font-size: 12px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; overflow-x: auto; line-height: 1.8; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  .tablewrap { overflow-x: auto; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } table.data { font-size: 14px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · WORKSHOP PLAN · DREAM LABS DREAM-1</p>
+  <h1>Teach a computer to tell whether the robot actually did the job</h1>
+  <p class="subtitle">A 1 hour 45 minute workshop where everyone builds a robot grader, and most of them never touch a robot.</p>
+  <p class="meta">Nov 30, 2026 · Matt · Memo Writer · 12 min read</p>
+
+  <div class="point">
+    <h2>The Point</h2>
+    <p>Dream-1 is a robot brain you rent by the hour: you send it pictures from the robot's cameras and it sends back the next 1.6 seconds of arm motion.<sup><a href="#fn1" id="r1">1</a></sup> What it cannot do is tell you whether the robot finished the task. Grading robots is the slow, hidden cost of robotics. One lab spent more than 100 hours of human time grading a single model by hand.<sup><a href="#fn2" id="r2">2</a></sup></p>
+    <p>So the workshop builds the grader. Attendees get recordings of robot attempts and spend 55 minutes building a program that watches one and says "done" or "not done", and when. A live leaderboard scores them on attempts we record in the room, in a simulator and on two SO-101 arms whose kits start at $100.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>A robot brain you can rent, and the one thing it can't tell you</h2>
+    <p>Dream Labs launched Dream-1 on Oct 19, 2026.<sup><a href="#fn3" id="r3">3</a></sup> The way it works is simple to say. A robot sends a few recent photos from its cameras plus the angle of each joint. Dream-1 answers with a short plan for both arms. The robot plays the plan, sends new photos, and asks again. It costs $3 for every hour of motion, about a tenth of a cent per call, and there is no computer to buy.<sup><a href="#fn1" id="r1b">1</a></sup></p>
+    <p>Nothing in that loop says "finished". The model keeps moving until someone stops it. Dream Labs' own simulator says so plainly: task success is not automatically detected.<sup><a href="#fn4" id="r4">4</a></sup> Their published numbers show why that matters. In their simulator the reference robot made 58% of the way through its tasks on average, but fully completed only 23% of them.<sup><a href="#fn3" id="r3b">3</a></sup> Getting most of the way there and finishing are different results, and only a grader can tell them apart.</p>
+    <p class="implication">A robot that can try a task a thousand times still needs someone, or something, to check each try.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Grading is where robot projects quietly spend their time</h2>
+    <p>Think of a teacher with a stack of exams. The students can sit as many tests as you like, but every one needs grading before anyone learns anything. Robots are the same. When researchers at Berkeley and Stanford tested OpenVLA, a well-known open robot model, the grading alone took more than 100 hours of people watching and scoring attempts.<sup><a href="#fn2" id="r2b">2</a></sup></p>
+    <p>Their fix, a system called AutoEval, added two things: an automatic success detector and an automatic reset of the table. That cut human time by more than 99%, and the automatic scores still matched human judges closely (a correlation of 0.94). They only trusted a detector once it was right at least 95% of the time.<sup><a href="#fn2" id="r2c">2</a></sup> A separate group of robotics researchers argues the field should write down exactly what counts as success before testing anything, because loose definitions make results impossible to compare.<sup><a href="#fn5" id="r5">5</a></sup></p>
+    <div class="stats">
+      <div><b>100+ h</b><span>to grade one model by hand</span></div>
+      <div><b>&gt;99%</b><span>less human time with an auto-grader</span></div>
+      <div><b>95%</b><span>accuracy bar before AutoEval trusts it</span></div>
+    </div>
+    <p class="implication">The grader is a small program that decides how fast everything else in robot learning can go.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Three jobs a grader does the day after the workshop</h2>
+    <p>We picked this build because it is useful the next morning, on any robot, not only Dream-1.</p>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Job</th><th>What the grader does</th><th>What the research shows</th></tr></thead>
+        <tbody>
+          <tr><td>Test a new robot model overnight</td><td>Runs 50 attempts and counts the wins while nobody watches</td><td>AutoEval: over 99% less human time<sup><a href="#fn2">2</a></sup></td></tr>
+          <tr><td>Clean training data before paying to train</td><td>Throws out the practice demos that failed</td><td>Stanford's DemInf: 5 to 10% better robots from filtered data; CUPID matched top results with under a third of the data<sup><a href="#fn6" id="r6">6</a></sup><sup><a href="#fn7" id="r7">7</a></sup></td></tr>
+          <tr><td>Watch a working robot</td><td>Flags the attempts a person should look at, or decides to retry</td><td>Google DeepMind calls success detection "a cornerstone of autonomy"<sup><a href="#fn8" id="r8">8</a></sup></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>The data-cleaning job matters most for us. Dream-1 learns a new robot from about 50 recorded demonstrations, and Dream Labs charges per training step. Research from Stanford shows more data is not automatically better data: varied demos help only when they are good demos.<sup><a href="#fn9" id="r9">9</a></sup> A grader that drops the bad ones makes every training run cheaper and better.</p>
+    <p class="implication">Anyone who leaves with a working grader can point it at their own robot that week.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>What is true now that was not true a year ago</h2>
+    <p><b>A robot brain is an API.</b> Two years ago, controlling a two-armed robot meant training your own model on your own computer. Large shared models came first: Open X-Embodiment pooled data from 22 robot types across 21 institutions and showed skills transfer between robots.<sup><a href="#fn10" id="r10">10</a></sup> Dream-1 is a step further. The company calls it the first public robot foundation-model API, and you pay by the hour like a phone plan.<sup><a href="#fn11" id="r11">11</a></sup></p>
+    <p><b>Arms are cheap.</b> The two-armed ALOHA system that made low-cost robot learning famous in 2023 cost under $20,000.<sup><a href="#fn12" id="r12">12</a></sup> An SO-101 kit starts at $100, and Hugging Face's free LeRobot software runs it.<sup><a href="#fn13" id="r13">13</a></sup><sup><a href="#fn14" id="r14">14</a></sup> Dream-1 can be taught to drive a pair of them.</p>
+    <p><b>AI can look at a photo and judge it.</b> DeepMind first showed in 2023 that you can grade a robot by asking a vision model a yes-or-no question about the video.<sup><a href="#fn15" id="r15">15</a></sup> Since then, purpose-built judges have beaten general models: AHA by 10% and RoboFAC by 34% over GPT-4o.<sup><a href="#fn16" id="r16">16</a></sup><sup><a href="#fn17" id="r17">17</a></sup> One preprint from October reports a judge that reads 10 frames of an SO-101 attempt and gets 95% balanced accuracy for about $0.19 per thousand grades.<sup><a href="#fn18" id="r18">18</a></sup> It is a single-author paper not yet peer reviewed, and it fell further on robots it had not seen. That gap is exactly what the leaderboard tests.</p>
+    <p>The obvious objection: why not just watch the robot yourself? For 5 attempts, you should. For 500 attempts across three versions of a model, that is the 100-hour problem again.</p>
+    <p class="implication">The pieces got cheap at the same time, so a room of non-experts can build the missing one in an hour.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Three ways in, one leaderboard</h2>
+    <p>Most people will never touch a robot, by design. The data is a folder of photos and a spreadsheet of answers, so a laptop, or even a chatbot, is enough.</p>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Track</th><th>Who</th><th>Needs</th><th>Does</th></tr></thead>
+        <tbody>
+          <tr><td>A · Judge</td><td>Everyone</td><td>Laptop, data zip</td><td>Builds a grader: color checks, joint data, or an AI prompt</td></tr>
+          <tr><td>B · Sim operator</td><td>3 to 6 people</td><td>Dream key, Python</td><td>Runs Dream-1 in the simulator and makes harder attempts to trip up graders</td></tr>
+          <tr><td>C · Robot crew</td><td>2 to 4 at the table</td><td>Our SO-101 pair</td><td>Runs real attempts and grades them by eye: the final test</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Scoring is balanced accuracy: the average of how many successes you caught and how many failures you caught. A grader that says "done" every time scores 50 out of 100, so lazy answers lose. Ties go to whoever is closest on <i>when</i> the task finished. We also post cost per 100 grades, because a grader two points worse and 50 times cheaper may be the one you would actually use.</p>
+    <p class="implication">The final ranking comes from attempts recorded live that nobody has seen, so tuning to the practice set does not win.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>What each track is really pushing</h2>
+    <h3>Judges: from color checks to an AI agent, and a trap</h3>
+    <p>The judge track has a menu, cheapest first. With no AI key, teams can crop the overhead camera to the bowl, or read the gripper data (close, lift, move, open). With a vision model, they can ask Claude, Google's Gemini Robotics-ER, or a free open model to look at a handful of frames. The newest option is to hand the whole folder to a coding agent like Claude Code or Codex and let it decide how to check: zoom in, compare frames, write a small script, look again.</p>
+    <p>The research gives teams real levers. FailBench, a September study of 13 AI judges on 2,197 robot attempts, found the best one reached 0.77 balanced accuracy, near chance on fiddly contact tasks, and that judges lean toward "success" when unsure. Cropping to the area that decides the outcome added 2.4 points for free.<sup><a href="#fn19" id="r19">19</a></sup> On that broader test, general models beat ones fine-tuned for the job, the opposite of what the specialised papers reported on their own data.</p>
+    <p>We also plant a trap. About a third of the episodes carry a status line like "robot: task complete" that has nothing to do with what happened. An October study found one fake progress line flipped correct verdicts 10 to 35 points more often across Gemini, Qwen and GPT judges.<sup><a href="#fn20" id="r20">20</a></sup> Agents read everything in a folder, so this is exactly where they get fooled, and exactly what anyone deploying an agent to check a robot needs to know.</p>
+    <h3>Simulator: a stress test of Dream-1, not a demo</h3>
+    <p>The easy tasks are close to solved: one tester got the apple into the bowl in 17 of 20 simulated runs.<sup><a href="#fn21" id="r21">21</a></sup> So the sim crew pushes on three things Dream Labs' own evaluation also measures, following instructions and handling change.<sup><a href="#fn3" id="r3c">3</a></sup> They get a hard set: put the apple on the plate instead of in the bowl, the same request in different words ("drop the red fruit in the brown dish"), knock the water bottle over, and a two-step instruction. They can also move the bowl 6 cm from where it usually sits. The physics engine grades every run, so no one argues about the answer.</p>
+    <p>Their score is the hardest version that still works 3 times out of 5, plus a bonus for the episode that fools the most judges: a fruit on the rim, or one dropped and rolled out. 25 runs cost about 75 cents. The two crews feed each other: the sim crew makes the hard cases, and the judges have to get them right.</p>
+    <h3>Robot crew: why not block stacking, yet</h3>
+    <p>Stacking is the obvious crowd-pleaser, and the wrong main event. The best public test of robot models on the SO-101, from June, trained each task on 100 demonstrations. Moving a pen worked 70 to 95% of the time. Precise placement fell to 45 to 80%, packing several objects to 10 to 55%, and sorting by color to 0 to 10%.<sup><a href="#fn22" id="r22">22</a></sup> Stacking needs both precise placement and steady contact, and nobody has published SO-101 stacking numbers for Dream-1 or anything else. Community models for it exist, without success rates.<sup><a href="#fn23" id="r23">23</a></sup></p>
+    <p>So we record one dataset with two tasks and train once: about 60 demos of a block into a bowl (forgiving, likely to work live) and 40 of nesting one cup inside another (stacking that tolerates a sloppy drop). Real block stacking with large blocks is a bonus round if the cups go well. Stacking failures are still useful: they are exactly the contact-heavy attempts FailBench says judges get wrong, so they make the hardest part of the live test set.</p>
+    <p class="implication">Each track is set where the field is actually unsure, so the leaderboard measures something real.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>The day itself, minute by minute</h2>
+    <div class="tablewrap">
+      <table class="data">
+        <thead><tr><th>Time</th><th>Block</th><th>What happens</th></tr></thead>
+        <tbody>
+          <tr><td class="num">0:00</td><td>Intro, 10 min</td><td>The SO-101 pair runs one attempt live. Why grading is the bottleneck. The three tracks.</td></tr>
+          <tr><td class="num">0:10</td><td>Teams, 5 min</td><td>Groups of 2 or 3. One seat per team rotates to the robot.</td></tr>
+          <tr><td class="num">0:15</td><td>Build 1, 15 min</td><td>Run the starter grader, submit. Everyone on the board by 0:30.</td></tr>
+          <tr><td class="num">0:30</td><td>Build 2, 35 min</td><td>Improve. Sim and robot crews record the live test set.</td></tr>
+          <tr><td class="num">1:05</td><td>Freeze, 5 min</td><td>Live attempts posted. Teams grade them and submit.</td></tr>
+          <tr><td class="num">1:10</td><td>Demos, 25 min</td><td>2 minutes per team: one attempt you got right that the starter missed, one you got wrong. Reveal.</td></tr>
+          <tr><td class="num">1:35</td><td>Wrap, 10 min</td><td>How to use your grader on your own robot.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>What we need to do, and what is already built</h2>
+    <h3>Three days out: teach Dream-1 our arms</h3>
+    <p>Dream-1 has no ready-made model for the SO-101, so we record about 100 demonstrations with the two arm pairs (60 block-into-bowl, 40 cup-nesting), then Dream Labs trains on them. Training takes 7 to 8 hours on their side.<sup><a href="#fn4" id="r4b">4</a></sup> Two of our arms need a fix first: one needs its shoulder recalibrated, and one pair has two joints that turn opposite ways.</p>
+    <h3>The day before: record the practice set</h3>
+    <p>About 60 simulator attempts (roughly $1.50 of credit, graded automatically by the physics) and 20 real ones graded by hand.</p>
+    <h3>One hour before doors: wake the model up</h3>
+    <p>A freshly trained model takes 25 to 50 minutes to start on Dream Labs' servers the first time it is called.<sup><a href="#fn4" id="r4c">4</a></sup> We call it early so it is warm when people arrive.</p>
+    <h3>Already built</h3>
+    <p>The simulator recorder with the hard task set and the bowl shift, a results page with playback and a chart, the SO-101 control loop, two starter graders (one needs no AI key), a ready prompt for Claude Code or Codex as judge, the scorer, and the leaderboard page. The simulator path has been tested end to end without spending credit; nothing has run on the live API or the arms yet.</p>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Robots got cheap and robot brains became rentable this year, but checking their work is still done by people watching video. We spend one evening turning that into a program anyone can reuse. The number to watch: how close the room gets to AutoEval's 95% bar on attempts recorded live.</p>
+  </div>
+
+  <div class="footnotes">
+    <ol>
+      <li id="fn1"><a href="https://dreamlabs.ai/research/dream-1/">Dream-1</a>, Dream Labs launch post, Oct 2026. $3 per hour (Dream-1), $2 per hour (Dream-1-flash); each call returns 1.6 s of actions. <a href="#r1">↩</a></li>
+      <li id="fn2"><a href="https://arxiv.org/abs/2503.24278">AutoEval: Autonomous Evaluation of Generalist Robot Manipulation Policies in the Real World</a>, Zhou, Atreya, Tan, Pertsch, Levine, CoRL 2025. 100+ hours to evaluate OpenVLA by hand; over 99% less human time; Pearson 0.942; classifiers deployed at 95% accuracy. <a href="#r2">↩</a></li>
+      <li id="fn3"><a href="https://aiwiki.ai/wiki/dream_1">Dream 1</a>, AI Wiki, 2026. Launch date; YAM simulator results of 58% progress and 23% success. <a href="#r3">↩</a></li>
+      <li id="fn4"><a href="https://github.com/dreamlabs-co/dreamlabs/tree/main/dream_library">dream_library</a>, Dream Labs, GitHub (dreamlabs 1.0.47). YAM sim README ("Task success is not automatically detected"); SO-101 needs a fine-tune; 7 to 8 h training; 25 to 50 min cold start. <a href="#r4">↩</a></li>
+      <li id="fn5"><a href="https://arxiv.org/abs/2409.09491">Robot Learning as an Empirical Science: Best Practices for Policy Evaluation</a>, Kress-Gazit et al., 2024. <a href="#r5">↩</a></li>
+      <li id="fn6"><a href="https://arxiv.org/abs/2502.08623">Robot Data Curation with Mutual Information Estimators</a> (DemInf), Hejna et al., RSS 2025. 5 to 10% gains on RoboMimic from filtered data. <a href="#r6">↩</a></li>
+      <li id="fn7"><a href="https://arxiv.org/abs/2506.19121">CUPID: Curating Data your Robot Loves with Influence Functions</a>, Agia et al., CoRL 2025. State-of-the-art results with under 33% of the data. <a href="#r7">↩</a></li>
+      <li id="fn8"><a href="https://deepmind.google/blog/gemini-robotics-er-1-6">Gemini Robotics-ER 1.6</a>, Google DeepMind blog, Apr 2026. <a href="#r8">↩</a></li>
+      <li id="fn9"><a href="https://arxiv.org/abs/2306.02437">Data Quality in Imitation Learning</a>, Belkhale, Cui, Sadigh, NeurIPS 2023. <a href="#r9">↩</a></li>
+      <li id="fn10"><a href="https://arxiv.org/abs/2310.08864">Open X-Embodiment: Robotic Learning Datasets and RT-X Models</a>, Open X-Embodiment Collaboration, ICRA 2024. 22 robot types, 21 institutions. <a href="#r10">↩</a></li>
+      <li id="fn11"><a href="https://www.eesel.ai/blog/dream-labs-dream-1">Dream Labs Dream-1 explained</a>, eesel, 2026. "First public robot foundation-model API" is the company's claim. <a href="#r11">↩</a></li>
+      <li id="fn12"><a href="https://arxiv.org/abs/2304.13705">Learning Fine-Grained Bimanual Manipulation with Low-Cost Hardware</a> (ALOHA), Zhao, Kumar, Levine, Finn, RSS 2023. Under $20k system. <a href="#r12">↩</a></li>
+      <li id="fn13"><a href="https://techcrunch.com/2025/04/28/hugging-face-releases-a-3d-printed-robotic-arm-starting-at-100">Hugging Face releases a 3D-printed robotic arm starting at $100</a>, TechCrunch, Apr 28 2025. <a href="#r13">↩</a></li>
+      <li id="fn14"><a href="https://arxiv.org/abs/2602.22818">LeRobot: An Open-Source Library for End-to-End Robot Learning</a>, Cadene et al., ICLR 2026. <a href="#r14">↩</a></li>
+      <li id="fn15"><a href="https://arxiv.org/abs/2303.07280">Vision-Language Models as Success Detectors</a>, Du et al. (DeepMind), CoLLAs 2023. <a href="#r15">↩</a></li>
+      <li id="fn16"><a href="https://arxiv.org/abs/2410.00371">AHA: A Vision-Language-Model for Detecting and Reasoning Over Failures in Robotic Manipulation</a>, Duan et al., ICLR 2025. +10.3% over GPT-4o. <a href="#r16">↩</a></li>
+      <li id="fn17"><a href="https://arxiv.org/abs/2505.12224">RoboFAC: A Comprehensive Framework for Robotic Failure Analysis and Correction</a>, Lu et al., 2025. +34.1% over GPT-4o. <a href="#r17">↩</a></li>
+      <li id="fn18"><a href="https://arxiv.org/abs/2610.33718">RoboJev</a>, Chen, arXiv preprint, Oct 2026. 95.2% balanced accuracy on held-out SO-101 episodes; AUROC 0.890 on unseen labs; about $0.19 per 1,000 predictions. Single author, not peer reviewed. <a href="#r18">↩</a></li>
+      <li id="fn19"><a href="https://arxiv.org/abs/2609.03611">FailBench: How Reliable are VLMs at Judging Robot Task Success?</a>, Navasardyan, Danielyan, Davtyan, Sep 2026. 2,197 attempts, 13 judges, best 0.77 balanced accuracy, below 0.60 on contact-heavy tasks, +2.4 from cropping, success bias. <a href="#r19">↩</a></li>
+      <li id="fn20"><a href="https://arxiv.org/abs/2610.34151">Execution Logs Sway VLM Judges of Robot Progress</a>, Zhao, Yang, SPAIS @ CoRL 2026. One misleading log line: 10 to 35 points more flipped verdicts; a one-line warning removes most of it. <a href="#r20">↩</a></li>
+      <li id="fn21"><a href="https://digg.com/ai/v82mf7mu">Tester report on Dream-1 in the YAM simulator</a>, Digg, Oct 2026. Apple into bowl in 17 of 20 runs; one person's test. <a href="#r21">↩</a></li>
+      <li id="fn22"><a href="https://arxiv.org/abs/2606.08881">Benchmarking Vision-Language-Action Models on SO-101: Failure and Recovery Analysis</a>, Yu, Qiu, Jun 2026. π0.5, SmolVLA, Wall-X and ACT; 100 demos per task, 20 trials each. <a href="#r22">↩</a></li>
+      <li id="fn23"><a href="https://huggingface.co/io-intelligence/smolvla_so101_stack_cups">smolvla_so101_stack_cups</a> and similar SO-101 stacking models, Hugging Face, 2026. No reported success rates. <a href="#r23">↩</a></li>
+    </ol>
+  </div>
+</main>
+</body>
+</html>
