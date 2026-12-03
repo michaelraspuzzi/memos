@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flex Run Watcher</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  :root[data-theme="dark"] { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, .meta, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
+  .meta { font-size: 12px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  h3 { font-size: 17px; margin: 22px 0 6px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; white-space: nowrap; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; overflow-x: auto; line-height: 1.8; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 14px; }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  .tablewrap { overflow-x: auto; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } table.data { font-size: 14px; } }
+  ol.steps { padding-left: 22px; margin: 0 0 16px; }
+  ol.steps li { margin: 0 0 8px; }
+  .callout { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; margin: 0 0 20px; }
+  ul.res { padding-left: 20px; margin: 0 0 16px; }
+  ul.res li { margin: 0 0 10px; }
+  ul.res .why { color: var(--muted); }
+  figure { margin: 8px 0 24px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .grid2, .grid3 { display: grid; gap: 8px; }
+  .grid2 { grid-template-columns: 1fr 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid2 .lbl, .grid3 .lbl { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+  pre.log { background: var(--inset); border: 1px solid var(--line); padding: 12px 14px; font-size: 12px; line-height: 1.55; overflow-x: auto; margin: 0; }
+  @media (max-width: 520px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">WORKSHOP · OPENTRONS FLEX · PARTICIPANT GUIDE</p>
+  <h1>Flex Run Watcher: build the thing that notices when a lab robot gets it wrong</h1>
+  <p class="subtitle">Over 1 hour 45 minutes you'll build a small "digital twin" for an Opentrons Flex: something that watches a run and raises its hand when the robot isn't doing what it thinks it's doing.</p>
+  <p class="meta">Dec 2026 · Michael Raspuzzi · 8 min read · <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">Download the data pack (91 MB)</a></p>
+
+  <div class="point">
+    <h2>The short version</h2>
+    <p>We ran one lab job on a real robot again and again, and broke some runs on purpose. <b>The robot noticed almost none of the breaks.</b> You get the recordings: video from two cameras, the robot's step-by-step log, its sensor readings and its photos. Pick one of four tracks, build a watcher in 55 minutes, and hand in a small CSV file. At the end we run the robot live and see whose watcher catches the problem.</p>
+    <p>You don't need lab experience. You do need a laptop with Python 3, or a partner who has one.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Before you arrive</h2>
+    <ol class="steps">
+      <li>Download and unzip <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">flex-run-watcher-pack.zip</a> (91 MB).</li>
+      <li>Install the two libraries: <code>pip install numpy opencv-python</code></li>
+      <li>Run one starter to check that it works: <code>cd pack/starter &amp;&amp; python3 count_tips.py</code>. It should print a few lines and write <code>my_tips.csv</code>.</li>
+      <li>Skim <code>pack/README.md</code>. It explains every file in the pack.</li>
+    </ol>
+    <p>If an install fails, come anyway. Teams share laptops, and the Respond track needs almost no code.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>The job the robot does</h2>
+    <p>The robot makes a <b>serial dilution</b>. It puts dark pink dye into column 1 of a plate, then carries some of it from column to column, adding water each time. Every column ends up paler than the one before. Then it copies the result onto a clear plate so a camera can see it. That's 6 columns in about 5 minutes, using an 8-channel pipette that picks up 8 disposable tips at once.</p>
+    <p>A serial dilution sits at the start of a lot of real lab work, including dose tests, ELISA assays and qPCR plate setup. The dye makes mistakes visible: a missing tip leaves a pale row, and too little water leaves columns too dark.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Deck slot</th><th>What's there</th></tr>
+      <tr><td>A1, B1, C1</td><td>Boxes of pipette tips (the robot takes tips from C1)</td></tr>
+      <tr><td>D1</td><td>Deep-well plate where the dilution happens</td></tr>
+      <tr><td>D2</td><td>Trough: well 1 dye, well 2 water, well 3 waste</td></tr>
+      <tr><td>D3</td><td>Clear plate with the copy, the easiest thing to see on camera</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>What the data looks like</h2>
+    <p>Every run in the pack comes with the same four things, all on one clock: two cameras, the robot's step log and its sensor readings.</p>
+    <figure>
+      <div class="grid2">
+        <div><img src="assets/flex-run-watcher/iphone-front.jpg" alt="Front view of the Flex deck from an iPhone outside the door, mid-run" loading="lazy"><div class="lbl">video_iphone.mp4 · front view</div></div>
+        <div><img src="assets/flex-run-watcher/robot-camera.jpg" alt="The robot's own camera looking down at the deck from above" loading="lazy"><div class="lbl">photos/03_dilution.jpg · robot camera</div></div>
+      </div>
+      <figcaption>The same normal run from both cameras. The iPhone sees the plates clearly from the front. The robot's camera sees the whole deck from above, but it's dark and small.</figcaption>
+    </figure>
+    <figure>
+      <div class="grid3">
+        <div><img src="assets/flex-run-watcher/plate-normal.jpg" alt="Clear plate after a normal run: smooth gradient from dark pink on the left to clear" loading="lazy"><div class="lbl">normal</div></div>
+        <div><img src="assets/flex-run-watcher/plate-missing-tips.jpg" alt="Clear plate after a run with 3 tips missing: paler overall, with some rows faint" loading="lazy"><div class="lbl">3 tips missing</div></div>
+        <div><img src="assets/flex-run-watcher/plate-low-water.jpg" alt="Clear plate after a low-water run: pink carries further across the plate" loading="lazy"><div class="lbl">low water</div></div>
+      </div>
+      <figcaption>The clear plate at the end of three practice runs, from the iPhone. The robot reported all three as succeeded with 0 errors. Can you see the difference? Your watcher has to.</figcaption>
+    </figure>
+    <figure>
+      <pre class="log">steps.csv
+step,t_start_s,t_end_s,command,labware,well,volume_ul,status
+22,10.214,21.851,pickUpTip,Tips C1,A8,,succeeded
+23,21.863,27.436,aspirate,Dye and water,A2,620.0,succeeded
+24,27.448,32.366,dispense,Dilution plate,A2,200.0,succeeded
+
+sensors.csv
+t_s,run_status,tip_detected,door
+21.753,running,True,closed
+22.254,running,True,closed</pre>
+      <figcaption>The run with 3 tips missing, just after the pick-up. Only 5 of the 8 tips are on, but the tip sensor says True and every step succeeds.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Why this is interesting: the robot is confident and often wrong</h2>
+    <p>Here's what happened when we broke the practice runs on purpose:</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>What we broke</th><th>Did the robot notice?</th><th>Could a camera see it?</th></tr>
+      <tr><td>Tip column empty</td><td>Yes, it stopped with an error</td><td>Yes</td></tr>
+      <tr><td>3 of the 8 tips pulled out by hand</td><td>No. Its tip sensor still said "tip attached"</td><td>Yes, three rows stay pale</td></tr>
+      <tr><td>Too little water in the trough</td><td>No</td><td>Yes, later columns stay too dark</td></tr>
+      <tr><td>The two plates swapped</td><td>Not run; a watcher should refuse to start</td><td>Yes, from the front</td></tr>
+    </table>
+    </div>
+    <p>That gap is the whole workshop. The robot only knows what its sensors tell it, and its tip sensor gives one reading for all 8 channels, so 5 tips look the same as 8. A digital twin keeps track of what <i>should</i> be true (tips left, liquid in each trough, which plate is where), compares it with what the cameras and logs show, and raises an alarm when the two disagree.</p>
+    <p class="implication">The test set includes faults that aren't in the practice runs. That's on purpose: in a real lab, the next fault is often one you haven't seen before.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Pick a track</h2>
+    <p>Each team picks one track. Each starter runs as is and already writes a valid hand-in file, so you start with a score and spend your time improving it.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Track</th><th>The question</th><th>Good fit if you like</th><th>Starter</th></tr>
+      <tr><td><b>Count</b></td><td>How many tips are in each box, and which holes are empty?</td><td>images, computer vision</td><td><code>count_tips.py</code></td></tr>
+      <tr><td><b>Catch</b></td><td>Did something go wrong in this run, what was it, and when?</td><td>data, time series, logs</td><td><code>catch_faults.py</code></td></tr>
+      <tr><td><b>Make</b></td><td>Can fake photos train a tip counter that works on real ones?</td><td>graphics, synthetic data</td><td><code>make_fakes.py</code></td></tr>
+      <tr><td><b>Respond</b></td><td>After an alarm: pause, retry, skip, or call a human?</td><td>agents, lab judgement, LLMs</td><td><code>respond_agent.py</code></td></tr>
+    </table>
+    </div>
+    <h3>Count</h3>
+    <p>Practice photos come with labels: the tip count and the list of empty holes for every box. The test photos are the robot's own default camera photos, the same ones a protocol gets, where the holes are only about 8 pixels apart. The starter finds the holes of the C1 box and assumes the other two boxes are full. Ideas: find the hole grid for A1 and B1 yourself, set the brightness threshold separately for each photo, or ask a vision model and check its answer against the grid.</p>
+    <h3>Catch</h3>
+    <p>Each run folder has <code>steps.csv</code> (every robot step with its timing), <code>sensors.csv</code> (tip sensor, door, run status), checkpoint photos and two videos. The starter catches errors the robot already reported, plus anything whose final plate colour looks off. It can't say <i>what</i> went wrong, and it raises a false alarm on a normal run. Ideas: missing tips leave whole <i>rows</i> pale, while low water leaves later <i>columns</i> too dark. Use the photo taken after the water step to catch problems earlier, and check the trough at the end.</p>
+    <h3>Make</h3>
+    <p>Real photos of rare faults are scarce, so you make fake ones. The starter cuts the look of an empty hole out of one real photo and pastes it over tips in random places, and every fake comes with a perfect label. A tiny fixed counter trains only on your fakes and is tested on real photos. <b>Don't change the counter; change the fakes.</b> Ideas: vary the brightness, blur and JPEG quality, shift each paste by a pixel, and start from more than one real photo.</p>
+    <h3>Respond</h3>
+    <p>Seeing a problem and choosing what to do about it are different skills, and AI models are weaker at the second one. The starter is a lookup table that maps each fault to an action. Make it smarter: does the answer change if the fault is caught at 20 seconds versus at the end? When is it worth saving the plate? "Call a human" is a good answer when the plate can't be saved. This track is judged in the live round, and nothing you choose is sent to the robot without a person agreeing.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>The plan for the day</h2>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th class="num">Time</th><th>What happens</th></tr>
+      <tr><td class="num">0:00</td><td>Welcome, and the robot runs once while you watch</td></tr>
+      <tr><td class="num">0:10</td><td>Tour of the data pack: one run, start to finish</td></tr>
+      <tr><td class="num">0:20</td><td>Form teams of 2 to 4 and pick a track</td></tr>
+      <tr><td class="num">0:25</td><td>Build (55 minutes). Hand in by 1:20</td></tr>
+      <tr><td class="num">1:20</td><td>Live finale: one more run with a fault nobody has been told about</td></tr>
+      <tr><td class="num">1:35</td><td>Leaderboard, and each track's best idea in 2 minutes</td></tr>
+    </table>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>What success looks like</h2>
+    <p>Name your hand-in after your team, for example <code>pipettors_runs.csv</code> or <code>pipettors_tips.csv</code>, and give it to a host. We score everything against labels you haven't seen.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Track</th><th>How it's scored</th><th>Starter</th><th>Good</th><th>Great</th></tr>
+      <tr><td>Count</td><td>Average tip-count error per box (lower is better)</td><td class="num">5.3</td><td class="num">&lt; 2</td><td>0, with every empty hole named</td></tr>
+      <tr><td>Catch</td><td>Up to 4 points per test run, out of 16</td><td class="num">0 / 16</td><td class="num">8 / 16</td><td>12+, with the fault named and caught early</td></tr>
+      <tr><td>Make</td><td>Same as Count, but trained only on fakes</td><td class="num">5.3</td><td class="num">&lt; 2</td><td>matches a counter trained on real photos</td></tr>
+      <tr><td>Respond</td><td>Room vote in the live round</td><td>lookup table</td><td>right action</td><td>right action, with a reason a lab tech agrees with</td></tr>
+    </table>
+    </div>
+    <p><b>How Catch points work:</b> on a normal run, you get 4 points for staying quiet and 0 for a false alarm. On a faulty run, you get 2 points for naming the right fault, 1 for the right detail (which rows, which wells) and 1 for raising the alarm within 60 seconds of the fault. Answering "normal" for every run already gets 4, so a watcher has to beat that.</p>
+    <div class="callout"><p>Beyond the score: a watcher you'd trust on a real run. Some faults may be invisible to these cameras. If you think one is, say so and say what sensor would catch it. That counts as a finding, not a failure.</p></div>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>Things that will save you time</h2>
+    <ul>
+      <li>All times in the pack are <b>seconds after the run was started</b>. Video time is different: add <code>iphone_video_starts_at_s</code> from <code>info.json</code> (about −2 s). Each run starts with three light flashes, so you can check the sync.</li>
+      <li>The robot's camera video comes in parts, because it cuts out for a few seconds whenever the robot takes a photo.</li>
+      <li>In the robot photos, tip-box columns run left to right (1 to 12) and rows run top to bottom (A to H).</li>
+      <li><code>starter/common.py</code> loads any run as plain Python: <code>load_run("train_06_missing_tips")</code>.</li>
+      <li>Look before you code. Open the <code>05_end.jpg</code> photos of a normal run and a broken run side by side.</li>
+    </ul>
+  </section>
+
+  <div class="bottom">
+    <h2>Resources</h2>
+    <p>The people and projects we learned from while building this. Start with the first two.</p>
+  </div>
+
+  <section>
+    <ul class="res">
+      <li><a href="https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/">Grounding AI agents in biological reality</a>, Google Research, Oct 16 2026, and the paper <a href="https://arxiv.org/abs/2610.32755">Semantic Representation for Agentic Self-Play in Automated Laboratories</a>. <span class="why">VERID is a digital twin of a liquid-handling workcell. It tracks tips, well volumes and deck layout, and dry-runs every protocol before it touches hardware. Their agent also learned from dye mixtures and an overhead camera, which is close to today's setup. It's built on PyLabRobot.</span></li>
+      <li><a href="https://github.com/simoncoelho/lab-sentry">lab-sentry</a>, Simon Coelho, Oct 2026. <span class="why">One person's weekend project: a deck-state monitor for the Flex trained on synthetic renders of the deck. The best reference for the Make track.</span></li>
+      <li><a href="https://arxiv.org/abs/2610.02668">A Passive AI System for Verifying Physical State on Automated Liquid Handlers</a>, Oct 2026. <span class="why">Checks labware setup on a Flex from camera images before a run starts: the "refuse to start" half of a twin.</span></li>
+      <li><a href="https://arxiv.org/abs/2607.15620">AEGIS: Assay-Aware Protocol Validation and Runtime Monitoring</a>, Jul 2026. <span class="why">Watches runs on open-source liquid handlers and only calls an expensive vision model when cheap checks flag something. A good pattern for Catch.</span></li>
+      <li><a href="https://arxiv.org/abs/2512.02018">Data-centric visual development for self-driving labs</a>, Dec 2025. <span class="why">Generated images worked almost as well as real ones (99.4% vs 99.6%) for spotting bubbles in pipette tips. Evidence for the Make track.</span></li>
+      <li><a href="https://arxiv.org/abs/2607.23704">LabRobFail</a> and <a href="https://arxiv.org/abs/2611.06911">BEAKER</a>, 2026. <span class="why">Benchmarks for how well AI models spot and explain lab-robot failures. BEAKER found models struggle most with turning what they see into an action, which is the Respond track.</span></li>
+      <li><a href="https://arxiv.org/abs/2611.18496">Toward Resilient Self-Driving Laboratories through Telerobotic Interventions</a>, Nov 2026. <span class="why">Argues that handing control to a person is often the most reliable recovery: the case for "call a human".</span></li>
+      <li><a href="https://github.com/PyLabRobot/pylabrobot">PyLabRobot</a>. <span class="why">Open-source Python for many liquid handlers, including simulation and the base for Google's VERID.</span></li>
+      <li><a href="https://docs.opentrons.com/flex/opentrons-app/camera/">Opentrons Flex camera docs</a> and the <a href="https://docs.opentrons.com/http/api_reference.html">Flex HTTP API</a>. <span class="why">Where the photos, video stream, step log and sensor readings in your pack came from.</span></li>
+      <li><a href="https://github.com/yerbymatey/opentrons-mcp">opentrons-mcp</a>. <span class="why">Lets an AI agent talk to an Opentrons robot. Useful for Respond teams who want to go further after today.</span></li>
+      <li><a href="https://businesswire.com/news/home/20260205776615/en">Opentrons and NVIDIA</a>, Feb 2026. <span class="why">Where the industry is heading: simulated lab twins and synthetic training data at scale.</span></li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>
