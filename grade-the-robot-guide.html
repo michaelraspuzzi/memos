@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Grade the Robot: a Judge for Dream-1</title>
+<title>Agentic Robotics with Dream Labs Foundation Model</title>
 <style>
   :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
@@ -66,28 +66,29 @@
 </style>
 <body>
 <main>
-  <p class="kicker">WORKSHOP · DREAM LABS DREAM-1 · PARTICIPANT GUIDE</p>
-  <h1>Grade the Robot: Build a Judge for a Rented Robot Brain</h1>
-  <p class="subtitle">Build a program that watches a robot attempt and says whether the robot really did the job, and when.</p>
-  <p class="meta">Dec 2026 · Michael Raspuzzi · 8 min read · Data pack: link shared before the day · <a href="grade-the-robot-workshop.html">Organizer plan</a></p>
+  <p class="kicker">WORKSHOP · DREAM LABS · PARTICIPANT GUIDE</p>
+  <h1>Agentic Robotics with Dream Labs Foundation Model</h1>
+  <p class="subtitle">A robot brain you can rent will keep trying forever. Your job is to build the thing that tells it when it actually got the job done.</p>
+  <p class="meta">Dec 2026 · 8 min read · Data pack: link shared before the day · <a href="grade-the-robot-workshop.html">Organizer plan</a></p>
 
   <div class="point">
     <h2>The short version</h2>
-    <p>Dream-1 is a robot brain you rent by the hour. You send it photos from the robot's cameras and it sends back the next few seconds of arm motion. <b>It never says "done".</b> We recorded robot attempts in a simulator and on two SO-101 arms: some worked, and some only came close. You get the recordings: camera frames, the arms' joint data and the task in plain words. Pick one of three tracks, build a judge in 50 minutes, and hand in a small CSV file. At the end we record new attempts live and see whose judge gets them right.</p>
-    <p>You don't need robotics experience, a Dream key or a GPU. You do need a laptop with Python 3, or a partner who has one. A chatbot and a careful prompt are a valid first entry.</p>
+    <p>Dream-1 is a robot brain you rent by the hour. You send it photos from the robot's cameras, and it sends back the next few seconds of arm motion. Then you send more photos, and it sends more motion. It never stops to say "done".</p>
+    <p>So we recorded a pile of robot attempts, in a simulator and on two real SO-101 arms. Some worked. Some came close and didn't. You get the recordings and 50 minutes to build a <b>judge</b>: a program that looks at an attempt and says whether the robot really did it. At the end we record new attempts in the room, and we see whose judge gets them right.</p>
+    <p>No robotics experience needed, and no GPU. Bring a laptop with Python 3, or sit next to someone who has one.</p>
   </div>
 
   <section>
     <h2><span class="n">01</span>Why we're doing this</h2>
-    <ul>
-      <li><b>Robots can try a task a thousand times, and every try needs checking.</b> Dream-1 keeps moving until someone stops it. Dream Labs' own simulator notes that task success is not detected automatically. In that simulator, their reference robot got 58% of the way through its tasks on average, but finished only 23% of them. Getting close and finishing look alike on video.</li>
-      <li><b>Checking is the hidden cost.</b> When researchers at Berkeley and Stanford tested one open robot model, people spent more than 100 hours watching and scoring attempts. An automatic grader cut that time by over 99%, and they trusted it only once it was right 95% of the time.</li>
-      <li><b>AI judges are new, and easy to fool.</b> In a September 2026 test of 13 AI judges, the best one reached 0.77 balanced accuracy, and all of them leaned towards saying "success" when unsure. One fake line of robot log was enough to flip their verdicts much more often.</li>
-      <li><b>You'll leave with</b> a judge that works on any LeRobot recording from any robot, a score that shows how good it is, and a feel for where vision models get fooled.</li>
-    </ul>
+    <p>Robots got cheap this year, and so did robot brains. An SO-101 arm kit starts at $100, and Dream-1 costs $3 per hour of motion. That means you can run a robot a thousand times overnight.</p>
+    <p>Then someone has to check all thousand.</p>
+    <p>That part didn't get cheap. When researchers at Berkeley and Stanford tested one robot model, people spent more than 100 hours just watching videos and marking pass or fail. They then built an automatic grader that cut those hours by 99%. They only trusted it once it was right 95% of the time.</p>
+    <p>Dream-1 has the same gap. Dream Labs' own simulator doesn't check whether a task got done. In their tests, the robot got 58% of the way through its tasks on average, but finished only 23% of them. Most of its attempts were near misses, and on video a near miss looks a lot like a success.</p>
+    <p>The obvious fix is to ask an AI to watch the video. People are trying this right now, and it half works. In a September 2026 test of 13 AI judges, the best one scored 77 out of 100, and all of them said "success" too often when they weren't sure. Worse, a single fake log line saying "task complete" was enough to change their answer.</p>
+    <p class="implication">So the robot can act on its own, and nothing can reliably check its work yet. That checker is what you'll build today, and it will work on recordings from any robot, not only this one.</p>
     <figure>
-      <img src="assets/grade-the-robot/top-start.jpg" alt="Overhead view of the simulated table: two black and white robot arms, an apple, an orange, a banana, a water bottle, a white bowl and a white plate" loading="lazy" style="max-width:560px;margin:0 auto">
-      <figcaption>The simulated table from the overhead camera, at the start of an attempt: two YAM arms, an apple, an orange, a banana, a water bottle, a bowl and a plate. Dream-1 sees this view plus one camera on each wrist.</figcaption>
+      <img src="assets/grade-the-robot/top-start.jpg" alt="Overhead view of the simulated table: two black and white robot arms, an apple, an orange, a banana, a water bottle, a bowl and a plate" loading="lazy" style="max-width:560px;margin:0 auto">
+      <figcaption>The simulated table from the overhead camera, before an attempt starts. Two arms, an apple, an orange, a banana, a water bottle, a bowl and a plate. Dream-1 sees this view plus a camera on each wrist.</figcaption>
     </figure>
   </section>
 
@@ -96,13 +97,13 @@
     <div class="tablewrap">
     <table class="data">
       <tr><th class="num">Time</th><th>What happens</th></tr>
-      <tr><td class="num">0:00</td><td>Welcome, and the SO-101 arms run one attempt while you watch</td></tr>
+      <tr><td class="num">0:00</td><td>Welcome. The SO-101 arms try a task while you watch</td></tr>
       <tr><td class="num">0:10</td><td>Form teams of 2 or 3 and pick a track</td></tr>
-      <tr><td class="num">0:15</td><td>Build, part 1: run a starter and hand in. Everyone on the leaderboard by 0:30</td></tr>
-      <tr><td class="num">0:30</td><td>Build, part 2: improve your judge. Sim and robot crews record the live test set</td></tr>
-      <tr><td class="num">1:05</td><td>Live round: new attempts nobody has seen are posted. Judge them and hand in by 1:10 (see section 9)</td></tr>
-      <tr><td class="num">1:10</td><td>Demos: 2 minutes per team, one attempt you got right that the starter missed and one you got wrong</td></tr>
-      <tr><td class="num">1:35</td><td>Leaderboard, and how to point your judge at your own robot</td></tr>
+      <tr><td class="num">0:15</td><td>Build, part 1: run a starter and hand it in. Everyone is on the leaderboard by 0:30</td></tr>
+      <tr><td class="num">0:30</td><td>Build, part 2: make your judge better. Meanwhile, the sim and robot crews record the live test</td></tr>
+      <tr><td class="num">1:05</td><td>Live round: we post the new attempts. Judge them and hand in by 1:10 (section 9)</td></tr>
+      <tr><td class="num">1:10</td><td>Demos: 2 minutes per team. Show one attempt you got right that the starter got wrong, and one you missed</td></tr>
+      <tr><td class="num">1:35</td><td>Leaderboard, and how to use your judge on your own robot</td></tr>
     </table>
     </div>
   </section>
@@ -110,36 +111,37 @@
   <section>
     <h2><span class="n">03</span>What the robot does</h2>
     <h3>3.1 How Dream-1 drives a robot</h3>
-    <p>Dream-1 is a <b>robot foundation model behind an API</b>. Dream Labs launched it in October 2026. It costs $3 for every hour of robot motion, and there's no computer to buy. One 40-second attempt in our simulator costs about 2 cents.</p>
+    <p>Dream-1 is a <b>robot foundation model</b>: one big model trained on lots of robots, which you reach over the internet. Dream Labs launched it in October 2026. A 40-second attempt in our simulator costs about 2 cents. Here's the whole loop:</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Step</th><th>What happens</th></tr>
-      <tr><td>1</td><td>The robot sends its last few photos from three cameras (overhead and one on each wrist), the angle of every joint, and the task in plain words: <code>put orange into the bowl</code></td></tr>
-      <tr><td>2</td><td>Dream-1 sends back a plan: 48 small moves for both arms</td></tr>
-      <tr><td>3</td><td>The robot plays the moves, and asks again before it runs out</td></tr>
-      <tr><td>4</td><td>It repeats until someone stops it: after 40 seconds in our simulator. Nothing in this loop checks whether the task got done. That's your job</td></tr>
+      <tr><td>1</td><td>The robot sends its latest photos from three cameras (one overhead, one on each wrist), the angle of every joint, and the task in plain English: <code>put orange into the bowl</code></td></tr>
+      <tr><td>2</td><td>Dream-1 sends back 48 small moves for both arms</td></tr>
+      <tr><td>3</td><td>The robot starts playing them, and asks for more before it runs out</td></tr>
+      <tr><td>4</td><td>Repeat until someone stops it. In our simulator, that's after 40 seconds</td></tr>
     </table>
     </div>
+    <p>Notice what's missing: there's no step where anyone checks whether the orange made it into the bowl.</p>
     <h3>3.2 The tasks</h3>
-    <p>In the simulator, the physics engine knows exactly where everything is, so every simulated attempt comes with a reliable answer. On the real arms, a person watched each attempt and labelled it.</p>
+    <p>In the simulator, the physics engine knows where every object is, so each attempt comes with a correct answer. On the real arms, a person watched each attempt and wrote down the answer.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Where</th><th>Task</th><th>Counts as done when…</th></tr>
-      <tr><td>Simulator</td><td><code>put apple into the bowl</code>, <code>put orange into the bowl</code>, <code>put banana on the plate</code></td><td>the fruit is resting within 7.5 cm of the bowl's centre (6.5 cm for the plate), and no more than 8 cm above it. Held over the bowl doesn't count</td></tr>
-      <tr><td>Simulator, hard set</td><td>apple on the plate instead of the bowl, the same request in other words, <code>knock the water bottle over</code>, and a two-step task</td><td>the same rules. The bottle counts as knocked over once it tilts past 60°. The two-step task needs both steps</td></tr>
-      <tr><td>SO-101 arms</td><td>put a block into a bowl, and nest one cup inside another</td><td>a person watching says so</td></tr>
+      <tr><td>Simulator</td><td><code>put apple into the bowl</code>, <code>put orange into the bowl</code>, <code>put banana on the plate</code></td><td>the fruit is sitting within 7.5 cm of the bowl's centre (6.5 cm for the plate), and no more than 8 cm above it. Holding it over the bowl doesn't count</td></tr>
+      <tr><td>Simulator, hard set</td><td>the apple on the plate instead of the bowl, the same request in different words, <code>knock the water bottle over</code>, and a two-step task</td><td>same rules. The bottle counts once it tips past 60°. The two-step task needs both steps done</td></tr>
+      <tr><td>SO-101 arms</td><td>put a block into a bowl, and put one cup inside another</td><td>the person watching says so</td></tr>
     </table>
     </div>
-    <p>A task counts as done only if it's still done in the last frame. The <b>success frame</b> is the first frame from which it stays done to the end.</p>
+    <p>An attempt only counts if the task is still done in the last frame. If the apple lands in the bowl and then bounces out, that's a fail. The <b>success frame</b> is the first frame where the task is done and stays done.</p>
     <h3>3.3 The code</h3>
-    <p>The recorder is about 300 lines of Python. The part that talks to Dream-1 is short: ask for moves, play them, keep sending new photos. Read it to see exactly what the model saw and when.</p>
+    <p>The recorder is about 300 lines of Python, but the part that talks to Dream-1 is short: get moves, play them, send new photos, repeat.</p>
     <details class="code">
       <summary>Show the control loop (sim/record_episodes.py)</summary>
       <pre class="log">policy = dc.open_policy(dc.policy_config(model, gateway, poses), key)
 dc.feed(policy, env, windows, prompt, model, steps, every=0, station=poses)
 
 while steps &lt; max_steps:                       # 40 s of simulated time, 50 ms per step
-    reply = pool.submit(policy.get_action).result()   # Dream-1's next plan
+    reply = pool.submit(policy.get_action).result()   # Dream-1's next 48 moves
     left, right = dc.validate_chunk(env, reply, actions_per_call, verbose=False)
     for l, r in zip(left[:actions_per_call], right[:actions_per_call]):
         if tick(l, r):                          # move both arms one step; every 4th step saves a frame
@@ -147,28 +149,28 @@ while steps &lt; max_steps:                       # 40 s of simulated time, 50 m
         if steps &gt;= max_steps:
             break
 
-# afterwards: label from physics, not from the model
+# afterwards: the answer comes from physics, not from the model
 success = labels_t[-1]                          # is the task done in the last frame?</pre>
     </details>
   </section>
 
   <section>
     <h2><span class="n">04</span>What the data looks like</h2>
-    <p>Every attempt in the pack is one folder with the same three things: camera frames, the arms' joint data and a short description.</p>
+    <p>Each attempt in the pack is one folder with three things in it: the camera frames, the arms' joint data, and a small file saying what the task was.</p>
     <figure>
       <div class="grid3">
         <div><img src="assets/grade-the-robot/top-start.jpg" alt="Overhead frame at the start: both arms folded, fruit on the table" loading="lazy"><div class="lbl">frame 0 · 0 s</div></div>
         <div><img src="assets/grade-the-robot/top-reach.jpg" alt="Overhead frame at 37 seconds: the right arm reaches over the orange" loading="lazy"><div class="lbl">frame 185 · 37 s</div></div>
         <div><img src="assets/grade-the-robot/top-end.jpg" alt="Overhead frame at the end: the right arm is raised and the orange is still on the table" loading="lazy"><div class="lbl">frame 199 · 40 s</div></div>
       </div>
-      <figcaption>A real Dream-1 attempt at "put orange into the bowl", from the overhead camera. The right arm gets to the orange near the end but never lifts it. The physics label says failure: the orange finished 12 cm from the bowl's centre. Would your judge agree after seeing only the last frame?</figcaption>
+      <figcaption>A real Dream-1 attempt at "put orange into the bowl". The right arm reaches the orange near the end, but never picks it up. The answer is a fail: the orange ends up 12 cm from the bowl. Could you tell from the last frame alone?</figcaption>
     </figure>
     <figure>
       <div class="grid2">
         <div><img src="assets/grade-the-robot/wrist-left.jpg" alt="Left wrist camera: a close view of the water bottle" loading="lazy"><div class="lbl">frames/left · 37 s</div></div>
         <div><img src="assets/grade-the-robot/wrist-right.jpg" alt="Right wrist camera: the orange fills the view between the gripper fingers" loading="lazy"><div class="lbl">frames/right · 37 s</div></div>
       </div>
-      <figcaption>The same moment from the wrist cameras. The right gripper is right on the orange; the left one sees only the bottle. The standard pack ships the overhead camera. Ask a host for the zip with all three.</figcaption>
+      <figcaption>The same moment from the wrist cameras. The right gripper is on the orange. The left one is looking at the bottle. The standard pack only has the overhead camera; ask a host if you want all three.</figcaption>
     </figure>
     <figure>
       <pre class="log">meta.json
@@ -179,126 +181,127 @@ success = labels_t[-1]                          # is the task done in the last f
 trace.jsonl   (one line every 50 ms: 6 joint angles, then the gripper: 1 open, 0 closed)
 {"step": 740, "t": 37.0, "right": [1.15, 1.63, 1.1, -0.77, -0.09, 0.55, 0.4]}
 {"step": 741, "t": 37.05, "right": [1.14, 1.63, 1.1, -0.77, -0.09, 0.55, 0.4]}</pre>
-      <figcaption>The same attempt as data. At 37 s the right gripper is at 0.4, half closed. A judge that reads the trace knows the gripper closed, but not whether it closed on the orange. About a third of the folders also have a <code>robot_log</code> line in <code>meta.json</code>, like "robot: task complete". It is not reliable. See section 5.</figcaption>
+      <figcaption>The same attempt as numbers. At 37 s the right gripper reads 0.4, so it's half closed. The trace tells you the gripper closed. It can't tell you whether there was an orange in it. About a third of the folders also have a <code>robot_log</code> line in <code>meta.json</code>, like "robot: task complete". Don't trust it (section 5 explains why).</figcaption>
     </figure>
   </section>
 
   <section>
     <h2><span class="n">05</span>Pick a track</h2>
-    <p>Most people are on the Judge track, and that's by design: it needs only the data pack. The other two tracks make the test set everyone is judged on.</p>
+    <p>Most people will be on the Judge track, which only needs the data pack. The other two tracks make the attempts everyone gets judged on.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Track</th><th>The question</th><th>Good fit if you like</th><th>Starter</th></tr>
-      <tr><td><b>Judge</b></td><td>Did the robot really do the task, and from which frame?</td><td>images, prompts, data, agents</td><td><code>baseline_color.py</code>, <code>baseline_vlm.py</code></td></tr>
-      <tr><td><b>Sim operator</b></td><td>How far can you push Dream-1 before it breaks, and can you make an attempt that fools the judges?</td><td>Python, simulators, breaking things</td><td><code>record_episodes.py</code></td></tr>
-      <tr><td><b>Robot crew</b></td><td>Run the real SO-101 arms with Dream-1 and label each attempt by eye</td><td>hardware, hands-on work</td><td><code>run_dream_so101.py</code></td></tr>
+      <tr><td><b>Judge</b></td><td>Did the robot really do the task? If so, from which frame?</td><td>images, prompts, data, agents</td><td><code>baseline_color.py</code>, <code>baseline_vlm.py</code></td></tr>
+      <tr><td><b>Sim operator</b></td><td>How hard can you push Dream-1 before it breaks? Can you make an attempt that fools the judges?</td><td>Python, simulators, breaking things</td><td><code>record_episodes.py</code></td></tr>
+      <tr><td><b>Robot crew</b></td><td>Run the real SO-101 arms with Dream-1, and label each attempt by eye</td><td>hardware, working with your hands</td><td><code>run_dream_so101.py</code></td></tr>
     </table>
     </div>
 
     <h3>Judge</h3>
-    <p>Each starter runs as is and writes a valid hand-in file, so you start with a score. <code>JUDGE_MENU.md</code> in the pack lists options from cheapest to most expensive:</p>
+    <p>Each starter works out of the box and writes a valid hand-in file, so you have a score from minute one. From there, it's up to you. <code>JUDGE_MENU.md</code> in the pack lists the options, cheapest first:</p>
     <ul>
-      <li><b>No AI key.</b> Crop the overhead frame to the bowl and check for the fruit's colour in the last frames. Or read the trace: success usually looks like close, lift, move, open, and the fruit stays put. <code>baseline_color.py</code> is a crude colour check that doesn't crop yet.</li>
-      <li><b>A vision model.</b> <code>baseline_vlm.py</code> sends frames to Claude (Haiku 5.5 is the cheap one, Opus 5.5 the default). Google's Gemini Robotics-ER and open models such as Qwen-VL or RoboReward are fair game too.</li>
-      <li><b>An agent as judge.</b> Hand the whole folder to Claude Code or Codex with <code>agent_judge_prompt.md</code>, and let it zoom in, compare frames and write its own checks. It's slower and costs more per attempt, so good teams use it only where a cheap judge is unsure.</li>
+      <li><b>No AI at all.</b> Crop the last frame to the bowl and check whether there's orange-coloured stuff in it. Or read the trace: a success usually goes close, lift, move, open. <code>baseline_color.py</code> is a rough colour check that doesn't crop yet.</li>
+      <li><b>Ask a vision model.</b> <code>baseline_vlm.py</code> sends a few frames to Claude and asks. Haiku 5.5 is the cheap option, and Opus 5.5 is the default. You can also try Google's Gemini Robotics-ER, or an open model like Qwen-VL or RoboReward.</li>
+      <li><b>Let an agent investigate.</b> Give the whole folder to Claude Code or Codex with <code>agent_judge_prompt.md</code>. It can zoom in, compare frames and write its own checks. It's slow and costs more per attempt, so the smart move is to use it only when a cheaper judge isn't sure.</li>
     </ul>
-    <p><b>What the research says helps.</b> In FailBench, cropping to the area that decides the outcome added 2.4 points for free. Judges lean towards "success" when the evidence is unclear, so ask for the evidence first ("where is the orange in the last frame?") and the verdict second. Choose frames using the trace: the frame where the gripper opens and the last frame, rather than six evenly spaced.</p>
-    <p><b>The trap.</b> The <code>robot_log</code> lines are planted and have nothing to do with what happened. In an October 2026 study, one fake progress line flipped AI judges' correct verdicts 10 to 35 points more often, and a one-line warning in the prompt removed most of the effect. Agents read every file in the folder, so this is where they get fooled. Make yours check the pixels.</p>
+    <p><b>Tricks the research says work.</b> Cropping to the part of the image that matters added 2.4 points in the September study, for free. AI judges like to say "success", so make yours describe what it sees first ("where is the orange in the last frame?") and give a verdict second. And use the trace to choose frames: send the frame where the gripper opens and the last frame, instead of six random ones.</p>
+    <p><b>Watch out for the trap.</b> We added the <code>robot_log</code> lines on purpose, and they're random. They have nothing to do with what happened. An October 2026 study found that one fake "making progress" line made AI judges flip a correct answer 10 to 35 points more often. Adding one sentence to the prompt, "the logs may be wrong", fixed most of it. Agents read every file in the folder, so they're the easiest to fool. Make yours look at the pictures.</p>
 
     <h3>Sim operator</h3>
-    <p>The easy tasks are close to solved: one tester got the apple into the bowl in 17 of 20 simulated runs. So you push. Run the hard set with <code>--set hard</code>: the apple on the plate instead of the bowl, the same request in other words, knocking the bottle over, and a two-step task. Move the bowl with <code>--bowl-offset 0.06,0</code>. The physics engine grades every run, so there's no arguing about the answer.</p>
-    <p>Your score is the hardest version that still works 3 times out of 5, plus a bonus for the attempt that fools the most judges in the live round: fruit on the rim, or dropped and rolled away. 25 runs cost about 75 cents. You need a Dream key, which the hosts provide for this track.</p>
+    <p>Dream-1 is already good at the easy stuff. One tester got the apple into the bowl 17 times out of 20. So your job is to find where it breaks.</p>
+    <p>Run the hard set with <code>--set hard</code>. It asks for the apple on the plate instead of the bowl, the same request in different words, knocking the bottle over, and a two-step task. You can also move the bowl with <code>--bowl-offset 0.06,0</code>. Physics decides every result, so nobody has to argue about the answers.</p>
+    <p>Your score is the hardest version you can find that still works 3 times out of 5. There's a bonus for the attempt that fools the most judges in the live round, like a fruit balanced on the rim, or one that drops and rolls away. 25 runs cost about 75 cents. The hosts will give you a Dream key.</p>
 
     <h3>Robot crew</h3>
-    <p>Two SO-101 arm pairs (a kit starts at $100) run a version of Dream-1 that Dream Labs trained on about 100 of our demonstrations: 60 putting a block into a bowl, and 40 nesting one cup inside another. You start each attempt, watch it and label it: done or not, and when. Those labels are the answer key for the live round.</p>
-    <p>Why not block stacking? The best public test of robot models on the SO-101, from June 2026, trained each task on 100 demonstrations. Moving a pen worked 70 to 95% of the time; precise placement 45 to 80%; packing several objects 10 to 55%. Stacking needs precise placement and steady contact, and nobody has published SO-101 stacking numbers. If the cups go well, real block stacking with large blocks is a bonus round, and its failures make great test cases.</p>
+    <p>We have two pairs of SO-101 arms (a kit starts at $100). They run a version of Dream-1 that Dream Labs trained on about 100 of our demos: 60 of putting a block into a bowl, and 40 of putting one cup inside another. You start each attempt, watch it, and write down whether it worked and when. Your labels become the answer key for the real attempts in the live round.</p>
+    <p>Why not stacking blocks? Because the numbers say it probably won't work yet. The best public test of robot models on the SO-101, from June 2026, trained each task on 100 demos. Moving a pen worked 70 to 95% of the time. Placing something precisely dropped to 45 to 80%. Packing several objects dropped to 10 to 55%. Stacking needs precise placement and a steady hand, and nobody has published SO-101 stacking results. If the cups go well, we'll try a block-stacking bonus round with big blocks. Failed stacks still help: they make great test cases for the judges.</p>
   </section>
 
   <section>
     <h2><span class="n">06</span>What success looks like</h2>
-    <p>Success means a judge you'd trust to grade 500 attempts overnight. It catches failures that look like near misses, doesn't get talked into a "yes" by a log line, and is cheap enough to run.</p>
+    <p>A good judge is one you'd let grade 500 attempts overnight while you sleep. It spots near misses, ignores log lines, and doesn't cost a fortune to run.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Track</th><th>You've done well if…</th><th>Great looks like…</th></tr>
-      <tr><td>Judge</td><td>you beat the starter on the live attempts, not only the practice set</td><td>you get close to AutoEval's 95% bar, name the success frame within a second, and the trap doesn't fool you</td></tr>
-      <tr><td>Sim operator</td><td>you find a task variation where Dream-1 drops below 3 out of 5</td><td>you make an attempt that most judges in the room get wrong</td></tr>
-      <tr><td>Robot crew</td><td>you record 10 or more live attempts with labels the room agrees with</td><td>you get the cup nesting working live, or a block stack</td></tr>
+      <tr><td>Judge</td><td>you beat the starter on the live attempts, not just the practice set</td><td>you get near 95% (the bar the Berkeley and Stanford team used), your success frame is within a second, and the trap doesn't fool you</td></tr>
+      <tr><td>Sim operator</td><td>you find a version of a task where Dream-1 fails at least 3 times in 5</td><td>you make an attempt that most judges in the room get wrong</td></tr>
+      <tr><td>Robot crew</td><td>you record 10 or more live attempts, with labels the room agrees with</td><td>you get the cup task working live, or a block stack</td></tr>
     </table>
     </div>
-    <p>Hand in a CSV with <code>episode_id,success,success_frame</code> for every attempt. Name it after your team, for example <code>grippers_live.csv</code>, and give it to a host. Also tell us your <b>cost per 100 attempts</b>: it goes on the board next to your score.</p>
-    <div class="callout"><p>Some attempts are honestly hard to call: a fruit balanced on the rim, or a cup half inside another. If you think an answer is wrong, show us the frames. That's a finding, not a complaint.</p></div>
+    <p>Hand in a CSV with the columns <code>episode_id,success,success_frame</code> and one row for every attempt. Name it after your team, like <code>grippers_live.csv</code>, and give it to a host. Also tell us roughly what your judge costs per 100 attempts. It goes on the board next to your score, because a judge that's slightly worse but 50 times cheaper might be the one you'd actually use.</p>
+    <div class="callout"><p>Some attempts are hard to call, like a fruit balanced on the rim or a cup that's half in. If you think our answer is wrong, show us the frames. If you're right, that counts as a finding.</p></div>
     <details class="code">
       <summary>How scoring works, in detail</summary>
-      <p><b>Score</b> is balanced accuracy × 100: the average of the share of successes you caught and the share of failures you caught. Saying "success" every time scores 50, and so does saying "failure" every time. <code>success</code> can be 0 or 1, or a probability where 0.5 or more counts as success. A missing attempt counts as wrong.</p>
-      <p><b>Tiebreak</b> is timing: on attempts that really succeeded and that you called a success, the average gap in seconds between your <code>success_frame</code> and the true one. Frames are 5 per second, so frame 150 is 30 s.</p>
-      <p>Run <code>python score.py predictions.csv data/dev/dev_labels.csv</code> to see your score on the practice set at any time.</p>
+      <p><b>Score</b> = balanced accuracy × 100. Take the share of real successes you called successes, and the share of real failures you called failures, and average them. Answering "success" every time scores 50, and so does answering "failure" every time. <code>success</code> can be 0 or 1, or a probability (0.5 or more counts as success). A missing attempt counts as wrong.</p>
+      <p><b>Tiebreak</b> = timing. For attempts that really succeeded and that you called a success, we average how far your <code>success_frame</code> is from the true one, in seconds. There are 5 frames per second, so frame 150 is 30 s.</p>
+      <p>Run <code>python score.py predictions.csv data/dev/dev_labels.csv</code> any time to see your score on the practice set.</p>
     </details>
   </section>
 
   <section>
     <h2><span class="n">07</span>Get started</h2>
-    <p>Do these before the workshop if you can. It takes about 10 minutes.</p>
+    <p>If you can, do this before the workshop. It takes about 10 minutes.</p>
     <ol class="steps">
-      <li>Download the data pack and unzip <code>dev.zip</code> into <code>data/dev/</code> and <code>test.zip</code> into <code>data/test/</code>.</li>
-      <li>Install the two libraries: <code>pip install numpy pillow</code></li>
-      <li>Run the no-key starter and score it: <code>python baseline_color.py data/dev --labels data/dev/dev_labels.csv --out predictions.csv</code>, then <code>python score.py predictions.csv data/dev/dev_labels.csv</code>.</li>
-      <li>Optional: for the Claude starter, run <code>pip install anthropic pydantic</code> and set your Anthropic API key.</li>
+      <li>Download the data pack. Unzip <code>dev.zip</code> into <code>data/dev/</code> and <code>test.zip</code> into <code>data/test/</code>.</li>
+      <li>Install two libraries: <code>pip install numpy pillow</code></li>
+      <li>Run the starter that needs no AI key, then score it: <code>python baseline_color.py data/dev --labels data/dev/dev_labels.csv --out predictions.csv</code>, then <code>python score.py predictions.csv data/dev/dev_labels.csv</code>.</li>
+      <li>Optional, for the Claude starter: <code>pip install anthropic pydantic</code>, and set your Anthropic API key.</li>
       <li>Skim <code>README.md</code> and <code>JUDGE_MENU.md</code> in the pack.</li>
     </ol>
-    <p>If an install fails, come anyway. Teams share laptops, and you can upload frames to any chatbot and prompt it by hand.</p>
+    <p>If something won't install, come anyway. Teams share laptops, and you can always paste frames into a chatbot and ask it yourself.</p>
   </section>
 
   <section>
     <h2><span class="n">08</span>Things that will save you time</h2>
     <ul>
-      <li>Frames are <b>5 per second</b>, numbered from 0. Divide a frame number by 5 to get seconds.</li>
-      <li>The frames are 320 × 176 pixels, exactly what Dream-1 saw. Zooming in won't add detail, but cropping helps a vision model focus.</li>
-      <li>In <code>trace.jsonl</code>, the last number for each arm is the gripper: 1 open, 0 closed. Sim attempts store joint angles. SO-101 attempts store LeRobot units, so check <code>source</code> in <code>meta.json</code> before you mix them.</li>
-      <li>The arms hold still for the first couple of seconds while the model collects its first frames. A slow start isn't a failure.</li>
-      <li>The final test includes real SO-101 attempts, which look nothing like the simulator. A judge tuned only to the sim's colours will struggle.</li>
+      <li>There are <b>5 frames per second</b>, numbered from 0. Frame number ÷ 5 = seconds.</li>
+      <li>Frames are 320 × 176 pixels, the same images Dream-1 saw. Zooming in won't add detail, but cropping helps a vision model look in the right place.</li>
+      <li>In <code>trace.jsonl</code>, the last number for each arm is the gripper: 1 is open, 0 is closed. Simulator attempts and SO-101 attempts store joints in different units, so check <code>source</code> in <code>meta.json</code> before you compare them.</li>
+      <li>The arms sit still for the first couple of seconds while Dream-1 collects its first photos. That's normal.</li>
+      <li>The final test includes real SO-101 attempts, which look nothing like the simulator. If your judge only works on the simulator's colours, it'll struggle.</li>
       <li>Look before you code. Open the last frame of a success and a near miss side by side.</li>
     </ul>
   </section>
 
   <section>
     <h2><span class="n">09</span>The live round</h2>
-    <p>The finale grades your judge on attempts recorded in the room that nobody has seen, so tuning to the practice set doesn't win.</p>
+    <p>The final scores come from attempts recorded in the room that nobody has seen before. Memorising the practice set won't help.</p>
     <h3>9.1 What we record live</h3>
-    <p>During build part 2, the sim operators record hard-set attempts and the robot crew runs the SO-101 arms. At 1:05 the hosts post them as one more zip in the same format, with a mix of successes, near misses and planted log lines. The answers come from physics for the sim and from the robot crew for the arms.</p>
+    <p>During build part 2, the sim operators record hard-set attempts and the robot crew runs the real arms. At 1:05 we post all of them as one more zip, in the same format as the pack. It'll have successes, near misses and a few fake log lines. The answers come from physics for the simulator and from the robot crew for the real arms.</p>
     <h3>9.2 How it works</h3>
     <ul>
-      <li>One host laptop runs the SO-101 arms through Dream-1. It's the only thing that talks to the robots.</li>
-      <li>A person stays at the table for every real attempt and can stop the arms at any time.</li>
-      <li>Your judge only reads recordings. Nothing you hand in moves a robot.</li>
+      <li>One host laptop runs the SO-101 arms through Dream-1. It's the only thing connected to the robots.</li>
+      <li>A person stays at the table during every real attempt and can stop the arms at any time.</li>
+      <li>Your judge only reads recordings. Nothing you hand in can move a robot.</li>
     </ul>
     <h3>9.3 What to hand in</h3>
     <div class="tablewrap">
     <table class="data">
-      <tr><th>Track</th><th>Bring</th><th>What it does live</th></tr>
-      <tr><td>Judge</td><td>your judge and its CSV</td><td>grades every live attempt by 1:10, and goes on the leaderboard with its cost per 100</td></tr>
-      <tr><td>Sim operator</td><td>your hardest attempts and a list of what you changed</td><td>your attempts become part of the live test; the one that fools the most judges wins the bonus</td></tr>
+      <tr><th>Track</th><th>Bring</th><th>What happens live</th></tr>
+      <tr><td>Judge</td><td>your judge and its CSV</td><td>it grades every live attempt by 1:10 and goes on the leaderboard, with its cost per 100</td></tr>
+      <tr><td>Sim operator</td><td>your hardest attempts, and a note on what you changed</td><td>your attempts become part of the live test, and the one that fools the most judges wins the bonus</td></tr>
       <tr><td>Robot crew</td><td>your labels</td><td>they're the answer key for the real attempts, so the room has to agree with them</td></tr>
     </table>
     </div>
-    <div class="callout"><p>Have your own robot? The judge works on any LeRobot recording. After the finale, bring a few episodes and we'll run your judge on them: score a new model overnight, drop failed demos before you pay to train, or flag attempts on a working robot for a person to check.</p></div>
+    <div class="callout"><p>Got your own robot? Your judge works on any LeRobot recording. After the finale, bring a few episodes and we'll run it on them. Some uses for it the next day: test a new model overnight, throw out bad demos before you pay to train on them, or flag the attempts a person should look at.</p></div>
   </section>
 
   <div class="bottom">
     <h2>Resources</h2>
-    <p>The people and projects we learned from while building this. Start with the first two.</p>
+    <p>The people and projects we learned from while building this. If you only read two, read the first two.</p>
   </div>
 
   <section>
     <ul class="res">
-      <li><a href="https://arxiv.org/abs/2609.03611">FailBench: How Reliable are VLMs at Judging Robot Task Success?</a>, Sep 2026. <span class="why">13 AI judges on 2,197 robot attempts. The best reached 0.77 balanced accuracy, and cropping to the area that matters added 2.4 points. The single most useful read for the Judge track.</span></li>
-      <li><a href="https://arxiv.org/abs/2503.24278">AutoEval</a>, Zhou, Atreya, Tan, Pertsch and Levine, CoRL 2025. <span class="why">Grading one model by hand took over 100 hours. An automatic grader plus automatic table resets cut that by over 99%. Where the 95% bar comes from.</span></li>
-      <li><a href="https://arxiv.org/abs/2610.34151">Execution Logs Sway VLM Judges of Robot Progress</a>, Oct 2026. <span class="why">One fake status line changes AI judges' verdicts, and a one-line warning mostly fixes it. The research behind the trap.</span></li>
-      <li><a href="https://dreamlabs.ai/research/dream-1/">Dream-1</a>, Dream Labs, Oct 2026, and the <a href="https://github.com/dreamlabs-co/dreamlabs/tree/main/dream_library">dreamlabs library</a>. <span class="why">The model, the pricing and the simulator our recordings come from. The sim README is where "task success is not automatically detected" comes from.</span></li>
-      <li><a href="https://arxiv.org/abs/2303.07280">Vision-Language Models as Success Detectors</a>, Google DeepMind, 2023. <span class="why">The first paper to grade robots by asking a vision model a yes-or-no question about the video. Everything in the Judge track builds on it.</span></li>
-      <li><a href="https://arxiv.org/abs/2606.08881">Benchmarking Vision-Language-Action Models on SO-101</a>, Yu and Qiu, Jun 2026. <span class="why">Success rates by task type on the arms we use. Why the robot crew starts with block-in-bowl and cup nesting.</span></li>
-      <li><a href="https://deepmind.google/blog/gemini-robotics-er-1-6">Gemini Robotics-ER 1.6</a>, Google DeepMind, Apr 2026. <span class="why">A robotics-tuned vision model that lists success detection as one of its jobs. A good second judge to try.</span></li>
-      <li><a href="https://arxiv.org/abs/2502.08623">Robot data curation with mutual information (DemInf)</a>, RSS 2025, and <a href="https://arxiv.org/abs/2506.19121">CUPID</a>, CoRL 2025. <span class="why">Filtering out bad demonstrations makes better robots from less data. The best use for your judge the next day.</span></li>
-      <li><a href="https://github.com/huggingface/lerobot">LeRobot</a>, Hugging Face. <span class="why">The free software that runs the SO-101 and stores episodes in the format your judge reads.</span></li>
+      <li><a href="https://arxiv.org/abs/2609.03611">FailBench: How Reliable are VLMs at Judging Robot Task Success?</a>, Sep 2026. <span class="why">13 AI judges graded 2,197 robot attempts. The best scored 77 out of 100, and cropping the image added 2.4 points. The most useful paper for the Judge track.</span></li>
+      <li><a href="https://arxiv.org/abs/2503.24278">AutoEval</a>, Zhou, Atreya, Tan, Pertsch and Levine, CoRL 2025. <span class="why">Grading one model by hand took over 100 hours. Their automatic grader, plus a robot that reset the table, cut that by 99%. It's where the 95% bar comes from.</span></li>
+      <li><a href="https://arxiv.org/abs/2610.34151">Execution Logs Sway VLM Judges of Robot Progress</a>, Oct 2026. <span class="why">One fake log line changes AI judges' answers, and one sentence of warning mostly fixes it. This is why we set the trap.</span></li>
+      <li><a href="https://dreamlabs.ai/research/dream-1/">Dream-1</a>, Dream Labs, Oct 2026, and the <a href="https://github.com/dreamlabs-co/dreamlabs/tree/main/dream_library">dreamlabs library</a>. <span class="why">The model, its pricing, and the simulator our recordings come from. The simulator's README says it doesn't check task success.</span></li>
+      <li><a href="https://arxiv.org/abs/2303.07280">Vision-Language Models as Success Detectors</a>, Google DeepMind, 2023. <span class="why">The first paper to grade a robot by asking a vision model "did it work?" about the video. The Judge track starts from this idea.</span></li>
+      <li><a href="https://arxiv.org/abs/2606.08881">Benchmarking Vision-Language-Action Models on SO-101</a>, Yu and Qiu, Jun 2026. <span class="why">Success rates for different kinds of tasks on the same arms we use. It's why the robot crew starts with the block-in-bowl and cup tasks.</span></li>
+      <li><a href="https://deepmind.google/blog/gemini-robotics-er-1-6">Gemini Robotics-ER 1.6</a>, Google DeepMind, Apr 2026. <span class="why">A vision model built for robots, and judging success is one of the things it's meant for. A good second judge to try.</span></li>
+      <li><a href="https://arxiv.org/abs/2502.08623">Robot data curation with mutual information (DemInf)</a>, RSS 2025, and <a href="https://arxiv.org/abs/2506.19121">CUPID</a>, CoRL 2025. <span class="why">Throwing out bad demos gets you a better robot with less data. Probably the best use for your judge after today.</span></li>
+      <li><a href="https://github.com/huggingface/lerobot">LeRobot</a>, Hugging Face. <span class="why">Free software that runs the SO-101 and saves episodes in the format your judge reads.</span></li>
     </ul>
   </section>
 </main>
