@@ -82,15 +82,15 @@
 
   <section>
     <h2><span class="n">01</span>Why we're doing this</h2>
-    <p>Robots got cheap this year, and so did robot brains. An SO-101 arm kit starts at $100, and Dream-1 costs $3 per hour of motion. That means you can run a robot a thousand times overnight.</p>
+    <p>Robot arms got cheap, and this year robot brains did too. SO-101 arms cost about $300. A YAM arm, the standard in a lot of research labs and the one in our simulator, is about $3,000. Even <a href="https://www.ufactory.cc/?p=838">uFactory</a> arms, built for production work and with open-source software, start around $3,600 (Lite 6) and $8,400 (xArm 6). Dream-1 costs $3 per hour of motion. Put those together and you can run a robot a thousand times overnight.</p>
     <p>Then someone has to check all thousand.</p>
     <p>That part didn't get cheap. When researchers at Berkeley and Stanford tested one robot model, people spent more than 100 hours just watching videos and marking pass or fail. They then built an automatic grader that cut those hours by 99%. They only trusted it once it was right 95% of the time.</p>
     <p>Dream-1 has the same gap. Dream Labs' own simulator doesn't check whether a task got done. In their tests, the robot got 58% of the way through its tasks on average, but finished only 23% of them. Most of its attempts were near misses, and on video a near miss looks a lot like a success.</p>
     <p>The obvious fix is to ask an AI to watch the video. People are trying this right now, and it half works. In a September 2026 test of 13 AI judges, the best one scored 77 out of 100, and all of them said "success" too often when they weren't sure. Worse, a single fake log line saying "task complete" was enough to change their answer.</p>
     <p class="implication">So the robot can act on its own, and nothing can reliably check its work yet. That checker is what you'll build today, and it will work on recordings from any robot, not only this one.</p>
     <figure>
-      <img src="assets/grade-the-robot/top-start.jpg" alt="Overhead view of the simulated table: two black and white robot arms, an apple, an orange, a banana, a water bottle, a bowl and a plate" loading="lazy" style="max-width:560px;margin:0 auto">
-      <figcaption>The simulated table from the overhead camera, before an attempt starts. Two arms, an apple, an orange, a banana, a water bottle, a bowl and a plate. Dream-1 sees this view plus a camera on each wrist.</figcaption>
+      <img src="assets/grade-the-robot/watcher-banana.gif" alt="Animation of a simulated robot arm pushing a banana towards a plate. A panel below tracks time, gripper state and the banana's distance to the plate, and ends with the verdict: near miss, not done" style="max-width:560px;margin:0 auto">
+      <figcaption>A real Dream-1 attempt at "put banana on the plate", at 10× speed, with a simple watcher on top. The ring marks the plate. The panel shows what a judge can know at each moment: time, whether each gripper is open, and how far the banana is from the plate. The banana ends 8.5 cm away; it needed 6.5. At a glance it looks close enough to pass. That's the whole problem in one picture.</figcaption>
     </figure>
   </section>
 
@@ -215,7 +215,7 @@ trace.jsonl   (one line every 50 ms: 6 joint angles, then the gripper: 1 open, 0
     <p>Your score is the hardest version you can find that still works 3 times out of 5. There's a bonus for the attempt that fools the most judges in the live round, like a fruit balanced on the rim, or one that drops and rolls away. 25 runs cost about 75 cents. The hosts will give you a Dream key.</p>
 
     <h3>Robot crew</h3>
-    <p>We have two pairs of SO-101 arms (a kit starts at $100). They run a version of Dream-1 that Dream Labs trained on about 100 of our demos: 60 of putting a block into a bowl, and 40 of putting one cup inside another. You start each attempt, watch it, and write down whether it worked and when. Your labels become the answer key for the real attempts in the live round.</p>
+    <p>We have two pairs of SO-101 arms. They run a version of Dream-1 that Dream Labs trained on about 100 of our demos: 60 of putting a block into a bowl, and 40 of putting one cup inside another. You start each attempt, watch it, and write down whether it worked and when. Your labels become the answer key for the real attempts in the live round.</p>
     <p>Why not stacking blocks? Because the numbers say it probably won't work yet. The best public test of robot models on the SO-101, from June 2026, trained each task on 100 demos. Moving a pen worked 70 to 95% of the time. Placing something precisely dropped to 45 to 80%. Packing several objects dropped to 10 to 55%. Stacking needs precise placement and a steady hand, and nobody has published SO-101 stacking results. If the cups go well, we'll try a block-stacking bonus round with big blocks. Failed stacks still help: they make great test cases for the judges.</p>
   </section>
 
