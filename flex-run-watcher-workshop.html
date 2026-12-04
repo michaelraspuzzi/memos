@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Flex Run Watcher</title>
+<title>Digital Twin for Opentrons Flex</title>
 <style>
   :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
@@ -68,13 +68,13 @@
 <body>
 <main>
   <p class="kicker">WORKSHOP · OPENTRONS FLEX · PARTICIPANT GUIDE</p>
-  <h1>Flex Run Watcher: build the thing that notices when a lab robot gets it wrong</h1>
-  <p class="subtitle">Over 1 hour 45 minutes you'll build a small "digital twin" for an Opentrons Flex: something that watches a run and raises its hand when the robot isn't doing what it thinks it's doing.</p>
+  <h1>Digital Twin for Opentrons Flex with an Extra Camera</h1>
+  <p class="subtitle">Build an agentic watcher that spots when the robot gets it wrong, and decides what to do next.</p>
   <p class="meta">Dec 2026 · Michael Raspuzzi · 8 min read · <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">Download the data pack (91 MB)</a></p>
 
   <div class="point">
     <h2>The short version</h2>
-    <p>We ran one lab job on a real robot again and again, and broke some runs on purpose. <b>The robot noticed almost none of the breaks.</b> You get the recordings: video from two cameras, the robot's step-by-step log, its sensor readings and its photos. Pick one of three tracks, build a watcher in 55 minutes, and hand in a small CSV file. At the end we run the robot live and see whose watcher catches the problem.</p>
+    <p>We ran a serial dilution protocol on a real robot again and again, and broke some runs on purpose. <b>The robot noticed almost none of the breaks.</b> You get the recordings: video from two cameras, the robot's step-by-step log, its sensor readings and its photos. Pick one of three tracks, build an agentic watcher in 55 minutes, and hand in a small CSV file. At the end we run the robot live and see whose watcher catches the problem.</p>
     <p>You don't need lab experience. You do need a laptop with Python 3, or a partner who has one.</p>
   </div>
 
@@ -84,7 +84,7 @@
       <li><b>Lab robots act with confidence but notice very little.</b> Ours finished broken runs and reported success. A digital twin, a running record of what <i>should</i> be happening checked against what <i>is</i>, is how you catch that.</li>
       <li><b>AI agents are starting to run lab hardware.</b> Google Research's VERID (October 2026) puts an agent in a loop with a digital twin and a liquid handler, and the twin checks every step before it reaches the robot. Today you build a small version of that safety layer.</li>
       <li><b>Seeing and acting are separate skills.</b> You'll build both: spotting that something went wrong, and choosing what to do about it.</li>
-      <li><b>You'll leave with</b> a working watcher on real robot data, a score that shows how good it is, and a feel for where cameras and sensors fall short.</li>
+      <li><b>You'll leave with</b> a working agentic watcher on real robot data, a score that shows how good it is, and a feel for where cameras and sensors fall short.</li>
     </ul>
     <figure>
       <img src="assets/flex-run-watcher/google-verid-agent-twin-loop.png" alt="Diagram from Google Research: a model and an agent work in a loop with a digital twin and lab hardware" loading="lazy" style="background:#fff;max-width:480px;margin:0 auto">
@@ -101,7 +101,7 @@
       <tr><td class="num">0:10</td><td>Tour of the data pack: one run, start to finish</td></tr>
       <tr><td class="num">0:20</td><td>Form teams of 2 to 4 and pick a track</td></tr>
       <tr><td class="num">0:25</td><td>Build (55 minutes). Hand in by 1:20</td></tr>
-      <tr><td class="num">1:20</td><td>Live finale: one more run with a fault nobody has been told about</td></tr>
+      <tr><td class="num">1:20</td><td>Live finale on the real robot: one more run that nobody has been told about (see section 9)</td></tr>
       <tr><td class="num">1:35</td><td>Leaderboard, and each track's best idea in 2 minutes</td></tr>
     </table>
     </div>
@@ -111,6 +111,10 @@
     <h2><span class="n">03</span>The protocol the robot runs</h2>
     <h3>3.1 Overview</h3>
     <p>The robot makes a <b>serial dilution</b>: a row of columns where each one has half as much dye as the one before. This step comes at the start of a lot of real lab work, including dose tests, ELISA assays and qPCR plate setup. Food dye makes every mistake visible.</p>
+    <figure>
+      <img src="assets/flex-run-watcher/serial-dilution-plate-usgs.jpg" alt="Top-down photo of a 96-well plate with a colour gradient running from dark in column 1 to pale in column 12" loading="lazy" style="max-width:520px;margin:0 auto">
+      <figcaption>What a serial dilution looks like from above: each column paler than the one before. This plate is from a USGS lab, not our robot (public domain, <a href="https://www.usgs.gov/media/images/bioassay-dilution-gradient">USGS</a>). Ours uses pink dye on 6 columns.</figcaption>
+    </figure>
     <p>It uses an <b>8-channel pipette</b>, which picks up 8 tips at once and works on a whole column of the plate (rows A to H) in one move. One column of tips does the whole run and goes back into its box at the end.</p>
     <div class="tablewrap">
     <table class="data">
@@ -303,64 +307,67 @@ t_s,run_status,tip_detected,door
   </section>
 
   <section>
-    <h2><span class="n">05</span>What the robot missed</h2>
-    <p>Here's what happened when we broke the practice runs on purpose:</p>
-    <div class="tablewrap">
-    <table class="data">
-      <tr><th>What we broke</th><th>Did the robot notice?</th><th>Could a camera see it?</th></tr>
-      <tr><td>Tip column empty</td><td>Yes, it stopped with an error</td><td>Yes</td></tr>
-      <tr><td>3 of the 8 tips pulled out by hand</td><td>No. Its tip sensor still said "tip attached"</td><td>Yes, three rows stay pale</td></tr>
-      <tr><td>Too little water in the trough</td><td>No</td><td>Yes, later columns stay too dark</td></tr>
-      <tr><td>The two plates swapped</td><td>Not run; a watcher should refuse to start</td><td>Yes, from the front</td></tr>
-    </table>
-    </div>
-    <p>That gap is the whole workshop. The robot only knows what its sensors tell it, and its tip sensor gives one reading for all 8 channels, so 5 tips look the same as 8. A digital twin keeps track of what <i>should</i> be true (tips left, liquid in each trough, which plate is where), compares it with what the cameras and logs show, and raises an alarm when the two disagree.</p>
-    <p class="implication">The test set includes faults that aren't in the practice runs. That's on purpose: in a real lab, the next fault is often one you haven't seen before.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">06</span>Pick a track</h2>
+    <h2><span class="n">05</span>Pick a track</h2>
     <p>Each team picks one track. Each starter runs as is and already writes a valid hand-in file, so you start with a score and spend your time improving it.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Track</th><th>The question</th><th>Good fit if you like</th><th>Starter</th></tr>
       <tr><td><b>Count</b></td><td>How many tips are in each box, and which holes are empty?</td><td>images, computer vision</td><td><code>count_tips.py</code></td></tr>
       <tr><td><b>Catch &amp; Respond</b></td><td>Did something go wrong, what was it, and when? Then: pause, retry, skip, or call a human?</td><td>data, logs, agents, lab judgement</td><td><code>catch_respond.py</code></td></tr>
-      <tr><td><b>Make</b></td><td>Can fake photos train a tip counter that works on real ones?</td><td>graphics, synthetic data</td><td><code>make_fakes.py</code></td></tr>
+      <tr><td><b>Make more data</b></td><td>Open track: can data you make train a tip counter that works on real photos?</td><td>graphics, generative models, anything goes</td><td><code>make_fakes.py</code></td></tr>
     </table>
     </div>
     <h3>Count</h3>
     <p>Practice photos come with labels: the tip count and the list of empty holes for every box. The test photos are the robot's own default camera photos, the same ones a protocol gets, where the holes are only about 8 pixels apart. The starter finds the holes of the C1 box and assumes the other two boxes are full. Ideas: find the hole grid for A1 and B1 yourself, set the brightness threshold separately for each photo, or ask a vision model and check its answer against the grid.</p>
+    <figure>
+      <img src="assets/flex-run-watcher/count-overlay.jpg" alt="Robot camera photo of the C1 tip box with a circle on every hole: green where a tip is, red where it's empty" loading="lazy" style="max-width:560px;margin:0 auto">
+      <figcaption>The starter's view of box C1 on a practice photo: green where it sees a tip, red where a hole is empty. 44 tips, matching the label. On the test photos the holes are half this size.</figcaption>
+    </figure>
     <h3>Catch &amp; Respond</h3>
-    <p>This is one watcher with two jobs: notice the problem, then decide what to do about it. Teams often split it, with one person on catching and one on responding.</p>
+    <p>This is one agentic watcher with two jobs: notice the problem, then decide what to do about it. Teams often split it, with one person on catching and one on responding.</p>
     <p><b>Catch.</b> Each run folder has <code>steps.csv</code> (every robot step with its timing), <code>sensors.csv</code> (tip sensor, door, run status), checkpoint photos and two videos. The starter catches errors the robot already reported, plus anything whose final plate colour looks off. It can't say <i>what</i> went wrong, and it raises a false alarm on a normal run. Ideas: missing tips leave whole <i>rows</i> pale, while low water leaves later <i>columns</i> too dark. Use the photo taken after the water step to catch problems earlier, and check the trough at the end.</p>
+    <p>The test set includes faults that aren't in the practice runs. That's on purpose: in a real lab, the next fault is often one you haven't seen before.</p>
     <p><b>Respond.</b> Seeing a problem and choosing what to do about it are different skills, and AI models are weaker at the second one. The starter is a lookup table that maps each fault to an action: pause, retry, skip or call a human. Make it smarter: does the answer change if the fault is caught at 20 seconds versus at the end? When is it worth saving the plate? Retrying a step that went wrong usually repeats the mistake, and "call a human" is a good answer when the plate can't be saved. In the live round, a host approves every action before it reaches the robot.</p>
-    <h3>Make</h3>
-    <p>Real photos of rare faults are scarce, so you make fake ones. The starter cuts the look of an empty hole out of one real photo and pastes it over tips in random places, and every fake comes with a perfect label. A tiny fixed counter trains only on your fakes and is tested on real photos. <b>Don't change the counter; change the fakes.</b> Ideas: vary the brightness, blur and JPEG quality, shift each paste by a pixel, and start from more than one real photo.</p>
+    <h3>Make more data</h3>
+    <p>This is the open track. Real photos of rare faults are scarce: we have only a handful of tip-box photos, and a real lab has even fewer photos of the things that go wrong. So you make more data, any way you like.</p>
+    <p><b>The objective:</b> a tip counter that works on <i>real</i> test photos, trained mostly on data you made. <b>The constraints:</b> you may use the 5 labelled practice photos as seeds, but the counter must learn from your generated data. Your score is the same as Count's: how far off your tip counts are on the real test photos. The starter shows one way (cut and paste empty holes over tips, with a tiny fixed counter), and you're free to replace any of it: a 3D render of the deck, an image-editing model, a smarter augmenter, or a new counter.</p>
+    <p><b>Where synthetic data helps:</b></p>
+    <ul>
+      <li><b>Topping up rare cases.</b> Generated images of bubbles in pipette tips cost about 2 cents each. Adding them kept accuracy at 99.4–99.6%, about the same as real data alone.<sup><a href="#syn1">1</a></sup></li>
+      <li><b>Starting with almost no labels.</b> A colony counter trained on generated Petri dishes made from one labelled plate reached about 90% of the accuracy of one trained on 350 real plates.<sup><a href="#syn2">2</a></sup> lab-sentry trains its Flex deck model on renders plus one real photo.</li>
+      <li><b>Varying pose and lighting</b>, when the 3D models are accurate. Glassware segmentation trained only on renders reached 0.76 IoU on real scenes.<sup><a href="#syn3">3</a></sup></li>
+    </ul>
+    <p><b>Where it falls short:</b></p>
+    <ul>
+      <li><b>Used alone.</b> Trained only on generated images, the bubble detector fell from 99.6% to 85%.<sup><a href="#syn1">1</a></sup></li>
+      <li><b>Fine physical detail.</b> Transparent plastic, liquid and glare are hard to fake. A 2026 team doing transparent-labware perception built a real dataset instead.<sup><a href="#syn4">4</a></sup></li>
+      <li><b>Moving to a new rig.</b> A model made for one camera position usually needs new calibration for the next one, and no large lab-robot programme has published real-world results yet.</li>
+    </ul>
+    <p class="mono" style="font-size:12px;color:var(--muted)" id="syn1"><sup>1</sup> <a href="https://arxiv.org/abs/2512.02018">Data-Centric Visual Development for Self-Driving Labs</a>, arXiv, Dec 2025. <span id="syn2"><sup>2</sup> <a href="https://www.em-consulte.com/article/1839434">Diffusion-based synthetic Petri dish images for CFU detection</a>, IRBM, Sep 2026.</span> <span id="syn3"><sup>3</sup> <a href="https://arxiv.org/abs/2406.08160">Chemistry3D</a>, arXiv, Jun 2024.</span> <span id="syn4"><sup>4</sup> <a href="https://arxiv.org/abs/2608.04769">From Transparent Labware Segmentation to Collision Avoidance</a>, arXiv, Aug 2026.</span></p>
   </section>
 
   <section>
-    <h2><span class="n">07</span>What success looks like</h2>
-    <p>Success means a watcher you'd trust on a real run: it speaks up when something is wrong, stays quiet when nothing is, and suggests a sensible next step.</p>
+    <h2><span class="n">06</span>What success looks like</h2>
+    <p>Success means an agentic watcher you'd trust on a real run: it speaks up when something is wrong, stays quiet when nothing is, and suggests a sensible next step.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Track</th><th>You've done well if…</th><th>Great looks like…</th></tr>
       <tr><td>Count</td><td>your tip counts are within 1 or 2 of the truth for all three boxes, not just C1</td><td>every count exactly right, with each empty hole named</td></tr>
       <tr><td>Catch &amp; Respond</td><td>you name most of the faults and don't raise false alarms on a normal run</td><td>you catch faults early, often before the robot reaches them, and pick an action a lab tech would agree with</td></tr>
-      <tr><td>Make</td><td>a counter trained only on your fake photos counts real tips nearly as well as the Count track</td><td>your fakes are good enough that nobody can tell which photos are real</td></tr>
+      <tr><td>Make more data</td><td>a counter trained on your generated data counts real tips nearly as well as the Count track</td><td>your fakes are good enough that nobody can tell which photos are real</td></tr>
     </table>
     </div>
     <p>Each starter already scores something, so you'll always see where you stand. Your hand-in gets scored against answers you haven't seen, and the leaderboard goes up at the end. Name it after your team, for example <code>pipettors_runs.csv</code> or <code>pipettors_tips.csv</code>, and give it to a host.</p>
     <div class="callout"><p>Some faults may be invisible to these cameras. If you think one is, say so and say what sensor would catch it. That's a finding, not a failure.</p></div>
     <details class="code">
       <summary>How scoring works, in detail</summary>
-      <p><b>Count and Make:</b> for each test photo and box, we compare your tip count with the truth and average how far off you are. Lower is better. The starter is off by about 5 per box.</p>
+      <p><b>Count and Make more data:</b> for each test photo and box, we compare your tip count with the truth and average how far off you are. Lower is better. The starter is off by about 5 per box.</p>
       <p><b>Catch &amp; Respond:</b> each of the 4 test runs is worth 5 points, 20 in all. On a normal run, you get all 5 for staying quiet, and none if you raise a false alarm. On a broken run, you get 2 for naming the fault, 1 for the detail (which rows or wells), 1 for raising the alarm within a minute of the fault, and 1 for a sensible action, which counts even if you named the fault wrong. Calling every run normal scores 5. The starter scores 3, a good watcher 10, and a great one 15 or more.</p>
     </details>
   </section>
 
   <section>
-    <h2><span class="n">08</span>Get started</h2>
+    <h2><span class="n">07</span>Get started</h2>
     <p>Do these before the workshop if you can. It takes about 10 minutes.</p>
     <ol class="steps">
       <li>Download and unzip <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">flex-run-watcher-pack.zip</a> (91 MB).</li>
@@ -372,7 +379,7 @@ t_s,run_status,tip_detected,door
   </section>
 
   <section>
-    <h2><span class="n">09</span>Things that will save you time</h2>
+    <h2><span class="n">08</span>Things that will save you time</h2>
     <ul>
       <li>All times in the pack are <b>seconds after the run was started</b>. Video time is different: add <code>iphone_video_starts_at_s</code> from <code>info.json</code> (about −2 s). Each run starts with three light flashes, so you can check the sync.</li>
       <li>The robot's camera video comes in parts, because it cuts out for a few seconds whenever the robot takes a photo.</li>
@@ -380,6 +387,31 @@ t_s,run_status,tip_detected,door
       <li><code>starter/common.py</code> loads any run as plain Python: <code>load_run("train_06_missing_tips")</code>.</li>
       <li>Look before you code. Open the <code>05_end.jpg</code> photos of a normal run and a broken run side by side.</li>
     </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">09</span>Run it on the hardware</h2>
+    <p>The finale puts your agentic watcher on the real robot. You won't need to touch the robot or write a new protocol: you watch a live run and act on what you see.</p>
+    <h3>9.1 What we run live</h3>
+    <p>One more run of the same serial dilution protocol. The hosts set it up in secret: it might be normal, or it might have a fault from the list in the README. It is <b>not</b> a replay of test_A to test_D, so knowing those answers won't help. Everyone watches the same run at the same time, and the first correct alarm wins the round.</p>
+    <h3>9.2 How it works</h3>
+    <ul>
+      <li>One host laptop is wired to the Flex. It is the only thing that talks to the robot.</li>
+      <li>That laptop shares the run live over the room Wi-Fi, in the same format as the pack: steps, sensor readings and photos as they happen. Your code reads that feed instead of a run folder. The host shares the address on the day.</li>
+      <li>When your watcher raises an alarm or suggests an action, it goes to the host's screen with your team name and the time.</li>
+      <li>A host approves any action (pause, resume, call a human) before it reaches the robot. Nothing you send can start a protocol or open the door.</li>
+    </ul>
+    <h3>9.3 What you can submit for the live round</h3>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Track</th><th>Bring</th><th>What it does live</th></tr>
+      <tr><td>Catch &amp; Respond</td><td>your <code>catch_respond.py</code></td><td>reads the live feed, raises an alarm with the fault and suggests an action</td></tr>
+      <tr><td>Count</td><td>your <code>count_tips.py</code></td><td>counts the tips in the live start photo before the robot picks any up; a wrong count is an early warning</td></tr>
+      <tr><td>Make more data</td><td>the counter trained on your fakes</td><td>the same count on the live start photo, to show fakes trained a counter that works on real photos</td></tr>
+    </table>
+    </div>
+    <p>Hand your file to a host by 1:20. It needs to run with the same two libraries as the starters, and finish its job within a few seconds of each new photo or step.</p>
+    <div class="callout"><p>Want to try it with your own laptop on the robot? Talk to a host after the finale. We'll run your watcher against one live run with a host at the robot, under the same rules: no new protocols, the door stays closed, and a person approves every action.</p></div>
   </section>
 
   <div class="bottom">
@@ -390,10 +422,10 @@ t_s,run_status,tip_detected,door
   <section>
     <ul class="res">
       <li><a href="https://research.google/blog/grounding-ai-agents-in-biological-reality-building-blocks-for-autonomous-wet-labs/">Grounding AI agents in biological reality</a>, Google Research, Oct 16 2026, and the paper <a href="https://arxiv.org/abs/2610.32755">Semantic Representation for Agentic Self-Play in Automated Laboratories</a>. <span class="why">VERID is a digital twin of a liquid-handling workcell. It tracks tips, well volumes and deck layout, and dry-runs every protocol before it touches hardware. Their agent also learned from dye mixtures and an overhead camera, which is close to today's setup. It's built on PyLabRobot.</span></li>
-      <li><a href="https://github.com/simoncoelho/lab-sentry">lab-sentry</a>, Simon Coelho, Oct 2026. <span class="why">One person's weekend project: a deck-state monitor for the Flex trained on synthetic renders of the deck. The best reference for the Make track.</span></li>
+      <li><a href="https://github.com/simoncoelho/lab-sentry">lab-sentry</a>, Simon Coelho, Oct 2026. <span class="why">One person's weekend project: a deck-state monitor for the Flex trained on synthetic renders of the deck. The best reference for the Make more data track.</span></li>
       <li><a href="https://arxiv.org/abs/2610.02668">A Passive AI System for Verifying Physical State on Automated Liquid Handlers</a>, Oct 2026. <span class="why">Checks labware setup on a Flex from camera images before a run starts: the "refuse to start" half of a twin.</span></li>
       <li><a href="https://arxiv.org/abs/2607.15620">AEGIS: Assay-Aware Protocol Validation and Runtime Monitoring</a>, Jul 2026. <span class="why">Watches runs on open-source liquid handlers and only calls an expensive vision model when cheap checks flag something. A good pattern for Catch &amp; Respond.</span></li>
-      <li><a href="https://arxiv.org/abs/2512.02018">Data-centric visual development for self-driving labs</a>, Dec 2025. <span class="why">Generated images worked almost as well as real ones (99.4% vs 99.6%) for spotting bubbles in pipette tips. Evidence for the Make track.</span></li>
+      <li><a href="https://arxiv.org/abs/2512.02018">Data-centric visual development for self-driving labs</a>, Dec 2025. <span class="why">Generated images worked almost as well as real ones (99.4% vs 99.6%) for spotting bubbles in pipette tips. Evidence for the Make more data track.</span></li>
       <li><a href="https://arxiv.org/abs/2607.23704">LabRobFail</a> and <a href="https://arxiv.org/abs/2611.06911">BEAKER</a>, 2026. <span class="why">Benchmarks for how well AI models spot and explain lab-robot failures. BEAKER found models struggle most with turning what they see into an action, which is the Respond half of the track.</span></li>
       <li><a href="https://arxiv.org/abs/2611.18496">Toward Resilient Self-Driving Laboratories through Telerobotic Interventions</a>, Nov 2026. <span class="why">Argues that handing control to a person is often the most reliable recovery: the case for "call a human".</span></li>
       <li><a href="https://github.com/PyLabRobot/pylabrobot">PyLabRobot</a>. <span class="why">Open-source Python for many liquid handlers, including simulation and the base for Google's VERID.</span></li>
