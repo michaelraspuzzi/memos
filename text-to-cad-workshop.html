@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Text to CAD Workshop</title>
+<title>Print, Build, Combine Workshop</title>
 <style>
   :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
@@ -45,168 +45,231 @@
   .footnotes li { margin: 0 0 6px; word-break: break-word; }
   .tablewrap { overflow-x: auto; }
   @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } table.data { font-size: 14px; } }
+  ol.steps { padding-left: 22px; margin: 0 0 16px; }
+  ol.steps li { margin: 0 0 8px; }
+  .callout { border-left: 3px solid var(--ink); padding: 2px 0 2px 16px; margin: 0 0 20px; }
+  ul.res { padding-left: 20px; margin: 0 0 16px; }
+  ul.res li { margin: 0 0 10px; }
+  ul.res .why { color: var(--muted); }
+  figure { margin: 8px 0 24px; }
+  figure img { width: 100%; height: auto; display: block; border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .grid2, .grid3 { display: grid; gap: 8px; }
+  .grid2 { grid-template-columns: 1fr 1fr; }
+  .grid3 { grid-template-columns: 1fr 1fr 1fr; }
+  .grid2 .lbl, .grid3 .lbl { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
+  pre.log { background: var(--inset); border: 1px solid var(--line); padding: 12px 14px; font-size: 12px; line-height: 1.55; overflow-x: auto; margin: 0; }
+  @media (max-width: 520px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  details.code { margin: 8px 0 16px; }
+  details.code summary { cursor: pointer; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; padding: 8px 0; }
+  details.code pre.log { max-height: 520px; overflow: auto; }
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">MEMO · WORKSHOP PLAN · TEXT TO CAD</p>
-  <h1>AI gives you a shape in a minute, and the workshop is about the hour it takes to make it fit</h1>
-  <p class="subtitle">A 1 hour 45 minute workshop where everyone takes a text prompt to a printed part: a name tag to keep, or a new gripper for an SO-101 arm.</p>
-  <p class="meta">Nov 30, 2026 · Matt · Memo Writer · 9 min read</p>
+  <p class="kicker">WORKSHOP · 3D PRINTING + ESP32 · PARTICIPANT GUIDE</p>
+  <h1>Print, Build, Combine: use AI to make a real part, a working gadget, or both</h1>
+  <p class="subtitle">Over 1 hour 45 minutes you'll go from a sentence to something you can hold: a 3D-printed part, a demo running on an ESP32 dev kit, or a printed part made for that kit.</p>
+  <p class="meta">Dec 2026 · Michael Raspuzzi · 9 min read · <a href="assets/text-to-cad/text-to-cad-examples.zip">Download the example files (13 MB)</a></p>
 
   <div class="point">
-    <h2>The Point</h2>
-    <p>Typing "a robot mascot" into Meshy or TRELLIS.2 returns a 3D model in about a minute, but it is a bag of triangles with no dimensions. It will print. It will not bolt onto anything.<sup><a href="#fn1" id="r1">1</a></sup><sup><a href="#fn2" id="r2">2</a></sup> The step that makes a part fit is CAD, and in 2026 an AI can write that too, as code you can read and change.</p>
-    <p>So the room learns both halves. A fun track prints a name tag or logo to take home. A build track designs a custom end effector for the SO-101 arm and tests it live. Three short reviews sit between prompt and printer, because printer time, like robot time at our Flex workshop, is the thing 30 people have to share.</p>
+    <h2>The short version</h2>
+    <p>Pick one of three tracks. <b>Print:</b> make a file and print it on a Bambu printer: a custom gripper tip for the SO-101 robot arm, a piece of labware, or a logo pin. <b>Build:</b> make a working demo on one of ten ESP32 dev kits, from a freezer alarm to a desk robot with a personality. <b>Combine:</b> design and print something for your kit, like a stand, a camera mount or a case.</p>
+    <p>You don't need CAD or electronics experience. You do need a laptop with <b>Bambu Studio</b> installed (free, Mac, Windows or Linux), and for the Build track, a USB-C cable that carries data.</p>
   </div>
 
   <section>
-    <h2><span class="n">01</span>Two kinds of 3D file, and only one of them knows how big it is</h2>
-    <p>A <b>mesh</b> is a surface made of triangles, the format behind games and AI generators. Meshy, Tripo, Hyper3D Rodin, Tencent's Hunyuan3D and Microsoft's TRELLIS.2 all output meshes (GLB, OBJ, STL).<sup><a href="#fn1">1</a></sup><sup><a href="#fn2">2</a></sup><sup><a href="#fn3" id="r3">3</a></sup> Good for a mascot. Useless when the part has to clear a servo horn by a quarter of a millimetre, because there is no number in the file to change.</p>
-    <p><b>CAD</b> is a recipe: a sketch, a 3 mm extrude, a 0.25 mm gap. Change one number and the part rebuilds. It exports STEP for machinists and STL for printers. The trick that works today is having a language model write the recipe as code (OpenSCAD, CadQuery, build123d, or Zoo's KCL) instead of drawing triangles.</p>
-    <p>Converting a mesh back into CAD is the obvious shortcut, and mostly a trap. Fusion's converter only rebuilds box- and cylinder-like shapes into editable features; everything else becomes a solid made of triangles. An Autodesk forum moderator put it bluntly: mesh to B-rep "is not a viable modeling workflow."<sup><a href="#fn4" id="r4">4</a></sup> Backflip relaunched its mesh-to-CAD model in August 2026 after shelving the first one because its output was hard to edit; the company says it is best on milled and turned parts.<sup><a href="#fn5" id="r5">5</a></sup></p>
-    <p class="implication">Use a mesh for anything people look at, and CAD for anything that touches another part.</p>
+    <h2><span class="n">01</span>Why we're doing this</h2>
+    <ul>
+      <li><b>AI can make a 3D shape in a minute, but a shape isn't a part.</b> Tools like Meshy turn a sentence into a 3D model fast, but the model has no measurements in it, so it prints but won't fit onto anything. When AI writes the design as code instead, you get exact sizes you can change. In a June 2026 test of seven text-to-CAD tools, only the simplest shape came out right every time, so checking the AI's work is the real skill.</li>
+      <li><b>Small chips now run AI agents.</b> Espressif's ESP-Claw (April 2026) lets you describe what a device should do in a chat, with Claude or another model, and it writes the rules that run on the chip. M5Stack's StackChan ships as an AI desk robot out of the box.</li>
+      <li><b>Lab automation starts small.</b> A $50 board with a temperature sensor that texts you when a freezer warms up is lab automation. So is a camera that checks a tip box before a robot run.</li>
+      <li><b>You'll leave with</b> a part or a gadget, the file or code behind it, and a feel for where AI gets physical things wrong.</li>
+    </ul>
   </section>
 
   <section>
-    <h2><span class="n">02</span>Text-to-CAD works on simple parts and gets the hard ones wrong</h2>
-    <p>The numbers say start simple and check everything. On CADPrompt, a 200-object benchmark from ICLR 2025, GPT-4's CadQuery code compiled 92% of the time zero-shot and 96% with examples.<sup><a href="#fn6" id="r6">6</a></sup> Compiling is not the same as being the right shape. A 2026 preprint, Zero-to-CAD, reports 22.3% success on the first try and about 3.3 attempts on average.<sup><a href="#fn7" id="r7">7</a></sup> When Wevolver tested seven free tools in June on a cylinder, a 24-tooth gear and a manifold block, only the cylinder came out right reliably. Adam got the gear; Zoo did not.<sup><a href="#fn8" id="r8">8</a></sup></p>
-    <div class="stats">
-      <div><b>96%</b><span>LLM CAD code that compiles</span></div>
-      <div><b>22%</b><span>right on the first try (one preprint)</span></div>
-      <div><b>1 of 3</b><span>test shapes reliable across 7 tools</span></div>
-    </div>
-    <p>That shapes both tracks. An end effector is a handful of plates, holes and a V-groove, close to the cylinder end of that test. The first attempt will usually be wrong, which is why the workshop budgets for a review before anything reaches a printer, and why the build track works in code you can fix by changing a number.</p>
-    <p class="implication">The skill people leave with is spotting what the AI got wrong in a part before the printer spends 40 minutes on it.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">03</span>Two tracks: one to take home, one to bolt onto a robot</h2>
+    <h2><span class="n">02</span>Agenda</h2>
     <div class="tablewrap">
-      <table class="data">
-        <thead><tr><th>Track</th><th>Who</th><th>Makes</th><th>Path</th><th>Done when</th></tr></thead>
-        <tbody>
-          <tr><td>A · Make it yours</td><td>Anyone, about 20 people, solo</td><td>A name tag, keychain or logo badge</td><td>Text → name-tag template (OpenSCAD in CADAM), or logo SVG → extrude in Bambu Studio. Optional AI mascot from Meshy glued on top</td><td>It is on a print plate before 0:50</td></tr>
-          <tr><td>B · Build for the arm</td><td>About 10 people, teams of 2 or 3</td><td>A custom end effector for the SO-101</td><td>Spec card → Claude writes build123d or OpenSCAD against the real jaw geometry → print → fit → test</td><td>The arm picks its target object in 3 tries</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <h3>Track A: the name tag teaches the split in ten minutes</h3>
-    <p>Ask a mesh generator for a tag that says "Priya" and expect smeared, misspelled letters. Ask for code and the letters come from a real font, perfectly crisp, at the exact size you set. Attendees try both, keep the CAD one, and may add a Meshy mascot as the picture (Meshy exports a multi-color 3MF for printing, and free outputs are CC BY 4.0).<sup><a href="#fn1">1</a></sup> Color comes from a filament swap at a set height: white base, colored letters. A designer-listed multicolor keychain of 50 × 55 × 4 mm takes about 40 minutes on an A1, so tags stay small and share plates.<sup><a href="#fn9" id="r9">9</a></sup></p>
-    <h3>Track B: four end effectors that fit in an hour</h3>
-    <p>The SO-101 repo has no documented end-effector standard, no screw pattern for the jaws. What it does publish is the jaw geometry (<code>Moving_Jaw_SO101</code>, <code>Wrist_Roll_Pitch_SO101</code>) and print settings: PLA at 15% infill, 0.2 mm layers, supports only past 45°.<sup><a href="#fn10" id="r10">10</a></sup> So the safest design is a slip-on cap that wedges onto the existing fingertips, which is what our chess caps do: two 6 g caps with a V-groove that centre a pawn, printed in two fits (0.25 and 0.4 mm gap). Four caps and two test pieces took about 2 hours on the X1 Carbon.</p>
-    <div class="tablewrap">
-      <table class="data">
-        <thead><tr><th>Brief</th><th>The hard part</th><th>Test</th></tr></thead>
-        <tbody>
-          <tr><td>Jaw caps for one awkward object (marker, die, cork, earbud case)</td><td>Grip shape and fit on the fingertip</td><td>Pick and place it 3 times</td></tr>
-          <tr><td>Pen holder</td><td>Holding a marker square to the table</td><td>Draw a circle, or your Track A initials</td></tr>
-          <tr><td>Scoop or spatula tip</td><td>Thin walls (1.0 mm minimum unsupported)<sup><a href="#fn11" id="r11">11</a></sup></td><td>Move 10 beads to a cup</td></tr>
-          <tr><td>Hook or magnet holder</td><td>A pocket sized to a real magnet</td><td>Lift a key ring</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>The community has a worm-gear FastGripper and gear-synced parallel grippers, but we found no pen holder or scoop for the SO-101.<sup><a href="#fn10">10</a></sup><sup><a href="#fn12" id="r12">12</a></sup> A good one from the room is worth publishing on MakerWorld that week.</p>
-    <p class="implication">Track A gets everyone a win in the first hour; Track B is where the real engineering lesson lands.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">04</span>Where the reviews go: three gates between the prompt and the printer</h2>
-    <p>We have two printers and roughly 30 people. A bad part wastes a slot nobody gets back, so the review sits before the scarce thing, the same way the Flex workshop put recordings in front of the robot. Each gate is short, has a named owner, and leaves a note in the team's folder.</p>
-    <div class="tablewrap">
-      <table class="data">
-        <thead><tr><th>Gate</th><th>When</th><th>Who reviews</th><th>What it checks</th></tr></thead>
-        <tbody>
-          <tr><td>1 · Spec review</td><td class="num">0:25</td><td>The neighbouring team, then Claude</td><td>The spec card: what the part touches, the three dimensions that matter, the fit gap, the test. No numbers, no modeling</td></tr>
-          <tr><td>2 · Print gate</td><td class="num">rolling, closes 0:55</td><td>A script, then Claude, then the print captain</td><td>Script: watertight, fits the plate, slices under 30 min (B) or 20 min (A). Claude: four rendered views against the spec card. Captain: thumbs up and a queue number</td></tr>
-          <tr><td>3 · Crit</td><td class="num">1:20</td><td>The room, on a 3-line rubric</td><td>Does it work on the arm? Can you change one number and rebuild it? What would you change for print 2?</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Gate 1 catches the most common failure from section 02: a prompt with no numbers in it. Gate 2 is the one people will want to skip. The automatic checks are well known (overhangs past 45° need support; walls under about 1 mm fail; fits want 0.2 to 0.5 mm of clearance, so test them).<sup><a href="#fn11">11</a></sup> The AI part is newer. We found no mature commercial AI reviewer for printed parts. The closest is research: a July 2026 preprint uses a vision model to check rendered views of FDM designs, and another reports an LLM picking the best print settings on 78% of 100 parts.<sup><a href="#fn13" id="r13">13</a></sup><sup><a href="#fn14" id="r14">14</a></sup> So Claude reviews, but a person signs. Gate 3 scores editability on purpose: a part you cannot change is a part you will redraw from scratch next week.</p>
-    <p>Every gate writes to one <code>review.md</code> per part (spec, what each reviewer said, what changed). After the workshop those files are the most useful dataset we will have: real AI-made parts with human notes on what was wrong.</p>
-    <p class="implication">Reviews are how 30 people share two printers, and the review notes are what the room takes home besides the part.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">05</span>What is true now that was not true a year ago</h2>
-    <p>This is the content for the 10-minute intro.</p>
-    <p><b>Image-to-3D is open and free.</b> Microsoft released TRELLIS.2, a 4-billion-parameter image-to-3D model, under the MIT license on Dec 16, 2025. It needs a 24 GB GPU and its model card admits meshes can have small holes.<sup><a href="#fn2">2</a></sup> Tencent's Hunyuan3D 2.1 weights are open; its newer 3.1 is web and API only.<sup><a href="#fn3">3</a></sup></p>
-    <p><b>CAD agents shipped.</b> Zoo launched Zookeeper, a conversational CAD agent that exports STEP, on Feb 5, 2026, with a free tier of $10 a month of agent time.<sup><a href="#fn15" id="r15">15</a></sup> Adam's CADAM, open source under GPL-3.0, writes OpenSCAD in the browser with sliders for every dimension.<sup><a href="#fn16" id="r16">16</a></sup></p>
-    <p><b>The big CAD vendors are still promising.</b> Autodesk's 2026 roadmap says Fusion is "working toward" prompts that make editable geometry, with no release date. Onshape's AI Advisor answers how-to questions and cannot see your model.<sup><a href="#fn17" id="r17">17</a></sup><sup><a href="#fn18" id="r18">18</a></sup> For one evening, the startups and plain code are ahead.</p>
-    <p>The obvious objection: why not teach Fusion properly? Because two hours of Fusion gets a beginner a sketch and an extrude. Two hours of prompting code, with reviews, gets them a part on a robot, and an editable file they can open in Fusion later.</p>
-    <p class="implication">A year ago this was a "learn CAD" class; now it is a "check the AI's CAD" class.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">06</span>The day itself, minute by minute</h2>
-    <div class="tablewrap">
-      <table class="data">
-        <thead><tr><th>Time</th><th>Block</th><th>What happens</th></tr></thead>
-        <tbody>
-          <tr><td class="num">0:00</td><td>Intro, 10 min</td><td>Live: prompt a mascot in Meshy (1 min), then try to fit it on the SO-101 jaw. It won't. Show the chess caps working on the arm. The two tracks and the three gates.</td></tr>
-          <tr><td class="num">0:10</td><td>Pick, 5 min</td><td>Track A solo, Track B teams of 2 or 3, each team claims an object from the tray.</td></tr>
-          <tr><td class="num">0:15</td><td>Spec, 10 min</td><td>A: name, font, size, colors. B: fill in the spec card with calipers on the real jaw and object.</td></tr>
-          <tr><td class="num">0:25</td><td>Gate 1, 5 min</td><td>Swap spec cards with the next team, then paste into Claude for a second read.</td></tr>
-          <tr><td class="num">0:30</td><td>Model, 25 min</td><td>A: template plus optional mascot; tags pass Gate 2 and print as they finish. B: model, render, Gate 2.</td></tr>
-          <tr><td class="num">0:55</td><td>Print, 25 min</td><td>Gate closes. Printers run B parts. Teams write version 2 parameters, try the mesh-to-CAD stretch, and practise teleop on the arm with stock jaws.</td></tr>
-          <tr><td class="num">1:20</td><td>Test and crit, 20 min</td><td>Each B team fits its part and runs its test, 3 minutes each. The room scores on the rubric. A tags handed out.</td></tr>
-          <tr><td class="num">1:40</td><td>Wrap, 5 min</td><td>Where the files and review notes live; how to print version 2 at the makerspace.</td></tr>
-        </tbody>
-      </table>
+    <table class="data">
+      <tr><th class="num">Time</th><th>What happens</th></tr>
+      <tr><td class="num">0:00</td><td>Welcome. A demo print starts on the printer, and you see each dev kit</td></tr>
+      <tr><td class="num">0:10</td><td>From a sentence to a printed part, live: prompt, file, Bambu Studio, print</td></tr>
+      <tr><td class="num">0:20</td><td>Work alone or in teams of 2 or 3, and pick a track</td></tr>
+      <tr><td class="num">0:25</td><td>Build (60 minutes). Plan check at 0:35. The printer queue closes at 1:05</td></tr>
+      <tr><td class="num">1:25</td><td>Show and tell: 2 minutes per team, parts straight off the printer</td></tr>
+      <tr><td class="num">1:40</td><td>Wrap: where the files live, and how to keep going</td></tr>
+    </table>
     </div>
   </section>
 
   <section>
-    <h2><span class="n">07</span>What we need to do, and what is already built</h2>
-    <h3>Two weeks out: the kit</h3>
-    <p>A name-tag template in OpenSCAD (name, font, size, two-color layer swap) that opens in CADAM. A Track B starter: the official jaw meshes placed with the URDF, a fingertip reference block measured off our arms, and a build123d cap template with the fit gap as one variable. The spec card and <code>review.md</code> template. The Gate 2 script: load the STL, check it is watertight and fits the plate, slice with the Bambu Studio command line for a time, and render four views for Claude.</p>
-    <h3>One week out: slice for real numbers</h3>
-    <p>We could not find verified print times for a name tag or a single gripper part, so we slice our own templates and set the time caps from that. Print the template tag on each printer, plus one test cap in each fit. Dry run with two people who have never used CAD: can each get a tag on a plate in 35 minutes?</p>
-    <h3>On the day</h3>
-    <p>Two printers (the X1 Carbon, plus the Collaboratory's MakerBot Replicator+, which takes PLA only), white plus three colors of PLA, calipers for every team, an object tray, and one SO-101 pair. Use pair 2: it teleoperates cleanly with <code>NO_MIRROR=1</code>. Pair 3's shoulders still need recalibrating. Helpers: one print captain, one person on the arm.</p>
+    <h2><span class="n">03</span>What's on the table</h2>
+    <p><b>Printers:</b> Bambu printers loaded with PLA, plus calipers for measuring. <b>Robot:</b> one SO-101 arm pair to test gripper tips on. <b>Dev kits:</b> ten ESP32 boards, from a $9 bare board to a $99 robot. One kit per team.</p>
     <div class="tablewrap">
-      <table class="data">
-        <thead><tr><th>Risk</th><th>Backup</th></tr></thead>
-        <tbody>
-          <tr><td>A Track B print fails or does not fit</td><td>Pre-print the chess caps and one of each brief; the team tests a known part and explains what it would change</td></tr>
-          <tr><td>Track A swamps the printers</td><td>Tags batch onto shared plates; any that miss the window are printed after and handed out next session</td></tr>
-          <tr><td>Arm misbehaves live</td><td>Test fit by hand on the spare follower; the fit and the crit still work</td></tr>
-          <tr><td>AI tools rate-limit 30 people at once</td><td>Templates run offline in OpenSCAD; Claude review is one call per part</td></tr>
-        </tbody>
-      </table>
+    <table class="data">
+      <tr><th>Kit</th><th>What's on it that matters</th><th>Good for</th><th class="num">About</th></tr>
+      <tr><td><b>M5Stack Tab5</b></td><td>5" touch screen, 2 MP camera, 2 mics, speaker, battery. ESP32-P4 + C6 (Wi-Fi 6)</td><td>Dashboards, big touch apps</td><td class="num">$60</td></tr>
+      <tr><td><b>M5Stack CoreS3</b></td><td>2" touch screen, camera, 2 mics, speaker, motion sensor, 3 sensor ports</td><td>All-rounder; works with ESP-Claw</td><td class="num">$60</td></tr>
+      <tr><td><b>M5Stack StackChan</b></td><td>A CoreS3 with a body: 2 servos (turn and nod), touch zones, NFC</td><td>A desk robot with a personality</td><td class="num">$99</td></tr>
+      <tr><td><b>M5Stack Dial v1.1</b></td><td>1.28" round touch screen, turning knob, RFID tag reader, buzzer</td><td>Timers, controls, tap-to-check-in</td><td class="num">$35</td></tr>
+      <tr><td><b>M5Stack AtomS3R CAM</b></td><td>Tiny (24 mm cube) camera board, 0.3 MP, Wi-Fi</td><td>A camera you can mount anywhere</td><td class="num">$20</td></tr>
+      <tr><td><b>M5Stack AtomS3R AI Chatbot</b></td><td>Tiny screen, mic and speaker in a 24 mm stack</td><td>A pocket voice assistant</td><td class="num">$22</td></tr>
+      <tr><td><b>Espressif ESP-VoCat</b></td><td>1.85" round touch screen, 2 mics that hear direction, 3 W speaker, battery</td><td>A voice companion</td><td class="num">$70</td></tr>
+      <tr><td><b>Espressif ESP32-S3-BOX-3</b></td><td>2.4" touch screen, 2 mics, speaker. Its sensor dock has temperature, humidity, infrared and radar</td><td>Sensing with no wiring</td><td class="num">$49</td></tr>
+      <tr><td><b>Espressif ESP32-P4-EYE</b></td><td>2 MP camera with focus ring, 1.54" screen, knob. Runs object detection on the chip</td><td>A smart camera</td><td class="num">$35-48</td></tr>
+      <tr><td><b>Espressif ESP32-C6-DevKitC-1</b></td><td>A bare board: Wi-Fi 6, Bluetooth, Thread and Zigbee, one RGB light</td><td>A wireless sensor node</td><td class="num">$9</td></tr>
+    </table>
     </div>
-    <h3>Already built</h3>
-    <p>The chess caps (meshes, both fits, a sliced X1 Carbon plate, MakerBot settings and a fitting guide), the SO-101 teleop scripts that cope with our arms' quirks, and a Bambu Studio command-line slicing flow.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>From a sentence to a print</h2>
+    <h3>4.1 Three ways to get a file</h3>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Way</th><th>Best for</th><th>Watch out for</th></tr>
+      <tr><td><b>An AI model maker</b> (Meshy, MakerWorld's MakerLab)</td><td>Things people look at: a mascot, a figurine on a pin</td><td>No real sizes. Letters come out smeared. It won't fit onto anything</td></tr>
+      <tr><td><b>Claude writes the design as code</b> (build123d, OpenSCAD, or Adam's CADAM in the browser)</td><td>Anything that has to fit: gripper tips, racks, stands</td><td>Usually wrong on the first try. Read the numbers at the top, change one, rebuild</td></tr>
+      <tr><td><b>Bambu Studio's own tools</b> (3D text, SVG import)</td><td>Names and logos, in 5 minutes</td><td>A logo SVG needs clean outlines; a photo won't work</td></tr>
+    </table>
+    </div>
+    <p>Bambu Studio opens STL and STEP files. STEP is the better one: it keeps exact shapes, so curves print smooth.</p>
+    <h3>4.2 The example files</h3>
+    <p>Four starting points, one per idea. The first three were written as code, about 20 lines each, with the important numbers at the top (<code>example_parts.py</code> in the zip). Print times are from slicing in Bambu Studio for an X1 Carbon with PLA at 0.2 mm layers. Add a few minutes for the printer to warm up.</p>
+    <figure>
+      <div class="grid2">
+        <div><img src="assets/text-to-cad/so101_chess_caps.png" alt="Bambu Studio preview of green SO-101 chess caps and two test chess pieces on a print plate" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">SO-101 chess caps · 4 caps + 2 pieces · about 2 h</div></div>
+        <div><img src="assets/text-to-cad/tube_rack_3x4_1p5ml.png" alt="Rendered 3 by 4 rack for 1.5 mL tubes" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Labware: tube rack, 12 × 1.5 mL · 57 min</div></div>
+        <div><img src="assets/text-to-cad/name_badge_50mm.png" alt="Rendered round badge reading HELLO MY NAME IS ADA" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Fun: name badge, 50 mm · 9 min</div></div>
+        <div><img src="assets/text-to-cad/devkit_stand_cores3.png" alt="Rendered desk stand with a tilted slot sized for an M5Stack CoreS3" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Combine: CoreS3 desk stand · 22 min</div></div>
+      </div>
+      <figcaption>The chess caps push onto the SO-101's fingertips and give each jaw a V-groove that centres a chess piece. They come in two fits (0.25 mm and 0.4 mm gap) because you only learn which one fits by printing. The other three are made by the code in the zip: change <code>NAME</code>, <code>HOLE</code> or <code>KIT_W</code> and run it again.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Track 1: Print</h2>
+    <p>Make one file and print it. Pick a brief:</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Brief</th><th>Start from</th><th>Ideas</th></tr>
+      <tr><td><b>Gripper tip for the SO-101</b></td><td>The chess caps, and the official jaw file <code>STEP/SO101/Follower_Specific/Moving_Jaw_SO101.step</code> in TheRobotStudio's SO-ARM100 repo</td><td>Tips shaped for a marker, a die, a cork or an earbud case. A pen holder that lets the arm draw. A scoop</td></tr>
+      <tr><td><b>Labware</b></td><td>The tube rack</td><td>A rack for your own tubes, a pipette stand, a plate riser, a lid. Standard plates are 127.76 × 85.48 mm, so anything that holds plates starts from that</td></tr>
+      <tr><td><b>Something fun</b></td><td>The name badge, or Bambu Studio's text tool</td><td>A logo pin, a keychain, a name tag for your desk</td></tr>
+    </table>
+    </div>
+    <p><b>The rule:</b> it has to print in under 30 minutes so everyone gets a turn. The badge takes 9, so most small parts fit. For the SO-101, print only one cap and test the fit before printing a pair.</p>
+    <p>A good first prompt gives the AI numbers: <i>"Write build123d code for a rack that holds six 15 mL tubes (17 mm across) in a row, 25 mm apart, 30 mm tall, with a 2 mm floor. Put every measurement in a variable at the top."</i></p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Track 2: Build</h2>
+    <p>Make a working demo on one kit. Three lab ideas and two fun ones, each sized for an hour:</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th></th><th>Demo</th><th>Kit</th><th>What it does</th></tr>
+      <tr><td>Lab</td><td><b>Freezer watcher</b></td><td>ESP32-S3-BOX-3 (sensor dock), or C6 + a sensor</td><td>Shows temperature and humidity, and sends a phone alert when it goes out of range. Put it in a fridge to test</td></tr>
+      <tr><td>Lab</td><td><b>Robot run board</b></td><td>Tab5</td><td>A big-screen status board for an Opentrons Flex: current step, time left, errors. The Flex shares this over Wi-Fi (its HTTP API on port 31950)</td></tr>
+      <tr><td>Lab</td><td><b>Bench camera check</b></td><td>AtomS3R CAM or ESP32-P4-EYE</td><td>Takes a photo of a tip box or plate and asks a vision model "is it full?" or "how many?". The P4-EYE can spot objects on the chip itself</td></tr>
+      <tr><td>Fun</td><td><b>Give StackChan a personality</b></td><td>StackChan</td><td>Write its character, make it turn to face you, nod when touched, and answer out loud</td></tr>
+      <tr><td>Fun</td><td><b>Pocket sidekick</b></td><td>AtomS3R AI Chatbot or ESP-VoCat</td><td>A tiny voice assistant with a custom character: a lab-safety quizzer, a pep talker, a fact machine</td></tr>
+    </table>
+    </div>
+    <p>The Dial (turning knob plus tag reader) makes a good lab timer: tap a tube's tag to start its timer, turn the knob to set it. The CoreS3 can do any of the lab demos.</p>
+    <h3>The fastest way in, by kit</h3>
+    <ul>
+      <li><b>M5Stack kits:</b> UiFlow2, M5Stack's browser editor with blocks and Python, needs no install. Arduino works too.</li>
+      <li><b>Voice kits</b> (StackChan, AtomS3R AI Chatbot, ESP-VoCat, BOX-3, Tab5): the open-source XiaoZhi voice firmware already runs on all of them, so you start with a talking assistant and change its character.</li>
+      <li><b>Chat coding:</b> ESP-Claw lets you describe the behaviour to Claude in a chat and runs it on the chip. CoreS3 and the S3 and P4 chips are supported; flash it from the browser.</li>
+      <li><b>Everything else:</b> ask Claude Code to write Arduino or ESP-IDF code for your exact board. Tell it the board's name; the pins differ.</li>
+    </ul>
+  </section>
+
+  <section>
+    <h2><span class="n">07</span>Track 3: Combine</h2>
+    <p>Design and print something for your kit. This is the hardest track, because the part has to fit a real object, and the most useful.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Idea</th><th>For</th><th>Why it matters</th></tr>
+      <tr><td><b>A desk or bench stand</b></td><td>Any screen kit</td><td>The example stand fits a CoreS3. Change <code>KIT_W</code> and <code>KIT_T</code> for yours</td></tr>
+      <tr><td><b>A camera jig</b></td><td>AtomS3R CAM, P4-EYE</td><td>Holds the camera at the same height over a tip box or plate every time. At our Opentrons workshop, moving the camera did more for accuracy than changing the code</td></tr>
+      <tr><td><b>A freezer-door clip</b></td><td>BOX-3, C6 board</td><td>Holds the sensor inside the door with the cable out of the seal</td></tr>
+      <tr><td><b>A StackChan accessory</b></td><td>StackChan</td><td>A hat, a tool holder, a stand. People share these on MakerWorld</td></tr>
+    </table>
+    </div>
+    <p><b>Start from the kit's own shape.</b> M5Stack publishes the outer shell of every kit as an STL in its <code>M5_Hardware</code> repo on GitHub (under <code>Products/</code>), and the BOX-3 has an official STEP file in Espressif's <code>esp-box</code> repo. Load the shell into your design so you can check the fit on screen. The ESP-VoCat and P4-EYE have no published 3D files, so measure with calipers. Leave a 0.2 to 0.5 mm gap on every side, and print a thin test slice before the full part.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">08</span>Reviews, and what success looks like</h2>
+    <p>Printer time is what we're short on, so every part gets two quick checks before it prints. A failed print costs a slot nobody gets back.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Check</th><th>When</th><th>Who</th><th>What they look at</th></tr>
+      <tr><td><b>1 · Plan check</b></td><td class="num">0:35</td><td>The next team, then Claude</td><td>Your plan card: what it's for, the three measurements that matter, the gap, and how you'll test it. A plan with no numbers goes back</td></tr>
+      <tr><td><b>2 · Print check</b></td><td class="num">before printing</td><td>Bambu Studio, Claude, then a host</td><td>The file slices with no red warnings and under 30 minutes. Claude looks at 4 screenshots next to your plan card. A host says go</td></tr>
+      <tr><td><b>3 · Show and tell</b></td><td class="num">1:25</td><td>The room</td><td>Does it work? Can you change one number and rebuild it? What would you change next time?</td></tr>
+    </table>
+    </div>
+    <p>Build-track demos skip check 2 but still do the plan check: what it should do, and how you'll show it working.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Track</th><th>You've done well if…</th><th>Great looks like…</th></tr>
+      <tr><td>Print</td><td>your part prints and does its job: the tube sits, the pin holds, the arm picks the object</td><td>it worked on the first print, and you can make a new size by changing one number</td></tr>
+      <tr><td>Build</td><td>the demo runs on the kit while people watch</td><td>it runs without your laptop, and someone else could use it tomorrow</td></tr>
+      <tr><td>Combine</td><td>the kit fits the part</td><td>the part makes the demo better: the camera sees more, the screen is easier to read</td></tr>
+    </table>
+    </div>
+    <div class="callout"><p>Expect the first version to be wrong. A part that didn't fit, with a clear note on why and what you'd change, is a good result.</p></div>
+  </section>
+
+  <section>
+    <h2><span class="n">09</span>Get started</h2>
+    <p>Do these before the workshop if you can. It takes about 15 minutes.</p>
+    <ol class="steps">
+      <li>Download and install <a href="https://bambulab.com/en/download/studio">Bambu Studio</a> (free; the latest is 2.9.2 for Mac, Windows and Linux, also on <a href="https://github.com/bambulab/BambuStudio/releases">GitHub</a>). Open it once and pick an X1 Carbon printer with Bambu PLA Basic.</li>
+      <li>Download <a href="assets/text-to-cad/text-to-cad-examples.zip">the example files</a> and open <code>name_badge_50mm.step</code> in Bambu Studio. Click Slice. You should see about 9 minutes.</li>
+      <li>Print or Combine track: if you want the code route, run <code>pip install build123d</code>, then <code>python3 example_parts.py out</code> to rebuild all three parts.</li>
+      <li>Build track: bring a USB-C cable that carries data (many charging cables don't), and open <a href="https://uiflow2.m5stack.com">UiFlow2</a> in Chrome, or install the Arduino IDE.</li>
+    </ol>
+    <p>If an install fails, come anyway. Teams share laptops, and the hosts have Bambu Studio ready.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">10</span>Things that will save you time</h2>
+    <ul>
+      <li>Everything is in millimetres. If your part shows up tiny in Bambu Studio, it was made in inches or metres; ask the AI to fix the units.</li>
+      <li>Put the flattest face on the print bed. Overhangs steeper than 45 degrees need supports, and supports cost time.</li>
+      <li>Walls thinner than about 1 mm often fail. Text under 4 mm tall gets blurry.</li>
+      <li>In Bambu Studio, the "Ta" button adds 3D text to any surface, raised or cut in. Imported SVG logos can be raised the same way.</li>
+      <li>Ask the AI to put every measurement in a named variable at the top. Then fixing a fit is one number, not a new prompt.</li>
+      <li>If a board won't take new code, hold the BOOT button (or the reset button on Atom kits) while plugging it in.</li>
+    </ul>
   </section>
 
   <div class="bottom">
-    <h2>The Bottom Line</h2>
-    <p>The AI makes the first shape for free; the hour goes into the numbers, and the reviews are what keep two printers from wasting it. The decision now is the date and whether we can borrow a third printer. The number to watch on the night: how many Track B parts work on their first print.</p>
+    <h2>Resources</h2>
+    <p>The tools and projects we learned from while building this. Start with the first two.</p>
   </div>
 
-  <div class="footnotes">
-    <ol>
-      <li id="fn1"><a href="https://www.meshy.ai/pricing">Meshy pricing</a> and <a href="https://docs.meshy.ai/en/webapp/guides/platform/export-formats">export formats</a>, 2026. 100 free credits a month; free outputs CC BY 4.0; STL, 3MF and multi-color print 3MF export. <a href="#r1">↩</a></li>
-      <li id="fn2"><a href="https://huggingface.co/microsoft/TRELLIS.2-4B">TRELLIS.2-4B</a>, Microsoft, model card, Dec 2025 (<a href="https://arxiv.org/abs/2512.14692">arXiv 2512.14692</a>). MIT license, 24 GB+ GPU, notes small holes in meshes. <a href="#r2">↩</a></li>
-      <li id="fn3"><a href="https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1">Hunyuan3D 2.1</a>, Tencent, GitHub, Jun 2025. 3.0 and 3.1 offered via web and API. <a href="#r3">↩</a></li>
-      <li id="fn4"><a href="https://help.autodesk.com/cloudhelp/ENU/Fusion-Mesh/files/MESH-CONVERT-TO-SOLID.htm">Convert mesh to solid</a>, Autodesk Fusion help; prismatic vs faceted conversion. Moderator quote from the Autodesk Fusion forum. <a href="#r4">↩</a></li>
-      <li id="fn5"><a href="https://www.engineering.com/backflips-back-is-the-mesh-to-cad-ai-real-this-time/">Backflip's back: is the mesh-to-CAD AI real this time?</a>, engineering.com, 2026. Strengths on milled and turned parts are the company's claim. <a href="#r5">↩</a></li>
-      <li id="fn6"><a href="https://arxiv.org/abs/2410.05340">Generating CAD Code with Vision-Language Models for 3D Designs</a> (CADPrompt, CADCodeVerify), ICLR 2025. GPT-4 compile rate 92% zero-shot, 96% few-shot. <a href="#r6">↩</a></li>
-      <li id="fn7"><a href="https://arxiv.org/abs/2604.24479">Zero-to-CAD</a>, arXiv preprint, 2026. 22.3% first-attempt success, about 3.3 attempts. Single source. <a href="#r7">↩</a></li>
-      <li id="fn8"><a href="https://www.wevolver.com/article/we-tested-7-text-to-cad-tools-are-they-actually-useful-for-engineers">We tested 7 text-to-CAD tools</a>, Wevolver, Jun 18 2026. <a href="#r8">↩</a></li>
-      <li id="fn9"><a href="https://www.makerworld.com/en/models/1966429">Multicolor keychain listing</a>, MakerWorld. About 40 minutes on an A1, the designer's own figure. <a href="#r9">↩</a></li>
-      <li id="fn10"><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101</a>, TheRobotStudio, GitHub. Print settings, STS3215 servos, jaw parts, compliant gripper, add-ons. <a href="#r10">↩</a></li>
-      <li id="fn11"><a href="https://www.xometry.com/blog/fdm-mini-guide">FDM design guide</a>, Xometry. 45° overhang rule; 0.75 mm supported and 1.0 mm unsupported minimum wall. <a href="#r11">↩</a></li>
-      <li id="fn12"><a href="https://pypi.org/project/lerobot-robot-fastgripper/">lerobot-robot-fastgripper</a>, PyPI. <a href="#r12">↩</a></li>
-      <li id="fn13"><a href="https://arxiv.org/abs/2607.02448">Multi-agent design for FDM manufacturing with a vision checker</a>, arXiv preprint 2607.02448, Jul 2026. <a href="#r13">↩</a></li>
-      <li id="fn14"><a href="https://arxiv.org/abs/2603.22118">LLM-selected print settings</a>, arXiv preprint 2603.22118, 2026. Best configuration on 78% of 100 parts. Single source. <a href="#r14">↩</a></li>
-      <li id="fn15"><a href="https://zoo.dev/blog/announcing-zookeeper">Announcing Zookeeper</a>, Zoo, Feb 5 2026. STEP export; launch pricing $10 a month free agent time. <a href="#r15">↩</a></li>
-      <li id="fn16"><a href="https://github.com/Adam-CAD/CADAM">CADAM</a>, Adam (YC W25), GitHub, GPL-3.0. <a href="#r16">↩</a></li>
-      <li id="fn17"><a href="https://www.autodesk.com/products/fusion-360/blog/fusion-roadmap-2026/">Fusion roadmap 2026</a>, Autodesk. <a href="#r17">↩</a></li>
-      <li id="fn18"><a href="https://www.onshape.com/en/features/ai-advisor">Onshape AI Advisor</a>, PTC. <a href="#r18">↩</a></li>
-    </ol>
-  </div>
+  <section>
+    <ul class="res">
+      <li><a href="https://wiki.bambulab.com/en/software/bambu-studio/3d-text">Bambu Studio wiki</a>: <a href="https://wiki.bambulab.com/en/software/bambu-studio/3d-text">3D text</a> and <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">STEP import</a>. <span class="why">Everything you need for the Print track's fun brief, with no CAD at all.</span></li>
+      <li><a href="https://github.com/Adam-CAD/CADAM">CADAM</a>, Adam (YC W25). <span class="why">Open source. You describe a part, an AI writes OpenSCAD in your browser, and every size gets a slider. The quickest code route for beginners.</span></li>
+      <li><a href="https://build123d.readthedocs.io">build123d</a>. <span class="why">Python CAD that Claude writes well. The example files use it, and it exports STEP.</span></li>
+      <li><a href="https://zoo.dev/blog/announcing-zookeeper">Zoo's Zookeeper</a>, Feb 2026. <span class="why">A chat-based CAD agent that exports STEP. Free tier.</span></li>
+      <li><a href="https://www.wevolver.com/article/we-tested-7-text-to-cad-tools-are-they-actually-useful-for-engineers">We tested 7 text-to-CAD tools</a>, Wevolver, Jun 2026. <span class="why">An honest look at what works: cylinders yes, gears sometimes, complex blocks no.</span></li>
+      <li><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101</a>, TheRobotStudio. <span class="why">The arm's official STL and STEP files, print settings (PLA, 15% infill, 0.2 mm layers) and an optional soft gripper.</span></li>
+      <li><a href="https://opentrons.com/resource/opentrons-3d-printing-directory/">Opentrons 3D printing directory</a> and <a href="https://github.com/KopfLab/labware_3D_modules">KopfLab's tube-rack modules</a>. <span class="why">Printable labware people already use. Opentrons doesn't test these designs, so check the fit.</span></li>
+      <li><a href="https://github.com/m5stack/M5_Hardware">M5_Hardware</a> and <a href="https://github.com/espressif/esp-box">esp-box</a>. <span class="why">The kits' own shell files, for the Combine track.</span></li>
+      <li><a href="https://github.com/espressif/esp-claw">ESP-Claw</a>, Espressif, Apr 2026. <span class="why">Chat with Claude to program a board. Works on the CoreS3 and the S3 and P4 chips.</span></li>
+      <li><a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a>. <span class="why">Open-source voice assistant firmware with ready-made builds for StackChan, Tab5, CoreS3, the AtomS3R chatbot, ESP-VoCat and BOX-3.</span></li>
+      <li><a href="https://learn.adafruit.com/ai-freezer-monitor">AI Freezer Monitor</a>, Adafruit. <span class="why">An ESP32 lab freezer alarm with a thermocouple and early warnings. The model for the freezer watcher.</span></li>
+      <li><a href="https://openuc2.github.io/dev/sw/uc2-esp32">openUC2</a>. <span class="why">ESP32 firmware that drives open-source microscopes and lab automation. Where a bench camera grows up.</span></li>
+      <li><a href="https://docs.m5stack.com">M5Stack docs</a> and <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/">Espressif dev kit guides</a>. <span class="why">Pins, screens and examples for every kit on the table.</span></li>
+    </ul>
+  </section>
 </main>
 </body>
 </html>
