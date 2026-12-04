@@ -64,6 +64,13 @@
   details.code summary { cursor: pointer; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; padding: 8px 0; }
   details.code pre.log { max-height: 520px; overflow: auto; }
 </style>
+<style>
+  .prompt { margin: 0 0 20px; }
+  .prompt .ph { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; margin: 0 0 6px; }
+  .prompt pre.log { white-space: pre-wrap; font-size: 12.5px; }
+  .prompt .copy { margin-left: auto; font: 12px ui-monospace, "SF Mono", Menlo, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 3px 12px; cursor: pointer; }
+  .prompt .copy:hover { border-color: var(--ink); }
+</style>
 </head>
 <body>
 <main>
@@ -160,7 +167,25 @@
     </table>
     </div>
     <p><b>The rule:</b> it has to print in under 30 minutes so everyone gets a turn. The badge takes 9, so most small parts fit. For the SO-101, print only one cap and test the fit before printing a pair.</p>
-    <p>A good first prompt gives the AI numbers: <i>"Write build123d code for a rack that holds six 15 mL tubes (17 mm across) in a row, 25 mm apart, 30 mm tall, with a 2 mm floor. Put every measurement in a variable at the top."</i></p>
+
+    <h3>Start with a prompt</h3>
+    <p>Paste this into Claude, fill in the blanks, and measure with calipers first. Numbers in, numbers out.</p>
+    <div class="prompt"><div class="ph"><b>Any printed part</b> · <a href="https://build123d.readthedocs.io">build123d docs</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100">SO-101 files</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">Write build123d Python code for a 3D-printed part: [describe it, e.g. &quot;a rack that holds six 15 mL tubes in a row&quot;].
+
+What it has to fit, as I measured it with calipers: [object and sizes in mm, e.g. &quot;tube body 17 mm across, 120 mm tall&quot;].
+
+Rules:
+- Put every measurement in a named variable at the top, in mm.
+- Leave a 0.3 mm gap on each side wherever something slides in or pushes on.
+- Walls at least 1.2 mm thick. Text at least 4 mm tall.
+- Put the flattest face on the print bed, with no overhang steeper than 45 degrees, so it prints without supports on a Bambu printer in PLA.
+- Keep it small enough to print in under 30 minutes.
+- Export both STEP and STL.
+
+[For an SO-101 gripper tip, add: &quot;It slips onto the SO-101&#x27;s moving jaw. Use the official jaw file STEP/SO101/Follower_Specific/Moving_Jaw_SO101.step from TheRobotStudio/SO-ARM100 for its shape.&quot;]
+
+After the code, list the three numbers I&#x27;m most likely to change after a test print, and what each one does.</pre></div>
   </section>
 
   <section>
@@ -184,6 +209,68 @@
       <li><b>Chat coding:</b> ESP-Claw lets you describe the behaviour to Claude in a chat and runs it on the chip. CoreS3 and the S3 and P4 chips are supported; flash it from the browser.</li>
       <li><b>Everything else:</b> ask Claude Code to write Arduino or ESP-IDF code for your exact board. Tell it the board's name; the pins differ.</li>
     </ul>
+    <h3>Start with a prompt</h3>
+    <p>Each demo has a prompt to paste into Claude (or Claude Code, which can also read the docs and run the upload for you). Fill in the [brackets]. The links are the docs the prompt points Claude to.</p>
+    <div class="prompt"><div class="ph"><b>Lab · Freezer watcher (BOX-3)</b> · <a href="https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md">BOX-3 hardware</a> · <a href="https://github.com/espressif/esp-box">esp-box</a> · <a href="https://ntfy.sh">ntfy</a> · <a href="https://learn.adafruit.com/ai-freezer-monitor">Adafruit freezer monitor</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">I have an Espressif ESP32-S3-BOX-3 with its sensor dock, which has a temperature and humidity sensor. Board docs: https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md
+
+Help me build a freezer watcher in the Arduino IDE:
+- Read temperature and humidity every 10 seconds and show them big on the screen: green when in range, red when not.
+- Put the safe range at the top of the code. Start with 2 to 8 °C so I can test it in a fridge.
+- If it stays out of range for more than 1 minute, send a phone alert through ntfy.sh (free, no account) to a topic name I choose. Send one alert, not one every 10 seconds, and a second one when it&#x27;s back in range.
+- Show the time of the last alert on screen.
+Put my Wi-Fi name and password (and any API key) in a separate secrets.h file, and remind me never to share that file.
+
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
+    <div class="prompt"><div class="ph"><b>Lab · Robot run board (Tab5)</b> · <a href="https://docs.m5stack.com/en/core/Tab5">Tab5 docs</a> · <a href="https://docs.m5stack.com/en/arduino/arduino_ide">M5Stack Arduino setup</a> · <a href="https://docs.opentrons.com/http/api_reference.html">Flex HTTP API</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">I have an M5Stack Tab5 (ESP32-P4, 5-inch 1280x720 touch screen). Docs: https://docs.m5stack.com/en/core/Tab5
+
+Help me build a status board for an Opentrons Flex lab robot on the same Wi-Fi, in the Arduino IDE with M5Unified. The robot has an HTTP API on port 31950 (reference: https://docs.opentrons.com/http/api_reference.html). Every request needs an Opentrons-Version header; check the reference for the right value.
+
+Every 2 seconds, find the current run and show, large enough to read from across a room:
+- the protocol name and run status (running, paused, failed, succeeded)
+- the step it&#x27;s on, and steps done out of the total
+- any error, in big red text
+If the robot can&#x27;t be reached, show &quot;robot offline&quot; and keep trying.
+
+I may not have the robot with me, so also write a tiny Python script I can run on my laptop that answers the same requests with sample data, including one failed run, so I can test the board against my laptop&#x27;s IP instead.
+Put the robot&#x27;s IP address in secrets.h with the Wi-Fi details. Put my Wi-Fi name and password (and any API key) in a separate secrets.h file, and remind me never to share that file.
+
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
+    <div class="prompt"><div class="ph"><b>Lab · Bench camera check (AtomS3R CAM or P4-EYE)</b> · <a href="https://docs.m5stack.com/en/core/AtomS3R%20Cam">AtomS3R CAM docs</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html">P4-EYE guide</a> · <a href="https://docs.claude.com/en/docs/build-with-claude/vision">Claude vision</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">I have an M5Stack AtomS3R CAM (ESP32-S3, GC0308 0.3 MP camera, no screen). Docs: https://docs.m5stack.com/en/core/AtomS3R%20Cam
+
+Help me build a bench camera check in the Arduino IDE:
+- The board joins Wi-Fi and serves a small web page with a &quot;Check&quot; button.
+- On click, it takes a photo and sends it to the Claude API with a question I can edit at the top of the code. Start with: &quot;How many pipette tips are in this box, and which holes are empty? Answer in one line.&quot;
+- The page shows the photo and Claude&#x27;s answer, plus how long it took.
+- Use the image (vision) format from https://docs.claude.com/en/docs/build-with-claude/vision, and the current Sonnet model; tell me where to change the model name.
+- Use the highest resolution the camera can send reliably.
+Put my Wi-Fi name and password (and any API key) in a separate secrets.h file, and remind me never to share that file.
+
+[If you have the ESP32-P4-EYE instead, say so: it has its own screen and buttons, so show the answer on the screen and take the photo on a button press. Its guide: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html]
+
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
+    <div class="prompt"><div class="ph"><b>Fun · Give StackChan a personality</b> · <a href="https://docs.m5stack.com/en/StackChan">StackChan docs</a> · <a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a> · <a href="https://docs.m5stack.com/en/uiflow2/uiflow_web">UiFlow2</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">I have an M5Stack StackChan: a CoreS3 (2-inch touch screen, camera, mics, speaker) in a robot body with two servos. The base turns all the way round; the head tilts, and must stay between 5 and 85 degrees. It also has touch zones on its head. Docs: https://docs.m5stack.com/en/StackChan
+
+It ships with the XiaoZhi voice assistant (https://github.com/78/xiaozhi-esp32). Help me give it a personality:
+1. Write a character prompt, under 150 words, for [describe the character, e.g. &quot;a curious lab assistant robot named Pip who loves pipettes and answers in two sentences&quot;].
+2. Tell me exactly where to paste it so StackChan uses it, step by step.
+3. Then help me add moves: it nods when its head is touched and looks around slowly when nobody has talked for a minute. Tell me whether to do this in the app, in UiFlow2 or in Arduino, and give me the code.
+
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
+    <div class="prompt"><div class="ph"><b>Fun · Pocket sidekick (AtomS3R AI Chatbot or ESP-VoCat)</b> · <a href="https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot">AtomS3R AI Chatbot docs</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html">ESP-VoCat guide</a> · <a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">I have an M5Stack AtomS3R AI Chatbot: a tiny board with a 128x128 screen, one button, a mic and a speaker. Docs: https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot
+[Or: an Espressif ESP-VoCat with a round touch screen. Guide: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html]
+
+I&#x27;ve never flashed a board. Help me turn it into a pocket voice sidekick using the XiaoZhi voice firmware (https://github.com/78/xiaozhi-esp32), which has a ready-made build for this board:
+1. Walk me through flashing it, click by click, and connecting it to Wi-Fi.
+2. Write a character prompt for [describe it, e.g. &quot;a lab-safety quiz host who asks me one question at a time and keeps score&quot;].
+3. Show me where to set the prompt, the voice and the wake word.
+4. One stretch idea for after it works.
+
+If anything about my board is unclear, check the docs link before guessing.</pre></div>
   </section>
 
   <section>
@@ -199,6 +286,20 @@
     </table>
     </div>
     <p><b>Start from the kit's own shape.</b> M5Stack publishes the outer shell of every kit as an STL in its <code>M5_Hardware</code> repo on GitHub (under <code>Products/</code>), and the BOX-3 has an official STEP file in Espressif's <code>esp-box</code> repo. Load the shell into your design so you can check the fit on screen. The ESP-VoCat and P4-EYE have no published 3D files, so measure with calipers. Leave a 0.2 to 0.5 mm gap on every side, and print a thin test slice before the full part.</p>
+    <h3>Start with a prompt</h3>
+    <div class="prompt"><div class="ph"><b>A part for your kit</b> · <a href="https://github.com/m5stack/M5_Hardware">M5_Hardware shells</a> · <a href="https://github.com/espressif/esp-box">esp-box STEP</a> · <a href="https://build123d.readthedocs.io">build123d docs</a><button class="copy" type="button">Copy</button></div>
+<pre class="log">Write build123d Python code for a 3D-printed [stand / camera mount / clip / case] for my [kit name].
+
+The kit&#x27;s outside size: [W x D x H mm, from its docs page or my calipers]. Things that must stay open: [screen, USB-C port on the (side), camera lens, speaker holes, buttons].
+[If you have it: &quot;Here is the kit&#x27;s shell STL from M5Stack&#x27;s M5_Hardware repo. Use it to check the fit.&quot;]
+
+What the part does: [e.g. &quot;holds an AtomS3R CAM pointing straight down, 150 mm above a pipette tip box, so every photo is taken from the same spot&quot;].
+
+Rules:
+- Every measurement in a named variable at the top, in mm.
+- A 0.3 mm gap on every side around the kit.
+- Walls at least 1.6 mm. No overhang steeper than 45 degrees when printed flat side down. Under 30 minutes to print in PLA on a Bambu printer.
+- Export STEP and STL, plus a thin &quot;test slice&quot; version (just the 5 mm where the kit sits) so I can check the fit in a few minutes before printing the whole thing.</pre></div>
   </section>
 
   <section>
@@ -270,6 +371,16 @@
       <li><a href="https://docs.m5stack.com">M5Stack docs</a> and <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/">Espressif dev kit guides</a>. <span class="why">Pins, screens and examples for every kit on the table.</span></li>
     </ul>
   </section>
+<script>
+document.querySelectorAll('.prompt .copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var text = b.closest('.prompt').querySelector('pre').innerText;
+    var done = function () { b.textContent = 'Copied'; setTimeout(function () { b.textContent = 'Copy'; }, 1500); };
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(text).then(done, function () { fallback(); }); } else { fallback(); }
+    function fallback() { var r = document.createRange(); r.selectNodeContents(b.closest('.prompt').querySelector('pre')); var s = getSelection(); s.removeAllRanges(); s.addRange(r); try { document.execCommand('copy'); done(); } catch (e) {} }
+  });
+});
+</script>
 </main>
 </body>
 </html>
