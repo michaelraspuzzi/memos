@@ -20,22 +20,25 @@ def save(part, name):
     print(f"{name}: {bb.size.X:.1f} x {bb.size.Y:.1f} x {bb.size.Z:.1f} mm, {part.volume/1000:.1f} cm3")
 
 
-# 1) Labware: a 3 x 4 rack for 1.5 mL microcentrifuge tubes.
-ROWS, COLS = 3, 4
-PITCH = 18.0        # mm between tube centres
+# 1) Labware: an open-frame 2 x 3 rack for 1.5 mL microcentrifuge tubes.
+ROWS, COLS = 2, 3
+PITCH = 15.0        # mm between tube centres
 HOLE = 11.2         # mm: a 1.5 mL tube body is about 10.8 mm across, plus clearance
-HEIGHT = 22.0       # mm: holds the tube by its body, cap sits on top
-WALL = 3.0
+HEIGHT = 15.0       # mm: the tube rests on the floor, the top plate holds it upright
+TOP, FLOOR, SIDE = 2.4, 1.2, 1.6   # top plate, floor and side wall thickness
+L = COLS * PITCH + 4
+Wd = ROWS * PITCH + 4
 with BuildPart() as rack:
-    Box(COLS * PITCH + 2 * WALL - (PITCH - HOLE) + 2, ROWS * PITCH + 2 * WALL - (PITCH - HOLE) + 2, HEIGHT,
-        align=(Align.CENTER, Align.CENTER, Align.MIN))
-    top = rack.faces().sort_by(Axis.Z)[-1]
-    with BuildSketch(top):
+    Box(L, Wd, FLOOR, align=(Align.CENTER, Align.CENTER, Align.MIN))                       # floor
+    with Locations((0, 0, HEIGHT - TOP)):
+        Box(L, Wd, TOP, align=(Align.CENTER, Align.CENTER, Align.MIN))                     # top plate
+    with Locations((-(L - SIDE) / 2, 0, 0), ((L - SIDE) / 2, 0, 0)):
+        Box(SIDE, Wd, HEIGHT, align=(Align.CENTER, Align.CENTER, Align.MIN))               # two end walls
+    with BuildSketch(Plane.XY.offset(HEIGHT)):
         with GridLocations(PITCH, PITCH, COLS, ROWS):
             Circle(HOLE / 2)
-    extrude(amount=-(HEIGHT - 2.0), mode=Mode.SUBTRACT)   # 2 mm floor
-    fillet(rack.edges().filter_by(Axis.Z), radius=3)
-save(rack.part, "tube_rack_3x4_1p5ml")
+    extrude(amount=-TOP, mode=Mode.SUBTRACT)
+save(rack.part, "tube_rack_2x3_1p5ml")
 
 
 # 2) Fun: a round badge / logo pin with raised text, and a pocket for a glue-on pin back.
@@ -66,15 +69,15 @@ KIT_W, KIT_T = 54.0, 16.0      # kit width and thickness
 GAP = 0.4                      # fit clearance per side
 TILT = 15                      # degrees back from vertical
 CABLE = 14.0                   # USB-C cable slot width
-W, D, H = KIT_W + 2 * GAP + 8, 40.0, 14.0   # low walls so the screen stays visible
+W, D, H = KIT_W + 2 * GAP + 6, 30.0, 10.0   # low walls so the screen stays visible
 SLOT_T = KIT_T + 2 * GAP
 with BuildPart() as stand:
     Box(W, D, H, align=(Align.CENTER, Align.MIN, Align.MIN))
     # angled slot the kit drops into, 4 mm above the bed, open at the top
-    with Locations(Location((0, 12 + SLOT_T / 2, 4), (TILT, 0, 0))):
+    with Locations(Location((0, 8 + SLOT_T / 2, 2.4), (TILT, 0, 0))):
         Box(KIT_W + 2 * GAP, SLOT_T, 60, align=(Align.CENTER, Align.CENTER, Align.MIN), mode=Mode.SUBTRACT)
     # cable slot through the front under the kit
-    with Locations((0, 0, 4)):
+    with Locations((0, 0, 2.4)):
         Box(CABLE, 30, 30, align=(Align.CENTER, Align.MIN, Align.MIN), mode=Mode.SUBTRACT)
     # chamfer the front top edge so the screen is not hidden
     fillet(stand.edges().filter_by(Axis.X).sort_by(Axis.Z)[-1:], radius=2)

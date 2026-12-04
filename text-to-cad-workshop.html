@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Print, Build, Combine Workshop</title>
+<title>AI for CAD and Electronics</title>
 <style>
   :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
@@ -65,32 +65,42 @@
   details.code pre.log { max-height: 520px; overflow: auto; }
 </style>
 <style>
-  .prompt { margin: 0 0 20px; }
-  .prompt .ph { display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: baseline; font-size: 14px; margin: 0 0 6px; }
-  .prompt pre.log { white-space: pre-wrap; font-size: 12.5px; }
-  .prompt .copy { margin-left: auto; font: 12px ui-monospace, "SF Mono", Menlo, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 3px 12px; cursor: pointer; }
-  .prompt .copy:hover { border-color: var(--ink); }
+  details.prompt { border: 1px solid var(--line); margin: 0 0 8px; padding: 0 14px; }
+  details.prompt[open] { padding-bottom: 14px; }
+  details.prompt summary { cursor: pointer; padding: 11px 0; font-size: 15px; list-style-position: outside; }
+  details.prompt summary .hint { font: 11px ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-left: 10px; }
+  details.prompt .ph { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: baseline; font-size: 13.5px; margin: 0 0 8px; color: var(--muted); }
+  details.prompt .ph a { color: var(--ink); }
+  details.prompt pre.log { white-space: pre-wrap; font-size: 12.5px; }
+  details.prompt .copy { margin-left: auto; font: 12px ui-monospace, "SF Mono", Menlo, monospace; background: var(--bg); color: var(--ink); border: 1px solid var(--line); padding: 3px 12px; cursor: pointer; }
+  details.prompt .copy:hover { border-color: var(--ink); }
 </style>
 </head>
 <body>
 <main>
-  <p class="kicker">WORKSHOP · 3D PRINTING + ESP32 · PARTICIPANT GUIDE</p>
-  <h1>Print, Build, Combine: use AI to make a real part, a working gadget, or both</h1>
-  <p class="subtitle">Over 1 hour 45 minutes you'll go from a sentence to something you can hold: a 3D-printed part, a demo running on an ESP32 dev kit, or a printed part made for that kit.</p>
-  <p class="meta">Dec 2026 · Michael Raspuzzi · 9 min read · <a href="assets/text-to-cad/text-to-cad-examples.zip">Download the example files (13 MB)</a></p>
+  <p class="kicker">WORKSHOP · CAD + ELECTRONICS · PARTICIPANT GUIDE</p>
+  <h1>AI for CAD and Electronics: Make something</h1>
+  <p class="subtitle">Design a part, build a gadget, or both, with AI helping you along the way.</p>
+  <p class="meta">Dec 2026 · Michael Raspuzzi · 10 min read · <a href="assets/text-to-cad/text-to-cad-examples.zip">Download the example files (13 MB)</a></p>
+
+  <figure>
+    <img src="assets/text-to-cad/header_plate.jpg" alt="Rendered Bambu print plate holding name badges, tube racks, dev-kit stands and two SO-101 gripper caps in white, blue, red, yellow, black and green" style="background:#fff">
+    <figcaption>One shared print plate, rendered: name badges, small tube racks, dev-kit stands and a pair of SO-101 gripper caps. Every part here was made from the example files in this guide.</figcaption>
+  </figure>
 
   <div class="point">
     <h2>The short version</h2>
-    <p>Pick one of three tracks. <b>Print:</b> make a file and print it on a Bambu printer: a custom gripper tip for the SO-101 robot arm, a piece of labware, or a logo pin. <b>Build:</b> make a working demo on one of ten ESP32 dev kits, from a freezer alarm to a desk robot with a personality. <b>Combine:</b> design and print something for your kit, like a stand, a camera mount or a case.</p>
-    <p>You don't need CAD or electronics experience. You do need a laptop with <b>Bambu Studio</b> installed (free, Mac, Windows or Linux), and for the Build track, a USB-C cable that carries data.</p>
+    <p>Tonight you'll make one real thing with AI's help, and you'll take it home with you. There are three ways to do it.</p>
+    <p>On the <b>Print</b> track, you design a part and we 3D-print it. It could be a new tip for a robot arm's gripper, a small piece of labware, or a pin with your name or logo on it. On the <b>Build</b> track, you pick one of ten ESP32 dev kits and get a demo running, like a fridge alarm that texts your phone or a little desk robot with its own personality. On the <b>Combine</b> track, you do a bit of both: design a stand, clip or camera mount for your kit, then print it.</p>
+    <p>You don't need any CAD or electronics experience. Bring a laptop with Bambu Studio installed (it's free), and if you're building, a USB-C cable that carries data.</p>
   </div>
 
   <section>
     <h2><span class="n">01</span>Why we're doing this</h2>
     <ul>
-      <li><b>AI can make a 3D shape in a minute, but a shape isn't a part.</b> Tools like Meshy turn a sentence into a 3D model fast, but the model has no measurements in it, so it prints but won't fit onto anything. When AI writes the design as code instead, you get exact sizes you can change. In a June 2026 test of seven text-to-CAD tools, only the simplest shape came out right every time, so checking the AI's work is the real skill.</li>
-      <li><b>Small chips now run AI agents.</b> Espressif's ESP-Claw (April 2026) lets you describe what a device should do in a chat, with Claude or another model, and it writes the rules that run on the chip. M5Stack's StackChan ships as an AI desk robot out of the box.</li>
-      <li><b>Lab automation starts small.</b> A $50 board with a temperature sensor that texts you when a freezer warms up is lab automation. So is a camera that checks a tip box before a robot run.</li>
+      <li><b>AI can draw a 3D shape in a minute, but making it fit is still up to you.</b> Tools like Meshy turn a sentence into a 3D model, but the model has no measurements in it, so it prints fine and fits onto nothing. When AI writes the design as code instead, you get sizes you can read and change. In a June 2026 test of seven text-to-CAD tools, only the simplest shape came out right every time, so plan to measure, print a test, and adjust.</li>
+      <li><b>Small chips now run AI agents.</b> Espressif's ESP-Claw (April 2026) lets you describe what a device should do in a chat with Claude or another model, and it writes the rules that run on the chip. M5Stack's StackChan ships as an AI desk robot out of the box.</li>
+      <li><b>Lab automation starts small.</b> A board with a temperature sensor that texts you when a freezer warms up is lab automation. So is a camera that checks a tip box before a robot run.</li>
       <li><b>You'll leave with</b> a part or a gadget, the file or code behind it, and a feel for where AI gets physical things wrong.</li>
     </ul>
   </section>
@@ -100,32 +110,39 @@
     <div class="tablewrap">
     <table class="data">
       <tr><th class="num">Time</th><th>What happens</th></tr>
-      <tr><td class="num">0:00</td><td>Welcome. A demo print starts on the printer, and you see each dev kit</td></tr>
-      <tr><td class="num">0:10</td><td>From a sentence to a printed part, live: prompt, file, Bambu Studio, print</td></tr>
-      <tr><td class="num">0:20</td><td>Work alone or in teams of 2 or 3, and pick a track</td></tr>
-      <tr><td class="num">0:25</td><td>Build (60 minutes). Plan check at 0:35. The printer queue closes at 1:05</td></tr>
-      <tr><td class="num">1:25</td><td>Show and tell: 2 minutes per team, parts straight off the printer</td></tr>
-      <tr><td class="num">1:40</td><td>Wrap: where the files live, and how to keep going</td></tr>
+      <tr><td class="num">0:00</td><td>Welcome, and a look at the kits and printers</td></tr>
+      <tr><td class="num">0:10</td><td>Live: from a sentence to a part on the print plate</td></tr>
+      <tr><td class="num">0:20</td><td>Pick a track. Work alone or in a team of 2 or 3</td></tr>
+      <tr><td class="num">0:25</td><td>Make (60 minutes). Plan check at 0:35. First print round closes at 0:55, second at 1:10</td></tr>
+      <tr><td class="num">1:25</td><td>Show and tell: 2 minutes per team, with parts from the first round</td></tr>
+      <tr><td class="num">1:40</td><td>Wrap: second-round parts, where the files live, and how to keep going</td></tr>
     </table>
     </div>
   </section>
 
   <section>
     <h2><span class="n">03</span>What's on the table</h2>
-    <p><b>Printers:</b> Bambu printers loaded with PLA, plus calipers for measuring. <b>Robot:</b> one SO-101 arm pair to test gripper tips on. <b>Dev kits:</b> ten ESP32 boards, from a $9 bare board to a $99 robot. One kit per team.</p>
+    <figure>
+      <div class="grid2">
+        <div><img src="assets/text-to-cad/bambu_x1c.jpg" alt="A Bambu Lab X1 Carbon 3D printer with an AMS filament unit on top" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"><div class="lbl">Bambu Lab X1 Carbon</div></div>
+        <div><img src="assets/text-to-cad/esp32_c6_devkit.jpg" alt="Close-up of an ESP32-C6 dev board with its Espressif module, USB-C port and two buttons" loading="lazy" style="aspect-ratio:4/5;object-fit:cover"><div class="lbl">ESP32-C6 dev board</div></div>
+      </div>
+      <figcaption>Photos from Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Bambu_Lab_X1_Carbon_with_AMS_module_(cropped).jpg">X1 Carbon</a> by Benlisquare (CC BY-SA 4.0); <a href="https://commons.wikimedia.org/wiki/File:RISC-V_ESP32-C6-WROOM-1.devboard.jpg">ESP32-C6 board</a> by Popolon (CC BY-SA 4.0).</figcaption>
+    </figure>
+    <p><b>Printers:</b> Bambu printers loaded with PLA in a few colours, plus calipers for measuring. <b>Dev kits:</b> ten ESP32 boards, one per team. Each name links to its docs.</p>
     <div class="tablewrap">
     <table class="data">
-      <tr><th>Kit</th><th>What's on it that matters</th><th>Good for</th><th class="num">About</th></tr>
-      <tr><td><b>M5Stack Tab5</b></td><td>5" touch screen, 2 MP camera, 2 mics, speaker, battery. ESP32-P4 + C6 (Wi-Fi 6)</td><td>Dashboards, big touch apps</td><td class="num">$60</td></tr>
-      <tr><td><b>M5Stack CoreS3</b></td><td>2" touch screen, camera, 2 mics, speaker, motion sensor, 3 sensor ports</td><td>All-rounder; works with ESP-Claw</td><td class="num">$60</td></tr>
-      <tr><td><b>M5Stack StackChan</b></td><td>A CoreS3 with a body: 2 servos (turn and nod), touch zones, NFC</td><td>A desk robot with a personality</td><td class="num">$99</td></tr>
-      <tr><td><b>M5Stack Dial v1.1</b></td><td>1.28" round touch screen, turning knob, RFID tag reader, buzzer</td><td>Timers, controls, tap-to-check-in</td><td class="num">$35</td></tr>
-      <tr><td><b>M5Stack AtomS3R CAM</b></td><td>Tiny (24 mm cube) camera board, 0.3 MP, Wi-Fi</td><td>A camera you can mount anywhere</td><td class="num">$20</td></tr>
-      <tr><td><b>M5Stack AtomS3R AI Chatbot</b></td><td>Tiny screen, mic and speaker in a 24 mm stack</td><td>A pocket voice assistant</td><td class="num">$22</td></tr>
-      <tr><td><b>Espressif ESP-VoCat</b></td><td>1.85" round touch screen, 2 mics that hear direction, 3 W speaker, battery</td><td>A voice companion</td><td class="num">$70</td></tr>
-      <tr><td><b>Espressif ESP32-S3-BOX-3</b></td><td>2.4" touch screen, 2 mics, speaker. Its sensor dock has temperature, humidity, infrared and radar</td><td>Sensing with no wiring</td><td class="num">$49</td></tr>
-      <tr><td><b>Espressif ESP32-P4-EYE</b></td><td>2 MP camera with focus ring, 1.54" screen, knob. Runs object detection on the chip</td><td>A smart camera</td><td class="num">$35-48</td></tr>
-      <tr><td><b>Espressif ESP32-C6-DevKitC-1</b></td><td>A bare board: Wi-Fi 6, Bluetooth, Thread and Zigbee, one RGB light</td><td>A wireless sensor node</td><td class="num">$9</td></tr>
+      <tr><th>Kit</th><th>What's on it that matters</th><th>Good for</th></tr>
+      <tr><td><a href="https://docs.m5stack.com/en/core/Tab5"><b>M5Stack Tab5</b></a></td><td>5" touch screen, 2 MP camera, 2 mics, speaker, battery. ESP32-P4 + C6 (Wi-Fi 6)</td><td>Dashboards, big touch apps</td></tr>
+      <tr><td><a href="https://docs.m5stack.com/en/core/CoreS3"><b>M5Stack CoreS3</b></a></td><td>2" touch screen, camera, 2 mics, speaker, motion sensor, 3 sensor ports</td><td>All-rounder; works with ESP-Claw</td></tr>
+      <tr><td><a href="https://docs.m5stack.com/en/StackChan"><b>M5Stack StackChan</b></a></td><td>A CoreS3 with a body: 2 servos (turn and nod), touch zones, NFC</td><td>A desk robot with a personality</td></tr>
+      <tr><td><a href="https://docs.m5stack.com/en/core/M5Dial%20V1.1"><b>M5Stack Dial v1.1</b></a></td><td>1.28" round touch screen, turning knob, RFID tag reader, buzzer</td><td>Timers, controls, tap-to-check-in</td></tr>
+      <tr><td><a href="https://docs.m5stack.com/en/core/AtomS3R%20Cam"><b>M5Stack AtomS3R CAM</b></a></td><td>Tiny (24 mm cube) camera board, 0.3 MP, Wi-Fi</td><td>A camera you can mount anywhere</td></tr>
+      <tr><td><a href="https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot"><b>M5Stack AtomS3R AI Chatbot</b></a></td><td>Tiny screen, mic and speaker in a 24 mm stack</td><td>A pocket voice assistant</td></tr>
+      <tr><td><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html"><b>Espressif ESP-VoCat</b></a></td><td>1.85" round touch screen, 2 mics that hear direction, 3 W speaker, battery</td><td>A voice companion</td></tr>
+      <tr><td><a href="https://github.com/espressif/esp-box"><b>Espressif ESP32-S3-BOX-3</b></a></td><td>2.4" touch screen, 2 mics, speaker. Its sensor dock has temperature, humidity, infrared and radar</td><td>Sensing with no wiring</td></tr>
+      <tr><td><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html"><b>Espressif ESP32-P4-EYE</b></a></td><td>2 MP camera with focus ring, 1.54" screen, knob. Runs object detection on the chip</td><td>A smart camera</td></tr>
+      <tr><td><a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c6/esp32-c6-devkitc-1/user_guide.html"><b>Espressif ESP32-C6-DevKitC-1</b></a></td><td>A bare board: Wi-Fi 6, Bluetooth, Thread and Zigbee, one RGB light</td><td>A wireless sensor node</td></tr>
     </table>
     </div>
   </section>
@@ -143,54 +160,76 @@
     </div>
     <p>Bambu Studio opens STL and STEP files. STEP is the better one: it keeps exact shapes, so curves print smooth.</p>
     <h3>4.2 The example files</h3>
-    <p>Four starting points, one per idea. The first three were written as code, about 20 lines each, with the important numbers at the top (<code>example_parts.py</code> in the zip). Print times are from slicing in Bambu Studio for an X1 Carbon with PLA at 0.2 mm layers. Add a few minutes for the printer to warm up.</p>
+    <p>Four starting points, one per idea. The first three were written as code, about 20 lines each, with the important numbers at the top (<code>example_parts.py</code> in the zip). Times are from Bambu Studio for an X1 Carbon with PLA at 0.2 mm layers, and all four follow the plate rules in section 05.</p>
     <figure>
       <div class="grid2">
-        <div><img src="assets/text-to-cad/so101_chess_caps.png" alt="Bambu Studio preview of green SO-101 chess caps and two test chess pieces on a print plate" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">SO-101 chess caps · 4 caps + 2 pieces · about 2 h</div></div>
-        <div><img src="assets/text-to-cad/tube_rack_3x4_1p5ml.png" alt="Rendered 3 by 4 rack for 1.5 mL tubes" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Labware: tube rack, 12 × 1.5 mL · 57 min</div></div>
+        <div><img src="assets/text-to-cad/so101_chess_caps.png" alt="Bambu Studio preview of green SO-101 chess caps and two test chess pieces on a print plate" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">SO-101 gripper cap · 18 min each</div></div>
+        <div><img src="assets/text-to-cad/tube_rack_2x3_1p5ml.png" alt="Rendered open-frame rack with six holes for 1.5 mL tubes" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Labware: rack for 6 × 1.5 mL tubes · 15 min</div></div>
         <div><img src="assets/text-to-cad/name_badge_50mm.png" alt="Rendered round badge reading HELLO MY NAME IS ADA" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Fun: name badge, 50 mm · 9 min</div></div>
-        <div><img src="assets/text-to-cad/devkit_stand_cores3.png" alt="Rendered desk stand with a tilted slot sized for an M5Stack CoreS3" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Combine: CoreS3 desk stand · 22 min</div></div>
+        <div><img src="assets/text-to-cad/devkit_stand_cores3.png" alt="Rendered low desk stand with a tilted slot sized for an M5Stack CoreS3" loading="lazy" style="background:#fff;aspect-ratio:4/3;object-fit:contain;padding:8px"><div class="lbl">Combine: CoreS3 desk stand · 14 min</div></div>
       </div>
-      <figcaption>The chess caps push onto the SO-101's fingertips and give each jaw a V-groove that centres a chess piece. They come in two fits (0.25 mm and 0.4 mm gap) because you only learn which one fits by printing. The other three are made by the code in the zip: change <code>NAME</code>, <code>HOLE</code> or <code>KIT_W</code> and run it again.</figcaption>
+      <figcaption>The gripper caps push onto the SO-101's fingertips and give each jaw a V-groove that centres a chess piece. They come in two fits (0.25 mm and 0.4 mm gap), because the only way to know which fits is to print one. The rack is an open frame: as a solid block it took 21 minutes, and as a frame it takes 15. To change the others, edit <code>NAME</code>, <code>HOLE</code> or <code>KIT_W</code> and run the code again.</figcaption>
     </figure>
   </section>
 
   <section>
-    <h2><span class="n">05</span>Track 1: Print</h2>
+    <h2><span class="n">05</span>How printing works tonight</h2>
+    <p>We don't print parts one at a time. The hosts collect everyone's files and pack them onto shared plates, twice during the session. Everything on a plate prints together, so a plate takes about as long as its parts added up. We sliced a plate of nine name badges, and it came to 82 minutes, about 9 minutes per badge. A big or slow part makes everyone on that plate wait, so every part follows the same rules.</p>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th>Rule</th><th>Limit</th><th>Why</th></tr>
+      <tr><td><b>Size</b></td><td>Fits inside a 60 × 60 mm square, under 40 mm tall</td><td>Up to 16 parts fit on one 256 mm plate</td></tr>
+      <tr><td><b>Time</b></td><td>Aim for under 10 minutes on its own in Bambu Studio. 20 is the limit</td><td>Plate time is the sum of its parts</td></tr>
+      <tr><td><b>Shape</b></td><td>Flat face down, no supports, no brim</td><td>Supports add time, and cleanup at the table</td></tr>
+      <tr><td><b>Settings</b></td><td>Bambu PLA Basic, the "0.20mm Standard" profile, nothing custom</td><td>A plate prints with one set of settings</td></tr>
+      <tr><td><b>Colour</b></td><td>One colour, from the ones on the printers</td><td>Plates are grouped by colour</td></tr>
+      <tr><td><b>File</b></td><td>One part per file, named <code>team_part.3mf</code> (STL or STEP also fine)</td><td>So we can find your part on the plate</td></tr>
+    </table>
+    </div>
+    <figure>
+      <img src="assets/text-to-cad/printing_plate.jpg" alt="Close-up of a 3D printer head over two green printed plates with rows of round holes" loading="lazy">
+      <figcaption>Thin, flat, open parts like these print fastest. Photo: <a href="https://commons.wikimedia.org/wiki/File:3D_printer_working_on_green_model_parts.jpg">"3D printer working on green model parts"</a> by Shixart1985, Wikimedia Commons (CC BY 2.0).</figcaption>
+    </figure>
+    <p>To make a part faster, make it thinner, lower or more open. Hollow frames print faster than solid blocks, and a part that's half as tall takes about half the time. Parts from the 0:55 round come off in time for show and tell. Parts from the 1:10 round are ready at the end, or we'll hold them for you.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Track 1: Print</h2>
     <p>Make one file and print it. Pick a brief:</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Brief</th><th>Start from</th><th>Ideas</th></tr>
       <tr><td><b>Gripper tip for the SO-101</b></td><td>The chess caps, and the official jaw file <code>STEP/SO101/Follower_Specific/Moving_Jaw_SO101.step</code> in TheRobotStudio's SO-ARM100 repo</td><td>Tips shaped for a marker, a die, a cork or an earbud case. A pen holder that lets the arm draw. A scoop</td></tr>
-      <tr><td><b>Labware</b></td><td>The tube rack</td><td>A rack for your own tubes, a pipette stand, a plate riser, a lid. Standard plates are 127.76 × 85.48 mm, so anything that holds plates starts from that</td></tr>
+      <tr><td><b>Labware</b></td><td>The tube rack</td><td>A rack for your own tubes, a pipette tip holder, a small stand for a tube or vial. Full plates (127.76 × 85.48 mm) are too big for tonight's plates, so stick to holders and corners</td></tr>
       <tr><td><b>Something fun</b></td><td>The name badge, or Bambu Studio's text tool</td><td>A logo pin, a keychain, a name tag for your desk</td></tr>
     </table>
     </div>
-    <p><b>The rule:</b> it has to print in under 30 minutes so everyone gets a turn. The badge takes 9, so most small parts fit. For the SO-101, print only one cap and test the fit before printing a pair.</p>
-
+    <p>For a gripper tip, print one cap first and check the fit before printing the pair. The SO-101 arms are at the robot table if you want to try your tip on one.</p>
     <h3>Start with a prompt</h3>
-    <p>Paste this into Claude, fill in the blanks, and measure with calipers first. Numbers in, numbers out.</p>
-    <div class="prompt"><div class="ph"><b>Any printed part</b> · <a href="https://build123d.readthedocs.io">build123d docs</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100">SO-101 files</a><button class="copy" type="button">Copy</button></div>
+    <p>Measure with calipers first, then fill in the [brackets]. Click to open.</p>
+    <details class="prompt"><summary><b>Any printed part</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://build123d.readthedocs.io">build123d docs</a> · <a href="https://github.com/TheRobotStudio/SO-ARM100">SO-101 files</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">Write build123d Python code for a 3D-printed part: [describe it, e.g. &quot;a rack that holds six 15 mL tubes in a row&quot;].
 
 What it has to fit, as I measured it with calipers: [object and sizes in mm, e.g. &quot;tube body 17 mm across, 120 mm tall&quot;].
 
-Rules:
-- Put every measurement in a named variable at the top, in mm.
+Rules (we print everyone&#x27;s parts together on shared plates):
+- Every measurement in a named variable at the top, in mm.
 - Leave a 0.3 mm gap on each side wherever something slides in or pushes on.
 - Walls at least 1.2 mm thick. Text at least 4 mm tall.
-- Put the flattest face on the print bed, with no overhang steeper than 45 degrees, so it prints without supports on a Bambu printer in PLA.
-- Keep it small enough to print in under 30 minutes.
+- The whole part fits inside a 60 x 60 mm square and is under 40 mm tall.
+- It sits flat face down on the bed and needs no supports: no overhang steeper than 45 degrees.
+- Aim for under 10 minutes to print in PLA on a Bambu X1 Carbon at 0.2 mm layers; 20 minutes is the limit. Use thin walls and open frames instead of solid blocks.
 - Export both STEP and STL.
 
 [For an SO-101 gripper tip, add: &quot;It slips onto the SO-101&#x27;s moving jaw. Use the official jaw file STEP/SO101/Follower_Specific/Moving_Jaw_SO101.step from TheRobotStudio/SO-ARM100 for its shape.&quot;]
 
-After the code, list the three numbers I&#x27;m most likely to change after a test print, and what each one does.</pre></div>
+After the code, list the three numbers I&#x27;m most likely to change after a test print, and what each one does.</pre></details>
   </section>
 
   <section>
-    <h2><span class="n">06</span>Track 2: Build</h2>
-    <p>Make a working demo on one kit. Three lab ideas and two fun ones, each sized for an hour:</p>
+    <h2><span class="n">07</span>Track 2: Build</h2>
+    <p>Get a working demo running on one kit. Here are three lab ideas and two fun ones, each sized for an hour:</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th></th><th>Demo</th><th>Kit</th><th>What it does</th></tr>
@@ -207,11 +246,12 @@ After the code, list the three numbers I&#x27;m most likely to change after a te
       <li><b>M5Stack kits:</b> UiFlow2, M5Stack's browser editor with blocks and Python, needs no install. Arduino works too.</li>
       <li><b>Voice kits</b> (StackChan, AtomS3R AI Chatbot, ESP-VoCat, BOX-3, Tab5): the open-source XiaoZhi voice firmware already runs on all of them, so you start with a talking assistant and change its character.</li>
       <li><b>Chat coding:</b> ESP-Claw lets you describe the behaviour to Claude in a chat and runs it on the chip. CoreS3 and the S3 and P4 chips are supported; flash it from the browser.</li>
-      <li><b>Everything else:</b> ask Claude Code to write Arduino or ESP-IDF code for your exact board. Tell it the board's name; the pins differ.</li>
+      <li><b>Everything else:</b> ask Claude Code to write Arduino or ESP-IDF code for your exact board. Tell it the board's name, because the pins differ.</li>
     </ul>
     <h3>Start with a prompt</h3>
-    <p>Each demo has a prompt to paste into Claude (or Claude Code, which can also read the docs and run the upload for you). Fill in the [brackets]. The links are the docs the prompt points Claude to.</p>
-    <div class="prompt"><div class="ph"><b>Lab · Freezer watcher (BOX-3)</b> · <a href="https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md">BOX-3 hardware</a> · <a href="https://github.com/espressif/esp-box">esp-box</a> · <a href="https://ntfy.sh">ntfy</a> · <a href="https://learn.adafruit.com/ai-freezer-monitor">Adafruit freezer monitor</a><button class="copy" type="button">Copy</button></div>
+    <p>Each demo has a prompt to paste into Claude, or into Claude Code, which can also read the docs and upload the code for you. Fill in the [brackets]. Click one to open it.</p>
+    <details class="prompt"><summary><b>Lab · Freezer watcher (BOX-3)</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md">BOX-3 hardware</a> · <a href="https://github.com/espressif/esp-box">esp-box</a> · <a href="https://ntfy.sh">ntfy</a> · <a href="https://learn.adafruit.com/ai-freezer-monitor">Adafruit freezer monitor</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">I have an Espressif ESP32-S3-BOX-3 with its sensor dock, which has a temperature and humidity sensor. Board docs: https://github.com/espressif/esp-box/blob/master/docs/hardware_overview/esp32_s3_box_3/hardware_overview_for_box_3.md
 
 Help me build a freezer watcher in the Arduino IDE:
@@ -221,8 +261,9 @@ Help me build a freezer watcher in the Arduino IDE:
 - Show the time of the last alert on screen.
 Put my Wi-Fi name and password (and any API key) in a separate secrets.h file, and remind me never to share that file.
 
-Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
-    <div class="prompt"><div class="ph"><b>Lab · Robot run board (Tab5)</b> · <a href="https://docs.m5stack.com/en/core/Tab5">Tab5 docs</a> · <a href="https://docs.m5stack.com/en/arduino/arduino_ide">M5Stack Arduino setup</a> · <a href="https://docs.opentrons.com/http/api_reference.html">Flex HTTP API</a><button class="copy" type="button">Copy</button></div>
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></details>
+    <details class="prompt"><summary><b>Lab · Robot run board (Tab5)</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://docs.m5stack.com/en/core/Tab5">Tab5 docs</a> · <a href="https://docs.m5stack.com/en/arduino/arduino_ide">M5Stack Arduino setup</a> · <a href="https://docs.opentrons.com/http/api_reference.html">Flex HTTP API</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">I have an M5Stack Tab5 (ESP32-P4, 5-inch 1280x720 touch screen). Docs: https://docs.m5stack.com/en/core/Tab5
 
 Help me build a status board for an Opentrons Flex lab robot on the same Wi-Fi, in the Arduino IDE with M5Unified. The robot has an HTTP API on port 31950 (reference: https://docs.opentrons.com/http/api_reference.html). Every request needs an Opentrons-Version header; check the reference for the right value.
@@ -236,8 +277,9 @@ If the robot can&#x27;t be reached, show &quot;robot offline&quot; and keep tryi
 I may not have the robot with me, so also write a tiny Python script I can run on my laptop that answers the same requests with sample data, including one failed run, so I can test the board against my laptop&#x27;s IP instead.
 Put the robot&#x27;s IP address in secrets.h with the Wi-Fi details. Put my Wi-Fi name and password (and any API key) in a separate secrets.h file, and remind me never to share that file.
 
-Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
-    <div class="prompt"><div class="ph"><b>Lab · Bench camera check (AtomS3R CAM or P4-EYE)</b> · <a href="https://docs.m5stack.com/en/core/AtomS3R%20Cam">AtomS3R CAM docs</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html">P4-EYE guide</a> · <a href="https://docs.claude.com/en/docs/build-with-claude/vision">Claude vision</a><button class="copy" type="button">Copy</button></div>
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></details>
+    <details class="prompt"><summary><b>Lab · Bench camera check (AtomS3R CAM or P4-EYE)</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://docs.m5stack.com/en/core/AtomS3R%20Cam">AtomS3R CAM docs</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html">P4-EYE guide</a> · <a href="https://docs.claude.com/en/docs/build-with-claude/vision">Claude vision</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">I have an M5Stack AtomS3R CAM (ESP32-S3, GC0308 0.3 MP camera, no screen). Docs: https://docs.m5stack.com/en/core/AtomS3R%20Cam
 
 Help me build a bench camera check in the Arduino IDE:
@@ -250,8 +292,9 @@ Put my Wi-Fi name and password (and any API key) in a separate secrets.h file, a
 
 [If you have the ESP32-P4-EYE instead, say so: it has its own screen and buttons, so show the answer on the screen and take the photo on a button press. Its guide: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32p4/esp32-p4-eye/user_guide.html]
 
-Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
-    <div class="prompt"><div class="ph"><b>Fun · Give StackChan a personality</b> · <a href="https://docs.m5stack.com/en/StackChan">StackChan docs</a> · <a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a> · <a href="https://docs.m5stack.com/en/uiflow2/uiflow_web">UiFlow2</a><button class="copy" type="button">Copy</button></div>
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></details>
+    <details class="prompt"><summary><b>Fun · Give StackChan a personality</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://docs.m5stack.com/en/StackChan">StackChan docs</a> · <a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a> · <a href="https://docs.m5stack.com/en/uiflow2/uiflow_web">UiFlow2</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">I have an M5Stack StackChan: a CoreS3 (2-inch touch screen, camera, mics, speaker) in a robot body with two servos. The base turns all the way round; the head tilts, and must stay between 5 and 85 degrees. It also has touch zones on its head. Docs: https://docs.m5stack.com/en/StackChan
 
 It ships with the XiaoZhi voice assistant (https://github.com/78/xiaozhi-esp32). Help me give it a personality:
@@ -259,8 +302,9 @@ It ships with the XiaoZhi voice assistant (https://github.com/78/xiaozhi-esp32).
 2. Tell me exactly where to paste it so StackChan uses it, step by step.
 3. Then help me add moves: it nods when its head is touched and looks around slowly when nobody has talked for a minute. Tell me whether to do this in the app, in UiFlow2 or in Arduino, and give me the code.
 
-Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></div>
-    <div class="prompt"><div class="ph"><b>Fun · Pocket sidekick (AtomS3R AI Chatbot or ESP-VoCat)</b> · <a href="https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot">AtomS3R AI Chatbot docs</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html">ESP-VoCat guide</a> · <a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a><button class="copy" type="button">Copy</button></div>
+Before any code, tell me exactly what to install and which board settings to pick. Then give me the complete code in one piece, then a 5-minute test I can do on the bench. If something about my board is unclear, check the docs link before guessing.</pre></details>
+    <details class="prompt"><summary><b>Fun · Pocket sidekick (AtomS3R AI Chatbot or ESP-VoCat)</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot">AtomS3R AI Chatbot docs</a> · <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html">ESP-VoCat guide</a> · <a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">I have an M5Stack AtomS3R AI Chatbot: a tiny board with a 128x128 screen, one button, a mic and a speaker. Docs: https://docs.m5stack.com/en/core/AtomS3R-AI_Chatbot
 [Or: an Espressif ESP-VoCat with a round touch screen. Guide: https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32s3/esp-vocat/user_guide_v1.2.html]
 
@@ -270,24 +314,29 @@ I&#x27;ve never flashed a board. Help me turn it into a pocket voice sidekick us
 3. Show me where to set the prompt, the voice and the wake word.
 4. One stretch idea for after it works.
 
-If anything about my board is unclear, check the docs link before guessing.</pre></div>
+If anything about my board is unclear, check the docs link before guessing.</pre></details>
   </section>
 
   <section>
-    <h2><span class="n">07</span>Track 3: Combine</h2>
-    <p>Design and print something for your kit. This is the hardest track, because the part has to fit a real object, and the most useful.</p>
+    <h2><span class="n">08</span>Track 3: Combine</h2>
+    <p>Design and print something for your kit. It's the hardest track, because the part has to fit a real object you can hold up against it.</p>
+    <figure>
+      <img src="assets/text-to-cad/kit_in_stand.png" alt="Render of a grey square dev kit with a black screen leaning back in a low blue printed stand with a cable notch" loading="lazy" style="background:#fff;max-width:420px;margin:0 auto">
+      <figcaption>The example stand with a CoreS3-sized block in it. The slot leans back 15 degrees, and the notch at the front leaves room for a cable. To fit another kit, change <code>KIT_W</code> and <code>KIT_T</code>.</figcaption>
+    </figure>
     <div class="tablewrap">
     <table class="data">
-      <tr><th>Idea</th><th>For</th><th>Why it matters</th></tr>
-      <tr><td><b>A desk or bench stand</b></td><td>Any screen kit</td><td>The example stand fits a CoreS3. Change <code>KIT_W</code> and <code>KIT_T</code> for yours</td></tr>
-      <tr><td><b>A camera jig</b></td><td>AtomS3R CAM, P4-EYE</td><td>Holds the camera at the same height over a tip box or plate every time. At our Opentrons workshop, moving the camera did more for accuracy than changing the code</td></tr>
+      <tr><th>Idea</th><th>For</th><th>Why it helps</th></tr>
+      <tr><td><b>A desk or bench stand</b></td><td>Any screen kit up to about 55 mm wide</td><td>The screen faces you and the cable stays put</td></tr>
+      <tr><td><b>A camera jig</b></td><td>AtomS3R CAM, P4-EYE</td><td>Holds the camera at the same spot over a tip box or plate every time. At our Opentrons workshop, moving the camera did more for accuracy than changing the code</td></tr>
       <tr><td><b>A freezer-door clip</b></td><td>BOX-3, C6 board</td><td>Holds the sensor inside the door with the cable out of the seal</td></tr>
-      <tr><td><b>A StackChan accessory</b></td><td>StackChan</td><td>A hat, a tool holder, a stand. People share these on MakerWorld</td></tr>
+      <tr><td><b>A StackChan accessory</b></td><td>StackChan</td><td>A hat, a tool holder, a name plate. People share these on MakerWorld</td></tr>
     </table>
     </div>
-    <p><b>Start from the kit's own shape.</b> M5Stack publishes the outer shell of every kit as an STL in its <code>M5_Hardware</code> repo on GitHub (under <code>Products/</code>), and the BOX-3 has an official STEP file in Espressif's <code>esp-box</code> repo. Load the shell into your design so you can check the fit on screen. The ESP-VoCat and P4-EYE have no published 3D files, so measure with calipers. Leave a 0.2 to 0.5 mm gap on every side, and print a thin test slice before the full part.</p>
+    <p><b>Start from the kit's own shape.</b> M5Stack publishes the outer shell of every kit as an STL in its <code>M5_Hardware</code> repo on GitHub (under <code>Products/</code>), and the BOX-3 has an official STEP file in Espressif's <code>esp-box</code> repo. Load the shell into your design so you can check the fit on screen. The ESP-VoCat and P4-EYE have no published 3D files, so measure with calipers. Leave a 0.2 to 0.5 mm gap on every side. Bigger kits like the Tab5 won't fit the 60 mm rule, so make a clip or corner piece instead of a full case.</p>
     <h3>Start with a prompt</h3>
-    <div class="prompt"><div class="ph"><b>A part for your kit</b> · <a href="https://github.com/m5stack/M5_Hardware">M5_Hardware shells</a> · <a href="https://github.com/espressif/esp-box">esp-box STEP</a> · <a href="https://build123d.readthedocs.io">build123d docs</a><button class="copy" type="button">Copy</button></div>
+    <details class="prompt"><summary><b>A part for your kit</b><span class="hint">prompt</span></summary>
+      <div class="ph"><span>Docs: <a href="https://github.com/m5stack/M5_Hardware">M5_Hardware shells</a> · <a href="https://github.com/espressif/esp-box">esp-box STEP</a> · <a href="https://build123d.readthedocs.io">build123d docs</a></span><button class="copy" type="button">Copy prompt</button></div>
 <pre class="log">Write build123d Python code for a 3D-printed [stand / camera mount / clip / case] for my [kit name].
 
 The kit&#x27;s outside size: [W x D x H mm, from its docs page or my calipers]. Things that must stay open: [screen, USB-C port on the (side), camera lens, speaker holes, buttons].
@@ -295,21 +344,24 @@ The kit&#x27;s outside size: [W x D x H mm, from its docs page or my calipers]. 
 
 What the part does: [e.g. &quot;holds an AtomS3R CAM pointing straight down, 150 mm above a pipette tip box, so every photo is taken from the same spot&quot;].
 
-Rules:
+Rules (we print everyone&#x27;s parts together on shared plates):
 - Every measurement in a named variable at the top, in mm.
 - A 0.3 mm gap on every side around the kit.
-- Walls at least 1.6 mm. No overhang steeper than 45 degrees when printed flat side down. Under 30 minutes to print in PLA on a Bambu printer.
-- Export STEP and STL, plus a thin &quot;test slice&quot; version (just the 5 mm where the kit sits) so I can check the fit in a few minutes before printing the whole thing.</pre></div>
+- Walls at least 1.6 mm.
+- The part fits inside a 60 x 60 mm square and is under 40 mm tall. If the kit is bigger than that, design a clip or corner piece instead of a full case.
+- It sits flat face down on the bed and needs no supports: no overhang steeper than 45 degrees.
+- Aim for under 10 minutes to print in PLA on a Bambu X1 Carbon at 0.2 mm layers; 20 minutes is the limit.
+- Export STEP and STL, plus a thin &quot;test slice&quot; version (just the 5 mm where the kit sits) so I can check the fit in a few minutes before printing the whole thing.</pre></details>
   </section>
 
   <section>
-    <h2><span class="n">08</span>Reviews, and what success looks like</h2>
-    <p>Printer time is what we're short on, so every part gets two quick checks before it prints. A failed print costs a slot nobody gets back.</p>
+    <h2><span class="n">09</span>Reviews, and what success looks like</h2>
+    <p>Every part gets two quick checks before it goes on a plate, because a failed part wastes space on a plate that everyone is sharing.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Check</th><th>When</th><th>Who</th><th>What they look at</th></tr>
       <tr><td><b>1 · Plan check</b></td><td class="num">0:35</td><td>The next team, then Claude</td><td>Your plan card: what it's for, the three measurements that matter, the gap, and how you'll test it. A plan with no numbers goes back</td></tr>
-      <tr><td><b>2 · Print check</b></td><td class="num">before printing</td><td>Bambu Studio, Claude, then a host</td><td>The file slices with no red warnings and under 30 minutes. Claude looks at 4 screenshots next to your plan card. A host says go</td></tr>
+      <tr><td><b>2 · Print check</b></td><td class="num">before 0:55 or 1:10</td><td>Bambu Studio, Claude, then a host</td><td>The file slices with no red warnings and meets the plate rules in section 05. Claude looks at 4 screenshots next to your plan card. A host adds it to a plate</td></tr>
       <tr><td><b>3 · Show and tell</b></td><td class="num">1:25</td><td>The room</td><td>Does it work? Can you change one number and rebuild it? What would you change next time?</td></tr>
     </table>
     </div>
@@ -322,11 +374,11 @@ Rules:
       <tr><td>Combine</td><td>the kit fits the part</td><td>the part makes the demo better: the camera sees more, the screen is easier to read</td></tr>
     </table>
     </div>
-    <div class="callout"><p>Expect the first version to be wrong. A part that didn't fit, with a clear note on why and what you'd change, is a good result.</p></div>
+    <div class="callout"><p>Your first version will probably be off by a millimetre somewhere. That's normal. Write down what didn't fit and what you'd change, and the second print will be close.</p></div>
   </section>
 
   <section>
-    <h2><span class="n">09</span>Get started</h2>
+    <h2><span class="n">10</span>Get started</h2>
     <p>Do these before the workshop if you can. It takes about 15 minutes.</p>
     <ol class="steps">
       <li>Download and install <a href="https://bambulab.com/en/download/studio">Bambu Studio</a> (free; the latest is 2.9.2 for Mac, Windows and Linux, also on <a href="https://github.com/bambulab/BambuStudio/releases">GitHub</a>). Open it once and pick an X1 Carbon printer with Bambu PLA Basic.</li>
@@ -338,40 +390,41 @@ Rules:
   </section>
 
   <section>
-    <h2><span class="n">10</span>Things that will save you time</h2>
+    <h2><span class="n">11</span>Things that will save you time</h2>
     <ul>
       <li>Everything is in millimetres. If your part shows up tiny in Bambu Studio, it was made in inches or metres; ask the AI to fix the units.</li>
-      <li>Put the flattest face on the print bed. Overhangs steeper than 45 degrees need supports, and supports cost time.</li>
+      <li>Put the flattest face on the print bed. Overhangs steeper than 45 degrees need supports, and tonight's plates don't allow them.</li>
       <li>Walls thinner than about 1 mm often fail. Text under 4 mm tall gets blurry.</li>
+      <li>Check your print time before you hand the file in: in Bambu Studio, click Slice and read the estimate in the top right.</li>
       <li>In Bambu Studio, the "Ta" button adds 3D text to any surface, raised or cut in. Imported SVG logos can be raised the same way.</li>
-      <li>Ask the AI to put every measurement in a named variable at the top. Then fixing a fit is one number, not a new prompt.</li>
+      <li>Ask the AI to put every measurement in a named variable at the top. Then fixing a fit means changing one number instead of writing a new prompt.</li>
       <li>If a board won't take new code, hold the BOOT button (or the reset button on Atom kits) while plugging it in.</li>
     </ul>
   </section>
 
   <div class="bottom">
     <h2>Resources</h2>
-    <p>The tools and projects we learned from while building this. Start with the first two.</p>
+    <p>The tools and projects we learned from while putting this together. Start with the first two.</p>
   </div>
 
   <section>
     <ul class="res">
-      <li><a href="https://wiki.bambulab.com/en/software/bambu-studio/3d-text">Bambu Studio wiki</a>: <a href="https://wiki.bambulab.com/en/software/bambu-studio/3d-text">3D text</a> and <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">STEP import</a>. <span class="why">Everything you need for the Print track's fun brief, with no CAD at all.</span></li>
+      <li><a href="https://wiki.bambulab.com/en/software/bambu-studio/3d-text">Bambu Studio wiki</a>: <a href="https://wiki.bambulab.com/en/software/bambu-studio/3d-text">3D text</a> and <a href="https://wiki.bambulab.com/en/software/bambu-studio/step">STEP import</a>. <span class="why">Everything you need for a name or logo pin, with no CAD at all.</span></li>
       <li><a href="https://github.com/Adam-CAD/CADAM">CADAM</a>, Adam (YC W25). <span class="why">Open source. You describe a part, an AI writes OpenSCAD in your browser, and every size gets a slider. The quickest code route for beginners.</span></li>
       <li><a href="https://build123d.readthedocs.io">build123d</a>. <span class="why">Python CAD that Claude writes well. The example files use it, and it exports STEP.</span></li>
       <li><a href="https://zoo.dev/blog/announcing-zookeeper">Zoo's Zookeeper</a>, Feb 2026. <span class="why">A chat-based CAD agent that exports STEP. Free tier.</span></li>
-      <li><a href="https://www.wevolver.com/article/we-tested-7-text-to-cad-tools-are-they-actually-useful-for-engineers">We tested 7 text-to-CAD tools</a>, Wevolver, Jun 2026. <span class="why">An honest look at what works: cylinders yes, gears sometimes, complex blocks no.</span></li>
+      <li><a href="https://www.wevolver.com/article/we-tested-7-text-to-cad-tools-are-they-actually-useful-for-engineers">We tested 7 text-to-CAD tools</a>, Wevolver, Jun 2026. <span class="why">A side-by-side test: cylinders worked, gears sometimes, complex blocks no.</span></li>
       <li><a href="https://github.com/TheRobotStudio/SO-ARM100">SO-ARM100 / SO-101</a>, TheRobotStudio. <span class="why">The arm's official STL and STEP files, print settings (PLA, 15% infill, 0.2 mm layers) and an optional soft gripper.</span></li>
       <li><a href="https://opentrons.com/resource/opentrons-3d-printing-directory/">Opentrons 3D printing directory</a> and <a href="https://github.com/KopfLab/labware_3D_modules">KopfLab's tube-rack modules</a>. <span class="why">Printable labware people already use. Opentrons doesn't test these designs, so check the fit.</span></li>
       <li><a href="https://github.com/m5stack/M5_Hardware">M5_Hardware</a> and <a href="https://github.com/espressif/esp-box">esp-box</a>. <span class="why">The kits' own shell files, for the Combine track.</span></li>
       <li><a href="https://github.com/espressif/esp-claw">ESP-Claw</a>, Espressif, Apr 2026. <span class="why">Chat with Claude to program a board. Works on the CoreS3 and the S3 and P4 chips.</span></li>
       <li><a href="https://github.com/78/xiaozhi-esp32">XiaoZhi</a>. <span class="why">Open-source voice assistant firmware with ready-made builds for StackChan, Tab5, CoreS3, the AtomS3R chatbot, ESP-VoCat and BOX-3.</span></li>
       <li><a href="https://learn.adafruit.com/ai-freezer-monitor">AI Freezer Monitor</a>, Adafruit. <span class="why">An ESP32 lab freezer alarm with a thermocouple and early warnings. The model for the freezer watcher.</span></li>
-      <li><a href="https://openuc2.github.io/dev/sw/uc2-esp32">openUC2</a>. <span class="why">ESP32 firmware that drives open-source microscopes and lab automation. Where a bench camera grows up.</span></li>
+      <li><a href="https://openuc2.github.io/dev/sw/uc2-esp32">openUC2</a>. <span class="why">ESP32 firmware that drives open-source microscopes and lab automation, for anyone who wants to take the bench camera further.</span></li>
       <li><a href="https://docs.m5stack.com">M5Stack docs</a> and <a href="https://docs.espressif.com/projects/esp-dev-kits/en/latest/">Espressif dev kit guides</a>. <span class="why">Pins, screens and examples for every kit on the table.</span></li>
     </ul>
   </section>
-<script>
+"<script>
 document.querySelectorAll('.prompt .copy').forEach(function (b) {
   b.addEventListener('click', function () {
     var text = b.closest('.prompt').querySelector('pre').innerText;
