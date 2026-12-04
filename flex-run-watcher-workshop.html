@@ -60,6 +60,9 @@
   .grid2 .lbl, .grid3 .lbl { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 11px; color: var(--muted); margin-top: 4px; text-transform: uppercase; letter-spacing: .06em; }
   pre.log { background: var(--inset); border: 1px solid var(--line); padding: 12px 14px; font-size: 12px; line-height: 1.55; overflow-x: auto; margin: 0; }
   @media (max-width: 520px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
+  details.code { margin: 8px 0 16px; }
+  details.code summary { cursor: pointer; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; padding: 8px 0; }
+  details.code pre.log { max-height: 520px; overflow: auto; }
 </style>
 </head>
 <body>
@@ -87,35 +90,182 @@
   </section>
 
   <section>
-    <h2><span class="n">02</span>The job the robot does</h2>
-    <p>The robot makes a <b>serial dilution</b>. It puts dark pink dye into column 1 of a plate, then carries some of it from column to column, adding water each time. Every column ends up paler than the one before. Then it copies the result onto a clear plate so a camera can see it. That's 6 columns in about 5 minutes, using an 8-channel pipette that picks up 8 disposable tips at once.</p>
-    <p>A serial dilution sits at the start of a lot of real lab work, including dose tests, ELISA assays and qPCR plate setup. The dye makes mistakes visible: a missing tip leaves a pale row, and too little water leaves columns too dark.</p>
+    <h2><span class="n">02</span>The protocol the robot runs</h2>
+    <h3>2.1 Overview</h3>
+    <p>The robot makes a <b>serial dilution</b>: a row of columns where each one has half as much dye as the one before. This step comes at the start of a lot of real lab work, including dose tests, ELISA assays and qPCR plate setup. Food dye makes every mistake visible.</p>
+    <p>It uses an <b>8-channel pipette</b>, which picks up 8 tips at once and works on a whole column of the plate (rows A to H) in one move. One column of tips does the whole run and goes back into its box at the end.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Deck slot</th><th>What's there</th></tr>
-      <tr><td>A1, B1, C1</td><td>Boxes of pipette tips (the robot takes tips from C1)</td></tr>
+      <tr><td>A1, B1, C1</td><td>Boxes of 1000 µL pipette tips. Each run uses the next unused column, starting with box C1</td></tr>
       <tr><td>D1</td><td>Deep-well plate where the dilution happens</td></tr>
-      <tr><td>D2</td><td>Trough: well 1 dye, well 2 water, well 3 waste</td></tr>
-      <tr><td>D3</td><td>Clear plate with the copy, the easiest thing to see on camera</td></tr>
+      <tr><td>D2</td><td>Trough: well 1 dye (5 mL), well 2 water (11 mL), well 12 waste</td></tr>
+      <tr><td>D3</td><td>Clear plate that gets a copy of each column, the easiest thing to see on camera</td></tr>
     </table>
     </div>
+    <div class="tablewrap">
+    <table class="data">
+      <tr><th class="num">Time</th><th>Step</th><th>Robot photo</th></tr>
+      <tr><td class="num">0 s</td><td>Lights flash 3 times (this is how the videos are synced), then a photo of the deck</td><td><code>00_start</code></td></tr>
+      <tr><td class="num">10 s</td><td>Pick up 8 tips</td><td></td></tr>
+      <tr><td class="num">22 s</td><td><b>Water:</b> 200 µL into columns 2 to 6 of the deep-well plate, 3 columns per trip</td><td><code>01_water_done</code></td></tr>
+      <tr><td class="num">76 s</td><td><b>Dye:</b> 400 µL into column 1 and mix. Then carry 200 µL from column to column, mixing each time, so each column ends up half as dark as the one before. The extra from the last column goes to waste</td><td><code>03_dilution_done</code></td></tr>
+      <tr><td class="num">185 s</td><td><b>Copy:</b> 100 µL of each column onto the clear plate, lightest first so dark never carries into light</td><td><code>04_copy_done</code></td></tr>
+      <tr><td class="num">287 s</td><td>Put the tips back, then take a final photo</td><td><code>05_end</code></td></tr>
+      <tr><td class="num">~320 s</td><td>Done: 109 steps</td><td></td></tr>
+    </table>
+    </div>
+    <p>Times are from a normal practice run. Every run in the pack follows these same steps, so a step that takes longer or a photo that looks different is a clue.</p>
+    <h3>2.2 The code</h3>
+    <p>It's a standard Opentrons Python protocol, about 125 lines. Read it to learn what <i>should</i> happen, which is half of any digital twin. <a href="assets/flex-run-watcher/serial_dilution.py">Download serial_dilution.py</a>, or open it below. It's also in the pack at <code>protocol/serial_dilution.py</code>.</p>
+    <p>The runs used these settings: <code>columns=6</code>, <code>dry_test=False</code>, <code>copy_step=True</code>, and <code>tip_column</code> set to the next unused column. The practice runs used the 12-column setting once (<code>train_01</code>).</p>
+    <details class="code">
+      <summary>Show the full protocol (serial_dilution.py)</summary>
+      <pre class="log">&quot;&quot;&quot;Workshop run: serial dilution of food dye, then copy to an assay plate.
+
+Deck (matches the camera plan):
+  A1 tip box 3          B1 tip box 2      A3 trash bin
+  C1 tip box 1          D1 deep-well plate (dilution)
+  D2 12-trough reservoir                  D3 clear flat plate (copy)
+
+Reservoir troughs: 1 = dye (5 mL), 2 = water (11 mL), 3 = water (only used by 12-column runs), 12 = waste.
+&quot;Columns to dilute&quot; = 6 (default, about 5 min) or 12 (full run, about 10 min).
+
+One column of 8 tips does the whole run and is put back in its rack at the end.
+The &quot;Dry test&quot; setting keeps every tip 2 mm ABOVE the wells, so nothing can touch
+labware even if the labware definitions are wrong. Use it before the first wet run.
+&quot;&quot;&quot;
+from opentrons import protocol_api
+
+metadata = {&quot;protocolName&quot;: &quot;Workshop: dye serial dilution&quot;, &quot;author&quot;: &quot;flex-workshop&quot;}
+requirements = {&quot;robotType&quot;: &quot;Flex&quot;, &quot;apiLevel&quot;: &quot;2.27&quot;}
+
+WATER_UL, DYE_UL, STEP_UL, COPY_UL = 200, 400, 200, 100
+WATER_PER_TRIP = 3      # columns filled from one aspirate (3 x 200 uL + a little extra)
+EXTRA_UL = 20           # extra water taken each trip so every dispense is full; blown back out
+MIX_REPS = 2
+
+
+def add_parameters(p):
+    p.add_int(variable_name=&quot;columns&quot;, display_name=&quot;Columns to dilute&quot;, default=6,
+              choices=[{&quot;display_name&quot;: &quot;6 (short, about 5 min)&quot;, &quot;value&quot;: 6},
+                       {&quot;display_name&quot;: &quot;12 (full, about 10 min)&quot;, &quot;value&quot;: 12}],
+              description=&quot;How many dilution steps. 6 is the workshop default.&quot;)
+    p.add_int(variable_name=&quot;tip_column&quot;, display_name=&quot;Tip column to use&quot;, default=3,
+              minimum=1, maximum=36,
+              description=&quot;1-12 = box C1, 13-24 = box B1, 25-36 = box A1. Use the next unused column each run.&quot;)
+    p.add_bool(variable_name=&quot;dry_test&quot;, display_name=&quot;Dry test (no touching)&quot;, default=True,
+               description=&quot;Tips stay 2 mm above every well. Turn off for real liquid runs.&quot;)
+    p.add_bool(variable_name=&quot;copy_step&quot;, display_name=&quot;Copy to clear plate&quot;, default=True,
+               description=&quot;Copy 100 uL of each column into the clear plate (adds about 5 minutes).&quot;)
+    p.add_bool(variable_name=&quot;photo_each_column&quot;, display_name=&quot;Photo after every column&quot;, default=False,
+               description=&quot;Extra robot-camera stills during the dilution (each one parks the arm, about 15 s).&quot;)
+
+
+def run(protocol: protocol_api.ProtocolContext):
+    P = protocol.params
+    racks = [protocol.load_labware(&quot;opentrons_flex_96_tiprack_1000ul&quot;, s, label=f&quot;Tips {s}&quot;)
+             for s in (&quot;C1&quot;, &quot;B1&quot;, &quot;A1&quot;)]
+    deep = protocol.load_labware(&quot;nest_96_wellplate_2ml_deep&quot;, &quot;D1&quot;, label=&quot;Dilution plate&quot;)
+    res = protocol.load_labware(&quot;nest_12_reservoir_15ml&quot;, &quot;D2&quot;, label=&quot;Dye and water&quot;)
+    flat = protocol.load_labware(&quot;corning_96_wellplate_360ul_flat&quot;, &quot;D3&quot;, label=&quot;Copy plate&quot;)
+    protocol.load_trash_bin(&quot;A3&quot;)
+    pip = protocol.load_instrument(&quot;flex_8channel_1000&quot;, &quot;left&quot;, tip_racks=racks)
+
+    dye_src, water_src, waste = res[&quot;A1&quot;], (res[&quot;A2&quot;], res[&quot;A3&quot;]), res[&quot;A12&quot;]
+    n = P.columns
+    d_cols = [c[0] for c in deep.columns()][:n]   # A1, A2 ... (8-channel addresses row A)
+    f_cols = [c[0] for c in flat.columns()][:n]
+
+    # Where the tip goes. Dry test: 2 mm above the well, so nothing is ever touched.
+    def low(well):
+        return well.top(2) if P.dry_test else well.bottom(2)
+
+    def high(well):
+        return well.top(2) if P.dry_test else well.top(-2)
+
+    def mix(well, reps=MIX_REPS, vol=150):
+        if P.dry_test:
+            protocol.delay(seconds=1, msg=&quot;(dry test: mix skipped)&quot;)
+        else:
+            pip.mix(reps, vol, low(well))
+
+    def photo(name, home=True):
+        protocol.capture_image(home_before=home, filename=name)
+
+    # Time zero for both videos: three light flashes.
+    for _ in range(3):
+        protocol.set_rail_lights(False); protocol.delay(seconds=0.5)
+        protocol.set_rail_lights(True); protocol.delay(seconds=0.5)
+    protocol.comment(&quot;SYNC: lights flashed&quot;)
+    photo(&quot;00_start&quot;, home=False)
+
+    rack = racks[(P.tip_column - 1) // 12]
+    tip_well = rack.columns()[(P.tip_column - 1) % 12][0]
+    pip.pick_up_tip(tip_well)
+
+    # 1) Water into columns 2..n, several columns per trip (trough 2 feeds 2-7, trough 3 feeds 8-12).
+    targets = list(enumerate(d_cols[1:], start=2))
+    for k in range(0, len(targets), WATER_PER_TRIP):
+        trip = targets[k:k + WATER_PER_TRIP]
+        src = water_src[0] if trip[0][0] &lt;= 7 else water_src[1]
+        pip.aspirate(WATER_UL * len(trip) + EXTRA_UL, low(src))
+        for _, dest in trip:
+            pip.dispense(WATER_UL, high(dest))
+        pip.blow_out(high(src))   # the extra goes back into the trough
+    photo(&quot;01_water_done&quot;)
+
+    # 2) Dye into column 1.
+    pip.aspirate(DYE_UL, low(dye_src))
+    pip.dispense(DYE_UL, low(d_cols[0]))
+    mix(d_cols[0])
+
+    # 3) Carry 200 uL down the row, mixing each time.
+    for i in range(n - 1):
+        src, dest = d_cols[i], d_cols[i + 1]
+        pip.aspirate(STEP_UL, low(src))
+        pip.dispense(STEP_UL, low(dest))
+        mix(dest)
+        pip.blow_out(high(dest))
+        protocol.comment(f&quot;COLUMN {i + 2} done&quot;)
+        if P.photo_each_column:
+            photo(f&quot;02_col{i + 2:02d}&quot;)
+    pip.aspirate(STEP_UL, low(d_cols[-1]))   # keep all columns at the same volume
+    pip.dispense(STEP_UL, high(waste))
+    pip.blow_out(high(waste))
+    photo(&quot;03_dilution_done&quot;)
+
+    # 4) Copy 100 uL per column, lightest to darkest so the tips never carry dark into light.
+    if P.copy_step:
+        for i in reversed(range(n)):
+            pip.aspirate(COPY_UL, low(d_cols[i]))
+            pip.dispense(COPY_UL, low(f_cols[i]))
+            pip.blow_out(high(f_cols[i]))
+        photo(&quot;04_copy_done&quot;)
+
+    pip.return_tip()
+    photo(&quot;05_end&quot;)
+    protocol.comment(&quot;RUN COMPLETE&quot;)
+</pre>
+    </details>
   </section>
+
 
   <section>
     <h2><span class="n">03</span>What the data looks like</h2>
     <p>Every run in the pack comes with the same four things, all on one clock: two cameras, the robot's step log and its sensor readings.</p>
     <figure>
       <div class="grid2">
-        <div><img src="assets/flex-run-watcher/iphone-front.jpg" alt="Front view of the Flex deck from an iPhone outside the door, mid-run" loading="lazy"><div class="lbl">video_iphone.mp4 · front view</div></div>
-        <div><img src="assets/flex-run-watcher/robot-camera.jpg" alt="The robot's own camera looking down at the deck from above" loading="lazy"><div class="lbl">photos/03_dilution.jpg · robot camera</div></div>
+        <div><img src="assets/flex-run-watcher/iphone-front.jpg" alt="Front view of the Flex deck from an iPhone, mid-run" loading="lazy"><div class="lbl">video_iphone.mp4 · front view</div></div>
+        <div><img src="assets/flex-run-watcher/robot-camera.jpg" alt="The robot's own camera view of the deck" loading="lazy"><div class="lbl">photos/03_dilution.jpg · robot camera</div></div>
       </div>
       <figcaption>The same normal run from both cameras. The iPhone sees the plates clearly from the front. The robot's camera sees the whole deck from above, but it's dark and small.</figcaption>
     </figure>
     <figure>
       <div class="grid3">
-        <div><img src="assets/flex-run-watcher/plate-normal.jpg" alt="Clear plate after a normal run: smooth gradient from dark pink on the left to clear" loading="lazy"><div class="lbl">normal</div></div>
-        <div><img src="assets/flex-run-watcher/plate-missing-tips.jpg" alt="Clear plate after a run with 3 tips missing: paler overall, with some rows faint" loading="lazy"><div class="lbl">3 tips missing</div></div>
-        <div><img src="assets/flex-run-watcher/plate-low-water.jpg" alt="Clear plate after a low-water run: pink carries further across the plate" loading="lazy"><div class="lbl">low water</div></div>
+        <div><img src="assets/flex-run-watcher/plate-normal.jpg" alt="Clear plate at the end of a normal run" loading="lazy"><div class="lbl">normal</div></div>
+        <div><img src="assets/flex-run-watcher/plate-missing-tips.jpg" alt="Clear plate at the end of a run with 3 tips missing" loading="lazy"><div class="lbl">3 tips missing</div></div>
+        <div><img src="assets/flex-run-watcher/plate-low-water.jpg" alt="Clear plate at the end of a run with low water" loading="lazy"><div class="lbl">low water</div></div>
       </div>
       <figcaption>The clear plate at the end of three practice runs, from the iPhone. The robot reported all three as succeeded with 0 errors. Can you see the difference? Your watcher has to.</figcaption>
     </figure>
