@@ -189,7 +189,7 @@ trace.jsonl   (one line every 50 ms: 6 joint angles, then the gripper: 1 open, 0
 
   <section>
     <h2><span class="n">05</span>Pick a track</h2>
-    <p>Most people will be on the Judge track, which only needs the data pack. The other two tracks make the attempts everyone gets judged on.</p>
+    <p>Most people will be on the Judge track, which only needs the <a href="https://drive.google.com/drive/folders/1_7moRMefgyFyJ6QWi3ZDwt_zs3FrdOvm">data pack</a>. The other two tracks make the attempts everyone gets judged on.</p>
     <div class="tablewrap">
     <table class="data">
       <tr><th>Track</th><th>The question</th><th>Good fit if you like</th><th>Starter</th></tr>
@@ -244,7 +244,7 @@ trace.jsonl   (one line every 50 ms: 6 joint angles, then the gripper: 1 open, 0
     <h2><span class="n">07</span>Get started</h2>
     <p>If you can, do this before the workshop. It takes about 10 minutes.</p>
     <ol class="steps">
-      <li>Download the data pack. Unzip <code>dev.zip</code> into <code>data/dev/</code> and <code>test.zip</code> into <code>data/test/</code>.</li>
+      <li>Download the <a href="https://drive.google.com/drive/folders/1_7moRMefgyFyJ6QWi3ZDwt_zs3FrdOvm">data pack</a> (Google Drive, about 70 MB). Unzip <code>dev.zip</code> into <code>data/dev/</code>, <code>test.zip</code> into <code>data/test/</code>, and <code>kit_scripts.zip</code> next to them.</li>
       <li>Install two libraries: <code>pip install numpy pillow</code></li>
       <li>Run the starter that needs no AI key, then score it: <code>python baseline_color.py data/dev --labels data/dev/dev_labels.csv --out predictions.csv</code>, then <code>python score.py predictions.csv data/dev/dev_labels.csv</code>.</li>
       <li>Optional, for the Claude starter: <code>pip install anthropic pydantic</code>, and set your Anthropic API key.</li>
