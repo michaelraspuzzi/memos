@@ -70,12 +70,13 @@
   <p class="kicker">WORKSHOP · OPENTRONS FLEX · PARTICIPANT GUIDE</p>
   <h1>Digital Twin for Opentrons Flex with an Extra Camera</h1>
   <p class="subtitle">Build an agentic watcher that spots when the robot gets it wrong, and decides what to do next.</p>
-  <p class="meta">Dec 2026 · Michael Raspuzzi · 8 min read · <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">Download the data pack (91 MB)</a></p>
+  <p class="meta">Dec 2026 · Michael Raspuzzi · 8 min read · <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">Download the data pack (91 MB)</a> · <a href="https://github.com/michaelraspuzzi/flex-run-watcher-workshop">Code and team repo on GitHub</a></p>
 
   <div class="point">
     <h2>The short version</h2>
     <p>We ran a serial dilution protocol on a real robot again and again, and broke some runs on purpose. <b>The robot noticed almost none of the breaks.</b> You get the recordings: video from two cameras, the robot's step-by-step log, its sensor readings and its photos. Pick one of three tracks, build an agentic watcher in 55 minutes, and hand in a small CSV file. At the end we run the robot live and see whose watcher catches the problem.</p>
     <p>You don't need lab experience. You do need a laptop with Python 3, or a partner who has one.</p>
+    <p><b>Share your work on GitHub:</b> <a href="https://github.com/michaelraspuzzi/flex-run-watcher-workshop">github.com/michaelraspuzzi/flex-run-watcher-workshop</a>. Anyone can contribute: fork it, add your code in <code>teams/&lt;your-team-name&gt;/</code>, and open a pull request. No git? You can upload files on the GitHub website.</p>
   </div>
 
   <section>
@@ -373,7 +374,7 @@ t_s,run_status,tip_detected,door
       <li>Download and unzip <a href="https://drive.google.com/drive/folders/1PdsGehavLwI4ZO88Ed0t91_K8RpI4Ba8">flex-run-watcher-pack.zip</a> (91 MB).</li>
       <li>Install the two libraries: <code>pip install numpy opencv-python</code></li>
       <li>Run one starter to check that it works: <code>cd pack/starter &amp;&amp; python3 count_tips.py</code>. It should print a few lines and write <code>my_tips.csv</code>.</li>
-      <li>Skim <code>pack/README.md</code>. It explains every file in the pack.</li>
+      <li>Skim <code>pack/README.md</code>. It explains every file in the pack.</li      <li>Optional: fork <a href="https://github.com/michaelraspuzzi/flex-run-watcher-workshop">the workshop repo</a>. That's where your team shares its code at the end (see its README).</li>
     </ol>
     <p>If an install fails, come anyway. Teams share laptops, and the Respond half of the Catch &amp; Respond track needs almost no code.</p>
   </section>
