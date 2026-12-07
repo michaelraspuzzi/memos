@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dream-1 to SO-101 data flow</title>
+<meta name="claude:search" content="A visual explainer of what data goes from an SO-101 robot arm to the Dream Labs Dream-1 API and what comes back. Diagrams, real camera frames, GIFs of robot runs and charts of joint angles show each step of the control loop. It ends with three ways to test a one-arm ghost setup on a two-arm model.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a clear lab bench guide, plain words, real data, no hype.
+   IDEA: a wiring diagram from a robot manual: parts, labelled wires, packets moving along them.
+   PICTURE: the full loop drawn large, with the real camera frames sitting in the camera boxes.
+   COLOUR and TYPE: white bench, ink, SO-101 turquoise for the real arm, grey dashes for the ghost, wood orange for data packets. Archivo + JetBrains Mono for numbers.
+   LAYOUT: one long scroll in sections that follow one packet: observe, call, reply, move, then the ghost arm. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1315);--panel:light-dark(#f3f5f6,#172024);--ink:light-dark(#111618,#e9eef0);--mut:light-dark(#5a666b,#93a1a6);--line:light-dark(#d5dcdf,#2a363b);--real:light-dark(#0a8f9c,#35c6d3);--ghost:light-dark(#8b8fa6,#8d92aa);--data:light-dark(#d4600f,#ff9a4d);--api:light-dark(#22303a,#cfd8dc)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,60px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800;margin:0 0 12px;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(26px,3.4vw,36px);line-height:1.1;font-weight:800;margin:0 0 10px;text-wrap:balance}
+h3{font-size:19px;margin:0 0 6px}
+p{max-width:70ch;margin:0 0 14px}
+.lede{font-size:19px;color:var(--mut);max-width:62ch}
+.mono,code{font-family:"JetBrains Mono",ui-monospace,monospace;font-size:.88em}
+code{background:var(--panel);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.alt{background:var(--panel)}
+nav.scroll{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--bg);z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:999px;border:1px solid var(--line)}
+nav a:hover,nav a:focus-visible{border-color:var(--real);outline:none}
+@media(max-width:900px){nav.scroll{position:static}}
+figure{margin:0}
+figcaption{font-size:14px;color:var(--mut);margin-top:8px;max-width:75ch}
+.big svg{width:100%;height:auto;display:block}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:start}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:minmax(0,1fr)}}
+.cam{background:var(--bg);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.cam img{display:block;width:100%;aspect-ratio:320/176;object-fit:cover}
+.cam .k{padding:8px 10px;font-size:14px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;white-space:nowrap}
+.t-real{background:color-mix(in srgb,var(--real) 18%,transparent);color:var(--real)}
+.t-ghost{background:color-mix(in srgb,var(--ghost) 22%,transparent);color:var(--ghost)}
+.t-data{background:color-mix(in srgb,var(--data) 18%,transparent);color:var(--data)}
+.black{background:#000;aspect-ratio:320/176;display:grid;place-items:center;color:#777;font-size:13px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--mut);font-size:13px}
+td.n{text-align:right;font-family:"JetBrains Mono",monospace;font-size:13px;white-space:nowrap}
+tr.ghost td{color:var(--ghost)}
+.fig{position:relative;min-height:300px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:18px}
+.card svg{width:100%;height:auto;display:block;margin:4px 0 10px}
+.gif{border-radius:10px;width:100%;display:block;border:1px solid var(--line)}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin:16px 0}
+.stat div{font-size:14px;color:var(--mut)}.stat b{display:block;font-size:26px;color:var(--ink);font-weight:800}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin:6px 0}
+.legend i{display:inline-block;width:18px;height:3px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.pkt{offset-rotate:0deg}
+@media(prefers-reduced-motion:reduce){.pkt{display:none}}
+pre{overflow-x:auto;background:var(--panel);padding:14px;border-radius:8px;font:13px/1.5 "JetBrains Mono",monospace}
+.foot{font-size:14px;color:var(--mut)}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut)}.stack td:empty{display:none}}
+html{scroll-padding-top:72px}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<nav class="scroll" aria-label="Sections">
+<a href="#loop">The loop</a><a href="#in">What goes in</a><a href="#out">What comes out</a><a href="#time">Timing</a><a href="#units">Units</a><a href="#runs">Real runs</a><a href="#ghost">Ghost arm</a><a href="#paths">3 test paths</a>
+</nav>
+
+<header class="band" id="loop">
+<div class="wrap">
+<h1>Dream-1 thinks it has two arms. Our SO-101 is one.</h1>
+<p class="lede">Every ~0.5 s the laptop sends Dream-1 three pictures, the angles of both arms and a sentence. It gets back the next 48 moves for both arms. We keep one arm's moves and throw the other's away. Below is every step of that loop, using real data from our runs.</p>
+
+<figure class="big" style="margin-top:22px">
+<svg viewBox="0 0 1180 560" role="img" aria-label="Data flow: SO-101 cameras and motors feed an observation to the Dream-1 API, which returns a 48-step chunk for two arms; the right-arm rows are turned into motor ticks and sent to the motors at 20 Hz, and the left-arm rows are thrown away.">
+<defs>
+<marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="currentColor"/></marker>
+<marker id="ard" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="var(--data)"/></marker>
+<clipPath id="c1"><rect x="34" y="70" width="200" height="110" rx="6"/></clipPath>
+<clipPath id="c2"><rect x="34" y="200" width="200" height="110" rx="6"/></clipPath>
+</defs>
+<!-- left column: the robot -->
+<rect x="16" y="20" width="236" height="520" rx="14" fill="var(--panel)" stroke="var(--line)"/>
+<text x="34" y="52" font-size="17" font-weight="800" fill="currentColor">SO-101 on the table</text>
+<image href="assets/dream-ghost-arm/in_top.jpg" x="34" y="70" width="200" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#c1)"/>
+<rect x="34" y="70" width="200" height="110" rx="6" fill="none" stroke="var(--line)"/>
+<text x="40" y="172" font-size="12" fill="#fff" font-weight="600">overhead camera</text>
+<image href="assets/dream-ghost-arm/in_wrist.jpg" x="34" y="200" width="200" height="110" preserveAspectRatio="xMidYMid slice" clip-path="url(#c2)"/>
+<rect x="34" y="200" width="200" height="110" rx="6" fill="none" stroke="var(--line)"/>
+<text x="40" y="302" font-size="12" fill="#fff" font-weight="600">wrist camera</text>
+<rect x="34" y="330" width="200" height="86" rx="8" fill="var(--bg)" stroke="var(--real)" stroke-width="2"/>
+<text x="48" y="356" font-size="14" font-weight="700" fill="var(--real)">6 motors (Feetech)</text>
+<text x="48" y="378" font-size="12" fill="var(--mut)">read: position 0–4095 ticks</text>
+<text x="48" y="398" font-size="12" fill="var(--mut)">write: goal position, 20×/s</text>
+<rect x="34" y="434" width="200" height="88" rx="8" fill="var(--bg)" stroke="var(--ghost)" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="48" y="460" font-size="14" font-weight="700" fill="var(--ghost)">ghost arm</text>
+<text x="48" y="482" font-size="12" fill="var(--mut)">no hardware: a fixed rest</text>
+<text x="48" y="500" font-size="12" fill="var(--mut)">pose + a fake wrist picture</text>
+
+<!-- middle: observation packet -->
+<rect x="318" y="60" width="270" height="250" rx="12" fill="var(--bg)" stroke="var(--data)" stroke-width="2"/>
+<text x="336" y="88" font-size="16" font-weight="800" fill="var(--data)">1 · observation</text>
+<text x="336" y="110" font-size="12" fill="var(--mut)">client.set_observation(frames, obs)</text>
+<g font-size="13" fill="currentColor" font-family="JetBrains Mono,monospace">
+<text x="336" y="140">video.overhead  320×176 jpg</text>
+<text x="336" y="162">video.wrist_r   320×176 jpg</text>
+<text x="336" y="184" fill="var(--ghost)">video.wrist_l   copy / black</text>
+<text x="336" y="214">state.right_arm 5 radians</text>
+<text x="336" y="236">state.right_grip 0…1</text>
+<text x="336" y="258" fill="var(--ghost)">state.left_arm  rest pose</text>
+<text x="336" y="280" fill="var(--ghost)">state.left_grip 1.0</text>
+<text x="336" y="300">prompt "pick up the sugar…"</text>
+</g>
+<path d="M234 125 C 280 125, 280 150, 318 150" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M234 255 C 280 255, 280 170, 318 170" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+<path d="M234 372 C 285 372, 285 225, 318 222" fill="none" stroke="var(--real)" stroke-width="2" marker-end="url(#ar)"/>
+<path d="M234 478 C 290 478, 290 268, 318 266" fill="none" stroke="var(--ghost)" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#ar)"/>
+
+<!-- API -->
+<rect x="660" y="60" width="200" height="250" rx="14" fill="var(--api)"/>
+<text x="760" y="110" text-anchor="middle" font-size="22" font-weight="800" fill="var(--bg)">Dream-1</text>
+<text x="760" y="134" text-anchor="middle" font-size="13" fill="var(--bg)" opacity=".8">dreamlabs/dream-1-beta</text>
+<text x="760" y="176" text-anchor="middle" font-size="12" fill="var(--bg)" opacity=".8">predicts hand poses</text>
+<text x="760" y="194" text-anchor="middle" font-size="12" fill="var(--bg)" opacity=".8">for both hands</text>
+<line x1="690" y1="214" x2="830" y2="214" stroke="var(--bg)" opacity=".3"/>
+<text x="760" y="240" text-anchor="middle" font-size="12" fill="var(--bg)" opacity=".8">IK: so101_faas</text>
+<text x="760" y="258" text-anchor="middle" font-size="12" fill="var(--bg)" opacity=".8">hand pose → joint angles</text>
+<text x="760" y="290" text-anchor="middle" font-size="12" fill="var(--bg)" opacity=".6">~250–600 ms round trip</text>
+<path id="send" d="M588 160 L 660 160" fill="none" stroke="var(--data)" stroke-width="2.4" marker-end="url(#ard)"/>
+<text x="624" y="150" text-anchor="middle" font-size="12" fill="var(--data)">get_action()</text>
+
+<!-- reply -->
+<rect x="918" y="60" width="246" height="250" rx="12" fill="var(--bg)" stroke="var(--data)" stroke-width="2"/>
+<text x="934" y="88" font-size="16" font-weight="800" fill="var(--data)">2 · reply (chunk)</text>
+<text x="934" y="110" font-size="12" fill="var(--mut)">48 rows = 2.4 s of motion at 20 Hz</text>
+<g transform="translate(934,140)">
+<rect width="100" height="134" rx="4" fill="color-mix(in srgb,var(--real) 20%,transparent)" stroke="var(--real)"/>
+<text x="50" y="-4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--real)">q_r_chunk</text>
+<text x="50" y="80" text-anchor="middle" font-size="12" fill="var(--real)">48 × 6</text>
+<text x="50" y="98" text-anchor="middle" font-size="11" fill="var(--mut)">5 joints + grip</text>
+<rect x="114" width="100" height="134" rx="4" fill="none" stroke="var(--ghost)" stroke-dasharray="5 4"/>
+<text x="164" y="-4" text-anchor="middle" font-size="12" font-weight="700" fill="var(--ghost)">q_l_chunk</text>
+<text x="164" y="80" text-anchor="middle" font-size="12" fill="var(--ghost)">48 × 6</text>
+<line x1="124" y1="10" x2="204" y2="124" stroke="var(--ghost)" stroke-width="1.5"/>
+<line x1="204" y1="10" x2="124" y2="124" stroke="var(--ghost)" stroke-width="1.5"/>
+</g>
+<path d="M860 200 L 918 200" fill="none" stroke="var(--data)" stroke-width="2.4" marker-end="url(#ard)"/>
+<text x="1098" y="300" text-anchor="middle" font-size="12" fill="var(--ghost)">thrown away</text>
+
+<!-- bottom: back to motors -->
+<rect x="318" y="380" width="846" height="150" rx="12" fill="var(--bg)" stroke="var(--real)" stroke-width="2"/>
+<text x="336" y="408" font-size="16" font-weight="800" fill="var(--real)">3 · move the real arm, one row every 50 ms</text>
+<g font-size="13" fill="currentColor">
+<rect x="336" y="428" width="180" height="76" rx="8" fill="var(--panel)"/><text x="350" y="452" font-weight="700">pop next row</text><text x="350" y="472" fill="var(--mut)" font-size="12">5 radians + grip 0…1</text><text x="350" y="490" fill="var(--mut)" font-size="12">from q_r_chunk</text>
+<rect x="546" y="428" width="180" height="76" rx="8" fill="var(--panel)"/><text x="560" y="452" font-weight="700">radians → ticks</text><text x="560" y="472" fill="var(--mut)" font-size="12">2π / 4096 rad per tick</text><text x="560" y="490" fill="var(--mut)" font-size="12">anchored at calibrated min</text>
+<rect x="756" y="428" width="180" height="76" rx="8" fill="var(--panel)"/><text x="770" y="452" font-weight="700">clamp + limit step</text><text x="770" y="472" fill="var(--mut)" font-size="12">inside calibrated range</text><text x="770" y="490" fill="var(--mut)" font-size="12">≤ 25 ticks (~2°) per step</text>
+<rect x="966" y="428" width="180" height="76" rx="8" fill="var(--panel)"/><text x="980" y="452" font-weight="700">write goal position</text><text x="980" y="472" fill="var(--mut)" font-size="12">Feetech bus, 1 Mbaud</text><text x="980" y="490" fill="var(--mut)" font-size="12">arm moves</text>
+</g>
+<path d="M516 466 L 546 466 M726 466 L756 466 M936 466 L966 466" stroke="var(--real)" stroke-width="2" marker-end="url(#ar)" color="var(--real)"/>
+<path d="M984 274 C 984 340, 430 330, 426 428" fill="none" stroke="var(--real)" stroke-width="2" marker-end="url(#ar)" color="var(--real)"/>
+<path d="M318 470 C 280 470, 270 372, 236 372" fill="none" stroke="var(--real)" stroke-width="2" marker-end="url(#ar)" color="var(--real)"/>
+<circle class="pkt" r="6" fill="var(--data)"><animateMotion dur="2.4s" repeatCount="indefinite" path="M234 125 C 280 125, 280 150, 318 150 L 588 160 L 660 160 L 860 200 L 918 200"/></circle>
+</svg>
+<figcaption>The whole loop. Orange is data on the wire, turquoise is the real arm, grey dashes are the ghost arm that only exists as numbers. The camera pictures are real frames from run <span class="mono">so101-1arm-1796680712</span>, shrunk to the 320×176 the model receives.</figcaption>
+</figure>
+</div>
+</header>
+
+<section class="band alt" id="in">
+<div class="wrap">
+<h2>What goes in: one observation</h2>
+<p>Dream-1 was trained on a two-arm robot, so every observation has slots for two arms and two wrist cameras. Our one SO-101 fills the <b>right</b> slots. The left slots get made-up values: a fixed rest pose and either a copy of our wrist picture or a black frame (the <code>--left-wrist</code> flag).</p>
+<div class="grid3" style="margin:18px 0 26px">
+<div class="cam"><img src="assets/dream-ghost-arm/in_top.jpg" alt="Overhead view: turquoise SO-101 arm, a cup of sugar packets, laptop"><div class="k"><span class="mono">video.overhead</span><span class="tag t-real">real</span></div></div>
+<div class="cam"><img src="assets/dream-ghost-arm/in_wrist.jpg" alt="Wrist camera: wood table, a sugar packet at the top, gripper tip at the bottom"><div class="k"><span class="mono">video.wrist_r</span><span class="tag t-real">real</span></div></div>
+<div class="cam"><div class="black">black frame</div><div class="k"><span class="mono">video.wrist_l</span><span class="tag t-ghost">ghost: copy of wrist_r or black</span></div></div>
+</div>
+<table class="stack">
+<thead><tr><th>Key</th><th>Where it comes from</th><th>Value at the start of the run</th></tr></thead>
+<tbody>
+<tr><td class="mono">state.right_arm</td><td>Real motors: ticks read off the bus, turned into radians</td><td class="n">[-0.482, -0.980, 1.463, 0.440, -1.241]</td></tr>
+<tr><td class="mono">state.right_grip</td><td>Real gripper motor, scaled 0 (closed) to 1 (open)</td><td class="n">0.04</td></tr>
+<tr class="ghost"><td class="mono">state.left_arm</td><td>Constant: Dream's own SO-101 left rest pose</td><td class="n">[0.341, -1.710, 1.529, 1.172, -1.412]</td></tr>
+<tr class="ghost"><td class="mono">state.left_grip</td><td>Constant</td><td class="n">1.0</td></tr>
+<tr><td class="mono">prompt</td><td>The task, in plain words</td><td>"pick up the sugar packet"</td></tr>
+</tbody>
+</table>
+<p class="foot" style="margin-top:12px">The 5 joint angles are always in this order: shoulder pan, shoulder lift, elbow flex, wrist flex, wrist roll.</p>
+</div>
+</section>
+
+<section class="band" id="out">
+<div class="wrap">
+<h2>What comes out: 48 rows per arm</h2>
+<p>Each <code>get_action()</code> call returns a <b>chunk</b>: the next 48 steps for both arms. The model actually predicts hand positions and orientations (<code>per_key</code>: <code>eef_xyz</code> 48×3, <code>eef_rot6</code> 48×6, <code>grip</code> 48). Dream's IK layer then turns those into SO-101 joint angles, which is what we use: <code>q_r_chunk</code> and <code>q_l_chunk</code>, each 48 × (5 joints + grip).</p>
+<div class="legend" id="lg"></div>
+<div class="grid2">
+<figure><div class="fig" id="chR" style="min-height:280px"></div><figcaption><b style="color:var(--real)">q_r_chunk</b>: used. A smooth 2.4 s plan for the real arm, starting from where it is now.</figcaption></figure>
+<figure><div class="fig" id="chL" style="min-height:280px"></div><figcaption><b style="color:var(--ghost)">q_l_chunk</b>: thrown away. Nearly flat, because we told the model the left arm sits at rest, and it mostly plans to leave it there.</figcaption></figure>
+</div>
+<p class="foot" style="margin-top:14px">Real reply from the dry run <span class="mono">so101-1arm-1796679824/dry_reply.json</span>. Y axis is radians, except grip (0–1).</p>
+</div>
+</section>
+
+<section class="band alt" id="time">
+<div class="wrap">
+<h2>Timing: two threads, one arm</h2>
+<p>Two things run at once. The <b>control loop</b> moves the arm 20 times a second, taking the next row each time. The <b>model thread</b> asks for a new chunk before the current one runs out, since each call takes about half a second. When a new chunk lands, it replaces the rest of the old one.</p>
+<figure class="big">
+<svg viewBox="0 0 1180 250" role="img" aria-label="Timeline: the control loop executes one row every 50 ms; each chunk of 48 rows lasts 2.4 s; model calls take about 0.5 s and are sent early so the next chunk lands before the current one runs out.">
+<text x="20" y="40" font-size="18" font-weight="700" fill="currentColor">model thread</text>
+<text x="20" y="130" font-size="18" font-weight="700" fill="var(--real)">control loop</text>
+<text x="20" y="152" font-size="15" fill="var(--mut)">20 Hz</text>
+<g id="tl"></g>
+<line x1="160" y1="200" x2="1160" y2="200" stroke="var(--line)"/>
+<g font-size="15" fill="var(--mut)" text-anchor="middle" id="ticks"></g>
+<line id="ph" x1="160" y1="20" x2="160" y2="190" stroke="var(--data)" stroke-width="2"/>
+</svg>
+<figcaption>Orange bars are API calls (~0.5 s). Turquoise blocks are chunks being executed row by row. If a reply is late and the rows run out, the arm holds still; the script counts those ticks as <code>held</code>.</figcaption>
+</figure>
+<div class="stat">
+<div><b>48</b>rows per chunk</div>
+<div><b>2.4 s</b>of motion per chunk</div>
+<div><b>~510 ms</b>median round trip (sim)</div>
+<div><b>$3</b>per hour of action</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="units">
+<div class="wrap">
+<h2>Units: ticks, radians, 0 to 1</h2>
+<div class="grid2">
+<div>
+<p>The motors speak in <b>ticks</b>: 0 to 4095 for one full turn. The model speaks in <b>radians</b> for joints and <b>0 to 1</b> for the gripper. The script converts both ways with one rule per joint.</p>
+<p><b>Joints 1 to 4:</b> the calibrated minimum tick lines up with the lower limit in Dream's SO-101 model file. Each tick is 2π/4096 rad (about 0.088°).<br><b>Wrist roll:</b> tick 2048 is the middle of its range.<br><b>Gripper:</b> calibrated min tick = 0 (closed), max tick = 1 (open).</p>
+<p>On the way back down, every goal is clamped inside the calibrated range and can move at most 25 ticks (~2.2°) per step. That's the safety layer between the model and the motors.</p>
+</div>
+<figure class="big">
+<svg viewBox="0 0 520 300" role="img" aria-label="Conversion: a tick dial from 0 to 4095 maps to radians from the URDF lower limit; gripper ticks map to 0..1.">
+<rect x="20" y="30" width="480" height="40" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="110" y="30" width="250" height="40" fill="color-mix(in srgb,var(--real) 25%,transparent)" stroke="var(--real)"/>
+<text x="20" y="22" font-size="12" fill="var(--mut)">motor ticks 0</text><text x="500" y="22" font-size="12" fill="var(--mut)" text-anchor="end">4095</text>
+<text x="110" y="90" font-size="12" fill="var(--real)">calib min</text><text x="360" y="90" font-size="12" fill="var(--real)" text-anchor="end">calib max</text>
+<path d="M110 100 L 110 160 M360 100 L 360 160" stroke="var(--real)" stroke-width="1.5" stroke-dasharray="4 4"/>
+<rect x="60" y="168" width="400" height="40" rx="6" fill="var(--panel)" stroke="var(--line)"/>
+<rect x="110" y="168" width="250" height="40" fill="color-mix(in srgb,var(--data) 22%,transparent)" stroke="var(--data)"/>
+<text x="110" y="230" font-size="12" fill="var(--data)">URDF lower limit</text>
+<text x="260" y="194" font-size="13" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono,monospace">radians</text>
+<text x="235" y="58" font-size="13" text-anchor="middle" fill="currentColor" font-family="JetBrains Mono,monospace">ticks</text>
+<text x="260" y="270" font-size="13" text-anchor="middle" fill="var(--mut)">rad = lower + (tick − min) × 2π/4096</text>
+</svg>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band alt" id="runs">
+<div class="wrap">
+<h2>What it looked like</h2>
+<div class="grid2">
+<figure>
+<img class="gif" src="assets/dream-ghost-arm/so101_run.gif" alt="Overhead GIF: the turquoise SO-101 reaches out toward the sugar packets on the table" loading="lazy">
+<figcaption><b>Real SO-101, one arm, zero-shot base model.</b> Task "pick up the sugar packet", 30 s, sped up about 2×. The arm reaches toward the packet. There is no success label for this run yet.</figcaption>
+<div class="fig" id="chT" style="min-height:240px;margin-top:14px"></div>
+<figcaption>Measured joint angles over the same 30 s (<span class="mono">trace.jsonl</span>). Shaded columns: ticks where no row was ready, so the arm held still.</figcaption>
+</figure>
+<figure>
+<img class="gif" src="assets/dream-ghost-arm/sim3.gif" alt="Sim GIF: two black and white arms over a table with fruit, three camera views side by side" loading="lazy">
+<figcaption><b>Sim, two arms, same base model.</b> Overhead, left wrist and right wrist cameras. This is what Dream-1 expects: both arms real, both wrist cameras live. "Put apple into the bowl", the 1 success out of 15 sim episodes, sped up.</figcaption>
+<div class="fig" id="chD" style="min-height:240px;margin-top:14px"></div>
+<figcaption>Apple-to-bowl distance over the sim run. It counts as success once it drops under 7.5 cm (first at frame 406, ~81 s).</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="band" id="ghost">
+<div class="wrap">
+<h2>The fellow's setup: real left arm, ghost right arm</h2>
+<p>Our script has the real arm as <b>right</b>. The fellow wants the real arm on the <b>left</b>. That means swapping which slots get real data and which reply rows get used. Nothing about the model changes.</p>
+<figure class="big">
+<svg viewBox="0 0 1180 330" role="img" aria-label="Side by side: what Dream-1 believes (two arms) versus what is on the table (real left SO-101, empty space where the right arm would be).">
+<rect x="20" y="20" width="560" height="290" rx="14" fill="var(--panel)"/>
+<text x="40" y="52" font-size="16" font-weight="800" fill="currentColor">What Dream-1 believes</text>
+<rect x="600" y="20" width="560" height="290" rx="14" fill="var(--panel)"/>
+<text x="620" y="52" font-size="16" font-weight="800" fill="currentColor">What's on the table</text>
+<g id="armsA"></g><g id="armsB"></g>
+</svg>
+<figcaption>Left: the model sees two arms and plans for both. Right: only the left arm exists. The right arm's state is made up and its planned moves go nowhere.</figcaption>
+</figure>
+<table class="stack" style="margin-top:20px">
+<thead><tr><th>Slot</th><th>Our script today (real = right)</th><th>Fellow's version (real = left)</th></tr></thead>
+<tbody>
+<tr><td class="mono">state.left_arm / grip</td><td style="color:var(--ghost)">rest pose, 1.0</td><td style="color:var(--real)">real motor readings</td></tr>
+<tr><td class="mono">state.right_arm / grip</td><td style="color:var(--real)">real motor readings</td><td style="color:var(--ghost)">right rest pose, 1.0</td></tr>
+<tr><td class="mono">video.wrist_l</td><td style="color:var(--ghost)">copy or black</td><td style="color:var(--real)">real wrist camera</td></tr>
+<tr><td class="mono">video.wrist_r</td><td style="color:var(--real)">real wrist camera</td><td style="color:var(--ghost)">copy or black</td></tr>
+<tr><td>Rows sent to the motors</td><td><code>q_r_chunk</code></td><td><code>q_l_chunk</code></td></tr>
+<tr><td>IK model</td><td>so101_faas right</td><td>so101_faas left (check that Dream's IK includes it)</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="band alt" id="paths">
+<div class="wrap">
+<h2>Three ways to test it</h2>
+<p>The difference between the three is what the model is told about the ghost arm.</p>
+<div class="grid3">
+<div class="card">
+<h3>1 · Frozen ghost</h3>
+<svg viewBox="0 0 300 150" role="img" aria-label="Frozen ghost: the ghost state is a constant; the ghost rows go nowhere.">
+<rect x="10" y="50" width="90" height="50" rx="8" fill="none" stroke="var(--ghost)" stroke-dasharray="5 4"/><text x="55" y="80" text-anchor="middle" font-size="12" fill="var(--ghost)">rest pose</text>
+<rect x="160" y="40" width="130" height="70" rx="10" fill="var(--api)"/><text x="225" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">Dream-1</text>
+<path d="M100 70 L 160 70" stroke="var(--ghost)" stroke-dasharray="5 4" marker-end="url(#ar)" color="var(--ghost)"/>
+<path d="M225 110 L 225 140" stroke="var(--ghost)" marker-end="url(#ar)" color="var(--ghost)"/><text x="214" y="138" font-size="12" text-anchor="end" fill="var(--ghost)">discarded ✕</text>
+<text x="55" y="122" text-anchor="middle" font-size="11" fill="var(--mut)">same every step</text>
+</svg>
+<p>The ghost sits at rest forever and its rows are thrown away. This is what <code>run_dream_one_arm.py</code> does now. Test a black vs. copied ghost wrist camera on single-arm tasks only.</p>
+<p class="foot">Answers: does the model ignore an arm that never moves, or freeze waiting for it? Cheapest: works today.</p>
+</div>
+<div class="card">
+<h3>2 · Echo ghost</h3>
+<svg viewBox="0 0 300 150" role="img" aria-label="Echo ghost: the ghost's planned rows are fed back as its state, closing a loop that never touches hardware.">
+<rect x="10" y="50" width="90" height="50" rx="8" fill="none" stroke="var(--ghost)" stroke-dasharray="5 4"/><text x="55" y="74" text-anchor="middle" font-size="12" fill="var(--ghost)">ghost state =</text><text x="55" y="90" text-anchor="middle" font-size="12" fill="var(--ghost)">last plan</text>
+<rect x="160" y="40" width="130" height="70" rx="10" fill="var(--api)"/><text x="225" y="80" text-anchor="middle" font-size="14" font-weight="700" fill="var(--bg)">Dream-1</text>
+<path d="M100 70 L 160 70" stroke="var(--ghost)" stroke-dasharray="5 4" marker-end="url(#ar)" color="var(--ghost)"/>
+<path d="M225 110 C 225 145, 55 145, 55 100" fill="none" stroke="var(--data)" stroke-width="2" marker-end="url(#ard)"/><text x="140" y="146" text-anchor="middle" font-size="11" fill="var(--data)">rows fed back</text>
+</svg>
+<p>Each step, report the ghost arm as having reached where the model last told it to go. Its moves "happen" in numbers. Optionally play them in the MuJoCo sim so you can watch the ghost move.</p>
+<p class="foot">Answers: does a ghost that seems to obey make the real arm behave better than a frozen one?</p>
+</div>
+<div class="card">
+<h3>3 · Fine-tune on ghost data</h3>
+<svg viewBox="0 0 300 150" role="img" aria-label="Fine-tune: one-arm demos are padded with a constant ghost and used to train a new checkpoint.">
+<rect x="10" y="30" width="110" height="40" rx="8" fill="none" stroke="var(--real)"/><text x="65" y="55" text-anchor="middle" font-size="12" fill="var(--real)">50 one-arm demos</text>
+<rect x="10" y="84" width="110" height="40" rx="8" fill="none" stroke="var(--ghost)" stroke-dasharray="5 4"/><text x="65" y="109" text-anchor="middle" font-size="12" fill="var(--ghost)">+ fixed ghost</text>
+<rect x="160" y="40" width="130" height="70" rx="10" fill="var(--api)"/><text x="225" y="72" text-anchor="middle" font-size="13" font-weight="700" fill="var(--bg)">dream-1-ft</text><text x="225" y="92" text-anchor="middle" font-size="11" fill="var(--bg)" opacity=".8">~7–8 h training</text>
+<path d="M120 50 L 160 66 M120 104 L 160 86" stroke="currentColor" marker-end="url(#ar)"/>
+</svg>
+<p>Record demos with one leader and one follower. Pad each frame with a constant ghost arm and a black ghost camera. Fine-tune with <code>dream_finetune.py</code> so "this arm never moves" is normal to the model.</p>
+<p class="foot">Answers: how much better is it once the model is trained on one arm? Slowest, most reliable.</p>
+</div>
+</div>
+<h3 style="margin-top:30px">How to compare them</h3>
+<p>Run the same single-arm task about 10 times per path and record the same three numbers each time: success yes/no, how often the arm held still (<code>held</code>), and how far each chunk moves. Path 1 is the baseline. The paths are listed from cheapest to most expensive.</p>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap foot">
+<p>All data is from our own runs: the dry run reply in <span class="mono">episodes_one_arm/so101-1arm-1796679824</span>, the live trace in <span class="mono">so101-1arm-1796680712</span>, and the sim success in <span class="mono">all_episodes/sim-1796383369-003</span>. The code is <span class="mono">dream-labs-workshop/so101/run_dream_one_arm.py</span>.</p>
+</div>
+</footer>
+
+<script>
+{
+const D={"qr":[[-0.838,-1.715,1.477,1.275,-1.659,0.033],[-0.838,-1.715,1.477,1.275,-1.66,0.032],[-0.839,-1.714,1.477,1.274,-1.66,0.033],[-0.84,-1.713,1.477,1.273,-1.661,0.035],[-0.843,-1.71,1.477,1.271,-1.663,0.038],[-0.848,-1.706,1.477,1.267,-1.665,0.038],[-0.853,-1.701,1.477,1.262,-1.669,0.037],[-0.86,-1.695,1.477,1.255,-1.673,0.036],[-0.867,-1.688,1.477,1.248,-1.679,0.037],[-0.874,-1.679,1.477,1.239,-1.684,0.037],[-0.882,-1.67,1.477,1.23,-1.69,0.037],[-0.889,-1.661,1.477,1.221,-1.696,0.037],[-0.896,-1.651,1.477,1.212,-1.702,0.035],[-0.902,-1.641,1.477,1.202,-1.707,0.034],[-0.908,-1.631,1.477,1.193,-1.712,0.033],[-0.913,-1.621,1.477,1.184,-1.717,0.031],[-0.917,-1.611,1.477,1.176,-1.721,0.029],[-0.921,-1.602,1.477,1.168,-1.724,0.033],[-0.924,-1.593,1.477,1.161,-1.727,0.037],[-0.926,-1.584,1.477,1.154,-1.729,0.042],[-0.929,-1.575,1.477,1.148,-1.731,0.045],[-0.93,-1.567,1.477,1.143,-1.732,0.048],[-0.932,-1.559,1.477,1.137,-1.733,0.05],[-0.933,-1.552,1.477,1.133,-1.734,0.05],[-0.934,-1.545,1.477,1.128,-1.734,0.051],[-0.935,-1.538,1.477,1.124,-1.734,0.05],[-0.937,-1.532,1.477,1.119,-1.734,0.049],[-0.938,-1.525,1.477,1.115,-1.734,0.048],[-0.94,-1.52,1.477,1.111,-1.734,0.048],[-0.941,-1.514,1.477,1.107,-1.735,0.046],[-0.943,-1.508,1.477,1.103,-1.735,0.044],[-0.944,-1.503,1.477,1.1,-1.736,0.041],[-0.946,-1.497,1.477,1.097,-1.737,0.039],[-0.947,-1.492,1.477,1.094,-1.738,0.039],[-0.948,-1.487,1.477,1.091,-1.739,0.042],[-0.95,-1.482,1.477,1.088,-1.741,0.044],[-0.951,-1.478,1.477,1.085,-1.743,0.044],[-0.953,-1.475,1.477,1.083,-1.745,0.037],[-0.954,-1.472,1.477,1.08,-1.748,0.031],[-0.956,-1.47,1.477,1.077,-1.751,0.028],[-0.959,-1.468,1.477,1.075,-1.754,0.03],[-0.961,-1.468,1.477,1.072,-1.757,0.03],[-0.963,-1.468,1.477,1.069,-1.76,0.029],[-0.966,-1.469,1.477,1.066,-1.764,0.027],[-0.968,-1.471,1.477,1.063,-1.768,0.028],[-0.971,-1.473,1.477,1.06,-1.771,0.028],[-0.973,-1.476,1.477,1.058,-1.775,0.028],[-0.976,-1.479,1.477,1.055,-1.779,0.032]],"ql":[[0.341,-1.71,1.528,1.172,-1.412,0.237],[0.34,-1.711,1.528,1.172,-1.412,0.228],[0.339,-1.711,1.528,1.172,-1.413,0.223],[0.336,-1.711,1.527,1.17,-1.414,0.22],[0.331,-1.711,1.526,1.168,-1.416,0.215],[0.324,-1.711,1.524,1.166,-1.42,0.209],[0.315,-1.71,1.523,1.163,-1.425,0.206],[0.306,-1.709,1.521,1.159,-1.43,0.204],[0.296,-1.707,1.52,1.155,-1.437,0.198],[0.287,-1.705,1.519,1.152,-1.443,0.193],[0.278,-1.702,1.518,1.148,-1.45,0.197],[0.269,-1.698,1.517,1.145,-1.457,0.206],[0.262,-1.694,1.516,1.142,-1.464,0.21],[0.256,-1.69,1.515,1.139,-1.47,0.199],[0.25,-1.686,1.514,1.136,-1.476,0.183],[0.245,-1.682,1.513,1.133,-1.481,0.177],[0.241,-1.678,1.512,1.13,-1.486,0.179],[0.237,-1.674,1.51,1.127,-1.49,0.189],[0.233,-1.671,1.509,1.124,-1.494,0.196],[0.23,-1.667,1.507,1.121,-1.497,0.198],[0.227,-1.664,1.506,1.118,-1.5,0.2],[0.224,-1.661,1.505,1.116,-1.502,0.205],[0.221,-1.659,1.504,1.114,-1.504,0.212],[0.219,-1.656,1.503,1.112,-1.505,0.218],[0.217,-1.654,1.503,1.111,-1.506,0.22],[0.216,-1.652,1.503,1.11,-1.507,0.222],[0.215,-1.65,1.503,1.109,-1.508,0.223],[0.214,-1.648,1.503,1.109,-1.508,0.226],[0.214,-1.646,1.503,1.109,-1.508,0.228],[0.215,-1.645,1.503,1.109,-1.508,0.231],[0.217,-1.644,1.503,1.11,-1.508,0.243],[0.218,-1.644,1.502,1.11,-1.508,0.258],[0.22,-1.643,1.502,1.111,-1.507,0.268],[0.222,-1.643,1.501,1.112,-1.507,0.269],[0.224,-1.644,1.5,1.113,-1.506,0.27],[0.226,-1.644,1.499,1.114,-1.505,0.276],[0.227,-1.645,1.498,1.115,-1.504,0.278],[0.228,-1.646,1.497,1.117,-1.503,0.278],[0.228,-1.647,1.495,1.12,-1.502,0.277],[0.228,-1.648,1.494,1.122,-1.501,0.279],[0.229,-1.649,1.492,1.126,-1.499,0.276],[0.229,-1.65,1.49,1.129,-1.498,0.266],[0.229,-1.651,1.489,1.133,-1.497,0.255],[0.229,-1.652,1.488,1.137,-1.495,0.251],[0.23,-1.653,1.486,1.141,-1.494,0.252],[0.231,-1.654,1.485,1.146,-1.492,0.25],[0.232,-1.656,1.485,1.15,-1.491,0.249],[0.234,-1.657,1.484,1.155,-1.49,0.255]],"rxyz":[[0.292,0.223,0.023],[0.295,0.231,0.025],[0.293,0.224,0.024],[0.295,0.226,0.03],[0.291,0.228,0.023],[0.29,0.224,0.024],[0.293,0.235,0.015],[0.294,0.226,0.026],[0.294,0.231,0.021],[0.295,0.236,0.029],[0.288,0.236,0.024],[0.291,0.229,0.03],[0.288,0.232,0.026],[0.289,0.235,0.021],[0.291,0.237,0.02],[0.291,0.231,0.027],[0.29,0.232,0.024],[0.291,0.238,0.024],[0.285,0.239,0.018],[0.29,0.239,0.023],[0.287,0.233,0.017],[0.289,0.239,0.028],[0.29,0.234,0.023],[0.285,0.231,0.022],[0.286,0.232,0.021],[0.286,0.235,0.017],[0.288,0.234,0.02],[0.29,0.235,0.023],[0.29,0.232,0.013],[0.281,0.236,0.02],[0.287,0.234,0.024],[0.285,0.238,0.017],[0.28,0.24,0.017],[0.286,0.231,0.011],[0.288,0.239,0.014],[0.291,0.236,0.023],[0.285,0.231,0.022],[0.282,0.234,0.014],[0.285,0.232,0.012],[0.279,0.233,0.011],[0.284,0.238,0.006],[0.295,0.244,0.018],[0.284,0.235,0.017],[0.282,0.233,0.016],[0.281,0.24,0.02],[0.291,0.242,0.015],[0.283,0.246,0.022],[0.283,0.234,0.02]],"lxyz":[[0.349,-0.153,0.032],[0.34,-0.161,0.028],[0.341,-0.158,0.027],[0.35,-0.16,0.019],[0.35,-0.157,0.029],[0.349,-0.151,0.022],[0.352,-0.152,0.026],[0.355,-0.148,0.028],[0.353,-0.148,0.026],[0.353,-0.151,0.028],[0.353,-0.149,0.029],[0.348,-0.152,0.026],[0.353,-0.153,0.024],[0.354,-0.149,0.024],[0.349,-0.147,0.021],[0.352,-0.147,0.03],[0.35,-0.15,0.033],[0.354,-0.147,0.027],[0.356,-0.149,0.02],[0.341,-0.145,0.032],[0.355,-0.148,0.031],[0.358,-0.147,0.032],[0.358,-0.142,0.026],[0.355,-0.146,0.028],[0.355,-0.147,0.025],[0.356,-0.145,0.03],[0.355,-0.145,0.027],[0.355,-0.138,0.029],[0.346,-0.149,0.025],[0.358,-0.137,0.027],[0.353,-0.141,0.027],[0.352,-0.151,0.029],[0.354,-0.137,0.025],[0.35,-0.147,0.033],[0.351,-0.147,0.027],[0.356,-0.147,0.029],[0.351,-0.148,0.025],[0.355,-0.148,0.03],[0.351,-0.149,0.028],[0.355,-0.145,0.024],[0.358,-0.142,0.023],[0.358,-0.15,0.031],[0.355,-0.142,0.026],[0.349,-0.139,0.031],[0.345,-0.149,0.036],[0.349,-0.143,0.03],[0.347,-0.146,0.027],[0.354,-0.148,0.027]],"trace":[[0.0,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[0.39,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[0.5,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[0.61,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[0.71,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[0.82,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[0.93,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.04,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.15,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.26,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.36,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.47,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.58,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.69,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.8,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[1.91,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.02,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.12,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.23,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.39,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.5,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.67,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.79,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[2.9,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[3.01,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[3.12,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[3.22,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[3.33,-0.482,-0.98,1.463,0.44,-1.241,0.04,0],[3.44,-0.482,-0.98,1.463,0.44,-1.241,0.04,1],[3.55,-0.48,-0.98,1.463,0.44,-1.241,0.034,1],[3.67,-0.48,-0.98,1.463,0.44,-1.241,0.033,1],[3.78,-0.48,-0.98,1.463,0.44,-1.241,0.033,1],[3.9,-0.48,-0.98,1.463,0.44,-1.241,0.039,1],[4.01,-0.48,-0.98,1.463,0.44,-1.241,0.04,1],[4.13,-0.48,-0.98,1.463,0.44,-1.244,0.04,1],[4.24,-0.48,-0.98,1.463,0.44,-1.247,0.039,1],[4.36,-0.48,-0.98,1.463,0.44,-1.247,0.036,1],[4.47,-0.48,-0.974,1.463,0.44,-1.247,0.034,1],[4.58,-0.48,-0.971,1.462,0.431,-1.247,0.04,1],[4.69,-0.482,-0.96,1.456,0.422,-1.247,0.047,1],[4.8,-0.482,-0.948,1.453,0.411,-1.247,0.052,1],[4.92,-0.482,-0.943,1.453,0.408,-1.245,0.054,1],[5.03,-0.477,-0.933,1.451,0.397,-1.245,0.054,1],[5.14,-0.474,-0.922,1.451,0.39,-1.245,0.053,1],[5.25,-0.474,-0.914,1.45,0.383,-1.245,0.052,1],[5.36,-0.474,-0.908,1.45,0.38,-1.245,0.049,1],[5.47,-0.474,-0.904,1.45,0.377,-1.245,0.047,1],[5.58,-0.474,-0.9,1.45,0.377,-1.245,0.043,1],[5.7,-0.471,-0.893,1.45,0.377,-1.245,0.036,1],[5.81,-0.469,-0.891,1.45,0.377,-1.245,0.031,1],[5.92,-0.469,-0.891,1.45,0.377,-1.245,0.029,1],[6.03,-0.471,-0.891,1.45,0.379,-1.247,0.029,1],[6.15,-0.474,-0.891,1.45,0.38,-1.253,0.035,0],[6.26,-0.477,-0.891,1.45,0.38,-1.253,0.036,0],[6.37,-0.479,-0.891,1.45,0.38,-1.253,0.036,0],[6.47,-0.479,-0.891,1.45,0.38,-1.253,0.036,0],[6.58,-0.479,-0.891,1.45,0.38,-1.253,0.036,0],[6.69,-0.479,-0.891,1.45,0.38,-1.253,0.036,0],[6.8,-0.479,-0.891,1.45,0.38,-1.253,0.036,0],[6.91,-0.479,-0.891,1.451,0.38,-1.253,0.026,1],[7.01,-0.479,-0.891,1.453,0.382,-1.253,0.02,1],[7.12,-0.479,-0.891,1.453,0.385,-1.253,0.016,1],[7.23,-0.479,-0.894,1.456,0.385,-1.253,0.013,1],[7.34,-0.479,-0.9,1.459,0.385,-1.253,0.013,1],[7.45,-0.477,-0.904,1.459,0.385,-1.253,0.013,1],[7.57,-0.474,-0.904,1.459,0.385,-1.25,0.013,1],[7.68,-0.465,-0.902,1.456,0.385,-1.244,0.013,1],[7.79,-0.46,-0.902,1.453,0.385,-1.234,0.012,1],[7.91,-0.453,-0.888,1.447,0.385,-1.222,0.011,1],[8.02,-0.443,-0.884,1.44,0.387,-1.215,0.011,1],[8.13,-0.433,-0.873,1.433,0.388,-1.202,0.011,1],[8.24,-0.417,-0.861,1.424,0.388,-1.192,0.011,1],[8.34,-0.399,-0.851,1.417,0.385,-1.176,0.012,1],[8.45,-0.39,-0.848,1.413,0.385,-1.165,0.012,1],[8.56,-0.376,-0.839,1.405,0.385,-1.156,0.013,1],[8.67,-0.36,-0.828,1.401,0.385,-1.142,0.013,1],[8.78,-0.357,-0.822,1.394,0.385,-1.135,0.013,1],[8.9,-0.347,-0.816,1.393,0.383,-1.13,0.014,1],[9.01,-0.341,-0.804,1.388,0.376,-1.123,0.013,1],[9.12,-0.33,-0.799,1.388,0.373,-1.116,0.013,1],[9.23,-0.33,-0.795,1.384,0.371,-1.113,0.014,1],[9.35,-0.324,-0.79,1.381,0.368,-1.11,0.015,1],[9.45,-0.322,-0.788,1.381,0.365,-1.104,0.013,1],[9.57,-0.31,-0.788,1.378,0.365,-1.104,0.015,0],[9.68,-0.307,-0.785,1.378,0.365,-1.104,0.015,0],[9.79,-0.307,-0.785,1.378,0.365,-1.104,0.015,0],[9.89,-0.307,-0.785,1.378,0.365,-1.104,0.015,0],[10.0,-0.307,-0.785,1.378,0.365,-1.104,0.015,0],[10.11,-0.307,-0.785,1.378,0.365,-1.104,0.015,0],[10.22,-0.307,-0.785,1.378,0.365,-1.104,0.013,1],[10.33,-0.307,-0.785,1.378,0.365,-1.104,0.013,1],[10.44,-0.307,-0.785,1.378,0.365,-1.104,0.011,1],[10.56,-0.305,-0.781,1.376,0.365,-1.104,0.011,1],[10.67,-0.308,-0.778,1.376,0.365,-1.098,0.011,1],[10.78,-0.313,-0.778,1.376,0.367,-1.098,0.011,1],[10.9,-0.313,-0.772,1.368,0.374,-1.089,0.011,1],[11.01,-0.313,-0.77,1.364,0.38,-1.086,0.011,1],[11.12,-0.313,-0.762,1.353,0.393,-1.083,0.01,1],[11.23,-0.311,-0.762,1.347,0.4,-1.07,0.01,1],[11.35,-0.304,-0.764,1.345,0.41,-1.063,0.01,1],[11.46,-0.279,-0.773,1.341,0.426,-1.047,0.01,1],[11.58,-0.265,-0.778,1.339,0.437,-1.034,0.01,1],[11.68,-0.238,-0.792,1.336,0.46,-1.015,0.012,1],[11.79,-0.225,-0.795,1.336,0.469,-1.004,0.012,1],[11.91,-0.202,-0.807,1.335,0.486,-0.986,0.013,1],[12.02,-0.192,-0.811,1.335,0.492,-0.975,0.013,1],[12.12,-0.176,-0.818,1.335,0.499,-0.961,0.013,1],[12.24,-0.161,-0.818,1.335,0.503,-0.951,0.013,1],[12.35,-0.16,-0.818,1.335,0.503,-0.946,0.013,1],[12.46,-0.153,-0.818,1.335,0.503,-0.94,0.013,1],[12.57,-0.144,-0.818,1.335,0.503,-0.934,0.013,1],[12.68,-0.143,-0.818,1.335,0.503,-0.934,0.015,1],[12.79,-0.121,-0.818,1.335,0.495,-0.923,0.015,1],[12.9,-0.121,-0.818,1.335,0.495,-0.922,0.018,0],[13.01,-0.121,-0.818,1.335,0.495,-0.922,0.019,0],[13.11,-0.121,-0.818,1.335,0.495,-0.922,0.019,0],[13.22,-0.121,-0.818,1.335,0.495,-0.922,0.019,0],[13.33,-0.121,-0.818,1.335,0.495,-0.922,0.019,0],[13.44,-0.121,-0.818,1.335,0.495,-0.922,0.012,1],[13.56,-0.121,-0.818,1.335,0.495,-0.922,0.012,1],[13.67,-0.121,-0.818,1.335,0.495,-0.922,0.012,1],[13.78,-0.121,-0.807,1.335,0.492,-0.922,0.012,1],[13.89,-0.121,-0.787,1.324,0.485,-0.922,0.012,1],[14.01,-0.126,-0.778,1.321,0.48,-0.922,0.012,1],[14.11,-0.132,-0.769,1.319,0.474,-0.922,0.012,1],[14.22,-0.132,-0.758,1.313,0.468,-0.922,0.012,1],[14.34,-0.132,-0.746,1.304,0.468,-0.922,0.01,1],[14.45,-0.132,-0.744,1.299,0.468,-0.914,0.01,1],[14.55,-0.13,-0.742,1.295,0.471,-0.903,0.01,1],[14.67,-0.12,-0.742,1.293,0.471,-0.891,0.01,1],[14.78,-0.1,-0.744,1.293,0.482,-0.872,0.01,1],[14.9,-0.089,-0.749,1.293,0.491,-0.86,0.012,1],[15.01,-0.072,-0.756,1.293,0.502,-0.842,0.012,1],[15.11,-0.054,-0.765,1.293,0.512,-0.822,0.012,1],[15.22,-0.031,-0.773,1.293,0.522,-0.802,0.012,1],[15.34,-0.021,-0.776,1.293,0.528,-0.78,0.012,1],[15.44,-0.072,-0.752,1.29,0.485,-0.834,0.032,1],[15.56,-0.107,-0.75,1.281,0.482,-0.874,0.051,1],[15.67,-0.097,-0.75,1.276,0.483,-0.876,0.056,1],[15.78,-0.094,-0.75,1.275,0.485,-0.866,0.059,1],[15.89,-0.087,-0.755,1.275,0.497,-0.851,0.059,1],[16.0,-0.051,-0.764,1.275,0.511,-0.826,0.056,1],[16.11,-0.046,-0.773,1.275,0.52,-0.805,0.06,1],[16.21,-0.028,-0.776,1.275,0.523,-0.791,0.061,1],[16.32,-0.012,-0.781,1.275,0.529,-0.768,0.061,1],[16.43,-0.003,-0.781,1.275,0.529,-0.76,0.064,1],[16.55,-0.018,-0.773,1.273,0.529,-0.773,0.064,1],[16.66,-0.038,-0.764,1.266,0.528,-0.793,0.064,1],[16.77,-0.075,-0.724,1.246,0.518,-0.82,0.063,1],[16.88,-0.117,-0.675,1.22,0.505,-0.869,0.062,1],[16.99,-0.133,-0.64,1.197,0.492,-0.894,0.062,1],[17.11,-0.141,-0.617,1.183,0.486,-0.908,0.062,1],[17.22,-0.141,-0.586,1.163,0.476,-0.928,0.062,1],[17.34,-0.141,-0.566,1.147,0.466,-0.928,0.062,1],[17.45,-0.141,-0.549,1.137,0.462,-0.928,0.061,1],[17.57,-0.141,-0.538,1.131,0.459,-0.928,0.059,1],[17.68,-0.141,-0.529,1.126,0.453,-0.928,0.057,1],[17.79,-0.141,-0.528,1.124,0.453,-0.928,0.057,1],[17.89,-0.141,-0.528,1.124,0.453,-0.928,0.056,1],[18.0,-0.147,-0.528,1.124,0.453,-0.932,0.055,0],[18.11,-0.149,-0.528,1.123,0.453,-0.932,0.059,0],[18.22,-0.149,-0.528,1.123,0.453,-0.932,0.059,0],[18.33,-0.149,-0.528,1.123,0.453,-0.932,0.059,0],[18.43,-0.149,-0.528,1.123,0.453,-0.932,0.059,0],[18.54,-0.149,-0.528,1.123,0.453,-0.932,0.059,0],[18.64,-0.15,-0.528,1.123,0.453,-0.932,0.064,1],[18.75,-0.15,-0.528,1.12,0.453,-0.932,0.063,1],[18.86,-0.15,-0.528,1.12,0.456,-0.932,0.063,1],[18.97,-0.15,-0.522,1.115,0.466,-0.932,0.059,1],[19.08,-0.156,-0.515,1.111,0.472,-0.932,0.058,1],[19.19,-0.163,-0.505,1.1,0.477,-0.932,0.057,1],[19.3,-0.166,-0.495,1.094,0.479,-0.932,0.057,1],[19.41,-0.167,-0.488,1.086,0.479,-0.925,0.057,1],[19.53,-0.176,-0.483,1.08,0.479,-0.922,0.057,1],[19.63,-0.183,-0.476,1.074,0.476,-0.922,0.057,1],[19.74,-0.187,-0.466,1.068,0.471,-0.922,0.058,1],[19.85,-0.19,-0.46,1.063,0.471,-0.922,0.058,1],[19.96,-0.196,-0.453,1.06,0.468,-0.922,0.053,1],[20.07,-0.198,-0.443,1.057,0.465,-0.922,0.049,1],[20.18,-0.198,-0.446,1.057,0.465,-0.922,0.052,1],[20.29,-0.19,-0.457,1.06,0.466,-0.922,0.059,1],[20.4,-0.192,-0.457,1.06,0.466,-0.922,0.059,1],[20.51,-0.195,-0.456,1.06,0.465,-0.922,0.059,1],[20.62,-0.195,-0.453,1.058,0.465,-0.922,0.06,1],[20.73,-0.196,-0.445,1.055,0.465,-0.922,0.061,1],[20.84,-0.198,-0.44,1.049,0.465,-0.922,0.061,1],[20.95,-0.198,-0.43,1.043,0.463,-0.922,0.063,1],[21.07,-0.198,-0.426,1.039,0.463,-0.922,0.063,1],[21.18,-0.198,-0.422,1.037,0.463,-0.917,0.063,1],[21.29,-0.198,-0.41,1.026,0.463,-0.909,0.066,1],[21.4,-0.195,-0.4,1.019,0.459,-0.903,0.068,1],[21.52,-0.193,-0.391,1.009,0.466,-0.897,0.066,1],[21.63,-0.192,-0.385,1.0,0.476,-0.891,0.064,1],[21.73,-0.192,-0.379,0.992,0.479,-0.886,0.063,1],[21.85,-0.19,-0.368,0.983,0.48,-0.879,0.061,1],[21.96,-0.195,-0.385,1.009,0.466,-0.897,0.045,1],[22.08,-0.195,-0.387,1.011,0.465,-0.903,0.038,1],[22.19,-0.195,-0.385,1.011,0.465,-0.903,0.034,1],[22.3,-0.195,-0.385,1.011,0.468,-0.897,0.034,1],[22.41,-0.192,-0.382,1.009,0.472,-0.889,0.031,1],[22.52,-0.19,-0.379,1.003,0.479,-0.886,0.035,1],[22.63,-0.189,-0.37,0.997,0.48,-0.882,0.033,1],[22.73,-0.189,-0.362,0.985,0.489,-0.874,0.033,1],[22.85,-0.189,-0.353,0.977,0.492,-0.869,0.033,1],[22.96,-0.189,-0.344,0.968,0.492,-0.869,0.033,1],[23.07,-0.189,-0.333,0.959,0.492,-0.871,0.033,1],[23.18,-0.189,-0.328,0.954,0.492,-0.876,0.035,1],[23.3,-0.192,-0.327,0.953,0.491,-0.885,0.035,1],[23.41,-0.192,-0.324,0.953,0.488,-0.894,0.035,1],[23.52,-0.193,-0.322,0.953,0.482,-0.9,0.035,1],[23.63,-0.195,-0.322,0.953,0.477,-0.905,0.035,1],[23.74,-0.195,-0.322,0.953,0.476,-0.905,0.035,1],[23.85,-0.195,-0.321,0.953,0.469,-0.906,0.035,1],[23.96,-0.19,-0.328,0.948,0.489,-0.876,0.053,1],[24.07,-0.196,-0.328,0.94,0.486,-0.874,0.075,1],[24.18,-0.199,-0.328,0.94,0.479,-0.877,0.089,1],[24.29,-0.201,-0.33,0.937,0.476,-0.883,0.1,1],[24.4,-0.201,-0.33,0.937,0.474,-0.894,0.1,1],[24.51,-0.201,-0.33,0.937,0.474,-0.899,0.1,1],[24.62,-0.201,-0.331,0.937,0.469,-0.905,0.105,1],[24.73,-0.201,-0.331,0.939,0.466,-0.905,0.105,1],[24.85,-0.201,-0.333,0.94,0.46,-0.908,0.111,1],[24.95,-0.201,-0.333,0.94,0.459,-0.911,0.112,1],[25.07,-0.201,-0.328,0.94,0.459,-0.911,0.112,1],[25.18,-0.201,-0.328,0.94,0.456,-0.911,0.111,1],[25.28,-0.198,-0.328,0.94,0.457,-0.895,0.105,1],[25.39,-0.195,-0.328,0.94,0.468,-0.876,0.1,1],[25.51,-0.192,-0.328,0.939,0.483,-0.856,0.095,1],[25.62,-0.189,-0.333,0.937,0.5,-0.836,0.095,1],[25.74,-0.193,-0.336,0.936,0.511,-0.822,0.095,1],[25.85,-0.195,-0.339,0.933,0.52,-0.816,0.093,1],[25.95,-0.193,-0.339,0.93,0.531,-0.813,0.085,1],[26.06,-0.193,-0.336,0.923,0.54,-0.813,0.082,1],[26.17,-0.193,-0.331,0.917,0.546,-0.813,0.082,1],[26.29,-0.193,-0.318,0.904,0.551,-0.813,0.082,1],[26.4,-0.192,-0.307,0.894,0.552,-0.813,0.075,1],[26.51,-0.192,-0.299,0.885,0.552,-0.813,0.079,0],[26.62,-0.192,-0.299,0.884,0.552,-0.813,0.079,0],[26.73,-0.192,-0.299,0.884,0.552,-0.813,0.079,0],[26.83,-0.192,-0.299,0.884,0.552,-0.813,0.079,0],[26.94,-0.192,-0.299,0.884,0.552,-0.813,0.079,0],[27.04,-0.192,-0.299,0.884,0.552,-0.813,0.079,0],[27.15,-0.192,-0.299,0.884,0.552,-0.813,0.079,0],[27.26,-0.192,-0.299,0.884,0.552,-0.813,0.079,1],[27.37,-0.192,-0.298,0.879,0.555,-0.813,0.083,1],[27.48,-0.192,-0.295,0.876,0.558,-0.813,0.082,1],[27.58,-0.192,-0.29,0.871,0.563,-0.813,0.082,1],[27.69,-0.192,-0.281,0.864,0.571,-0.813,0.082,1],[27.8,-0.192,-0.281,0.864,0.574,-0.813,0.082,1],[27.92,-0.192,-0.281,0.862,0.581,-0.813,0.082,1],[28.02,-0.192,-0.281,0.862,0.581,-0.808,0.082,1],[28.14,-0.189,-0.284,0.864,0.581,-0.807,0.082,1],[28.26,-0.189,-0.285,0.867,0.578,-0.807,0.085,1],[28.36,-0.192,-0.296,0.877,0.566,-0.807,0.089,1],[28.48,-0.192,-0.299,0.882,0.563,-0.807,0.091,1],[28.59,-0.192,-0.301,0.885,0.558,-0.805,0.089,1],[28.69,-0.192,-0.301,0.887,0.557,-0.8,0.089,1],[28.8,-0.192,-0.301,0.887,0.557,-0.797,0.089,1],[28.92,-0.19,-0.301,0.887,0.558,-0.794,0.085,1],[29.02,-0.196,-0.301,0.884,0.561,-0.797,0.096,1],[29.14,-0.198,-0.302,0.882,0.56,-0.797,0.107,1],[29.25,-0.198,-0.302,0.879,0.56,-0.797,0.121,1],[29.36,-0.196,-0.31,0.879,0.557,-0.797,0.135,1],[29.48,-0.193,-0.318,0.882,0.554,-0.797,0.151,1],[29.58,-0.193,-0.318,0.881,0.551,-0.797,0.165,1],[29.68,-0.19,-0.318,0.879,0.551,-0.797,0.172,1],[29.79,-0.187,-0.318,0.877,0.551,-0.787,0.18,1],[29.9,-0.186,-0.318,0.877,0.551,-0.787,0.18,1]],"sim":[[0.0,0.0,0.0,0.0,0.0,-0.0,0.0,1.0,0.0,0.0,0.0,0.0,-0.0,0.0,1.0],[1.0,-0.0,0.0,0.0,0.0,0.0,0.0,1.0,-0.0,0.0,0.0,0.0,0.0,0.0,1.0],[2.0,0.004,0.0,0.004,-0.021,-0.01,-0.005,0.994,0.016,0.0,0.0,-0.009,0.0,0.026,0.962],[3.0,0.008,0.0,0.0,-0.028,-0.013,-0.001,0.987,0.018,0.0,0.0,-0.004,0.001,0.021,0.964],[4.0,0.011,0.001,0.007,-0.028,-0.01,-0.002,0.986,0.009,0.0,-0.0,-0.021,0.002,0.041,0.945],[5.0,0.021,-0.0,0.028,-0.05,-0.02,0.011,0.991,0.021,0.0,-0.0,-0.038,-0.002,0.019,0.921],[6.0,0.015,0.0,0.026,-0.043,-0.025,0.002,0.988,0.026,0.0,-0.0,-0.04,-0.004,0.079,0.903],[7.0,-0.0,0.106,0.162,-0.236,-0.005,0.045,0.728,0.019,0.0,0.0,-0.043,-0.006,0.071,0.869],[8.0,-0.188,0.655,0.645,-0.999,0.137,0.282,0.656,0.039,0.0,0.012,-0.078,-0.022,0.086,0.872],[9.0,-0.341,0.76,0.624,-0.992,0.159,0.32,0.793,0.043,-0.0,0.026,-0.098,-0.025,0.08,0.86],[10.0,-0.542,0.876,0.669,-0.947,0.167,0.307,0.917,0.056,0.0,0.009,-0.115,-0.028,0.089,0.839],[11.0,-0.612,0.938,0.682,-0.898,0.157,0.301,0.906,0.053,0.0,0.005,-0.126,-0.032,0.084,0.819],[12.0,-0.694,1.002,0.726,-0.908,0.141,0.302,0.91,0.066,0.0,0.0,-0.136,-0.045,0.131,0.879],[13.0,-0.737,1.059,0.708,-0.903,0.116,0.289,0.892,0.059,0.0,0.0,-0.141,-0.049,0.132,0.869],[14.0,-0.772,1.062,0.685,-0.869,0.107,0.295,0.89,0.06,0.0,0.0,-0.143,-0.05,0.123,0.963],[15.0,-0.786,1.109,0.643,-0.839,0.102,0.289,0.788,0.076,0.0,-0.0,-0.149,-0.059,0.158,0.942],[16.0,-0.783,1.099,0.66,-0.83,0.104,0.285,0.591,0.073,-0.0,0.0,-0.16,-0.057,0.159,0.944],[17.0,-0.781,1.15,0.675,-0.847,0.095,0.291,0.67,0.082,0.0,0.0,-0.163,-0.051,0.157,0.97],[18.0,-0.766,1.257,0.833,-0.855,0.102,0.308,0.689,0.082,0.0,0.0,-0.164,-0.073,0.154,0.966],[19.0,-0.753,1.372,0.984,-0.861,0.114,0.338,0.745,0.08,0.0,-0.0,-0.168,-0.066,0.151,0.957],[20.0,-0.708,1.379,0.916,-0.875,0.155,0.361,0.423,0.087,0.0,-0.0,-0.176,-0.084,0.168,0.958],[21.0,-0.732,1.302,0.826,-0.783,0.147,0.366,0.235,0.093,-0.0,0.0,-0.178,-0.095,0.155,0.923],[22.0,-0.723,1.36,0.997,-1.047,0.08,0.43,0.521,0.106,0.0,0.0,-0.188,-0.097,0.165,0.93],[23.0,-0.743,1.353,1.103,-1.188,0.057,0.463,0.754,0.107,0.0,-0.0,-0.202,-0.1,0.166,0.922],[24.0,-0.764,1.266,1.073,-1.212,0.052,0.431,0.937,0.106,0.0,-0.0,-0.213,-0.108,0.148,0.935],[25.0,-0.776,1.204,1.016,-1.169,0.049,0.374,0.94,0.114,0.0,0.0,-0.207,-0.117,0.182,0.927],[26.0,-0.798,1.167,0.929,-1.064,0.059,0.311,0.997,0.117,0.0,0.0,-0.207,-0.128,0.192,0.936],[27.0,-0.825,1.22,0.802,-0.95,0.05,0.28,0.992,0.124,0.0,0.0,-0.213,-0.14,0.206,0.936],[28.0,-0.821,1.24,0.783,-0.897,0.049,0.273,0.696,0.121,-0.0,0.0,-0.222,-0.145,0.213,0.922],[29.0,-0.819,1.246,0.784,-0.923,0.042,0.289,0.488,0.116,0.0,0.0,-0.216,-0.151,0.197,0.937],[30.0,-0.819,1.327,1.065,-1.045,0.017,0.319,0.479,0.127,0.0,0.0,-0.227,-0.159,0.225,0.931],[31.0,-0.766,1.392,1.289,-0.887,-0.026,0.296,0.394,0.115,0.0,0.0,-0.219,-0.148,0.205,0.96],[32.0,-0.696,1.476,1.291,-0.7,-0.041,0.205,0.639,0.14,0.0,0.003,-0.241,-0.174,0.21,0.952],[33.0,-0.683,1.466,1.267,-0.738,-0.041,0.254,0.959,0.142,-0.0,0.007,-0.239,-0.17,0.216,0.945],[34.0,-0.813,1.291,1.191,-1.032,-0.066,0.299,0.933,0.146,0.0,0.004,-0.244,-0.175,0.229,0.945],[35.0,-0.949,1.155,0.986,-0.958,-0.133,0.267,0.906,0.142,0.0,0.005,-0.246,-0.176,0.241,0.941],[36.0,-0.997,1.139,0.905,-0.928,-0.141,0.181,0.767,0.164,0.0,0.005,-0.246,-0.175,0.223,0.926],[37.0,-1.012,1.153,0.85,-0.916,-0.143,0.093,0.695,0.157,0.0,0.002,-0.237,-0.194,0.25,0.918],[38.0,-1.029,1.132,0.831,-0.889,-0.155,0.077,0.669,0.16,-0.0,0.002,-0.238,-0.19,0.259,0.915],[39.0,-1.028,1.151,0.769,-0.869,-0.156,0.04,0.728,0.169,0.0,0.0,-0.228,-0.192,0.264,0.912],[40.0,-1.029,1.146,0.759,-0.838,-0.158,0.032,0.876,0.167,-0.0,0.002,-0.237,-0.196,0.268,0.9],[41.0,-1.022,1.139,0.698,-0.813,-0.169,0.045,1.0,0.163,0.0,0.0,-0.232,-0.202,0.277,0.956],[42.0,-1.023,1.151,0.658,-0.775,-0.166,0.034,0.954,0.172,-0.0,0.001,-0.236,-0.208,0.293,0.951],[43.0,-1.018,1.145,0.654,-0.76,-0.18,0.047,0.806,0.171,0.0,0.001,-0.235,-0.207,0.292,0.966],[44.0,-1.013,1.144,0.67,-0.788,-0.182,0.056,0.634,0.177,0.0,0.002,-0.236,-0.22,0.324,0.961],[45.0,-1.014,1.11,0.805,-0.915,-0.184,0.093,0.627,0.17,0.0,0.002,-0.237,-0.216,0.333,0.987],[46.0,-0.98,1.184,1.087,-0.979,-0.222,0.133,0.623,0.173,0.0,0.002,-0.239,-0.219,0.296,0.983],[47.0,-0.952,1.355,1.24,-1.146,-0.179,0.275,0.824,0.178,-0.0,0.003,-0.242,-0.225,0.274,0.972],[48.0,-0.967,1.438,1.259,-1.22,-0.131,0.354,0.986,0.188,0.0,0.003,-0.24,-0.237,0.278,0.975],[49.0,-0.985,1.517,1.228,-1.319,-0.082,0.423,0.97,0.179,0.0,0.001,-0.233,-0.237,0.281,0.97],[50.0,-1.014,1.53,1.214,-1.305,-0.074,0.422,0.97,0.179,-0.0,0.001,-0.234,-0.242,0.28,0.98],[51.0,-1.018,1.566,1.128,-1.266,-0.095,0.438,0.962,0.192,0.0,0.002,-0.236,-0.252,0.295,0.968],[52.0,-1.01,1.573,1.115,-1.242,-0.095,0.43,0.84,0.193,0.0,0.003,-0.24,-0.254,0.277,0.938],[53.0,-1.003,1.59,1.076,-1.218,-0.096,0.437,0.797,0.197,0.0,0.002,-0.239,-0.258,0.282,0.935],[54.0,-1.004,1.587,1.063,-1.219,-0.102,0.429,0.694,0.201,-0.0,0.003,-0.241,-0.267,0.29,0.925],[55.0,-1.007,1.579,1.077,-1.209,-0.118,0.427,0.717,0.202,0.0,0.003,-0.242,-0.26,0.285,0.948],[56.0,-1.003,1.589,1.062,-1.204,-0.122,0.43,0.732,0.206,0.0,0.003,-0.242,-0.278,0.294,0.946],[57.0,-1.003,1.588,1.073,-1.199,-0.119,0.422,0.872,0.208,-0.0,0.003,-0.241,-0.282,0.298,0.97],[58.0,-1.004,1.622,1.032,-1.189,-0.122,0.428,0.75,0.216,0.0,0.002,-0.239,-0.293,0.3,0.962],[59.0,-0.991,1.614,1.081,-1.226,-0.134,0.437,0.639,0.212,-0.0,0.003,-0.24,-0.306,0.306,0.95],[60.0,-1.001,1.638,1.105,-1.245,-0.13,0.433,0.714,0.228,0.0,0.003,-0.24,-0.313,0.311,0.966],[61.0,-0.999,1.643,1.098,-1.249,-0.135,0.43,0.77,0.225,0.0,0.002,-0.24,-0.316,0.315,0.964],[62.0,-1.007,1.643,1.106,-1.234,-0.136,0.427,0.923,0.222,-0.0,0.003,-0.24,-0.319,0.307,0.972],[63.0,-1.005,1.668,1.099,-1.244,-0.132,0.442,0.674,0.228,0.0,0.0,-0.234,-0.323,0.334,0.973],[64.0,-0.992,1.632,1.152,-1.278,-0.146,0.436,0.59,0.224,0.0,0.002,-0.238,-0.335,0.339,0.957],[65.0,-0.99,1.663,1.162,-1.315,-0.138,0.453,0.649,0.22,0.0,0.002,-0.239,-0.35,0.339,0.976],[66.0,-1.001,1.667,1.154,-1.294,-0.147,0.459,0.861,0.226,0.0,0.003,-0.24,-0.355,0.347,0.968],[67.0,-1.005,1.677,1.153,-1.277,-0.159,0.466,1.0,0.223,-0.0,0.003,-0.24,-0.343,0.345,0.983],[68.0,-1.008,1.706,1.128,-1.253,-0.153,0.462,0.988,0.227,0.0,0.003,-0.242,-0.362,0.358,0.972],[69.0,-1.003,1.727,1.132,-1.245,-0.157,0.46,0.826,0.228,0.0,0.003,-0.243,-0.362,0.366,0.979],[70.0,-1.008,1.724,1.14,-1.269,-0.156,0.453,0.655,0.241,0.0,0.002,-0.239,-0.366,0.382,0.978],[71.0,-1.002,1.735,1.166,-1.286,-0.16,0.471,0.58,0.236,0.0,0.004,-0.244,-0.386,0.381,0.968],[72.0,-0.987,1.731,1.221,-1.378,-0.166,0.492,0.455,0.242,-0.0,0.005,-0.249,-0.396,0.373,0.962],[73.0,-0.987,1.77,1.224,-1.399,-0.162,0.493,0.75,0.238,0.0,0.005,-0.251,-0.4,0.396,0.958],[74.0,-0.993,1.766,1.224,-1.372,-0.161,0.502,0.938,0.24,0.0,0.006,-0.251,-0.401,0.396,0.946],[75.0,-1.0,1.806,1.187,-1.359,-0.145,0.498,0.981,0.243,0.0,0.005,-0.249,-0.405,0.41,0.946],[76.0,-1.0,1.804,1.167,-1.305,-0.131,0.487,0.915,0.239,0.0,0.006,-0.252,-0.41,0.416,0.931],[77.0,-0.995,1.81,1.165,-1.312,-0.123,0.487,0.628,0.241,0.0,0.006,-0.251,-0.416,0.41,0.947],[78.0,-0.973,1.751,1.461,-1.506,-0.158,0.509,0.631,0.238,0.0,0.006,-0.253,-0.43,0.431,0.945],[79.0,-0.928,1.763,1.75,-1.479,-0.181,0.486,0.63,0.236,-0.0,0.006,-0.252,-0.432,0.438,0.93],[80.0,-0.921,1.888,1.831,-1.328,-0.162,0.444,0.629,0.244,0.0,0.006,-0.254,-0.438,0.443,0.921],[81.0,-0.925,1.973,1.823,-1.263,-0.133,0.434,0.63,0.247,0.0,0.006,-0.255,-0.44,0.449,0.94],[82.0,-0.928,2.001,1.836,-1.257,-0.134,0.416,0.888,0.253,-0.0,0.007,-0.255,-0.443,0.464,0.939],[83.0,-0.901,1.901,1.81,-1.32,-0.183,0.437,0.978,0.252,0.0,0.006,-0.254,-0.454,0.475,0.93],[84.0,-0.763,1.525,1.636,-1.204,-0.136,0.336,0.767,0.259,0.0,0.007,-0.256,-0.45,0.468,0.725],[85.0,-0.569,1.147,1.233,-0.852,0.001,0.149,0.335,0.262,-0.0,0.003,-0.236,-0.468,0.437,0.186],[86.0,-0.487,1.04,1.08,-0.687,0.004,0.095,0.017,0.263,-0.0,0.004,-0.222,-0.464,0.457,0.021],[87.0,-0.318,0.793,0.881,-0.526,0.013,0.023,0.017,0.266,0.0,0.0,-0.223,-0.468,0.461,0.021],[88.0,-0.231,0.567,0.639,-0.356,0.02,-0.02,0.018,0.265,0.0,0.0,-0.228,-0.463,0.457,0.028],[89.0,-0.197,0.401,0.473,-0.268,-0.01,-0.051,0.017,0.268,0.0,0.0,-0.223,-0.474,0.474,0.007],[90.0,-0.166,0.232,0.319,-0.204,-0.05,-0.073,0.016,0.273,-0.0,0.0,-0.232,-0.466,0.462,0.011],[91.0,-0.137,0.138,0.236,-0.167,-0.082,-0.089,0.014,0.269,0.0,-0.0,-0.231,-0.469,0.455,0.012],[92.0,-0.108,0.039,0.081,-0.065,-0.098,-0.128,0.013,0.274,0.0,0.001,-0.237,-0.456,0.456,0.019],[93.0,-0.111,0.027,0.049,-0.078,-0.09,-0.134,0.024,0.264,-0.0,0.005,-0.225,-0.464,0.456,0.006],[94.0,-0.103,0.008,0.034,-0.094,-0.087,-0.138,0.023,0.249,-0.0,0.0,-0.23,-0.445,0.458,0.017],[95.0,-0.103,0.007,0.04,-0.11,-0.085,-0.136,0.029,0.256,0.0,0.001,-0.237,-0.426,0.428,0.02],[96.0,-0.101,-0.0,0.045,-0.108,-0.086,-0.141,0.03,0.273,-0.0,0.001,-0.237,-0.424,0.426,0.027],[97.0,-0.096,0.0,0.043,-0.123,-0.089,-0.139,0.041,0.265,0.0,0.001,-0.235,-0.42,0.433,0.037],[98.0,-0.102,0.0,0.051,-0.125,-0.074,-0.129,0.044,0.264,0.0,0.001,-0.236,-0.425,0.433,0.019],[99.0,-0.081,0.004,0.09,-0.212,-0.073,-0.095,0.057,0.258,0.0,0.002,-0.239,-0.408,0.415,0.027],[100.0,-0.083,0.037,0.123,-0.319,-0.077,-0.01,0.039,0.213,0.0,0.004,-0.236,-0.441,0.359,0.009],[101.0,-0.075,0.028,0.13,-0.343,-0.078,0.006,0.031,0.219,0.0,0.002,-0.238,-0.413,0.362,0.001],[102.0,-0.078,0.019,0.127,-0.342,-0.079,0.009,0.032,0.204,0.0,0.001,-0.236,-0.445,0.333,0.003],[103.0,-0.081,0.013,0.136,-0.331,-0.084,0.016,0.028,0.209,-0.0,0.0,-0.234,-0.44,0.338,0.0],[104.0,-0.073,-0.0,0.138,-0.356,-0.088,0.014,0.033,0.213,0.0,0.0,-0.228,-0.438,0.316,0.007],[105.0,-0.076,0.001,0.127,-0.352,-0.081,0.009,0.045,0.213,0.0,0.0,-0.234,-0.44,0.328,0.017],[106.0,-0.064,0.0,0.132,-0.391,-0.079,0.024,0.055,0.208,0.0,0.0,-0.237,-0.427,0.307,0.051],[107.0,-0.061,0.0,0.14,-0.412,-0.069,0.039,0.056,0.198,-0.0,0.001,-0.239,-0.431,0.296,0.061],[108.0,-0.057,0.0,0.152,-0.422,-0.061,0.05,0.074,0.211,0.0,0.001,-0.238,-0.431,0.306,0.096],[109.0,-0.053,0.0,0.144,-0.44,-0.061,0.048,0.079,0.209,0.0,0.001,-0.237,-0.433,0.311,0.096],[110.0,-0.06,0.0,0.161,-0.417,-0.06,0.059,0.095,0.209,-0.0,0.001,-0.237,-0.437,0.33,0.127],[111.0,-0.051,0.0,0.16,-0.443,-0.061,0.063,0.105,0.216,0.0,0.0,-0.227,-0.433,0.326,0.133],[112.0,-0.044,0.0,0.169,-0.443,-0.057,0.062,0.114,0.215,0.0,0.0,-0.234,-0.432,0.34,0.138],[113.0,-0.039,-0.0,0.161,-0.447,-0.054,0.056,0.117,0.216,-0.0,0.0,-0.225,-0.427,0.328,0.127],[114.0,-0.031,-0.0,0.157,-0.535,-0.051,0.105,0.125,0.21,0.0,0.002,-0.24,-0.401,0.219,0.065],[115.0,-0.036,0.0,0.152,-0.548,-0.06,0.149,0.108,0.208,0.0,0.003,-0.244,-0.396,0.219,0.032],[116.0,-0.029,-0.0,0.159,-0.568,-0.056,0.152,0.096,0.204,-0.0,0.004,-0.247,-0.416,0.218,0.026],[117.0,-0.027,0.0,0.156,-0.549,-0.05,0.157,0.082,0.209,0.0,0.004,-0.247,-0.414,0.226,0.01],[118.0,-0.018,0.0,0.148,-0.565,-0.051,0.151,0.092,0.214,-0.0,0.003,-0.243,-0.417,0.227,0.029],[119.0,-0.021,0.0,0.156,-0.575,-0.053,0.165,0.097,0.212,-0.0,0.002,-0.239,-0.425,0.237,0.038]],"dist":[20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.87,20.86,20.84,20.5,20.48,20.48,20.48,20.48,20.48,20.48,20.48,20.48,20.48,20.48,20.48,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.49,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,20.5,21.05,20.87,20.98,20.97,20.97,20.97,20.97,20.93,16.33,8.72,2.54,1.16,2.39,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38,2.38],"thr":7.5,"meta":{"episode_id":"sim-1796383369-003","source":"sim","task":"put apple into the bowl","task_key":"apple-bowl","model":"dreamlabs/dream-1-beta","fps":5,"frames":600,"cameras":["top","left","right"],"sim_seconds":120.0,"calls":50,"median_rtt_ms":509.3,"est_cost_usd":0.0667},"simlen":2400};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const J=['shoulder pan','shoulder lift','elbow flex','wrist flex','wrist roll','grip'];
+const shades=[0.95,0.8,0.65,0.5,0.35,1];
+document.getElementById('lg').innerHTML=J.map((j,i)=>`<span><i style="background:var(--real);opacity:${shades[i]};${i==5?'background:var(--data)':''}"></i>${j}</span>`).join('');
+
+function lines(el,series,opt){
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight,m={l:40,r:10,t:12,b:26},small=W<420;
+    const xs=series[0].pts.length;
+    let lo=opt.lo,hi=opt.hi;
+    const X=i=>m.l+(W-m.l-m.r)*i/(xs-1),Y=v=>m.t+(H-m.t-m.b)*(1-(v-lo)/(hi-lo));
+    let g='';
+    for(let v=Math.ceil(lo);v<=hi;v+=opt.step||1)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="${css('--line')}"/><text x="${m.l-6}" y="${Y(v)+4}" font-size="11" text-anchor="end" fill="${css('--mut')}">${v}</text>`;
+    if(opt.bands)g+=opt.bands.map(([a,b])=>`<rect x="${X(a)}" width="${Math.max(1,X(b)-X(a))}" y="${m.t}" height="${H-m.t-m.b}" fill="${css('--ghost')}" opacity=".18"/>`).join('');
+    if(opt.thr!=null)g+=`<line x1="${m.l}" x2="${W-m.r}" y1="${Y(opt.thr)}" y2="${Y(opt.thr)}" stroke="${css('--real')}" stroke-dasharray="5 4"/><text x="${W-m.r}" y="${Y(opt.thr)-6}" font-size="11" text-anchor="end" fill="${css('--real')}">7.5 cm = success</text>`;
+    g+=series.map(s=>`<polyline fill="none" stroke="${s.c}" stroke-opacity="${s.o??1}" stroke-width="${s.w||2}" ${s.d?'stroke-dasharray="5 4"':''} points="${s.pts.map((v,i)=>X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ')}"/>`).join('');
+    const lab=small?opt.xs:opt.xl;
+    g+=`<text x="${W-m.r}" y="${H-6}" font-size="11" text-anchor="end" fill="${css('--mut')}">${lab}</text><text x="${m.l}" y="${H-6}" font-size="11" fill="${css('--mut')}">0</text>`;
+    el.innerHTML=`<svg viewBox="0 0 ${W} ${H}">${g}</svg>`;
+  };
+  const ro=new ResizeObserver(draw);ro.observe(el);
+}
+const mk=(rows,col,dash)=>J.map((_,j)=>({pts:rows.map(r=>r[j]),c:j==5?css('--data'):col,o:shades[j],d:dash}));
+lines(document.getElementById('chR'),mk(D.qr,css('--real')),{lo:-2,hi:2,xl:'row 47 (2.4 s)',xs:'47'});
+lines(document.getElementById('chL'),mk(D.ql,css('--ghost'),true),{lo:-2,hi:2,xl:'row 47 (2.4 s)',xs:'47'});
+// real trace: t,q0..q4,grip,moving
+const T=D.trace,bands=[];let s=null;
+T.forEach((r,i)=>{if(!r[7]&&s==null)s=i;if(r[7]&&s!=null){bands.push([s,i]);s=null}});if(s!=null)bands.push([s,T.length-1]);
+lines(document.getElementById('chT'),J.map((_,j)=>({pts:T.map(r=>r[j+1]),c:j==5?css('--data'):css('--real'),o:shades[j]})),{lo:-2,hi:2,bands,xl:T[T.length-1][0].toFixed(0)+' s',xs:'30 s'});
+lines(document.getElementById('chD'),[{pts:D.dist,c:css('--data'),w:2.5}],{lo:0,hi:25,step:5,thr:D.thr,xl:'120 s',xs:'120 s'});
+
+// timeline
+{
+  const g=document.getElementById('tl'),tk=document.getElementById('ticks');
+  const x0=160,x1=1160,sec=6,X=t=>x0+(x1-x0)*t/sec;let h='';
+  const starts=[0.5,2.4,4.3];
+  starts.forEach((c,i)=>{h+=`<rect x="${X(c-0.5)}" y="24" width="${X(c)-X(c-0.5)}" height="22" rx="4" fill="${css('--data')}"/><path d="M${X(c)} 48 L ${X(c)} 102" stroke="${css('--data')}" stroke-dasharray="3 3"/>`;
+    const end=Math.min(c+2.4,sec),stop=i<starts.length-1?starts[i+1]:end;
+    h+=`<rect x="${X(c)}" y="104" width="${X(stop)-X(c)}" height="40" rx="4" fill="${css('--real')}" opacity="${0.35+0.2*i}"/>`;
+    for(let t=c;t<stop-0.001;t+=0.05)h+=`<line x1="${X(t)}" x2="${X(t)}" y1="104" y2="144" stroke="${css('--bg')}" stroke-opacity=".5"/>`;
+    h+=`<text x="${X(c)+6}" y="170" font-size="15" fill="${css('--mut')}">chunk ${i+1}</text>`;});
+  h+=`<rect x="${X(0)}" y="104" width="${X(0.5)-X(0)}" height="40" rx="4" fill="none" stroke="${css('--ghost')}" stroke-dasharray="4 3"/><text x="${X(0.25)}" y="128" font-size="11" text-anchor="middle" fill="${css('--ghost')}">wait</text>`;
+  g.innerHTML=h;let t='';for(let s=0;s<=sec;s++)t+=`<text x="${X(s)}" y="218">${s}s</text>`;tk.innerHTML=t;
+  const ph=document.getElementById('ph');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){const t0=performance.now();const step=n=>{const x=X(((n-t0)/1000)%sec);ph.setAttribute('x1',x);ph.setAttribute('x2',x);requestAnimationFrame(step)};requestAnimationFrame(step)}else ph.remove();
+}
+
+// ghost arms drawing
+{
+  const arm=(x,flip,col,dash,label,sub)=>{const f=flip?-1:1;return `<g transform="translate(${x},270) scale(${f},1)" stroke="${col}" stroke-width="14" stroke-linecap="round" fill="none" ${dash?'stroke-dasharray="2 18"':''}>
+  <rect x="-30" y="-6" width="60" height="20" rx="4" stroke-width="3" fill="${dash?'none':col}"/><path d="M0 -6 L 20 -110 L 110 -150 L 150 -120"/><path d="M150 -120 l 18 10 M150 -120 l 6 20" stroke-width="6"/></g>
+  <text x="${x}" y="300" text-anchor="middle" font-size="13" font-weight="700" fill="${col}">${label}</text><text x="${x+(flip?-80:80)}" y="92" text-anchor="middle" font-size="12" fill="${css('--mut')}">${sub}</text>`};
+  document.getElementById('armsA').innerHTML=arm(110,false,css('--real'),false,'left arm','plans moves')+arm(490,true,css('--real'),false,'right arm','plans moves');
+  document.getElementById('armsB').innerHTML=arm(690,false,css('--real'),false,'left: real SO-101','moves')+arm(1070,true,css('--ghost'),true,'right: ghost','numbers only');
+}
+}
+</script>
+</body>
+</html>
