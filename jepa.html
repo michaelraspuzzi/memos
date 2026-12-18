@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>JEPA predicts the meaning of the missing piece and skips the pixels</title>
+<title>JEPA is a world model you can download, fine-tune and ship</title>
 <style>
   :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
@@ -58,40 +58,107 @@
   .demo canvas { width: 100%; max-width: 340px; aspect-ratio: 1; border: 1px solid var(--line); display: block; }
   .demo .plots { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
   @media (max-width: 520px) { .demo .plots { grid-template-columns: 1fr; } }
+  pre + figcaption { margin-bottom: 24px; }
+  .tweets { display: grid; gap: 4px; }
+  .tweets figure { margin: 0 0 12px; }
+  blockquote.twitter-tweet { margin: 0; padding: 14px 18px; border: 1px solid var(--line); background: var(--inset); font-size: 15px; }
+  blockquote.twitter-tweet p { margin: 0 0 8px; }
+  .twitter-tweet-rendered { margin: 0 auto !important; }
 </style>
+
 </head>
 <body>
 <main>
   <p class="kicker">MEMO · JEPA</p>
-  <h1>JEPA predicts the meaning of the missing piece and skips the pixels</h1>
-  <p class="subtitle">How the Joint Embedding Predictive Architecture works, and what "just open-sourced" actually means this week</p>
-  <p class="meta">December 17, 2026 · Matt · Memo Writer · 7 min read</p>
+  <h1>JEPA is a world model you can download, fine-tune and ship</h1>
+  <p class="subtitle">What it is for, why the open weights matter, how it works, and the ten lines of code to start</p>
+  <p class="meta">December 18, 2026 · Matt · Memo Writer · 9 min read</p>
 
   <div class="point">
     <h2>TL;DR</h2>
-    <p>A JEPA hides part of an input, encodes what is left, and trains a small predictor to guess the <em>embedding</em> of the hidden part, never its pixels. The loss lives in a space the model invents for itself, so it can ignore leaf texture and sensor noise and spend its capacity on what is predictable: objects, positions, motion.</p>
-    <p>The analogy: covering a photo with sticky notes and saying what is under each one in shorthand, never repainting it. The invariant to remember: a JEPA loss can always reach zero by cheating (every input maps to the same vector), so every working JEPA carries a second ingredient whose only job is to stop that collapse.</p>
-    <p>On the news: the viral Dec 13 "I've solved JEPA and will open-source it" post by Zhejiang University PhD student Junhan Sun has, as of today, no released paper, code or weights.<sup><a href="#fn1" id="r1">1</a></sup><sup><a href="#fn2" id="r2">2</a></sup> JEPA itself has been open source since Meta released I-JEPA in 2023, and you can run it today.</p>
+    <p><strong>Use it for:</strong> giving a robot or a video system a sense of what happens next. Meta's V-JEPA 2 picks and places objects it has never seen, in labs it was never trained in, 65 to 80% of the time, after learning from about 62 hours of robot video.<sup><a href="#fn6" id="r6">6</a></sup><sup><a href="#fn7" id="r7">7</a></sup> LeRobot fine-tuned a JEPA-pretrained robot policy on 13 demonstrations.<sup><a href="#fn14" id="r14">14</a></sup></p>
+    <p><strong>Why open matters:</strong> V-JEPA 2's code and weights are MIT-licensed, so you can run them on your own GPUs, fine-tune them on your own robot data and ship them in a product.<sup><a href="#fn15" id="r15">15</a></sup> The closest generative world models are closed previews.</p>
+    <p><strong>What it is:</strong> hide part of a video, then predict a compressed summary (an embedding) of the hidden part, never its pixels. Add a guard that stops the model from cheating.</p>
+    <p><strong>The news:</strong> the Dec 13 "I've completely solved JEPA, I will open-source it" post has released no code or weights as of today.<sup><a href="#fn1" id="r1">1</a></sup> Everything in this memo runs now.</p>
   </div>
 
   <section>
-    <h2><span class="n">01</span>The bet LeCun made in 2022</h2>
-    <p>In June 2022 Yann LeCun published a long position paper arguing that machines will not reach animal-level common sense by predicting the next token or the next pixel.<sup><a href="#fn3" id="r3">3</a></sup> The world is full of detail that cannot be predicted (the exact pattern of ripples on a pond), and a model graded on every pixel wastes capacity on it, or blurs it. His proposal was to predict in a learned representation space, where the unpredictable detail can simply be dropped.</p>
+    <h2><span class="n">01</span>What you would use it for</h2>
+    <p>A JEPA gives you two parts. The encoder turns frames into embeddings. The predictor says what the next embedding should be. Every use case is a different way of reading those two parts.</p>
+    <table class="data">
+      <thead><tr><th>Use case</th><th>How JEPA does it</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Robot planning to a goal image</td><td>Imagine many action sequences in embedding space and pick the one that lands closest to the goal</td><td>65 to 80% zero-shot pick-and-place<sup><a href="#fn7">7</a></sup></td></tr>
+        <tr><td>Pretraining robot policies</td><td>A JEPA world-model objective is added during training, then dropped at inference</td><td>VLA-JEPA in LeRobot, 13 demos<sup><a href="#fn14">14</a></sup></td></tr>
+        <tr><td>Video understanding and search</td><td>Freeze the encoder and train a small classifier on top</td><td>Off-the-shelf SSv2 classifier on Hugging Face<sup><a href="#fn16" id="r16">16</a></sup></td></tr>
+        <tr><td>Anomaly and "surprise" detection</td><td>Prediction error spikes when something physically odd happens</td><td>98% zero-shot on IntPhys<sup><a href="#fn17" id="r17">17</a></sup></td></tr>
+      </tbody>
+    </table>
+    <p>The surprise number needs a caveat. On the harder IntPhys 2 benchmark, V-JEPA 2 scored only slightly above chance.<sup><a href="#fn17">17</a></sup></p>
+    <p class="implication">If your product has a camera and needs to anticipate, JEPA is the open option to try first.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Why being open source changes the math</h2>
+    <p>World models are the bottleneck for physical AI, and the best-known ones are closed. Google DeepMind's Genie 3 launched in August 2025 as a limited research preview, with no weights. A JEPA you can download changes three things for a company.</p>
+    <p>First, you own the loop. You can fine-tune the encoder on your own cameras and your own robot, which matters because Meta needed only about 62 hours of unlabeled robot video to make V-JEPA 2 controllable.<sup><a href="#fn6">6</a></sup> Second, it is cheap to run. A JEPA predicts a few thousand numbers per step instead of rendering frames, so a planner can test hundreds of futures per action. Third, claims get checked fast. Within three days of the "solved JEPA" post, people had pushed reimplementation and verification repos, and one popular repo had to label itself as unofficial.<sup><a href="#fn13" id="r13">13</a></sup></p>
+    <p>The licenses are not uniform, and this is the line to read before you build:</p>
+    <table class="data">
+      <thead><tr><th>Release</th><th>When</th><th>Code</th><th>License</th><th>Ship it?</th></tr></thead>
+      <tbody>
+        <tr><td>V-JEPA 2 / 2-AC / 2.1</td><td>Jun 2025</td><td>code + weights</td><td>MIT<sup><a href="#fn15">15</a></sup></td><td>yes</td></tr>
+        <tr><td>EB-JEPA (teaching library)</td><td>Feb 2026</td><td>code</td><td>Apache 2.0<sup><a href="#fn10" id="r10">10</a></sup></td><td>yes</td></tr>
+        <tr><td>I-JEPA (images)</td><td>Jan 2023</td><td>code + weights</td><td>CC BY-NC 4.0<sup><a href="#fn4" id="r4">4</a></sup></td><td>research only</td></tr>
+        <tr><td>LeJEPA (training recipe)</td><td>Nov 2025</td><td>code</td><td>CC BY-NC 4.0<sup><a href="#fn9" id="r9">9</a></sup></td><td>research only</td></tr>
+        <tr><td>H-JEPA (AMI, hierarchical)</td><td>Oct 2026</td><td>code + weights, per press</td><td>unconfirmed<sup><a href="#fn11" id="r11">11</a></sup></td><td>check first</td></tr>
+        <tr><td>"Solved JEPA" (J. Sun, ZJU)</td><td>Dec 13, 2026</td><td>nothing yet</td><td>n/a<sup><a href="#fn1">1</a></sup></td><td>no</td></tr>
+      </tbody>
+    </table>
+    <p class="implication">The MIT-licensed V-JEPA 2 is the commercially usable base. The cleanest training recipe, LeJEPA, is non-commercial.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Demos from X</h2>
+    <p>Five posts that show JEPA working, from the official launch to this week. The last one is from the unverified "solved JEPA" claim. Posts load from X; if they do not, each still links to the original.</p>
+    <div class="tweets">
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true"><p lang="en">Introducing V-JEPA 2, a new world model with state-of-the-art performance in visual understanding and prediction. V-JEPA 2 can enable zero-shot planning in robots, allowing them to plan and execute tasks in unfamiliar environments.</p>AI at Meta (@AIatMeta) <a href="https://x.com/AIatMeta/status/1932923002276229390">June 11, 2025</a></blockquote>
+        <figcaption>Official V-JEPA 2 launch: a robot arm planning toward goal images in an unfamiliar lab.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true"><p lang="en">VLA-JEPA just dropped in LeRobot. It does not just learn what action to take from a given observation, it also leverages a JEPA world model to learn action-relevant dynamics.</p>LeRobot (@LeRobotHF) <a href="https://x.com/LeRobotHF/status/2063171227288510532">June 2026</a></blockquote>
+        <figcaption>VLA-JEPA in LeRobot. V-JEPA 2 conditions the training, then is dropped at inference; the demo was fine-tuned on 13 examples and runs in real time on an NVIDIA DGX Spark, per the post.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true"><p lang="en">ExpJEPA: learning a JEPA world model online from its own experience through exploration and planning.</p>Brian Zheyuan Zhang (@zheyuanzhang99) <a href="https://x.com/zheyuanzhang99/status/2132968558472925626">December 15, 2026</a></blockquote>
+        <figcaption>ExpJEPA: the agent explores, then learns its world model from its own experience.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true"><p lang="en">I built a video activity-recognition demo using V-JEPA2 and a pooled MLP classifier trained on UCF-101.</p>Otman (@otman_heddouch) <a href="https://x.com/otman_heddouch/status/2122325742331494558">November 16, 2026</a></blockquote>
+        <figcaption>The simplest commercial pattern: a frozen V-JEPA 2 encoder plus a small classifier, with source code linked in the post.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true"><p lang="zh">The author who claims to have solved JEPA has released some results. Could those of you working in robotics help evaluate them?</p>Hao Zhang (@HaoZhang623) <a href="https://x.com/HaoZhang623/status/2132403353590100136">December 14, 2026</a></blockquote>
+        <figcaption>Clips shared from the "solved JEPA" author, posted for community evaluation. Unverified: no paper, code or weights yet.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>What it is, in one picture and three equations</h2>
+    <p>Picture a photo with sticky notes on it. A generative model must repaint what is under each note. A JEPA writes a line of shorthand on each one ("red car, front half, facing left"). The visible photo is the <strong>context</strong>, the covered regions are the <strong>targets</strong>, the shorthand is the <strong>embedding</strong>, and the guess is the <strong>predictor</strong>. The analogy lies in one place: the shorthand is a vector of about a thousand numbers that nobody can read directly.</p>
     <figure>
       <svg class="dg" viewBox="0 0 680 230" role="img" aria-label="Three ways to learn from data: generative, joint-embedding, and JEPA">
         <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
         <g fill="none" stroke="currentColor" stroke-width="1.3">
-          <!-- generative -->
           <rect x="20" y="170" width="50" height="30"/><rect x="130" y="170" width="50" height="30"/>
           <rect x="20" y="100" width="50" height="30"/><rect x="130" y="40" width="50" height="30" stroke-dasharray="4 3"/>
           <path d="M45 170V132" marker-end="url(#ah)"/><path d="M70 115H100V72H128" marker-end="url(#ah)"/>
           <path d="M155 170V72" marker-end="url(#ah)"/>
-          <!-- joint embedding -->
           <rect x="250" y="170" width="50" height="30"/><rect x="360" y="170" width="50" height="30"/>
           <rect x="250" y="100" width="50" height="30"/><rect x="360" y="100" width="50" height="30"/>
           <path d="M275 170V132" marker-end="url(#ah)"/><path d="M385 170V132" marker-end="url(#ah)"/>
           <path d="M275 100V60H385V98" stroke-dasharray="4 3"/>
-          <!-- JEPA -->
           <rect x="480" y="170" width="50" height="30"/><rect x="600" y="170" width="50" height="30"/>
           <rect x="480" y="100" width="50" height="30"/><rect x="600" y="100" width="50" height="30"/>
           <rect x="480" y="40" width="50" height="30"/>
@@ -109,51 +176,28 @@
           <text x="565" y="20" font-weight="700">JEPA</text><text x="565" y="222" class="mut">predict the embedding</text>
         </g>
       </svg>
-      <figcaption>Three families of self-supervised learning, redrawn after LeCun (2022) and Assran et al. (2023). Dashed lines mark where the loss is computed. Only JEPA both predicts (it has a predictor, so it can model "what goes there") and grades in embedding space.<sup><a href="#fn3">3</a></sup><sup><a href="#fn4" id="r4">4</a></sup></figcaption>
+      <figcaption>Three families of self-supervised learning, redrawn after LeCun (2022). Dashed lines mark where the loss is computed. JEPA is the one that both predicts and grades in embedding space.<sup><a href="#fn3" id="r3">3</a></sup></figcaption>
     </figure>
-    <p class="implication">A JEPA is a generative model with the decoder deleted and the target moved into embedding space.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">02</span>Sticky notes on a photograph</h2>
-    <p>Hand a friend a photo of a street with four sticky notes on it. A generative model is the friend who must repaint what is under each note, brick by brick. A JEPA friend only writes a line of shorthand on each note: "red car, front half, facing left." The <strong>context</strong> is the visible photo. The <strong>targets</strong> are the covered regions. The friend's eyes are the <strong>context encoder</strong>, the shorthand is the <strong>embedding</strong>, and the act of guessing the shorthand is the <strong>predictor</strong>. A second person who peeks under the notes and writes the true shorthand is the <strong>target encoder</strong>.</p>
-    <p>The catch: both friends invent the shorthand together. The laziest agreement is to write "stuff" on every note, which is always correct. That is <strong>collapse</strong>, and most of JEPA engineering is about forbidding it.</p>
-    <p>Where the analogy lies: the shorthand is a vector of 1,280 numbers, not words, and nobody can read it directly. We only know it is good when a small probe trained on top of it can classify, count or plan.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">03</span>The mechanism, in three equations</h2>
-    <p>I-JEPA, the first full implementation (Assran et al., Meta, CVPR 2023), cuts a 224×224 image into a 16×16 grid of patches.<sup><a href="#fn4">4</a></sup> It samples one large context block and four smaller target blocks, removes the target patches from the context, and runs the pieces through three networks.</p>
     <figure>
       <svg class="dg" id="maskgrid" viewBox="0 0 680 300" role="img" aria-label="I-JEPA masking: a 16 by 16 patch grid with one context block and four target blocks feeding into encoders and a predictor"></svg>
-      <figcaption>One I-JEPA training sample. Grey: context patches seen by the context encoder f<sub>θ</sub>. Outlined: four target blocks (each about 15 to 20% of the image) encoded by the target encoder f<sub>θ̄</sub>. The predictor g<sub>φ</sub> gets the context embeddings plus position tokens for each target and outputs a guess for every target patch. Block sizes follow the I-JEPA paper; positions here are fixed for illustration.<sup><a href="#fn4">4</a></sup></figcaption>
+      <figcaption>One training sample (I-JEPA). Grey patches go to the context encoder. The four outlined target blocks go to a target encoder that receives no gradient. The predictor guesses each target patch's embedding from the context. Block sizes follow the paper; positions are illustrative.<sup><a href="#fn4">4</a></sup></figcaption>
     </figure>
-    <p>The prediction loss is plain squared distance between guessed and true target embeddings, averaged over the M target blocks:</p>
+    <p><strong>1. Predict the hidden embeddings.</strong> The loss is the squared distance between guessed and true target embeddings, averaged over M target blocks:</p>
     <div class="formula">
-      <div>L(θ, φ) = (1/M) · Σ<sub>i=1..M</sub> Σ<sub>j∈B<sub>i</sub></sub> ‖ g<sub>φ</sub>(f<sub>θ</sub>(x), m<sub>j</sub>) − f<sub>θ̄</sub>(y)<sub>j</sub> ‖²<sub>2</sub></div>
-      <div>one patch, 2-D toy: s<sub>y</sub> = (0.8, −0.2), ŝ<sub>y</sub> = (0.6, 0.1) → (0.6−0.8)² + (0.1−(−0.2))² = 0.04 + 0.09 = 0.13</div>
+      <div>L(θ, φ) = (1/M) · Σ<sub>i</sub> Σ<sub>j∈B<sub>i</sub></sub> ‖ g<sub>φ</sub>(f<sub>θ</sub>(x), m<sub>j</sub>) − f<sub>θ̄</sub>(y)<sub>j</sub> ‖²<sub>2</sub></div>
+      <div>2-D toy: true s<sub>y</sub> = (0.8, −0.2), guess ŝ<sub>y</sub> = (0.6, 0.1) → 0.2² + 0.3² = 0.04 + 0.09 = 0.13</div>
     </div>
-    <p>The target encoder gets no gradient. Its weights θ̄ trail the context encoder's as an exponential moving average, with momentum τ rising from 0.996 to 1.0 over training:<sup><a href="#fn4">4</a></sup></p>
+    <p><strong>2. Let the target encoder trail slowly.</strong> Its weights are an exponential moving average of the context encoder's, with τ rising from 0.996 to 1.0:<sup><a href="#fn4">4</a></sup></p>
     <div class="formula">
       <div>θ̄ ← τ · θ̄ + (1 − τ) · θ</div>
-      <div>one weight: τ = 0.996, θ̄ = 1.00, θ = 1.10 → 0.996 × 1.00 + 0.004 × 1.10 = 1.0004</div>
+      <div>τ = 0.996, θ̄ = 1.00, θ = 1.10 → 0.996 × 1.00 + 0.004 × 1.10 = 1.0004</div>
     </div>
-    <p>Now the cheat. If the encoder maps every input to a constant c, the predictor outputs c, the target is c, and the loss is exactly zero:</p>
+    <p><strong>3. Stop the cheat.</strong> If the encoder maps every input to one vector c, the loss is exactly zero and nothing is learned. LeJEPA (Balestriero and LeCun, Nov 2025) proves the best embedding distribution is an isotropic Gaussian and adds SIGReg, which projects the batch onto K random directions and penalizes any projection that is not Gaussian:<sup><a href="#fn8" id="r8">8</a></sup></p>
     <div class="formula">
-      <div>f(x) = c for all x ⇒ ŝ<sub>y</sub> = s<sub>y</sub> = c ⇒ L = 0</div>
-      <div>a perfect score that has learned nothing</div>
+      <div>L<sub>LeJEPA</sub> = L<sub>pred</sub> + λ · (1/K) Σ<sub>k</sub> ∫ | φ̂<sub>a<sub>k</sub></sub>(t) − e<sup>−t²/2</sup> |² w(t) dt</div>
+      <div>φ̂ is the batch's empirical characteristic function along direction a<sub>k</sub>; one knob λ, no teacher network (form simplified)</div>
     </div>
-    <p>I-JEPA blocks this with the slow EMA target plus stop-gradient, a trick borrowed from BYOL that works in practice but came without a proof. In November 2025 Randall Balestriero and LeCun published LeJEPA, which replaces the trick with a theorem: the embedding distribution that minimizes worst-case downstream error is an isotropic Gaussian, so add a term that pushes embeddings toward one.<sup><a href="#fn8" id="r8">8</a></sup> Their SIGReg term projects the batch onto K random directions a<sub>k</sub> and compares each 1-D projection's characteristic function to the Gaussian's:</p>
-    <div class="formula">
-      <div>SIGReg = (1/K) Σ<sub>k</sub> ∫ | (1/N) Σ<sub>n</sub> e<sup>i t a<sub>k</sub><sup>T</sup>z<sub>n</sub></sup> − e<sup>−t²/2</sup> |² w(t) dt &nbsp;&nbsp; L<sub>LeJEPA</sub> = L<sub>pred</sub> + λ · SIGReg</div>
-      <div>cost is linear in batch size and embedding width; no teacher network, no stop-gradient, one knob λ (form simplified from the paper)</div>
-    </div>
-    <p class="implication">Strip away the networks and a JEPA is one prediction loss plus one anti-collapse term. Every variant is a different choice of the second term.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">04</span>Watch it collapse</h2>
-    <p>The demo trains a tiny linear JEPA on 200 points in four clusters. Each point has a noisy context view and a cleaner target view. The anti-collapse term here is a simple stand-in for SIGReg, the penalty ‖Cov(z) − I‖²<sub>F</sub>, which asks the target embeddings to have unit variance in every direction. The default is the cheat from section 03: no regularizer, no stop-gradient. Drag λ up, or tick stop-gradient, and the four clusters survive.</p>
+    <p>Try the cheat yourself. This tiny linear JEPA trains on 200 points in four clusters. The anti-collapse term is a simple stand-in for SIGReg, ‖Cov(z) − I‖²<sub>F</sub>. By default there is no guard, and it collapses to zero loss. Raise λ or tick stop-gradient and the clusters survive.</p>
     <div class="demo" id="demo">
       <label for="lam"><span>anti-collapse weight λ</span><span id="lamv">0.00</span></label>
       <input type="range" id="lam" min="0" max="2" step="0.05" value="0">
@@ -164,71 +208,107 @@
       </div>
       <output id="out"></output>
     </div>
-    <pre><code>// one gradient step of the demo's linear JEPA (JavaScript)
-for (const [c, t] of pairs) {
-  const sc = mv(E, c), st = mv(E, t), res = sub(mv(P, sc), st); // ŝ − s
-  addOuter(gP, res, sc, 2 / N);                    // ∂L/∂P
-  addOuter(gE, mv(T(P), res), c, 2 / N);           // ∂L/∂E via context
-  if (!stopgrad) addOuter(gE, res, t, -2 / N);     // ∂L/∂E via target: the cheat path
-}
-const D = sub2(mm(mm(E, covT), T(E)), I);          // Cov(z) − I
-addScaled(gE, mm(mm(D, E), covT), 4 * lambda);     // ∂(λ‖Cov − I‖²)/∂E
-step(E, gE, lr); step(P, gP, lr);</code></pre>
-    <figcaption>JavaScript, abbreviated from this page's demo. Notice the line marked "the cheat path": letting gradient flow into the target is what lets the encoder shrink everything to zero.</figcaption>
-    <p class="implication">In this toy, stop-gradient alone is enough; in deep nonlinear networks it needs the EMA teacher too, which is the heuristic LeJEPA set out to remove.</p>
+    <p class="implication">Strip away the networks and a JEPA is one prediction loss plus one anti-collapse term.</p>
   </section>
 
   <section>
-    <h2><span class="n">05</span>What the open releases have shown</h2>
-    <div class="stats">
-      <div><b>&lt;72 h</b><span>I-JEPA ViT-H on 16 A100s</span></div>
-      <div><b>1M+ h</b><span>video behind V-JEPA 2</span></div>
-      <div><b>62 h</b><span>robot data to plan</span></div>
-      <div><b>1</b><span>LeJEPA hyperparameter</span></div>
-    </div>
-    <p>Meta reported that I-JEPA trained a 632M-parameter ViT-H/14 on 16 A100 GPUs in under 72 hours, faster than pixel-reconstruction methods for comparable ImageNet accuracy.<sup><a href="#fn5" id="r5">5</a></sup> V-JEPA 2 (June 2025) pretrained on over a million hours of internet video, then learned to condition on robot actions from about 62 hours of unlabeled DROID footage, and Meta reports zero-shot pick-and-place on Franka arms in labs it had never seen.<sup><a href="#fn6" id="r6">6</a></sup><sup><a href="#fn7" id="r7">7</a></sup> Planning works by rolling the predictor forward in embedding space and choosing the action sequence whose predicted embedding lands closest to the goal image's.</p>
+    <h2><span class="n">05</span>How to use it</h2>
     <table class="data">
-      <thead><tr><th>Release</th><th>Who</th><th>When</th><th>What is public</th></tr></thead>
+      <thead><tr><th>If you want to</th><th>Start with</th></tr></thead>
       <tbody>
-        <tr><td>I-JEPA (images)</td><td>Meta FAIR</td><td>Jan 2023</td><td>code + weights<sup><a href="#fn4">4</a></sup></td></tr>
-        <tr><td>V-JEPA (video)</td><td>Meta FAIR</td><td>Feb 2024</td><td>code + weights, CC BY-NC<sup><a href="#fn12" id="r12">12</a></sup></td></tr>
-        <tr><td>V-JEPA 2 / 2-AC (video, robots)</td><td>Meta FAIR, Mila</td><td>Jun 2025</td><td>code + weights<sup><a href="#fn6">6</a></sup></td></tr>
-        <tr><td>LeJEPA (theory + recipe)</td><td>Balestriero, LeCun</td><td>Nov 2025</td><td>code, <code>pip install lejepa</code><sup><a href="#fn9" id="r9">9</a></sup></td></tr>
-        <tr><td>EB-JEPA (teaching library)</td><td>Meta FAIR et al.</td><td>Feb 2026</td><td>code<sup><a href="#fn10" id="r10">10</a></sup></td></tr>
-        <tr><td>H-JEPA (hierarchical planning)</td><td>AMI, NYU, INRIA, Brown</td><td>Oct 2026</td><td>code + weights, per press report<sup><a href="#fn11" id="r11">11</a></sup></td></tr>
-        <tr><td>"Solved JEPA" claim</td><td>Junhan Sun (ZJU)</td><td>Dec 13, 2026</td><td>nothing yet<sup><a href="#fn1">1</a></sup></td></tr>
+        <tr><td>Embed or classify video</td><td>V-JEPA 2 in Hugging Face <code>transformers</code></td></tr>
+        <tr><td>Plan robot actions toward a goal image</td><td><code>vjepa2_ac_vit_giant</code> via torch.hub</td></tr>
+        <tr><td>Pretrain a robot policy for an SO-101-class arm</td><td>VLA-JEPA in LeRobot</td></tr>
+        <tr><td>Train a JEPA on your own data</td><td>EB-JEPA examples, then the LeJEPA loss</td></tr>
       </tbody>
     </table>
-    <p>Treat the most-starred "solved JEPA" repository with care: its own README says it is not the author's release and was rebuilt from screenshots.<sup><a href="#fn13" id="r13">13</a></sup></p>
-    <p class="implication">The open part of JEPA is already four years deep; the open question is whether anyone has made it scale past robot arms and toy mazes.</p>
+    <p><strong>Embed a video.</strong> Load the 300M-parameter ViT-L checkpoint and read out embeddings. Everything downstream (search, clustering, probes) starts here.</p>
+    <pre><code>from transformers import AutoModel, AutoVideoProcessor
+from torchcodec.decoders import VideoDecoder
+import numpy as np
+
+repo = "facebook/vjepa2-vitl-fpc64-256"
+processor = AutoVideoProcessor.from_pretrained(repo)
+model = AutoModel.from_pretrained(repo, device_map="auto", attn_implementation="sdpa")
+
+video = VideoDecoder("my_clip.mp4").get_frames_at(indices=np.arange(0, 64)).data  # T x C x H x W
+inputs = processor(video, return_tensors="pt").to(model.device)
+out = model(**inputs)
+
+embeddings = out.last_hidden_state                       # encoder: what the clip contains
+predicted  = out.predictor_output.last_hidden_state      # predictor: what it expects next</code></pre>
+    <figcaption>Python, adapted from the Hugging Face V-JEPA 2 docs.<sup><a href="#fn16">16</a></sup> Notice the two outputs: the encoder and the predictor are both available.</figcaption>
+    <p><strong>Classify actions with a ready-made head.</strong> Meta ships a classifier fine-tuned on Something-Something v2 (174 hand-object actions).</p>
+    <pre><code>from transformers import AutoModelForVideoClassification, AutoVideoProcessor
+import torch
+
+repo = "facebook/vjepa2-vitl-fpc16-256-ssv2"
+model = AutoModelForVideoClassification.from_pretrained(repo, device_map="auto")
+processor = AutoVideoProcessor.from_pretrained(repo)
+
+frames = VideoDecoder("my_clip.mp4").get_frames_at(
+    indices=np.arange(0, model.config.frames_per_clip, 8)).data
+with torch.no_grad():
+    logits = model(**processor(frames, return_tensors="pt").to(model.device)).logits
+print(model.config.id2label[logits.argmax(-1).item()])</code></pre>
+    <figcaption>Python, condensed from the Hugging Face docs.<sup><a href="#fn16">16</a></sup> Swap the head for your own labels by training a small classifier on the embeddings above.</figcaption>
+    <p><strong>Plan with the action-conditioned model.</strong> The torch.hub entry returns an encoder and a predictor that takes actions. Planning is a search: sample candidate action sequences, imagine each one with the predictor, keep the ones that end nearest the goal embedding.</p>
+    <pre><code>import torch
+encoder, predictor = torch.hub.load("facebookresearch/vjepa2", "vjepa2_ac_vit_giant")
+
+# sketch of goal-image planning (cross-entropy method); shapes and counts illustrative
+z_now, z_goal = encoder(frames_now), encoder(goal_image)
+mu, sigma = torch.zeros(H, 7), torch.ones(H, 7)          # H steps of 7-DoF arm actions
+for _ in range(iters):
+    plans = mu + sigma * torch.randn(N, H, 7)            # N candidate futures
+    z_end = rollout(predictor, z_now, plans)             # imagined in embedding space
+    cost  = (z_end - z_goal).abs().mean(dim=(-1, -2))    # distance to goal
+    elite = plans[cost.argsort()[:k]]
+    mu, sigma = elite.mean(0), elite.std(0)
+robot.step(mu[0])                                        # act once, observe, replan</code></pre>
+    <figcaption>Python. The hub call is from the V-JEPA 2 README;<sup><a href="#fn15">15</a></sup> the loop is a simplified sketch of the paper's planner.<sup><a href="#fn6">6</a></sup> <code>rollout</code> stands for stepping the predictor H times.</figcaption>
+    <p><strong>Train your own with the LeJEPA guard.</strong> Two lines replace the teacher network and stop-gradient. Mind the non-commercial license.</p>
+    <pre><code># pip install lejepa
+import lejepa
+
+sigreg = lejepa.multivariate.SlicingUnivariateTest(
+    univariate_test=lejepa.univariate.EppsPulley(num_points=17),
+    num_slices=1024)
+
+loss = pred_loss + lam * sigreg(embeddings)   # embeddings: [batch, dim]
+loss.backward()</code></pre>
+    <figcaption>Python, from the LeJEPA README; <code>pred_loss</code> and <code>lam</code> are yours.<sup><a href="#fn9">9</a></sup> For a full small-scale walkthrough, Meta's Apache-licensed EB-JEPA repo runs image, video and planning examples with <code>python -m examples.ac_video_jepa.main</code>.<sup><a href="#fn10">10</a></sup></figcaption>
   </section>
 
   <section>
     <h2><span class="n">06</span>Where it breaks</h2>
-    <p>The strongest counterargument comes from the generative camp. Google DeepMind's Genie 3 (August 2025) and video models like Sora learn world dynamics by predicting pixels, and their outputs are far more impressive to look at than any JEPA probe score. The JEPA answer is cost: a planner that searches over thousands of candidate futures cannot afford to render each one, and predicting a 1,280-number embedding per patch is far cheaper than predicting 588 pixel values per patch (14×14×3).</p>
-    <p>Three honest gaps remain. Embeddings are unreadable, so failures are hard to debug and progress is measured through downstream probes. Collapse is solved in theory by LeJEPA but partial collapse (a few dimensions doing all the work) still shows up at scale. And hierarchy, the part of LeCun's 2022 plan meant to handle long-horizon tasks, is early: the AMI H-JEPA paper reports 73% success on Visual AntMaze with three levels against 18% with one, in a simulated maze.<sup><a href="#fn11">11</a></sup></p>
+    <p>The strongest counterargument is that pixel-predicting world models such as Genie 3 and Sora look far more capable on screen. The JEPA answer is cost and control: a planner cannot afford to render every candidate future, and a model you can fine-tune beats one you can only watch. The honest gaps are three. Embeddings are unreadable, so you debug through probes. Benchmarks are uneven: 98% on IntPhys, near chance on IntPhys 2.<sup><a href="#fn17">17</a></sup> And long-horizon planning through hierarchy is early; the AMI H-JEPA paper reports 73% versus 18% success in a simulated maze, not on hardware.<sup><a href="#fn11">11</a></sup></p>
   </section>
 
   <div class="bottom">
     <h2>The Bottom Line</h2>
-    <p>If you remember one thing: JEPA is a prediction loss in a space the model invents, plus a guard against the trivial answer. The number to watch is planning success on real robots in unseen settings. When the Dec 13 claim ships, check whether it beats V-JEPA 2-AC there, with code you can run, before believing "solved."</p>
+    <p>Start with the MIT-licensed V-JEPA 2: embed your own video this week, and if you run robots, try VLA-JEPA in LeRobot on a few dozen demonstrations. Judge the Dec 13 claim by one test when it ships: runnable code that beats V-JEPA 2-AC's 65 to 80% on real pick-and-place in unseen settings.</p>
   </div>
 
   <div class="footnotes">
     <ol>
-      <li id="fn1"><a href="https://jepasolved.com/junhan-sun-jepa-claim">Junhan Sun's JEPA claim: what he said and what's public</a>, jepasolved.com (independent tracker), Dec 2026. <a href="#r1">↩</a></li>
-      <li id="fn2"><a href="https://www.toolai.io/info/no-new-code-yet-after-viral-solved-jepa-open-source-post">No new code yet after "solved JEPA" open-source post</a>, ToolAI, Dec 2026. <a href="#r2">↩</a></li>
+      <li id="fn1"><a href="https://jepasolved.com/junhan-sun-jepa-claim">Junhan Sun's JEPA claim: what he said and what's public</a>, jepasolved.com (independent tracker), Dec 2026; original post <a href="https://x.com/DavidSunok47/status/2132123317746499813">x.com/DavidSunok47</a>, Dec 13, 2026. <a href="#r1">↩</a></li>
+      <li id="fn2"><a href="https://www.toolai.io/info/no-new-code-yet-after-viral-solved-jepa-open-source-post">No new code yet after "solved JEPA" open-source post</a>, ToolAI, Dec 2026.</li>
       <li id="fn3"><a href="https://openreview.net/pdf?id=BZ5a1r-kVsf">A Path Towards Autonomous Machine Intelligence</a>, Yann LeCun, OpenReview, June 27, 2022. <a href="#r3">↩</a></li>
-      <li id="fn4"><a href="https://arxiv.org/abs/2301.08243">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</a>, Assran et al., CVPR 2023; code at <a href="https://github.com/facebookresearch/ijepa">facebookresearch/ijepa</a>. <a href="#r4">↩</a></li>
-      <li id="fn5"><a href="https://ai.meta.com/blog/yann-lecun-ai-model-i-jepa/">I-JEPA: the first AI model based on Yann LeCun's vision</a>, Meta AI blog, June 2023. <a href="#r5">↩</a></li>
+      <li id="fn4"><a href="https://arxiv.org/abs/2301.08243">Self-Supervised Learning from Images with a Joint-Embedding Predictive Architecture</a>, Assran et al., CVPR 2023; <a href="https://github.com/facebookresearch/ijepa">facebookresearch/ijepa</a> (CC BY-NC 4.0, archived 2024). <a href="#r4">↩</a></li>
+      <li id="fn5"><a href="https://ai.meta.com/blog/yann-lecun-ai-model-i-jepa/">I-JEPA: the first AI model based on Yann LeCun's vision</a>, Meta AI blog, June 2023.</li>
       <li id="fn6"><a href="https://arxiv.org/abs/2506.09985">V-JEPA 2: Self-Supervised Video Models Enable Understanding, Prediction and Planning</a>, Assran et al., Meta FAIR and Mila, June 2025. <a href="#r6">↩</a></li>
-      <li id="fn7"><a href="https://ai.meta.com/vjepa/">Introducing V-JEPA 2</a>, Meta AI project page, 2025. <a href="#r7">↩</a></li>
-      <li id="fn8"><a href="https://arxiv.org/abs/2511.08544">LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics</a>, Balestriero and LeCun, arXiv, Nov 11, 2025. <a href="#r8">↩</a></li>
-      <li id="fn9"><a href="https://github.com/rbalestr-lab/lejepa">rbalestr-lab/lejepa</a>, reference implementation, GitHub. <a href="#r9">↩</a></li>
-      <li id="fn10"><a href="https://arxiv.org/abs/2602.03604">A Lightweight Library for Energy-Based Joint-Embedding Predictive Architectures</a>, arXiv 2602.03604, Feb 2026; code at facebookresearch/eb_jepa. <a href="#r10">↩</a></li>
-      <li id="fn11"><a href="https://eu.36kr.com/en/p/4019764850560904">Report on AMI's hierarchical H-JEPA world model</a>, 36Kr / QbitAI, Oct 10, 2026 (paper arXiv 2610.06805). Release of weights is the article's claim. <a href="#r11">↩</a></li>
-      <li id="fn12"><a href="https://ai.meta.com/blog/v-jepa-yann-lecun-ai-model-video-joint-embedding-predictive-architecture/">V-JEPA: the next step toward Yann LeCun's vision</a>, Meta AI blog, Feb 2024. <a href="#r12">↩</a></li>
+      <li id="fn7"><a href="https://ai.meta.com/blog/v-jepa-2-world-model-benchmarks/">V-JEPA 2 world model and benchmarks</a>, Meta AI blog, June 11, 2025. <a href="#r7">↩</a></li>
+      <li id="fn8"><a href="https://arxiv.org/abs/2511.08544">LeJEPA: Provable and Scalable Self-Supervised Learning Without the Heuristics</a>, Balestriero and LeCun, Nov 11, 2025. <a href="#r8">↩</a></li>
+      <li id="fn9"><a href="https://github.com/galilai-group/lejepa">galilai-group/lejepa</a> (formerly rbalestr-lab), README and LICENSE (CC BY-NC 4.0). <a href="#r9">↩</a></li>
+      <li id="fn10"><a href="https://github.com/facebookresearch/eb_jepa">facebookresearch/eb_jepa</a> (Apache 2.0) and <a href="https://arxiv.org/abs/2602.03604">arXiv 2602.03604</a>, Feb 2026. <a href="#r10">↩</a></li>
+      <li id="fn11"><a href="https://eu.36kr.com/en/p/4019764850560904">Report on AMI's hierarchical H-JEPA world model</a>, 36Kr / QbitAI, Oct 10, 2026 (paper arXiv 2610.06805). Code and weights release is the article's claim. <a href="#r11">↩</a></li>
+      <li id="fn12"><a href="https://ai.meta.com/blog/v-jepa-yann-lecun-ai-model-video-joint-embedding-predictive-architecture/">V-JEPA: the next step toward Yann LeCun's vision</a>, Meta AI blog, Feb 2024.</li>
       <li id="fn13"><a href="https://jepasolved.com/is-jepa-open-source">Is JEPA open source? Code and weights status</a>, jepasolved.com, Dec 2026. <a href="#r13">↩</a></li>
+      <li id="fn14"><a href="https://x.com/LeRobotHF/status/2063171227288510532">VLA-JEPA in LeRobot</a>, LeRobot (Hugging Face) on X, June 2026. <a href="#r14">↩</a></li>
+      <li id="fn15"><a href="https://github.com/facebookresearch/vjepa2">facebookresearch/vjepa2</a>, README: MIT license (three data-utility files Apache 2.0), torch.hub entries including V-JEPA 2.1. <a href="#r15">↩</a></li>
+      <li id="fn16"><a href="https://huggingface.co/docs/transformers/model_doc/vjepa2">V-JEPA 2 model docs</a>, Hugging Face transformers. <a href="#r16">↩</a></li>
+      <li id="fn17"><a href="https://arxiv.org/abs/2502.11831">Intuitive physics understanding emerges from self-supervised pretraining on natural videos</a>, Garrido et al., Meta FAIR, Feb 2025; IntPhys 2 result per <a href="https://www.quantamagazine.org/how-one-ai-model-creates-a-physical-intuition-of-its-environment-20251003/">Quanta Magazine</a>, Oct 2025. <a href="#r17">↩</a></li>
     </ol>
   </div>
 </main>
@@ -317,6 +397,11 @@ step(E, gE, lr); step(P, gP, lr);</code></pre>
   }
   lam.addEventListener('input',draw);sg.addEventListener('change',draw);draw();
 })();
+</script>
+<script>
+/* X embeds: the one external script on this page; posts fall back to quoted text + link if it is blocked */
+document.querySelectorAll('blockquote.twitter-tweet').forEach(b=>{if(matchMedia('(prefers-color-scheme: dark)').matches)b.setAttribute('data-theme','dark');});
+const s=document.createElement('script');s.async=true;s.src='https://platform.twitter.com/widgets.js';document.body.appendChild(s);
 </script>
 </body>
 </html>
