@@ -78,7 +78,7 @@
     <h2>TL;DR</h2>
     <p><strong>Use it for:</strong> giving a robot or a video system a sense of what happens next. Meta's V-JEPA 2 picks and places objects it has never seen, in labs it was never trained in, 65 to 80% of the time, after learning from about 62 hours of robot video.<sup><a href="#fn6" id="r6">6</a></sup><sup><a href="#fn7" id="r7">7</a></sup> LeRobot fine-tuned a JEPA-pretrained robot policy on 13 demonstrations.<sup><a href="#fn14" id="r14">14</a></sup></p>
     <p><strong>Why open matters:</strong> V-JEPA 2's code and weights are MIT-licensed, so you can run them on your own GPUs, fine-tune them on your own robot data and ship them in a product.<sup><a href="#fn15" id="r15">15</a></sup> The closest generative world models are closed previews.</p>
-    <p><strong>What it is:</strong> hide part of a video, then predict a compressed summary (an embedding) of the hidden part, never its pixels. Add a guard that stops the model from cheating.</p>
+    <p><strong>What it is:</strong> a fill-in-the-blank game for images and video. The model hides part of the input and guesses a short numeric <em>description</em> of the missing part, never its pixels, so it is never punished for not knowing which way a leaf will flutter. A second rule stops it from cheating by describing everything the same way.</p>
     <p><strong>The news:</strong> the Dec 13 "I've completely solved JEPA, I will open-source it" post has released no code or weights as of today.<sup><a href="#fn1" id="r1">1</a></sup> Everything in this memo runs now.</p>
   </div>
 
@@ -145,70 +145,133 @@
   </section>
 
   <section>
-    <h2><span class="n">04</span>What it is, in one picture and three equations</h2>
-    <p>Picture a photo with sticky notes on it. A generative model must repaint what is under each note. A JEPA writes a line of shorthand on each one ("red car, front half, facing left"). The visible photo is the <strong>context</strong>, the covered regions are the <strong>targets</strong>, the shorthand is the <strong>embedding</strong>, and the guess is the <strong>predictor</strong>. The analogy lies in one place: the shorthand is a vector of about a thousand numbers that nobody can read directly.</p>
+    <h2><span class="n">04</span>How it works, from scratch</h2>
+
+    <p><strong>The game is fill-in-the-blank.</strong> ChatGPT-style models learn by playing one game billions of times: hide the next word, guess it, check, adjust. "The cat sat on the ___." Nobody has to label anything, because the answer is already in the text. JEPA plays the same game with pictures and video. Cover part of an image, or the next half-second of a clip, and guess what is there. A toddler learns that dropped cups fall the same way: by watching, predicting and being surprised.</p>
+
+    <p><strong>The obvious version fails.</strong> The obvious move is to guess the hidden pixels directly and grade the guess by how far each pixel is off. Here is why that goes wrong. Film a ball rolling toward a fork in a track. Half the time it goes left, half the time right. The model cannot know which. What guess earns the best score?</p>
+
     <figure>
-      <svg class="dg" viewBox="0 0 680 230" role="img" aria-label="Three ways to learn from data: generative, joint-embedding, and JEPA">
-        <defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+      <svg class="dg" viewBox="0 0 680 190" role="img" aria-label="Two possible futures for a ball at a fork, the blurry average a pixel model predicts, and the description a JEPA predicts">
         <g fill="none" stroke="currentColor" stroke-width="1.3">
-          <rect x="20" y="170" width="50" height="30"/><rect x="130" y="170" width="50" height="30"/>
-          <rect x="20" y="100" width="50" height="30"/><rect x="130" y="40" width="50" height="30" stroke-dasharray="4 3"/>
-          <path d="M45 170V132" marker-end="url(#ah)"/><path d="M70 115H100V72H128" marker-end="url(#ah)"/>
-          <path d="M155 170V72" marker-end="url(#ah)"/>
-          <rect x="250" y="170" width="50" height="30"/><rect x="360" y="170" width="50" height="30"/>
-          <rect x="250" y="100" width="50" height="30"/><rect x="360" y="100" width="50" height="30"/>
-          <path d="M275 170V132" marker-end="url(#ah)"/><path d="M385 170V132" marker-end="url(#ah)"/>
-          <path d="M275 100V60H385V98" stroke-dasharray="4 3"/>
-          <rect x="480" y="170" width="50" height="30"/><rect x="600" y="170" width="50" height="30"/>
-          <rect x="480" y="100" width="50" height="30"/><rect x="600" y="100" width="50" height="30"/>
-          <rect x="480" y="40" width="50" height="30"/>
-          <path d="M505 170V132" marker-end="url(#ah)"/><path d="M625 170V132" marker-end="url(#ah)"/>
-          <path d="M505 100V72" marker-end="url(#ah)"/><path d="M530 55H625V98" stroke-dasharray="4 3"/>
+          <rect x="10" y="30" width="150" height="120"/><rect x="180" y="30" width="150" height="120"/>
+          <rect x="350" y="30" width="150" height="120"/><rect x="520" y="30" width="150" height="120"/>
+          <path d="M85 145V95L40 45M85 95L130 45"/><path d="M255 145V95L210 45M255 95L300 45"/><path d="M425 145V95L380 45M425 95L470 45"/>
         </g>
+        <circle cx="52" cy="58" r="10" fill="currentColor"/>
+        <circle cx="288" cy="58" r="10" fill="currentColor"/>
+        <circle cx="392" cy="58" r="10" fill="currentColor" fill-opacity=".35"/><circle cx="458" cy="58" r="10" fill="currentColor" fill-opacity=".35"/>
         <g font-size="11" text-anchor="middle">
-          <text x="45" y="190">x</text><text x="155" y="190">y</text><text x="45" y="119">dec</text><text x="155" y="59">ŷ ≈ y</text>
-          <text x="100" y="20" font-weight="700">Generative</text><text x="100" y="222" class="mut">loss on pixels</text>
-          <text x="275" y="190">x</text><text x="385" y="190">y</text><text x="275" y="119">enc</text><text x="385" y="119">enc</text>
-          <text x="330" y="52">sim(s_x, s_y)</text>
-          <text x="330" y="20" font-weight="700">Joint embedding</text><text x="330" y="222" class="mut">match two views</text>
-          <text x="505" y="190">x</text><text x="625" y="190">y</text><text x="505" y="119">enc</text><text x="625" y="119">enc</text>
-          <text x="505" y="59">pred</text><text x="578" y="38">ŝ_y ≈ s_y</text>
-          <text x="565" y="20" font-weight="700">JEPA</text><text x="565" y="222" class="mut">predict the embedding</text>
+          <text x="85" y="20" font-weight="700">Future A (50%)</text>
+          <text x="255" y="20" font-weight="700">Future B (50%)</text>
+          <text x="425" y="20" font-weight="700">Best pixel guess</text>
+          <text x="595" y="20" font-weight="700">JEPA guess</text>
+          <text x="425" y="172" class="mut">two half-ghosts: blur</text>
+          <text x="595" y="172" class="mut">a description, no pixels</text>
+          <text x="595" y="72">ball: yes</text><text x="595" y="92">at the fork: yes</text><text x="595" y="112">side: can't know,</text><text x="595" y="128">so leave it out</text>
         </g>
       </svg>
-      <figcaption>Three families of self-supervised learning, redrawn after LeCun (2022). Dashed lines mark where the loss is computed. JEPA is the one that both predicts and grades in embedding space.<sup><a href="#fn3" id="r3">3</a></sup></figcaption>
+      <figcaption>A pixel-graded model hedges by drawing both outcomes at half strength. A JEPA guesses a description and can simply leave out what it cannot know.</figcaption>
     </figure>
+
+    <p>Take one pixel where the ball might be. In future A it is 1 (ball), in future B it is 0 (empty). Score a guess g by the squared miss, (g − truth)², averaged over both futures:</p>
+    <div class="formula">
+      <div>guess 1 (commit to "ball"): ½(1−1)² + ½(1−0)² = 0 + 0.5 = 0.50</div>
+      <div>guess 0.5 (half a ball): ½(0.5−1)² + ½(0.5−0)² = 0.125 + 0.125 = 0.25 ← wins</div>
+    </div>
+    <p>The half-ball wins by a factor of two, so the model learns to draw ghosts. Real video is full of things nobody can predict: which way each leaf flutters, the exact ripples on a pond, sensor noise. A pixel-graded model burns effort on all of them and still ends up blurry. That is the problem Yann LeCun set out to fix in 2022.<sup><a href="#fn3" id="r3">3</a></sup></p>
+
+    <p><strong>The fix: guess a description, not a picture.</strong> Instead of pixels, the model guesses a short list of numbers that <em>describes</em> the hidden part. That list is called an <strong>embedding</strong>. Think of it as coordinates on a map of meaning: every image patch gets a location, and patches that mean similar things land near each other.</p>
+
+    <figure>
+      <svg class="dg" viewBox="0 0 680 210" role="img" aria-label="A two-dimensional map where similar patches sit near each other">
+        <g fill="none" stroke="currentColor" stroke-opacity=".3"><path d="M40 190H660M40 190V20"/></g>
+        <g fill="currentColor">
+          <circle cx="120" cy="60" r="4"/><circle cx="135" cy="72" r="4"/><circle cx="110" cy="80" r="4"/><circle cx="142" cy="55" r="4"/>
+          <rect x="300" y="120" width="7" height="7"/><rect x="318" y="134" width="7" height="7"/><rect x="290" y="140" width="7" height="7"/><rect x="326" y="115" width="7" height="7"/>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.3">
+          <circle cx="520" cy="60" r="4"/><circle cx="540" cy="76" r="4"/><circle cx="505" cy="72" r="4"/><circle cx="532" cy="50" r="4"/>
+        </g>
+        <g font-size="11">
+          <text x="160" y="58">patches of dog fur</text>
+          <text x="340" y="132">wheel, tire</text>
+          <text x="555" y="60">sky</text>
+          <text x="560" y="184" class="mut">number 1 →</text>
+          <text x="46" y="16" class="mut">↑ number 2</text>
+        </g>
+      </svg>
+      <figcaption>A cartoon of embedding space with two numbers per patch. Real JEPAs use about 1,000 numbers per patch, and nobody hand-picks what they mean: the model invents the map while training.</figcaption>
+    </figure>
+
+    <p>Nobody tells the model what the numbers should mean. It invents its own map, and the training pressure decides what goes on it. Anything that helps predict hidden parts (there is a wheel here, so there is probably another one a meter to the right) earns a place. Anything unpredictable (the exact speckle of mud on the tire) helps no one, so it gets dropped. The blur problem disappears because the model is never asked to draw.</p>
+
+    <p><strong>One training step, in six moves.</strong> This is I-JEPA, Meta's 2023 image version.<sup><a href="#fn4">4</a></sup></p>
     <figure>
       <svg class="dg" id="maskgrid" viewBox="0 0 680 300" role="img" aria-label="I-JEPA masking: a 16 by 16 patch grid with one context block and four target blocks feeding into encoders and a predictor"></svg>
-      <figcaption>One training sample (I-JEPA). Grey patches go to the context encoder. The four outlined target blocks go to a target encoder that receives no gradient. The predictor guesses each target patch's embedding from the context. Block sizes follow the paper; positions are illustrative.<sup><a href="#fn4">4</a></sup></figcaption>
+      <figcaption>Grey tiles are the visible context. The outlined T1 to T4 are the hidden targets. Each box on the right is a neural network.</figcaption>
     </figure>
-    <p><strong>1. Predict the hidden embeddings.</strong> The loss is the squared distance between guessed and true target embeddings, averaged over M target blocks:</p>
+    <ol>
+      <li>Cut a 224 × 224 image into a 16 × 16 grid of tiles (256 tiles).</li>
+      <li>Hide four rectangles. These are the <strong>targets</strong>, each about 15 to 20% of the image. Everything else is the <strong>context</strong>.</li>
+      <li>The <strong>context encoder</strong> reads the visible tiles and writes an embedding for each one.</li>
+      <li>The <strong>target encoder</strong> reads the hidden tiles and writes their embeddings. This is the answer key.</li>
+      <li>The <strong>predictor</strong> gets the context embeddings plus a note saying "guess tile #137", and writes its guess.</li>
+      <li>Measure how far each guess is from the answer key, then nudge every weight in the context encoder and predictor a tiny bit to shrink that distance. Repeat a few hundred million times.</li>
+    </ol>
+
+    <p><strong>Equation 1: the score.</strong> Step 6 as math. It looks dense, but it is only "average distance between guess and answer, squared".</p>
     <div class="formula">
-      <div>L(θ, φ) = (1/M) · Σ<sub>i</sub> Σ<sub>j∈B<sub>i</sub></sub> ‖ g<sub>φ</sub>(f<sub>θ</sub>(x), m<sub>j</sub>) − f<sub>θ̄</sub>(y)<sub>j</sub> ‖²<sub>2</sub></div>
-      <div>2-D toy: true s<sub>y</sub> = (0.8, −0.2), guess ŝ<sub>y</sub> = (0.6, 0.1) → 0.2² + 0.3² = 0.04 + 0.09 = 0.13</div>
+      <div>L = (1/M) · Σ<sub>i</sub> Σ<sub>j∈B<sub>i</sub></sub> ‖ g<sub>φ</sub>(f<sub>θ</sub>(x), m<sub>j</sub>) − f<sub>θ̄</sub>(y)<sub>j</sub> ‖²</div>
     </div>
-    <p><strong>2. Let the target encoder trail slowly.</strong> Its weights are an exponential moving average of the context encoder's, with τ rising from 0.996 to 1.0:<sup><a href="#fn4">4</a></sup></p>
+    <table class="data">
+      <thead><tr><th>Symbol</th><th>Plain English</th></tr></thead>
+      <tbody>
+        <tr><td><code>x</code>, <code>y</code></td><td>the visible part, and the hidden part</td></tr>
+        <tr><td><code>f<sub>θ</sub>(x)</code></td><td>context encoder: turns the visible tiles into embeddings (θ = its adjustable weights)</td></tr>
+        <tr><td><code>m<sub>j</sub></code></td><td>the note "this is tile j you should guess"</td></tr>
+        <tr><td><code>g<sub>φ</sub>(…)</code></td><td>predictor: makes the guess (φ = its weights)</td></tr>
+        <tr><td><code>f<sub>θ̄</sub>(y)<sub>j</sub></code></td><td>target encoder's answer key for tile j</td></tr>
+        <tr><td><code>‖ a − b ‖²</code></td><td>squared distance between guess and answer (Pythagoras, in 1,000 dimensions)</td></tr>
+        <tr><td><code>Σ<sub>j∈B<sub>i</sub></sub></code>, <code>(1/M) Σ<sub>i</sub></code></td><td>add up over every tile in a target block, then average over the M = 4 blocks</td></tr>
+      </tbody>
+    </table>
+    <p>With two numbers instead of a thousand: the answer key says (0.8, −0.2), the guess says (0.6, 0.1).</p>
     <div class="formula">
-      <div>θ̄ ← τ · θ̄ + (1 − τ) · θ</div>
-      <div>τ = 0.996, θ̄ = 1.00, θ = 1.10 → 0.996 × 1.00 + 0.004 × 1.10 = 1.0004</div>
+      <div>(0.6 − 0.8)² + (0.1 − (−0.2))² = 0.04 + 0.09 = 0.13</div>
+      <div>a perfect guess scores 0; training pushes this number down</div>
     </div>
-    <p><strong>3. Stop the cheat.</strong> If the encoder maps every input to one vector c, the loss is exactly zero and nothing is learned. LeJEPA (Balestriero and LeCun, Nov 2025) proves the best embedding distribution is an isotropic Gaussian and adds SIGReg, which projects the batch onto K random directions and penalizes any projection that is not Gaussian:<sup><a href="#fn8" id="r8">8</a></sup></p>
+
+    <p><strong>The catch: there is a way to cheat.</strong> The model writes the answer key <em>and</em> the guess, and it is graded only on whether they match. So it can agree with itself on something useless. If both encoders output the same list of numbers for every image, whether a cat, a car or the sky, the guess always matches the key. The score is a perfect 0 and the model has learned nothing. Picture two students who write each other's quizzes and agree that every answer is "C". This failure is called <strong>collapse</strong>, and every working JEPA needs a rule that blocks it.</p>
+
+    <p><strong>Equation 2: guard one, a slow-moving answer key.</strong> I-JEPA does not let the training step touch the target encoder at all. Instead, after each step, the target encoder copies a tiny fraction of the context encoder's weights:</p>
     <div class="formula">
-      <div>L<sub>LeJEPA</sub> = L<sub>pred</sub> + λ · (1/K) Σ<sub>k</sub> ∫ | φ̂<sub>a<sub>k</sub></sub>(t) − e<sup>−t²/2</sup> |² w(t) dt</div>
-      <div>φ̂ is the batch's empirical characteristic function along direction a<sub>k</sub>; one knob λ, no teacher network (form simplified)</div>
+      <div>θ̄ ← τ · θ̄ + (1 − τ) · θ &nbsp;&nbsp; with τ = 0.996 at the start, rising to 1.0</div>
+      <div>example weight: 0.996 × 1.00 + 0.004 × 1.10 = 1.0004 (it moved 0.4% of the gap)</div>
     </div>
-    <p>Try the cheat yourself. This tiny linear JEPA trains on 200 points in four clusters. The anti-collapse term is a simple stand-in for SIGReg, ‖Cov(z) − I‖²<sub>F</sub>. By default there is no guard, and it collapses to zero loss. Raise λ or tick stop-gradient and the clusters survive.</p>
+    <p>Because the answer key drifts so slowly, the student cannot rewrite it to "C" on the spot. This works in practice, but for years nobody could prove why. In the demo below, the "stop-gradient" checkbox is this rule: it stops the training step from editing the answer key.</p>
+
+    <p><strong>Equation 3: guard two, keep the map spread out.</strong> In November 2025, Randall Balestriero and Yann LeCun published LeJEPA with a cleaner rule and a proof behind it.<sup><a href="#fn8" id="r8">8</a></sup> Collapse means every image lands on the same spot on the map. So require the opposite: take a big batch of embeddings and demand they spread out like a bell curve in every direction. You cannot be a bell curve if you are a single point.</p>
+    <p>Checking "bell curve in every direction" in 1,000 dimensions sounds expensive. The trick: shine a light from a random direction and look at the shadow, which is a 1-D spread of points. Check that the shadow is bell-shaped, then repeat for a thousand random directions. That check is SIGReg:</p>
+    <div class="formula">
+      <div>total score = L<sub>prediction</sub> + λ · (how far the shadows are from bell curves, averaged over random directions)</div>
+      <div>λ is one dial: how much you care about spread versus prediction. The paper measures "how far" with a characteristic-function test (Epps-Pulley).</div>
+    </div>
+
+    <p><strong>Try the cheat yourself.</strong> This is a tiny real JEPA training in your browser on 200 points that form four clusters. The left plot is the map the model learns. The right plot is how spread out the map is over 400 training steps. At the start, both guards are off: watch it collapse to a single dot with a perfect score of 0. Raise λ (guard two) or tick stop-gradient (guard one) and the four clusters survive. (The spread rule here is a simpler stand-in for SIGReg: it asks for variance 1 in every direction.)</p>
     <div class="demo" id="demo">
-      <label for="lam"><span>anti-collapse weight λ</span><span id="lamv">0.00</span></label>
+      <label for="lam"><span>spread rule λ (guard two)</span><span id="lamv">0.00</span></label>
       <input type="range" id="lam" min="0" max="2" step="0.05" value="0">
-      <div class="row"><label style="margin:0"><input type="checkbox" id="sg"> stop-gradient on target branch</label></div>
+      <div class="row"><label style="margin:0"><input type="checkbox" id="sg"> stop-gradient: training can't edit the answer key (guard one)</label></div>
       <div class="plots">
         <canvas id="cv" width="340" height="340" aria-label="Scatter of learned target embeddings"></canvas>
         <canvas id="cl" width="340" height="340" aria-label="Embedding spread over training steps"></canvas>
       </div>
       <output id="out"></output>
     </div>
-    <p class="implication">Strip away the networks and a JEPA is one prediction loss plus one anti-collapse term.</p>
+
+    <p><strong>From guessing to planning.</strong> Once the predictor can guess "what comes next" on the map, a robot can use it to think before moving. V-JEPA 2 adds the robot's planned action as an extra input: "if I move the gripper 2 cm left, where on the map will I be?" To reach a goal photo, the robot imagines hundreds of action sequences on the map, keeps the one that ends closest to the goal photo's spot, takes one step, looks again, and repeats.<sup><a href="#fn6" id="r6b">6</a></sup> It never draws a single imagined frame, which is why it is fast enough to run on a real arm.</p>
+    <p class="implication">The whole idea fits in one line: predict the meaning of the missing part, and keep the map from collapsing to a point.</p>
   </section>
 
   <section>
