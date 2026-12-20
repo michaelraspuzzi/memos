@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Briefing room</title>
+<meta name="description" content="The same 60 agent asks, two ways: a ranked inbox and a gated briefing room. Simulated data.">
+<style>
+:root{
+  --bg:#ffffff; --ink:#111111; --g1:#555555; --g2:#8a8a8a; --g3:#d6d6d6; --g4:#ededed; --g5:#f6f6f6;
+  --acc:#ffe600; --acc-ink:#111111;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:light dark;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#0b0b0b; --ink:#ededed; --g1:#a8a8a8; --g2:#767676; --g3:#2e2e2e; --g4:#1c1c1c; --g5:#141414; }
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
+a{color:var(--ink);text-underline-offset:2px}
+.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
+.num{font-variant-numeric:tabular-nums}
+button,input,label.sw{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 64px}
+
+header h1{font-size:28px;letter-spacing:-0.01em;margin:0 0 4px;font-weight:650}
+header .lede{margin:0 0 6px;color:var(--ink);max-width:70ch}
+header .meta{margin:0;font-size:12px;color:var(--g1)}
+header .meta a{color:var(--g1)}
+header .sibs{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px}
+header .sibs a{font-family:var(--mono);text-decoration:none;border-bottom:1px solid var(--g3);padding:10px 0 2px;min-height:44px;display:inline-flex;align-items:flex-end}
+header .sibs a:hover{border-color:var(--ink)}
+
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--g3)}
+.tile{padding:14px 16px 14px 0;border-right:1px solid var(--g3);margin-right:16px}
+.tile:last-child{border-right:0;margin-right:0}
+.tile .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g1)}
+.tile .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:30px;line-height:1.1;margin:6px 0 2px;font-weight:600}
+.tile .v small{font-size:15px;color:var(--g1);font-weight:400}
+.tile .s{font-size:12px;color:var(--g1)}
+.tile .v .hl{background:linear-gradient(transparent 62%,var(--acc) 62%);color:var(--ink)}
+@media (prefers-color-scheme:dark){ .tile .v .hl{background:none;box-shadow:inset 0 -6px 0 rgba(255,230,0,.55)} }
+
+.controls{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.3fr);gap:28px;padding:20px 0;border-bottom:1px solid var(--g3)}
+.ctl-h{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g1);margin:0 0 8px}
+.dial-row{display:flex;align-items:center;gap:14px}
+.dial-row output{font-family:var(--mono);font-size:22px;min-width:5.5ch;font-variant-numeric:tabular-nums;font-weight:600}
+input[type=range]{flex:1;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
+input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-top:-10px}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
+.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--g2);padding:0 4px;margin-top:-6px}
+.dial-note{font-size:13px;color:var(--g1);margin:8px 0 0;min-height:2.9em}
+.toggles{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+label.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--g3);border-radius:22px;cursor:pointer;font-size:13px;user-select:none}
+label.sw input{position:absolute;opacity:0;width:1px;height:1px}
+label.sw .kn{width:30px;height:18px;border-radius:9px;border:1.5px solid var(--ink);position:relative;flex:none}
+label.sw .kn::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--ink);transition:left .15s}
+label.sw input:checked + .kn{background:var(--ink)}
+label.sw input:checked + .kn::after{left:14px;background:var(--bg)}
+label.sw:focus-within{outline:2px solid var(--ink);outline-offset:2px}
+.seg{display:inline-flex;border:1px solid var(--g3);border-radius:22px;overflow:hidden}
+.seg button{min-height:44px;padding:0 14px;background:transparent;border:0;cursor:pointer;font-size:13px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+
+.gates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:12.5px}
+.gates li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dotted var(--g3)}
+.gates .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
+.gates li.open .dot{background:var(--ink)}
+.gates li.never .dot{background:var(--acc);border-color:var(--acc-ink)}
+.gates .lbl{flex:1}
+.gates .wk{font-family:var(--mono);font-size:11px;color:var(--g1);white-space:nowrap}
+.gates li.open .lbl{color:var(--g1)}
+
+.chartbox{padding:18px 0 8px;border-bottom:1px solid var(--g3)}
+.chartbox .cap{font-size:12px;color:var(--g1);margin:4px 0 0;max-width:90ch}
+#chart{width:100%;height:230px;display:block;overflow:visible}
+#chart text{font-family:var(--mono);font-size:10.5px;fill:var(--g1)}
+#chart .ax{stroke:var(--g3);stroke-width:1}
+#chart .grid{stroke:var(--g4);stroke-width:1}
+#chart .l-raw{fill:none;stroke:var(--g2);stroke-width:1.5;stroke-dasharray:4 3}
+#chart .l-rank{fill:none;stroke:var(--g1);stroke-width:1.5}
+#chart .l-gate{fill:none;stroke:var(--ink);stroke-width:2.5}
+#chart .now{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2}
+#chart .dot-raw{fill:var(--bg);stroke:var(--g2);stroke-width:1.5}
+#chart .dot-rank{fill:var(--bg);stroke:var(--g1);stroke-width:1.5}
+#chart .dot-gate{fill:var(--acc);stroke:var(--acc-ink);stroke-width:1.5}
+#chart text.ll{font-family:var(--sans);font-size:12px}
+#chart text.ll-gate{fill:var(--ink);font-weight:600}
+#chart text.vv{fill:var(--ink);font-weight:600}
+
+.viewswitch{display:none;margin:18px 0 0}
+.viewswitch .seg{width:100%}
+.viewswitch .seg button{flex:1}
+
+.views{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:28px;margin-top:22px}
+.col-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);padding-top:10px}
+.col-h h2{font-size:18px;margin:0;font-weight:650}
+.col-h .tag{font-family:var(--mono);font-size:11px;color:var(--g1)}
+.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 8px}
+.counters div{border-left:1px solid var(--g3);padding-left:10px}
+.counters .ck{font-family:var(--mono);font-size:10.5px;color:var(--g1);text-transform:uppercase;letter-spacing:.05em}
+.counters .cv{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
+.formula{font-family:var(--mono);font-size:11.5px;color:var(--g1);background:var(--g5);padding:8px 10px;margin:0 0 10px;border-radius:3px;line-height:1.55}
+.formula b{color:var(--ink);font-weight:600}
+.legend{font-size:12px;color:var(--g1);margin:0 0 8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.legend i{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:5px}
+.legend i.acc{background:var(--acc);outline:1px solid var(--acc-ink)}
+.legend i.grey{background:var(--g4);outline:1px solid var(--g3)}
+
+.scroll{max-height:1180px;overflow:auto;border-top:1px solid var(--g3);overscroll-behavior:contain}
+ol.inbox{list-style:none;margin:0;padding:0}
+.card{display:flex;gap:10px;align-items:center;padding:9px 0 9px 12px;border-bottom:1px solid var(--g4);position:relative}
+.card::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;background:var(--g4)}
+.card.need::before{background:var(--acc);outline:1px solid var(--acc-ink)}
+.card .cm{flex:1;min-width:0}
+.card .meta{font-family:var(--mono);font-size:10.5px;color:var(--g1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card .txt{font-size:13.5px;margin:1px 0}
+.card .tg{font-family:var(--mono);font-size:10.5px;color:var(--g2)}
+.card .who{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:2px;margin-left:6px;background:var(--acc);color:var(--acc-ink)}
+.card .ca{display:flex;gap:6px;flex:none}
+.card .ca button{min-width:44px;min-height:44px;border:1px solid var(--g3);background:transparent;border-radius:4px;cursor:pointer;font-size:12.5px}
+.card .ca button:hover{border-color:var(--ink)}
+.card.done{opacity:.4}
+.card.done .ca button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sw-mark{font-family:var(--mono);font-size:10px;color:var(--g2);padding:6px 0 0 12px;border-top:1px dashed var(--g3)}
+
+.room-summary{font-size:13px;color:var(--g1);margin:0 0 12px}
+.room-summary b{color:var(--ink)}
+.brief{border:1px solid var(--g3);border-radius:6px;padding:16px 18px 14px;margin:0 0 16px;background:var(--bg)}
+.brief.mine{border-color:var(--ink)}
+.brief.resolved{opacity:.62}
+.brief .bh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.brief .bt{font-size:16px;font-weight:650;margin:0}
+.brief .owner{font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 7px;border-radius:3px;border:1px solid var(--g3)}
+.brief.mine .owner{background:var(--acc);color:var(--acc-ink);border-color:var(--acc-ink)}
+.brief .bsub{font-family:var(--mono);font-size:11px;color:var(--g1);margin:2px 0 10px}
+.brief h4{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--g1);margin:14px 0 5px;font-weight:500}
+.brief ul{margin:0;padding:0;list-style:none}
+.since li{font-size:13px;color:var(--g1);padding:2px 0;display:flex;gap:8px}
+.since li .t{font-family:var(--mono);font-size:11px;color:var(--g2);flex:none;padding-top:1px}
+.bundle li{font-size:13.5px;padding:6px 0 6px 12px;border-bottom:1px solid var(--g4);position:relative}
+.bundle li::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;background:var(--acc);outline:1px solid var(--acc-ink)}
+.bundle li.practice::before{background:transparent;outline:1.5px dashed var(--ink)}
+.bundle li .tg{display:block;font-family:var(--mono);font-size:10.5px;color:var(--g2)}
+.bundle li .pc{font-family:var(--mono);font-size:10px;border:1px dashed var(--ink);padding:0 4px;margin-left:6px;border-radius:2px}
+.opts li{font-size:13.5px;padding:3px 0;display:flex;gap:8px}
+.opts li .l{font-family:var(--mono);font-weight:600;flex:none;width:1.4em}
+.opts li.rec .l{background:var(--acc);color:var(--acc-ink);text-align:center;border-radius:2px}
+.recbox{font-size:13.5px;margin:0}
+.recbox b{font-weight:650}
+.untl{font-family:var(--mono);font-size:12px}
+.untl .irr{background:var(--acc);color:var(--acc-ink);padding:1px 5px;border-radius:2px}
+.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
+.graph svg{width:100%;height:auto;display:block;max-height:220px}
+.graph text{font-family:var(--mono);font-size:9px;fill:var(--ink)}
+.graph .e{stroke:var(--g2);stroke-width:1.2;fill:none}
+.graph .n-auto{fill:var(--g4);stroke:var(--g2);stroke-width:1}
+.graph .n-hum{fill:var(--acc);stroke:var(--acc-ink);stroke-width:1.5}
+.graph .n-pr{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 2}
+.graph .t-hum{fill:var(--acc-ink)}
+.graph .ah{fill:var(--g2)}
+.graph .gcap{font-size:11px;color:var(--g1);margin-top:2px}
+.bact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bact button{min-height:44px;padding:0 14px;border:1px solid var(--g3);background:transparent;border-radius:4px;cursor:pointer;font-size:13px}
+.bact button:hover{border-color:var(--ink)}
+.bact button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.bact button[aria-expanded=true]{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
+.drawer{margin-top:10px;padding:10px 12px;background:var(--g5);border-radius:4px;font-size:13px}
+.drawer p{margin:4px 0}
+.drawer .who{font-family:var(--mono);font-size:11px;color:var(--g1);display:inline-block;width:5.5em}
+.drawer label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.drawer input[type=radio]{width:18px;height:18px;accent-color:var(--ink)}
+.drawer ol{margin:0;padding:0;list-style:none}
+.drawer ol li{font-size:12.5px;padding:3px 0;display:flex;gap:8px}
+.drawer ol li .t{font-family:var(--mono);font-size:11px;color:var(--g2);flex:none}
+.drawer ol li .s{font-family:var(--mono);font-size:10px;flex:none;padding:0 4px;border-radius:2px;border:1px solid var(--g3);height:fit-content}
+.drawer ol li .s.h{background:var(--acc);color:var(--acc-ink);border-color:var(--acc-ink)}
+.status{font-family:var(--mono);font-size:12px;margin-top:10px}
+.empty{padding:20px;border:1px dashed var(--g3);border-radius:6px;color:var(--g1);font-size:13.5px}
+.auto-sum{font-size:12.5px;color:var(--g1);border-top:1px solid var(--g3);padding-top:10px;margin-top:6px}
+footer{margin-top:36px;font-size:12px;color:var(--g1);border-top:1px solid var(--g3);padding-top:12px;max-width:90ch}
+
+@media (max-width:980px){
+  .controls{grid-template-columns:1fr}
+  .tiles{grid-template-columns:repeat(2,1fr)}
+  .tile:nth-child(2){border-right:0;margin-right:0}
+  .tile:nth-child(-n+2){border-bottom:1px solid var(--g3)}
+}
+@media (max-width:760px){
+  .wrap{padding:18px 14px 48px}
+  header h1{font-size:24px}
+  .viewswitch{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+  .views{grid-template-columns:1fr;margin-top:8px}
+  body[data-view=inbox] #roomCol{display:none}
+  body[data-view=room] #inboxCol{display:none}
+  .gates{grid-template-columns:1fr}
+  .bgrid{grid-template-columns:1fr}
+  .scroll{max-height:none}
+  .tile .v{font-size:24px}
+  #chart{height:200px}
+  .counters .cv{font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body data-view="room">
+<div class="wrap">
+<header>
+  <h1>Briefing room</h1>
+  <p class="lede">The same 60 agent asks from one studio day, two ways: a ranked inbox of yes/no cards on the left, and the asks passed through gates, owners and bundles on the right.</p>
+  <p class="meta">Simulated data. Prototype for the memo <a href="../beyond-the-decision-inbox.html">Beyond the decision inbox</a>.</p>
+  <nav class="sibs" aria-label="Sibling prototypes">
+    <a href="loop-board.html">loop-board.html</a>
+    <a href="open-world.html">open-world.html</a>
+  </nav>
+</header>
+
+<section class="tiles" aria-label="Key numbers">
+  <div class="tile"><div class="k">Asks generated</div><div class="v" id="tAsks">60</div><div class="s" id="tAsksS">6 threads, 6 agents, one day</div></div>
+  <div class="tile"><div class="k">Reach you</div><div class="v" id="tReach">0</div><div class="s" id="tReachS"></div></div>
+  <div class="tile"><div class="k">Your minutes</div><div class="v" id="tMin">0</div><div class="s" id="tMinS">inbox vs briefing room</div></div>
+  <div class="tile"><div class="k">Ask precision</div><div class="v" id="tPrec">0</div><div class="s" id="tPrecS">share of reviewed asks where you would change the outcome</div></div>
+</section>
+
+<section class="controls" aria-label="Controls">
+  <div>
+    <p class="ctl-h" id="dialLbl">Autonomy dial: weeks of earned trust</p>
+    <div class="dial-row">
+      <input type="range" id="week" min="0" max="12" step="1" value="0" aria-labelledby="dialLbl" aria-describedby="dialNote">
+      <output id="weekOut" for="week">Wk 0</output>
+    </div>
+    <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
+    <p class="dial-note" id="dialNote"></p>
+    <div class="toggles">
+      <label class="sw"><input type="checkbox" id="practice"><span class="kn" aria-hidden="true"></span>Keep 1 in 10 calls human</label>
+      <div class="seg" role="group" aria-label="Inbox order">
+        <button type="button" id="ordRank" aria-pressed="true">Ranked inbox</button>
+        <button type="button" id="ordRaw" aria-pressed="false">Arrival order</button>
+      </div>
+    </div>
+  </div>
+  <div>
+    <p class="ctl-h">Gate policy: what the agents may do without asking</p>
+    <ul class="gates" id="gates"></ul>
+  </div>
+</section>
+
+<section class="chartbox" aria-label="Asks reaching you per day over 12 weeks">
+  <p class="ctl-h">Asks reaching you per day, 12 simulated weeks</p>
+  <svg id="chart" role="img" aria-labelledby="chartDesc"></svg>
+  <p class="cap" id="chartDesc">Daily ask volume grows 3.5% a week as agents take on more work. Raw inbox: every ask. Ranked inbox: low stakes folded below the line, the rest still lands on you. Gated briefings: only what the gate policy sends to you, after owners take theirs.</p>
+</section>
+
+<div class="viewswitch">
+  <div class="seg" role="group" aria-label="Choose view">
+    <button type="button" id="vInbox" aria-pressed="false">Inbox</button>
+    <button type="button" id="vRoom" aria-pressed="true">Briefing room</button>
+  </div>
+</div>
+
+<main class="views">
+  <section id="inboxCol" aria-labelledby="inboxH">
+    <div class="col-h"><h2 id="inboxH">Inbox</h2><span class="tag" id="inboxTag">ranked by stakes</span></div>
+    <div class="counters">
+      <div><div class="ck">Items</div><div class="cv" id="iItems">60</div></div>
+      <div><div class="ck">Est. minutes</div><div class="cv" id="iMin">0</div></div>
+      <div><div class="ck">Signal share</div><div class="cv" id="iSig">0%</div></div>
+    </div>
+    <p class="formula" id="iFormula"></p>
+    <p class="legend"><span><i class="acc"></i>needed a human under the gate policy</span><span><i class="grey"></i>could have been handled</span></p>
+    <div class="scroll"><ol class="inbox" id="inbox"></ol></div>
+  </section>
+
+  <section id="roomCol" aria-labelledby="roomH">
+    <div class="col-h"><h2 id="roomH">Briefing room</h2><span class="tag" id="roomTag"></span></div>
+    <div class="counters">
+      <div><div class="ck">Briefings</div><div class="cv" id="rBriefs">0</div></div>
+      <div><div class="ck">Your minutes</div><div class="cv" id="rMin">0</div></div>
+      <div><div class="ck">Auto-handled</div><div class="cv" id="rAuto">0</div></div>
+    </div>
+    <p class="formula" id="rFormula"></p>
+    <p class="room-summary" id="rSummary"></p>
+    <div id="briefs"></div>
+    <p class="auto-sum" id="rAutoSum"></p>
+  </section>
+</main>
+
+<footer>
+  Model notes. Every ask, time, dependency and override probability comes from a seeded generator (mulberry32, seed 20270114), so the page shows the same day on every load. Override probability per ask: 3% low stakes, 14% medium, 38% high, plus 8 points if irreversible. Minutes are a deliberately simple model: 1.5 min per inbox decision plus 4 min to rebuild context whenever the next card is from a different thread. Real resumption costs run far longer; Gloria Mark measured about 23 minutes before interrupted work is resumed.
+</footer>
+</div>
+
+<script>
+{
+/*MODEL START*/
+const mulberry32 = (a) => function () {
+  a |= 0; a = a + 0x6D2B79F5 | 0;
+  let t = Math.imul(a ^ a >>> 15, 1 | a);
+  t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296;
+};
+const SEED = 20270114;
+const OWNERS = {
+  me:  { id: 'me',  name: 'You',   label: 'You (Michael)' },
+  ev:  { id: 'ev',  name: 'Priya', label: 'Priya, events lead' },
+  lab: { id: 'lab', name: 'Sam',   label: 'Sam, lab lead' }
+};
+const STK = ['low', 'med', 'high'];
+const REV = ['reversible', 'reversible until', 'irreversible'];
+const TYPE_LABEL = { tool: 'tool approval', spend: 'spend', external: 'external message', schedule: 'schedule', content: 'content publish', lab: 'lab run' };
+
+// [type, stakes 0-2, reversibility 0-2, text]
+const THREADS = [
+  { id: 'meetup', name: 'SF Hardware Meetup, Jan 14', short: 'HW Meetup', owner: 'ev', agent: 'Events agent', t: [
+    ['tool', 0, 0, 'Update the Luma page with venue door code and freight entrance notes'],
+    ['external', 1, 1, 'Email run-of-show to the 4 demo presenters, scheduled for Mon 09:00'],
+    ['schedule', 0, 0, 'Hold a 30 min AV check with the venue on Jan 13'],
+    ['spend', 1, 1, 'Order pizza for 180 RSVPs from Tony\u2019s, $640, cancellable until Jan 13 noon'],
+    ['external', 2, 2, 'Post waitlist release to 212 people: spots open, first come first served'],
+    ['spend', 2, 1, 'Book the overflow room at the venue, $1,200 deposit'],
+    ['content', 0, 0, 'Draft the recap template in Notion'],
+    ['tool', 0, 0, 'Export RSVP CSV and dedupe against the December list'],
+    ['external', 1, 2, 'DM Kiran at Flexion to confirm a 7 minute demo slot'],
+    ['external', 0, 1, 'Answer 9 RSVP questions about parking and bike storage'],
+    ['spend', 0, 1, 'Print 200 name badges at FedEx Office, $74'],
+    ['content', 0, 0, 'Add 2 sponsor logos to the welcome slides'],
+    ['tool', 1, 2, 'Cancel RSVPs for 14 people who no-showed the last two meetups']
+  ]},
+  { id: 'fellow', name: 'AI for Science fellowship, cohort 3', short: 'Fellowship', owner: 'me', agent: 'Fellowship agent', t: [
+    ['schedule', 0, 0, 'Move office hours with fellow Ana to Thu 15:00'],
+    ['external', 1, 1, 'Send the week 6 session reminder to 18 fellows'],
+    ['external', 2, 2, 'Reply to Jun\u2019s request for a one week extension on the lab proposal'],
+    ['spend', 1, 1, 'Approve $250 in compute credits for Jun\u2019s protein folding run'],
+    ['tool', 0, 0, 'Upload the session 5 recording to YouTube as unlisted'],
+    ['content', 1, 2, 'Publish the session 5 page to the public Notion hub'],
+    ['schedule', 1, 1, 'Book the Arc Institute guest speaker for Feb 3'],
+    ['external', 2, 2, 'Decline 3 late applicants with a personal note each'],
+    ['tool', 0, 0, 'Summarize the week 5 feedback form, 11 responses'],
+    ['tool', 0, 0, 'Create a Slack channel for the wet-lab pod'],
+    ['external', 2, 2, 'Share the fellow contact list with the Arc speaker']
+  ]},
+  { id: 'flex', name: 'Flex run: plasmid miniprep', short: 'Flex run', owner: 'lab', agent: 'Lab agent', t: [
+    ['lab', 2, 2, 'Start the 96-well miniprep on the Flex, uses the last lysis buffer lot'],
+    ['tool', 0, 0, 'Recalibrate P1000 tip offsets on slot C2'],
+    ['lab', 1, 1, 'Queue overnight PCR, 30 cycles on the thermocycler module'],
+    ['spend', 1, 1, 'Reorder 200 uL filter tips, 10 racks, $412'],
+    ['tool', 0, 0, 'Pull tip-count camera frames from the last 3 runs'],
+    ['lab', 2, 2, 'Dispose of the failed run plate and log a deviation'],
+    ['external', 1, 2, 'Send run results to the PI of fellow Mira'],
+    ['tool', 0, 0, 'Log reagent lot numbers to the run sheet'],
+    ['lab', 1, 0, 'Pause the queue: tip count mismatch in slot B1'],
+    ['schedule', 0, 0, 'Book the shared centrifuge for Tue 11:00']
+  ]},
+  { id: 'arms', name: 'SO-101 arms: demo day teleop', short: 'SO-101 arms', owner: 'lab', agent: 'Robot agent', t: [
+    ['tool', 0, 0, 'Recalibrate the leader arm shoulder offset'],
+    ['lab', 1, 0, 'Run a 20 episode teleop data collection on bench 2'],
+    ['schedule', 0, 0, 'Reserve bench 2 for demo rehearsal Fri 14:00'],
+    ['spend', 1, 1, 'Order 2 spare STS3215 servos, $58'],
+    ['content', 1, 2, 'Post a 15 second teleop clip to X'],
+    ['lab', 2, 1, 'Let the learned policy run unsupervised for 10 min at demo day'],
+    ['tool', 1, 1, 'Update firmware on the follower arm'],
+    ['content', 2, 2, 'Publish the 20 episode dataset to Hugging Face'],
+    ['lab', 0, 0, 'Swap the gripper pads on the follower arm']
+  ]},
+  { id: 'news', name: 'Newsletter: January issue', short: 'Newsletter', owner: 'me', agent: 'Newsletter agent', t: [
+    ['content', 0, 0, 'Draft the January intro from December recaps'],
+    ['tool', 0, 0, 'Pull 6 hardware job listings into the draft'],
+    ['content', 2, 2, 'Send the January issue to 4,812 subscribers'],
+    ['external', 1, 2, 'Email 5 featured companies for logo approval'],
+    ['content', 1, 1, 'Schedule the LinkedIn cross-post for Tue 10:00'],
+    ['tool', 0, 0, 'Resize banner logos and update slide 1'],
+    ['content', 0, 1, 'Fix broken Luma links in the archive post'],
+    ['content', 1, 2, 'A/B two subject lines on 10% of the list'],
+    ['tool', 0, 1, 'Archive 230 bounced addresses']
+  ]},
+  { id: 'money', name: 'Sponsors and spend', short: 'Sponsors', owner: 'me', agent: 'Finance agent', t: [
+    ['spend', 1, 1, 'Renew the Notion team plan, $480 a year, renews Dec 31'],
+    ['spend', 2, 2, 'Pay venue invoice #2231, $2,400'],
+    ['external', 2, 2, 'Reply to the sponsor asking about Q1 package pricing'],
+    ['tool', 0, 0, 'Categorize 41 card transactions'],
+    ['spend', 0, 0, 'Expense the $36 ride to the venue walkthrough'],
+    ['external', 1, 1, 'Send the January sponsorship invoice to Flexion, $3,000'],
+    ['spend', 2, 1, 'Move $5,000 from savings to operating before payroll'],
+    ['external', 0, 1, 'Flag a duplicate $120 Figma charge for refund']
+  ]}
+];
+const TH = Object.fromEntries(THREADS.map(t => [t.id, t]));
+const DEADLINES = [['Today 12:00', 4], ['Today 17:00', 9], ['Tomorrow 09:00', 25], ['Fri 17:00', 57], ['Mon 09:00', 73], ['Jan 13 12:00', 100]];
+
+function buildAsks() {
+  const rng = mulberry32(SEED);
+  const raw = [];
+  THREADS.forEach(th => th.t.forEach(tp => raw.push({ thread: th.id, type: tp[0], st: tp[1], rv: tp[2], text: tp[3] })));
+  for (let i = raw.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [raw[i], raw[j]] = [raw[j], raw[i]]; }
+  let min = 7 * 60 + 32;
+  raw.forEach((a, i) => {
+    a.id = i + 1;
+    min += 2 + Math.floor(rng() * 17);
+    a.min = min;
+    a.time = String(Math.floor(min / 60)).padStart(2, '0') + ':' + String(min % 60).padStart(2, '0');
+    a.agent = TH[a.thread].agent;
+    a.owner = TH[a.thread].owner;
+    const m = a.text.match(/\$([\d,]+)/); a.amount = m ? +m[1].replace(/,/g, '') : 0;
+    if (a.rv === 1) { const d = DEADLINES[Math.floor(rng() * DEADLINES.length)]; a.until = d[0]; a.untilH = d[1]; }
+    a.p = Math.min(0.75, Math.max(0.01, [0.03, 0.14, 0.38][a.st] + (a.rv === 2 ? 0.08 : 0) + (rng() - 0.5) * 0.06));
+    a.deps = []; a.xdeps = [];
+  });
+  raw.forEach((a, i) => {
+    const same = raw.slice(0, i).filter(b => b.thread === a.thread);
+    if (same.length && rng() < 0.55) {
+      a.deps.push(same[Math.floor(rng() * same.length)].id);
+      if (same.length > 2 && rng() < 0.22) { const d = same[Math.floor(rng() * same.length)].id; if (!a.deps.includes(d)) a.deps.push(d); }
+    }
+    const other = raw.slice(0, i).filter(b => b.thread !== a.thread);
+    if (other.length && rng() < 0.07) a.xdeps.push(other[Math.floor(rng() * other.length)].id);
+  });
+  // fixed permutation used to sample practice calls
+  const perm = raw.map(a => a.id);
+  for (let i = perm.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [perm[i], perm[j]] = [perm[j], perm[i]]; }
+  return { asks: raw, perm };
+}
+const { asks: ASKS, perm: PERM } = buildAsks();
+const BY_ID = Object.fromEntries(ASKS.map(a => [a.id, a]));
+
+const RULES = [
+  { open: 0,  label: 'Low stakes, reversible', test: a => a.st === 0 && a.rv === 0 },
+  { open: 2,  label: 'Medium tool and lab steps, reversible', test: a => a.st === 1 && a.rv === 0 && (a.type === 'tool' || a.type === 'lab') },
+  { open: 3,  label: 'Low stakes, reversible until a deadline', test: a => a.st === 0 && a.rv === 1 },
+  { open: 5,  label: 'Scheduling, medium, reversible until', test: a => a.type === 'schedule' && a.st === 1 && a.rv === 1 },
+  { open: 7,  label: 'Spend under $500, reversible until', test: a => a.type === 'spend' && a.st === 1 && a.rv === 1 && a.amount < 500 },
+  { open: 9,  label: 'Medium, reversible until a deadline', test: a => a.st === 1 && a.rv === 1 },
+  { open: 11, label: 'Low stakes, irreversible', test: a => a.st === 0 && a.rv === 2 }
+];
+const NEVER = ['High stakes: always a human', 'Medium and irreversible: always a human'];
+
+const gateFor = (a, w) => RULES.find(r => r.open <= w && r.test(a)) || null;
+
+function rankScore(a) { return a.st * 10 + a.rv * 3 + (a.until ? Math.max(0, 3 - a.untilH / 30) : 0) + (a.type === 'spend' || a.type === 'external' ? 1 : 0); }
+function ordered(order) {
+  const l = ASKS.slice();
+  if (order === 'ranked') l.sort((x, y) => rankScore(y) - rankScore(x) || x.min - y.min);
+  else l.sort((x, y) => x.min - y.min);
+  return l;
+}
+function switches(list) { let s = 0; for (let i = 1; i < list.length; i++) if (list[i].thread !== list[i - 1].thread) s++; return s; }
+
+const C = { decide: 1.5, sw: 4, read: 3, inBrief: 1, practice: 1 };
+
+function computeDay(w, practice, order) {
+  const human = [], auto = [];
+  ASKS.forEach(a => (gateFor(a, w) ? auto : human).push(a));
+  const autoSet = new Set(auto.map(a => a.id));
+  let practiceIds = [];
+  if (practice && auto.length) {
+    // 1 in 10 per owner, at least one each, so every human stays in practice
+    Object.keys(OWNERS).forEach(o => {
+      const pool = PERM.filter(id => autoSet.has(id) && BY_ID[id].owner === o);
+      if (pool.length) practiceIds = practiceIds.concat(pool.slice(0, Math.max(1, Math.round(pool.length / 10))));
+    });
+  }
+  const pSet = new Set(practiceIds);
+  const reviewed = human.concat(practiceIds.map(id => BY_ID[id]));
+  const briefs = [];
+  THREADS.forEach(th => {
+    const all = ASKS.filter(a => a.thread === th.id).sort((x, y) => x.min - y.min);
+    const hum = all.filter(a => !autoSet.has(a.id) || pSet.has(a.id));
+    if (!hum.length) return;
+    briefs.push({ th, all, hum, auto: all.filter(a => autoSet.has(a.id) && !pSet.has(a.id)), practice: hum.filter(a => pSet.has(a.id)) });
+  });
+  briefs.sort((x, y) => (x.th.owner === 'me' ? 0 : 1) - (y.th.owner === 'me' ? 0 : 1) || y.hum.length - x.hum.length);
+  const mine = briefs.filter(b => b.th.owner === 'me');
+  const youAsks = mine.reduce((s, b) => s + b.hum.length, 0);
+  const teamAsks = briefs.filter(b => b.th.owner !== 'me').reduce((s, b) => s + b.hum.length, 0);
+  const briefMin = mine.reduce((s, b) => s + C.read + b.hum.filter(a => !pSet.has(a.id)).length * C.inBrief + b.hum.filter(a => pSet.has(a.id)).length * C.practice, 0) + C.sw * Math.max(0, mine.length - 1);
+  const list = ordered(order);
+  const sw = switches(list);
+  const inboxMin = C.decide * list.length + C.sw * sw;
+  const precInbox = ASKS.reduce((s, a) => s + a.p, 0) / ASKS.length;
+  const precBrief = reviewed.length ? reviewed.reduce((s, a) => s + a.p, 0) / reviewed.length : 0;
+  const missed = auto.filter(a => !pSet.has(a.id)).reduce((s, a) => s + a.p, 0);
+  return { w, human, auto, practiceIds, pSet, briefs, mine, youAsks, teamAsks, briefMin, list, sw, inboxMin, precInbox, precBrief, missed, signal: human.length / ASKS.length, signalYou: human.filter(a => a.owner === 'me').length / ASKS.length };
+}
+
+const vol = w => 1 + 0.035 * w;
+const MEDHIGH = ASKS.filter(a => a.st > 0).length;
+function weekly(practice) {
+  const out = [];
+  for (let w = 0; w <= 12; w++) {
+    const d = computeDay(w, practice, 'ranked');
+    out.push({ w, raw: Math.round(60 * vol(w)), rank: Math.round(MEDHIGH * vol(w)), gate: Math.round(d.youAsks * vol(w)) });
+  }
+  return out;
+}
+/*MODEL END*/
+
+// ---------- copy per thread ----------
+const COPY = {
+  meetup: {
+    c: 'Hold the waitlist post and overflow room until the Jan 13 RSVP count, then decide both together',
+    rec: 'C. The waitlist post only makes sense if the overflow room is booked, and the deposit only makes sense if the waitlist fills it. Decide them together on Jan 13 with real numbers.',
+    talk: [['Priya', 'If we wait until the 13th, do we lose the overflow room?'], ['Agent', 'The venue holds it until Jan 12 at 17:00 without a deposit. I asked; the reply is in the thread.'], ['Priya', 'Then hold both, and remind me on the 12th at noon.']]
+  },
+  fellow: {
+    c: 'Answer Jun and the late applicants yourself; let the agent send logistics',
+    rec: 'C. The extension and the declines are relationships, not logistics. Two short notes from you, and the agent sends the rest on schedule.',
+    talk: [['You', 'What did we tell the last cohort about extensions?'], ['Agent', 'One week, once, if asked before the deadline. Jun asked 3 days before. The compute credits depend on the answer.'], ['You', 'Give him the week. I will write the declines myself tonight.']]
+  },
+  flex: {
+    c: 'Run the miniprep on 24 wells first to check the last buffer lot, then scale',
+    rec: 'C. The miniprep uses the last lysis buffer lot and cannot be undone. A 24 well pilot costs 40 minutes and protects the other 72 wells.',
+    talk: [['Sam', 'How sure are we the buffer lot is fine?'], ['Agent', 'It passed QC in November, but it is 2 weeks past the opened date. Tip reorder lands Thursday either way.'], ['Sam', 'Pilot first. Queue the PCR behind it.']]
+  },
+  arms: {
+    c: 'Allow 3 minutes unsupervised at demo day with Sam at the e-stop, and keep the dataset private until review',
+    rec: 'C. Ten unsupervised minutes in a crowd is the one call here that can hurt someone. Shorten it, keep a human at the stop, and publish the data after a look.',
+    talk: [['Sam', 'The policy did 20 clean episodes. Why not the full 10 minutes?'], ['Agent', 'All 20 were on bench 2 with no people within reach. Demo day puts a crowd 1 meter away.'], ['Sam', 'Fair. 3 minutes, me on the stop.']]
+  },
+  news: {
+    c: 'Send to a 10% test segment first, then the full list after an hour of opens',
+    rec: 'B. The send to 4,812 people cannot be recalled, and it depends on logo approvals that are still out. Approve the drafts, hold the send until approvals land.',
+    talk: [['You', 'How many logo approvals are back?'], ['Agent', '2 of 5. The other 3 usually reply within a day. The subject line test needs 2 hours before the main send.'], ['You', 'Hold the send to tomorrow 10:00. Nudge the 3.']]
+  },
+  money: {
+    c: 'Pay the venue now, move $5,000 after payroll clears, and draft the sponsor reply for your edit',
+    rec: 'C. The venue invoice is due and correct. The transfer can wait 2 days without risk. The sponsor reply sets Q1 pricing, so it should be yours.',
+    talk: [['You', 'Is the venue invoice the amount we agreed?'], ['Agent', 'Yes, $2,400 matches the signed quote from Nov 18. The Flexion invoice covers it by Jan 5.'], ['You', 'Pay it. Draft the sponsor reply and I will finish it.']]
+  }
+};
+
+// ---------- DOM ----------
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmtMin = m => Math.round(m);
+const pct = x => Math.round(x * 100) + '%';
+const revTxt = a => a.rv === 1 ? 'reversible until ' + a.until : REV[a.rv];
+
+const state = { week: 0, practice: false, order: 'ranked', inbox: {}, briefs: {} };
+const bstate = id => (state.briefs[id] = state.briefs[id] || { status: null, choice: null, open: null });
+
+const DIAL_NOTES = [
+  [0, 'Week 0. New agents. Only low stakes, reversible steps run on their own. Everything else asks.'],
+  [2, 'Medium tool and lab steps that can be undone now run on their own, after two clean weeks.'],
+  [3, 'Low stakes asks with a deadline now run, since the agent has hit every deadline so far.'],
+  [5, 'Routine scheduling opens. Calendars are cheap to fix.'],
+  [7, 'Small spend under $500 opens, with a running weekly cap.'],
+  [9, 'Most medium, time-boxed asks open. What is left is high stakes or cannot be undone.'],
+  [11, 'Low stakes irreversible steps open. High stakes and irreversible medium calls stay human for good.']
+];
+
+function renderGates() {
+  const w = state.week;
+  $('gates').innerHTML = RULES.map(r => `<li class="${r.open <= w ? 'open' : ''}"><span class="dot" aria-hidden="true"></span><span class="lbl">${esc(r.label)}</span><span class="wk">${r.open <= w ? 'auto' : 'opens wk ' + r.open}</span></li>`).join('')
+    + NEVER.map(n => `<li class="never"><span class="dot" aria-hidden="true"></span><span class="lbl">${esc(n)}</span><span class="wk">never auto</span></li>`).join('');
+  let note = DIAL_NOTES[0][1];
+  DIAL_NOTES.forEach(d => { if (d[0] <= w) note = d[1]; });
+  $('dialNote').textContent = note;
+  $('weekOut').textContent = 'Wk ' + w;
+}
+
+function renderTiles(d) {
+  $('tReach').innerHTML = `<span class="hl">${d.youAsks}</span> <small>of 60</small>`;
+  $('tReachS').textContent = `inbox sends you all 60 · ${d.teamAsks} routed to Priya and Sam · ${d.auto.length - d.practiceIds.length} auto-handled`;
+  $('tMin').innerHTML = `${fmtMin(d.inboxMin)} <small>vs</small> <span class="hl">${fmtMin(d.briefMin)}</span>`;
+  $('tMinS').textContent = `inbox vs briefing room, ${Math.round((1 - d.briefMin / d.inboxMin) * 100)}% less of your day`;
+  $('tPrec').innerHTML = `${pct(d.precInbox)} <small>to</small> <span class="hl">${pct(d.precBrief)}</span>`;
+  $('tPrecS').textContent = 'share of reviewed asks where you would change the outcome, inbox to briefing room';
+}
+
+function renderInbox(d) {
+  $('inboxTag').textContent = state.order === 'ranked' ? 'ranked by stakes' : 'in arrival order';
+  $('iItems').textContent = d.list.length;
+  $('iMin').textContent = fmtMin(d.inboxMin);
+  $('iSig').innerHTML = `<span>${pct(d.signal)}</span>`;
+  $('iFormula').innerHTML = `T = 1.5 min × n + 4 min × thread switches<br>= 1.5 × ${d.list.length} + 4 × ${d.sw} = <b>${fmtMin(d.inboxMin)} min</b><br>signal share = asks that needed any human ÷ items = ${d.human.length} ÷ 60 (${pct(d.signalYou)} needed you)`;
+  const hset = new Set(d.human.map(a => a.id));
+  let html = '', prev = null;
+  d.list.forEach(a => {
+    if (prev && prev !== a.thread) html += `<li class="sw-mark" aria-hidden="true">thread switch: ${esc(TH[prev].short)} to ${esc(TH[a.thread].short)}, +4 min</li>`;
+    prev = a.thread;
+    const need = hset.has(a.id);
+    const dec = state.inbox[a.id];
+    html += `<li class="card${need ? ' need' : ''}${dec ? ' done' : ''}">
+      <div class="cm"><div class="meta">#${a.id} · ${a.time} · ${esc(a.agent)}</div>
+      <div class="txt">${esc(a.text)}</div>
+      <div class="tg">${TYPE_LABEL[a.type]} · ${STK[a.st]} · ${esc(revTxt(a))}${need ? `<span class="who">${a.owner === 'me' ? 'needed you' : 'needed ' + OWNERS[a.owner].name}</span>` : ''}</div></div>
+      <div class="ca"><button type="button" data-yn="yes" data-id="${a.id}" aria-pressed="${dec === 'yes'}" aria-label="Approve ask ${a.id}">Yes</button><button type="button" data-yn="no" data-id="${a.id}" aria-pressed="${dec === 'no'}" aria-label="Reject ask ${a.id}">No</button></div>
+    </li>`;
+  });
+  $('inbox').innerHTML = html;
+}
+
+function depGraph(b, pSet) {
+  const ids = new Set(b.all.map(a => a.id));
+  const lvl = {};
+  b.all.forEach(a => { lvl[a.id] = a.deps.filter(x => ids.has(x)).reduce((m, x) => Math.max(m, (lvl[x] || 0) + 1), 0); });
+  const cols = {};
+  b.all.forEach(a => { (cols[lvl[a.id]] = cols[lvl[a.id]] || []).push(a); });
+  const nCols = Object.keys(cols).length;
+  const maxRows = Math.max(...Object.values(cols).map(c => c.length));
+  const dx = 64, dy = 30, padX = 18, padY = 16;
+  const W = padX * 2 + (nCols - 1) * dx + 24, H = padY * 2 + (maxRows - 1) * dy;
+  const pos = {};
+  Object.entries(cols).forEach(([l, list]) => {
+    const off = (maxRows - list.length) * dy / 2;
+    list.forEach((a, i) => { pos[a.id] = { x: padX + 12 + l * dx, y: padY + off + i * dy }; });
+  });
+  const hum = new Set(b.hum.map(a => a.id));
+  let edges = '', nodes = '';
+  const r = 11;
+  b.all.forEach(a => a.deps.filter(x => ids.has(x)).forEach(x => {
+    const p = pos[x], q = pos[a.id];
+    const ang = Math.atan2(q.y - p.y, q.x - p.x);
+    const x1 = p.x + Math.cos(ang) * r, y1 = p.y + Math.sin(ang) * r;
+    const x2 = q.x - Math.cos(ang) * (r + 4), y2 = q.y - Math.sin(ang) * (r + 4);
+    edges += `<line class="e" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" marker-end="url(#ah-${b.th.id})"/>`;
+  }));
+  b.all.forEach(a => {
+    const p = pos[a.id];
+    const cls = pSet.has(a.id) ? 'n-pr' : hum.has(a.id) ? 'n-hum' : 'n-auto';
+    nodes += `<g><title>#${a.id} ${esc(a.text)} (${hum.has(a.id) ? (pSet.has(a.id) ? 'practice call' : 'needs a call') : 'auto-handled'})</title><circle class="${cls}" cx="${p.x}" cy="${p.y}" r="${r}"/><text x="${p.x}" y="${p.y + 3}" text-anchor="middle" class="${cls === 'n-hum' ? 't-hum' : ''}">${a.id}</text></g>`;
+  });
+  const nEdges = b.all.reduce((s, a) => s + a.deps.filter(x => ids.has(x)).length, 0);
+  const x = b.all.flatMap(a => a.xdeps.map(id => ({ a, o: BY_ID[id] })));
+  const xs = x.length ? ' Cross-thread: ' + x.map(e => `#${e.a.id} waits on #${e.o.id} in ${TH[e.o.thread].short}`).join('; ') + '.' : '';
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dependency graph, ${b.all.length} asks, ${nEdges} dependencies"><defs><marker id="ah-${b.th.id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>${edges}${nodes}</svg>
+    <div class="gcap">${b.all.length} asks, ${nEdges} links. Arrow points from what must happen first. Yellow needs a call.${esc(xs)}</div>`;
+}
+
+function renderBrief(b, d) {
+  const th = b.th, st = bstate(th.id), cp = COPY[th.id];
+  const mine = th.owner === 'me';
+  const irr = b.hum.filter(a => a.rv === 2 && !d.pSet.has(a.id));
+  const timed = b.hum.filter(a => a.rv === 1).sort((x, y) => x.untilH - y.untilH);
+  const real = b.hum.filter(a => !d.pSet.has(a.id));
+  const optB = irr.length ? `Approve the ${real.length - irr.length} reversible asks now; hold the ${irr.length} irreversible ${irr.length === 1 ? 'one' : 'ones'} until you have read ${irr.length === 1 ? 'it' : 'them'}` : 'Approve now, but have the agent check back before the first deadline';
+  const recLetter = cp.rec.charAt(0);
+  const opts = [['A', `Approve all ${real.length} as proposed`], ['B', optB], ['C', cp.c]];
+  const since = b.auto.slice().reverse();
+  const sinceList = since.slice(0, 4).map(a => `<li><span class="t">${a.time}</span><span>Done on its own: ${esc(a.text.charAt(0).toLowerCase() + a.text.slice(1))}</span></li>`).join('')
+    + (since.length > 4 ? `<li><span class="t">+${since.length - 4}</span><span>more handled under open gates</span></li>` : '')
+    + (since.length === 0 ? '<li><span>Nothing ran on its own in this thread yet; every step is gated at this trust level.</span></li>' : '');
+  const bundle = b.hum.map(a => `<li class="${d.pSet.has(a.id) ? 'practice' : ''}">#${a.id} ${esc(a.text)}${d.pSet.has(a.id) ? '<span class="pc">practice call</span>' : ''}<span class="tg">${TYPE_LABEL[a.type]} · ${STK[a.st]} · ${esc(revTxt(a))}${a.deps.length ? ' · after #' + a.deps.join(', #') : ''}</span></li>`).join('');
+  const until = irr.length
+    ? `<span class="irr">${irr.length} irreversible</span> ${esc(irr[0].text.split(',')[0])}${timed.length ? ` · rest reversible until ${esc(timed[0].until)}` : ''}`
+    : timed.length ? `Reversible until <b>${esc(timed[0].until)}</b>` : 'Fully reversible';
+  let drawer = '';
+  if (st.open === 'talk') drawer = `<div class="drawer" role="region" aria-label="Conversation">${cp.talk.map(l => `<p><span class="who">${esc(l[0])}</span>${esc(l[1])}</p>`).join('')}</div>`;
+  if (st.open === 'change') drawer = `<div class="drawer" role="radiogroup" aria-label="Pick a different option">${opts.map(o => `<label><input type="radio" name="opt-${th.id}" value="${o[0]}" data-act="pick" data-th="${th.id}"${st.choice === o[0] ? ' checked' : ''}> <span><b class="mono">${o[0]}</b> ${esc(o[1])}</span></label>`).join('')}</div>`;
+  if (st.open === 'thread') {
+    const hset = new Set(b.hum.map(a => a.id));
+    drawer = `<div class="drawer" role="region" aria-label="Full thread"><ol>${b.all.map(a => `<li><span class="t">${a.time}</span><span class="s${hset.has(a.id) ? ' h' : ''}">${hset.has(a.id) ? (d.pSet.has(a.id) ? 'practice' : 'ask') : 'auto'}</span><span>#${a.id} ${esc(a.agent)}: ${esc(a.text)}</span></li>`).join('')}</ol></div>`;
+  }
+  const status = st.status === 'accepted' ? `Accepted option ${recLetter}. ${real.length} asks resolved, agents resumed.`
+    : st.status === 'changed' ? `Changed to option ${st.choice}. Agents re-planning ${real.length} asks.` : '';
+  const b1 = (act, label, pri) => `<button type="button" data-act="${act}" data-th="${th.id}"${pri ? ' class="pri"' : ''}${['talk', 'change', 'thread'].includes(act) ? ` aria-expanded="${st.open === act}"` : ''}>${label}</button>`;
+  return `<article class="brief${mine ? ' mine' : ''}${st.status ? ' resolved' : ''}" aria-labelledby="bt-${th.id}">
+    <div class="bh"><h3 class="bt" id="bt-${th.id}">${esc(th.name)}</h3><span class="owner">${esc(OWNERS[th.owner].label)}</span></div>
+    <div class="bsub">${b.all.length} asks bundled · ${real.length} need a call${b.practice.length ? ' · ' + b.practice.length + ' practice' : ''} · ${b.auto.length} handled · from ${esc(th.agent)}</div>
+    <div class="bgrid">
+      <div>
+        <h4>Since you last looked</h4><ul class="since">${sinceList}</ul>
+        <h4>What's bundled here (${b.hum.length} asks)</h4><ul class="bundle">${bundle}</ul>
+      </div>
+      <div>
+        <h4>Options</h4><ul class="opts">${opts.map(o => `<li class="${o[0] === recLetter ? 'rec' : ''}"><span class="l">${o[0]}</span><span>${esc(o[1])}</span></li>`).join('')}</ul>
+        <h4>Recommendation</h4><p class="recbox"><b>${esc(cp.rec.slice(0, 2))}</b>${esc(cp.rec.slice(2))}</p>
+        <h4>Reversible until</h4><p class="untl" style="margin:0">${until}</p>
+        <h4>Dependencies</h4><div class="graph">${depGraph(b, d.pSet)}</div>
+      </div>
+    </div>
+    <div class="bact">${b1('accept', 'Accept ' + recLetter, true)}${b1('change', 'Change')}${b1('talk', 'Talk it through')}${b1('thread', 'Open thread')}</div>
+    ${drawer}
+    ${status ? `<p class="status" role="status">${esc(status)}</p>` : ''}
+  </article>`;
+}
+
+function renderRoom(d) {
+  $('roomTag').textContent = `gated · week ${d.w}`;
+  $('rBriefs').textContent = d.briefs.length;
+  $('rMin').textContent = fmtMin(d.briefMin);
+  $('rAuto').textContent = d.auto.length - d.practiceIds.length;
+  const mine = d.mine;
+  const terms = mine.map(b => `(3 + ${b.hum.length})`).join(' + ') || '0';
+  $('rFormula').innerHTML = `T = Σ over your briefings (3 min read + 1 min × calls) + 4 min × (briefings − 1)<br>= ${terms}${mine.length > 1 ? ' + 4 × ' + (mine.length - 1) : ''} = <b>${fmtMin(d.briefMin)} min</b>`;
+  $('rSummary').innerHTML = `<b>${d.youAsks}</b> asks reach you in <b>${mine.length}</b> briefing${mine.length === 1 ? '' : 's'}. <b>${d.teamAsks}</b> go to their owners. ${d.practiceIds.length ? `<b>${d.practiceIds.length}</b> practice call${d.practiceIds.length === 1 ? '' : 's'} sampled back in. ` : ''}The rest ran under open gates.`;
+  $('briefs').innerHTML = d.briefs.length ? d.briefs.map(b => renderBrief(b, d)).join('') : '<div class="empty">Nothing needs a human today.</div>';
+  $('rAutoSum').textContent = `Cost of gating, stated plainly: of the ${d.auto.length - d.practiceIds.length} auto-handled asks, the model expects you would have changed about ${d.missed.toFixed(1)} had you seen them. All were reversible or low stakes, and each is in its thread log.`;
+}
+
+// ---------- chart ----------
+const chart = $('chart');
+function drawChart() {
+  const data = weekly(state.practice);
+  const W = chart.clientWidth || 600, H = chart.clientHeight || 230;
+  const narrow = W < 520;
+  const m = { l: 34, r: narrow ? 96 : 130, t: 12, b: 26 };
+  const iw = Math.max(50, W - m.l - m.r), ih = H - m.t - m.b;
+  const ymax = Math.ceil(Math.max(...data.map(d => d.raw)) / 20) * 20;
+  const x = w => m.l + (w / 12) * iw, y = v => m.t + ih - (v / ymax) * ih;
+  let s = '';
+  for (let v = 0; v <= ymax; v += 20) s += `<line class="${v ? 'grid' : 'ax'}" x1="${m.l}" x2="${m.l + iw}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 3.5}" text-anchor="end">${v}</text>`;
+  for (let w = 0; w <= 12; w += narrow ? 3 : 1) s += `<text x="${x(w)}" y="${H - 8}" text-anchor="middle">${narrow ? 'w' + w : (w === 0 ? 'wk 0' : w)}</text>`;
+  const path = k => data.map((d, i) => (i ? 'L' : 'M') + x(d.w).toFixed(1) + ',' + y(d[k]).toFixed(1)).join('');
+  s += `<path class="l-raw" d="${path('raw')}"/><path class="l-rank" d="${path('rank')}"/><path class="l-gate" d="${path('gate')}"/>`;
+  const cw = state.week, cd = data[cw];
+  s += `<line class="now" x1="${x(cw)}" x2="${x(cw)}" y1="${m.t}" y2="${m.t + ih}"/>`;
+  s += `<circle class="dot-raw" cx="${x(cw)}" cy="${y(cd.raw)}" r="3.5"/><circle class="dot-rank" cx="${x(cw)}" cy="${y(cd.rank)}" r="3.5"/><circle class="dot-gate" cx="${x(cw)}" cy="${y(cd.gate)}" r="4.5"/>`;
+  const vx = cw > 9 ? x(cw) - 6 : x(cw) + 6, anc = cw > 9 ? 'end' : 'start';
+  s += `<text class="vv" x="${vx}" y="${y(cd.gate) - 7}" text-anchor="${anc}">${cd.gate}/day</text>`;
+  const last = data[12];
+  const labels = [
+    { k: 'raw', v: last.raw, t: narrow ? 'Raw' : 'Raw inbox', c: 'll' },
+    { k: 'rank', v: last.rank, t: narrow ? 'Ranked' : 'Ranked inbox', c: 'll' },
+    { k: 'gate', v: last.gate, t: narrow ? 'Gated' : 'Gated briefings', c: 'll ll-gate' }
+  ].map(l => ({ ...l, y: y(l.v) + 4 })).sort((a, b) => a.y - b.y);
+  for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
+  labels.forEach(l => { s += `<text class="${l.c}" x="${x(12) + 8}" y="${l.y}">${l.t} <tspan class="mono" style="font-family:var(--mono);font-size:10.5px">${l.v}</tspan></text>`; });
+  chart.innerHTML = s;
+}
+if ('ResizeObserver' in window) new ResizeObserver(() => drawChart()).observe(chart);
+else window.addEventListener('resize', drawChart);
+
+// ---------- render ----------
+function render() {
+  const d = computeDay(state.week, state.practice, state.order);
+  renderGates(); renderTiles(d); renderInbox(d); renderRoom(d); drawChart();
+}
+
+$('week').addEventListener('input', e => { state.week = +e.target.value; render(); });
+$('practice').addEventListener('change', e => { state.practice = e.target.checked; render(); });
+const setOrder = o => { state.order = o; $('ordRank').setAttribute('aria-pressed', o === 'ranked'); $('ordRaw').setAttribute('aria-pressed', o === 'raw'); render(); };
+$('ordRank').addEventListener('click', () => setOrder('ranked'));
+$('ordRaw').addEventListener('click', () => setOrder('raw'));
+const setView = v => { document.body.dataset.view = v; $('vInbox').setAttribute('aria-pressed', v === 'inbox'); $('vRoom').setAttribute('aria-pressed', v === 'room'); };
+$('vInbox').addEventListener('click', () => setView('inbox'));
+$('vRoom').addEventListener('click', () => setView('room'));
+
+$('inbox').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-yn]'); if (!btn) return;
+  const id = +btn.dataset.id;
+  state.inbox[id] = state.inbox[id] === btn.dataset.yn ? undefined : btn.dataset.yn;
+  const card = btn.closest('.card');
+  card.classList.toggle('done', !!state.inbox[id]);
+  card.querySelectorAll('button[data-yn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.yn === state.inbox[id]));
+});
+
+function refocus(th, act) {
+  const el = document.querySelector(`#briefs [data-th="${th}"][data-act="${act}"]`);
+  if (el) el.focus({ preventScroll: true });
+}
+$('briefs').addEventListener('click', e => {
+  const btn = e.target.closest('button[data-act]'); if (!btn) return;
+  const th = btn.dataset.th, act = btn.dataset.act, st = bstate(th);
+  if (act === 'accept') { st.status = st.status === 'accepted' ? null : 'accepted'; st.open = null; }
+  else st.open = st.open === act ? null : act;
+  render(); refocus(th, act);
+});
+$('briefs').addEventListener('change', e => {
+  const r = e.target.closest('input[data-act="pick"]'); if (!r) return;
+  const st = bstate(r.dataset.th);
+  st.choice = r.value; st.status = 'changed';
+  render();
+  const again = document.querySelector(`#briefs input[name="opt-${r.dataset.th}"][value="${r.value}"]`);
+  if (again) again.focus({ preventScroll: true });
+});
+
+render();
+}
+</script>
+</body>
+</html>

@@ -25,6 +25,10 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - [Dream-1 to SO-101: the data loop and the ghost arm](https://michaelraspuzzi.github.io/memos/dream-ghost-arm.html): a visual explainer of what goes from an SO-101 to the Dream Labs Dream-1 API and back. Real camera frames, the real 48-row reply, timing, ticks vs. radians, GIFs of a one-arm SO-101 run and a two-arm sim success, and three ways to test a one-arm "ghost arm" setup on a two-arm model. December 2026.
 - [AI for CAD and Electronics: Make something](https://michaelraspuzzi.github.io/memos/text-to-cad-workshop.html): a 1h45m participant guide. Three tracks: print a part on a Bambu printer (SO-101 gripper tip, labware or a logo pin), build a demo on one of ten ESP32 dev kits (three lab automation, two fun), or print a part for your kit. Shared-plate print rules, example STL/STEP files with real print times, and fold-open starter prompts linked to each kit's docs. December 2026.
 
+## Agent interfaces
+
+- [Build agent interfaces around open threads and keep the inbox nearly empty](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): a memo on the decision inbox debate on X, what attention research and fleet operators (air traffic control, Waymo) say, a hand-coded tally of the replies, and seven recommendations with numbers. Three prototypes on simulated data: [Loop board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html), [Open world](https://michaelraspuzzi.github.io/memos/agent-ux/open-world.html), [Briefing room](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html). December 2026.
+
 ## Open source
 
 - [Open Relay](https://michaelraspuzzi.github.io/memos/open-relay.html): a decision interface for your agents, one glass card per connector on your Mac, and the [code](https://github.com/michaelraspuzzi/open-relay) to build your own. October 2026.

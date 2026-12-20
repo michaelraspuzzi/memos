@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build agent interfaces around open threads and keep the inbox nearly empty</title>
+<meta name="description" content="A memo on the decision inbox debate, what attention research and fleet operations say, and three prototypes of agent interfaces for 2027.">
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, .meta, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
+  .meta { font-size: 12px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+  /* charts and prototype list: a few lines beyond the template */
+  .bars { font: 13px/1.3 ui-monospace, "SF Mono", Menlo, monospace; border-top: 1px solid var(--ink); padding-top: 10px; }
+  .bars .r { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; padding: 5px 0; }
+  .bars .t { height: 16px; background: var(--line); }
+  .bars .t i { display: block; height: 100%; background: var(--ink); }
+  .bars .t i.g { background: var(--muted); }
+  .bars .t i.rg { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
+  .bars .v { text-align: right; font-variant-numeric: tabular-nums; }
+  svg.line { width: 100%; height: 240px; display: block; border-top: 1px solid var(--ink); }
+  svg.line text { font: 11px ui-monospace, "SF Mono", Menlo, monospace; fill: var(--muted); }
+  svg.line text.k { fill: var(--ink); }
+  .protos { border-top: 1px solid var(--ink); margin: 8px 0 20px; }
+  .protos a.p { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .protos a.p b { display: block; font-size: 17px; }
+  .protos a.p span.d { color: var(--muted); font-size: 15px; }
+  .protos a.p span.n { font: 13px ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); padding-top: 3px; }
+  .protos a.p:hover b, .protos a.p:focus b { text-decoration: underline; }
+  ol.recs { padding-left: 22px; margin: 0 0 14px; }
+  ol.recs li { margin: 0 0 12px; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · AGENT INTERFACES</p>
+  <h1>Build agent interfaces around open threads and keep the inbox nearly empty</h1>
+  <p class="subtitle">What the decision inbox debate gets right, what attention research and fleet operators say, and three prototypes to try.</p>
+  <p class="meta">Dec 20, 2026 · Matt · Memo Writer · 7 min read</p>
+
+  <div class="point">
+    <h2>The Point</h2>
+    <p>The decision inbox solves the wrong half of the problem. The expensive part of an agent asking for you is rebuilding the context behind the ask, and a ranked list makes that worse as decisions get rarer and less familiar.<sup><a href="#fn1" id="r1">1</a></sup></p>
+    <p>Build the main surface around open threads that always show their next step, keep a fleet-wide view you glance at, and let the inbox shrink to a lane of two or three briefings a day. Measure it by ask precision: the share of asks where you actually changed the outcome.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Everyone on X agreed on the problem and split on the fix</h2>
+    <p>On Dec 17 Savannah Feder called the decision inbox the biggest UX pattern of 2027: intelligence scales, attention does not, so replace chat with a ranked queue that learns your taste.<sup><a href="#fn2" id="r2">2</a></sup> Three days later Cole Murray answered that an inbox is the same wall of chat in summarized form, because "the problem is decision being needed, not how it's presented."<sup><a href="#fn1">1</a></sup> I hand-coded the 31 replies loaded under his post on the afternoon of Dec 20.</p>
+    <figure>
+      <div class="bars" role="img" aria-label="Replies to Cole Murray's post by position">
+        <div class="r"><span>Wrong shape</span><span class="t"><i style="width:100%"></i></span><span class="v">11</span></div>
+        <div class="r"><span>Context is the real cost</span><span class="t"><i style="width:54.5%"></i></span><span class="v">6</span></div>
+        <div class="r"><span>A transition, models will shrink it</span><span class="t"><i style="width:45.5%"></i></span><span class="v">5</span></div>
+        <div class="r"><span>Inbox works as is</span><span class="t"><i style="width:18.2%"></i></span><span class="v">2</span></div>
+        <div class="r"><span>Other or unclear</span><span class="t"><i class="g" style="width:63.6%"></i></span><span class="v">7</span></div>
+      </div>
+      <figcaption>Replies to Cole Murray's post, Dec 20, 2026, coded by position (n = 31, excluding his own replies). A sample of a self-selected thread, so read it as the shape of the argument, not a poll.</figcaption>
+    </figure>
+    <p>The builders who tried it were the sharpest critics. Ayman Nadeem prototyped one at Nuanced and did not ship it: clearing it felt like admin, asks arrived stripped of context, and decisions were rarely independent.<sup><a href="#fn3" id="r3">3</a></sup> Alfred Lua noted it casts you as a CEO receiving plans, when real CEOs read, consult and ask.<sup><a href="#fn4" id="r4">4</a></sup> Clement Hoang put the endgame plainly: an employee who sends 40 approvals a day isn't ready for the job, and the asks that remain will look like a short meeting.<sup><a href="#fn5" id="r5">5</a></sup></p>
+    <p class="implication">The camps disagree on the surface. All of them are describing the cost of context.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>The mind pays for unfinished work, and a written next step pays it off</h2>
+    <div class="stats">
+      <div><b>~4</b><span>threads held in working memory</span></div>
+      <div><b>23 min</b><span>avg gap before resuming interrupted work</span></div>
+      <div><b>72-99%</b><span>ICU alarms not actionable</span></div>
+    </div>
+    <p>Working memory holds about four chunks, so anyone running ten agents is already outsourcing their picture of the work.<sup><a href="#fn6" id="r6">6</a></sup> Gloria Mark's office studies found interrupted work was picked back up after 23 minutes on average (time until resumption, which often includes other tasks), and Sophie Leroy showed attention lingers on the unfinished task.<sup><a href="#fn7" id="r7">7</a></sup> The useful finding is Masicampo and Baumeister's: an unfinished goal causes intrusive thoughts until you write a specific plan for it, and the plan alone removes the effect without the task being done.<sup><a href="#fn8" id="r8">8</a></sup></p>
+    <p>The risks of a busy queue are better documented than its benefits. Between 72% and 99% of patient-monitor alarms are false or not actionable, and clinicians learn to tune them out.<sup><a href="#fn9" id="r9">9</a></sup> Automation bias appears in experts and novices, survives training, and grows under multitasking, which is exactly what approving forty items between meetings looks like.<sup><a href="#fn10" id="r10">10</a></sup> One argument I'd drop: decision fatigue. The hungry-judges result had a case-ordering confound and a 23-lab ego-depletion replication found d = 0.04.<sup><a href="#fn11" id="r11">11</a></sup></p>
+    <figure>
+      <div class="bars" role="img" aria-label="Share of alerts that needed a human">
+        <div class="r"><span>One agent inbox on X</span><span class="t"><i style="width:5.4%"></i></span><span class="v">5%</span></div>
+        <div class="r"><span>ICU monitor alarms</span><span class="t"><i class="rg" style="width:28%"></i></span><span class="v">1-28%</span></div>
+        <div class="r"><span>Target for agent asks</span><span class="t"><i style="width:50%"></i></span><span class="v">≥50%</span></div>
+      </div>
+      <figcaption>Share of items that needed a human. Agent inbox: 3 "needs you" against 53 notifications in a screenshot Cole Murray described, Dec 20, 2026.<sup><a href="#fn1">1</a></sup> ICU: the actionable complement of the 72-99% non-actionable range.<sup><a href="#fn9">9</a></sup> Target is this memo's recommendation.</figcaption>
+    </figure>
+    <p class="implication">A thread is closed in your head when its next step is visible and trusted. Done can come later.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>People who already supervise fleets run boards and maps, with rare precise alerts</h2>
+    <p>Paris air traffic controllers kept paper flight strips for decades because each strip is a placeholder for one commitment that can be moved, annotated and seen by the team; Wendy Mackay's four-month study argued for augmenting them, not replacing them.<sup><a href="#fn12" id="r12">12</a></sup> Radar gives the spatial overview and conflict alerts stay rare. Waymo is the real decision inbox: about 70 remote assistants for roughly 3,000 cars, near 1 to 43, and it works because each ask is narrow, framed and independent, and the car can still refuse the guidance.<sup><a href="#fn13" id="r13">13</a></sup> Knowledge work rarely has asks that clean.</p>
+    <p>That is why the open world idea in the X debate deserves a place beside the board. The argument making the rounds: a living map carries far more than text, so command agents the way Ender commands fleets through squad leaders, or a StarCraft player runs hundreds of units with a minimap, control groups and alerts that jump you to the trouble. Same monitoring, same treatment of action, different surface. The constraint comes from Chris Noessel's reading of Iron Man: JARVIS does the flying, and the dense HUD mostly keeps Tony feeling in control.<sup><a href="#fn14" id="r14">14</a></sup> Every glyph on a map must lead to an action, or it is a placebo.</p>
+    <table class="data">
+      <thead><tr><th>Surface</th><th>Fits when</th><th>Fails when</th></tr></thead>
+      <tbody>
+        <tr><td>Inbox</td><td>Asks are narrow and independent (Waymo)</td><td>Asks depend on each other or need context</td></tr>
+        <tr><td>Loop board</td><td>Long, text-heavy threads with dependencies</td><td>Nobody keeps strips current</td></tr>
+        <tr><td>Open world map</td><td>The work has geography: a lab deck, a fleet, venues, a warehouse</td><td>The map shows state you cannot act on</td></tr>
+        <tr><td>Briefing</td><td>A high-stakes or irreversible call</td><td>It arrives as a yes/no card</td></tr>
+      </tbody>
+    </table>
+    <p class="implication">Pick the surface by whether the work has geography. The inbox lives inside both as the interrupt lane.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>A good inbox empties itself, and you can watch it happen</h2>
+    <p>Minna Wang and Omar Ghandour made the same structural point from opposite sides: every decision should teach the agents your judgment, and gates should open as models and workflows improve. Omar's sharper move is to ask first whether an item needs any person at all, and which one.<sup><a href="#fn15" id="r15">15</a></sup> The <a href="agent-ux/briefing-room.html">Briefing room prototype</a> runs one simulated studio day of 60 agent asks through three policies, then lets you open gates week by week.</p>
+    <div class="stats">
+      <div><b>290</b><span>your minutes, ranked inbox</span></div>
+      <div><b>36</b><span>your minutes, gated briefings</span></div>
+      <div><b>19 → 14</b><span>asks a day reaching you, wk 0 to wk 12</span></div>
+    </div>
+    <figure>
+      <svg class="line" id="asks" role="img" aria-label="Simulated asks reaching a person per day over 12 weeks under three policies"></svg>
+      <figcaption>Simulated data from the Briefing room prototype (fixed seed). Daily ask volume grows 3.5% a week as more agents come online. Ranked inbox shows the asks it scores as worth your look. Gated briefings auto-handle low-stakes reversible asks, route the rest to the owner (you or a lead), and bundle by thread; high-stakes and irreversible calls never auto-approve. Minutes use 1.5 per ask plus 4 per thread switch for the inbox, 3 per briefing plus 1 per call inside it. Ask precision rises from 16% in the inbox to 24% at week 0 and 36% at week 12, still short of the 50% target.</figcaption>
+    </figure>
+    <p>The simulation surprised me. Gating cuts your minutes by about 8x on day one, almost all of it from bundling by thread and routing to the right owner. Opening gates over twelve weeks only takes asks from 19 to 14 a day, because high-stakes and irreversible calls set a floor while volume keeps growing.</p>
+    <p class="implication">Spend the first month on routing and bundling. Autonomy gains come slower than the hype suggests.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Three prototypes, same simulated studio</h2>
+    <p>Each runs one simulated day for a small studio with hardware meetups, an AI-for-science fellowship, a robot lab and a newsletter. The data is generated from a fixed seed.</p>
+    <div class="protos">
+      <a class="p" href="agent-ux/loop-board.html"><span class="n">A</span><span><b>Loop board</b><span class="d">Flight strips for agent threads. Every strip shows next step, resume point and what it waits on, with dependencies, an interrupt budget and per-agent autonomy dials.</span></span></a>
+      <a class="p" href="agent-ux/open-world.html"><span class="n">B</span><span><b>Open world</b><span class="d">The same work as a map you command. Fog over stale threads, rare pings that jump the camera, control groups, and one intent that fans out to a squad.</span></span></a>
+      <a class="p" href="agent-ux/briefing-room.html"><span class="n">C</span><span><b>Briefing room</b><span class="d">The same 60 asks shown as an inbox and as gated briefings, side by side, with a trust slider that opens gates week by week.</span></span></a>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Seven recommendations, each with a number</h2>
+    <ol class="recs">
+      <li><b>Make the thread the unit.</b> Every agent thread carries a next step, owner, resume point and blocker. Test: anyone can pick a thread back up from its strip in under 60 seconds.</li>
+      <li><b>Set an interrupt budget of three a day per person.</b> When agents exceed it, lower their ask rate or raise their autonomy. Your standards stay put.</li>
+      <li><b>Track ask precision and hold it at 50% or better.</b> Below 20% you are in alarm-fatigue territory and people will start rubber-stamping.</li>
+      <li><b>Ship every ask as a briefing.</b> Since you last looked, options, a recommendation, and the time it stops being reversible. Irreversible calls always reach a human.</li>
+      <li><b>Choose the surface by geography.</b> Lab decks, robot fleets and venues get a map; writing, sponsorships and code get a board. Both share the briefing lane.</li>
+      <li><b>Open gates on a schedule and keep one call in ten human.</b> Review gates every two weeks by category; sample low-stakes calls back to the human so the skill stays warm (Bainbridge's irony).<sup><a href="#fn16" id="r16">16</a></sup></li>
+      <li><b>Apply it at home first.</b> Reorganize <a href="open-relay.html">Open Relay</a> from one card per connector to one strip per thread, and pilot the map view on the Flex lab, where the deck is already a map and the <a href="flex-run-watcher-workshop.html">run watcher</a> already produces the events.</li>
+    </ol>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Build the board or the map first and treat the inbox as its smallest feature. The number to watch is asks reaching a person per day: it should fall month over month even as agent volume grows, while ask precision climbs toward 50%. If it doesn't, fix the gates before redesigning the queue.</p>
+  </div>
+
+  <div class="footnotes">
+    <ol>
+      <li id="fn1"><a href="https://x.com/colemurray/status/2134723791154790871">Cole Murray, "thinking an inbox might be directionally wrong"</a>, X, Dec 20, 2026, and his reply describing 3 "needs you" items and 53 notifications. <a href="#r1">↩</a></li>
+      <li id="fn2"><a href="https://x.com/SavannahFeder/status/2133772326617702680">Savannah Feder on the decision inbox</a>, X, Dec 17, 2026. <a href="#r2">↩</a></li>
+      <li id="fn3">Ayman Nadeem, quote post on prototyping a decision inbox at Nuanced, X, Dec 15, 2026. <a href="#r3">↩</a></li>
+      <li id="fn4"><a href="https://x.com/alfred_lua/status/2133354241054097727">Alfred Lua on the CEO framing</a>, X, Dec 15, 2026. <a href="#r4">↩</a></li>
+      <li id="fn5"><a href="https://x.com/im_clemmy/status/2134713693615038926">Clement Hoang on the decision inbox as a transition UI</a>, X, Dec 20, 2026. <a href="#r5">↩</a></li>
+      <li id="fn6">Nelson Cowan, "The magical number 4 in short-term memory," Behavioral and Brain Sciences, 2001. <a href="#r6">↩</a></li>
+      <li id="fn7"><a href="https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx">Gloria Mark interview on interruptions</a>, Gallup; <a href="https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html">Sophie Leroy, "Why is it so hard to do my work?"</a>, OBHDP, 2009. <a href="#r7">↩</a></li>
+      <li id="fn8"><a href="https://pubmed.ncbi.nlm.nih.gov/21688924/">E.J. Masicampo and Roy Baumeister, "Consider it done!"</a>, JPSP, 2011. <a href="#r8">↩</a></li>
+      <li id="fn9"><a href="https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full">Chromik et al., systematic review of alarm fatigue</a>, Frontiers in Digital Health, 2022. <a href="#r9">↩</a></li>
+      <li id="fn10">Raja Parasuraman and Dietrich Manzey, "Complacency and bias in human use of automation," Human Factors, 2010. <a href="#r10">↩</a></li>
+      <li id="fn11"><a href="https://dlab.sauder.ubc.ca/sjdm/journal/16/16823/jdm16823.html">Review of decision fatigue evidence</a>, Judgment and Decision Making; Hagger et al. multi-lab replication, 2016. <a href="#r11">↩</a></li>
+      <li id="fn12"><a href="https://www.lri.fr/~mackay/pdffiles/TOCHI2000.SaferPaper.pdf">Wendy Mackay, "Is paper safer? The role of paper flight strips in air traffic control"</a>, ACM TOCHI, 1999. <a href="#r12">↩</a></li>
+      <li id="fn13"><a href="https://humanprogress.org/waymo-reveals-key-stat-70-people-oversee-its-3000-vehicle-fleet/">Waymo reveals 70 people oversee its 3,000-vehicle fleet</a>, Human Progress, Feb 2026. <a href="#r13">↩</a></li>
+      <li id="fn14"><a href="https://scifiinterfaces.com/2015/09/15/tony-stark-is-being-lied-to-by-his-own-creation/">Chris Noessel, "Tony Stark is being lied to by his own creation"</a>, scifiinterfaces.com, 2015. <a href="#r14">↩</a></li>
+      <li id="fn15">Minna Wang, X, Dec 19, 2026; <a href="https://x.com/omarships/status/2134423261605679433">Omar Ghandour on routing and gates</a>, X, Dec 19, 2026. <a href="#r15">↩</a></li>
+      <li id="fn16">Lisanne Bainbridge, "Ironies of Automation," Automatica, 1983. <a href="#r16">↩</a></li>
+    </ol>
+  </div>
+</main>
+<script>
+{
+  const svg = document.getElementById('asks');
+  const W = 12;
+  const raw = [60, 62, 64, 66, 68, 71, 73, 75, 77, 79, 81, 83, 85];
+  const ranked = [34, 35, 36, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48];
+  const gated = [19, 20, 20, 18, 18, 18, 18, 16, 17, 13, 14, 14, 14];
+  const series = [
+    {d: raw, k: 'Raw inbox', dash: '', mute: true},
+    {d: ranked, k: 'Ranked inbox', dash: '5 4', mute: true},
+    {d: gated, k: 'Gated briefings', dash: '', mute: false}
+  ];
+  const draw = () => {
+    const w = svg.clientWidth, h = 240, l = 34, r = 12, t = 16, b = 28;
+    const x = i => l + (w - l - r) * i / W;
+    const y = v => t + (h - t - b) * (1 - v / 90);
+    let s = '';
+    [0, 30, 60, 90].forEach(v => { s += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
+    [0, 4, 8, 12].forEach(i => { s += `<text x="${x(i)}" y="${h - 8}" text-anchor="${i === 0 ? 'start' : i === 12 ? 'end' : 'middle'}">wk ${i}</text>`; });
+    series.forEach(o => {
+      const p = o.d.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
+      s += `<path d="${p}" fill="none" stroke="currentColor" stroke-width="${o.mute ? 1.5 : 2.5}" stroke-opacity="${o.mute ? .5 : 1}" stroke-dasharray="${o.dash}"/>`;
+      const last = o.d[W];
+      const lx = w > 480 ? x(W) - 4 : x(W) - 4;
+      s += `<text class="${o.mute ? '' : 'k'}" x="${lx}" y="${y(last) - 7}" text-anchor="end">${o.k}: ${last}/day</text>`;
+    });
+    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
+    svg.style.color = getComputedStyle(document.body).color;
+    svg.innerHTML = s;
+  };
+  const ro = new ResizeObserver(draw);
+  ro.observe(svg);
+}
+</script>
+</body>
+</html>
