@@ -27,7 +27,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 ## Agent interfaces
 
-- [Build agent interfaces around open threads and keep the inbox nearly empty](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): a memo on the decision inbox debate on X, what attention research and fleet operators (air traffic control, Waymo) say, a hand-coded tally of the replies, and seven recommendations with numbers. Three prototypes on simulated data: [Loop board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html), [Open world](https://michaelraspuzzi.github.io/memos/agent-ux/open-world.html), [Briefing room](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html). December 2026.
+- [Build agent interfaces around open threads and keep the inbox nearly empty](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): a memo on the decision inbox debate on X, what attention research and fleet operators (air traffic control, Waymo) say, a hand-coded tally of the replies, and seven recommendations with numbers. Two design mockups, [Studio world](https://michaelraspuzzi.github.io/memos/agent-ux/studio-world.html) (3D) and [Decision inbox, done well](https://michaelraspuzzi.github.io/memos/agent-ux/decision-inbox.html), plus three prototypes on simulated data: [Loop board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html), [Open world](https://michaelraspuzzi.github.io/memos/agent-ux/open-world.html), [Briefing room](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html). December 2026.
 
 ## Open source
 

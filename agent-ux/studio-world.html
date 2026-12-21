@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Studio world · agent interfaces mockup</title>
+<style>
+  :root { --acc: #ffe600; --glass: rgba(14, 16, 28, .62); --edge: rgba(255, 255, 255, .14); }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; height: 100%; background: #12142a; overflow: hidden; }
+  body { font: 13px/1.3 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  canvas { display: block; }
+  .glass { background: var(--glass); border: 1px solid var(--edge); backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4); box-shadow: 0 10px 30px rgba(0,0,0,.25); }
+  #labels { position: fixed; inset: 0; pointer-events: none; }
+  .chip { position: absolute; left: 0; top: 0; padding: 6px 10px 7px; border-radius: 10px; white-space: nowrap; will-change: transform, opacity; }
+  .chip b { font-size: 14px; font-weight: 650; letter-spacing: -.01em; }
+  .chip b i { font-style: normal; margin-left: 6px; opacity: .9; }
+  .chip small { display: block; font-size: 11px; opacity: .72; margin-top: 1px; font-variant-numeric: tabular-nums; }
+  .chip .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 7px; vertical-align: 1px; }
+  .chip.ask { background: var(--acc); color: #141414; border-color: rgba(0,0,0,.2); font-weight: 600; }
+  .chip.ask small { opacity: .75; }
+  .chip.thread { padding: 5px 9px; border-radius: 8px; font-size: 12px; }
+  .chip.thread small { display: inline; margin: 0 0 0 6px; }
+  .badge { position: absolute; right: -7px; top: -7px; width: 19px; height: 19px; border-radius: 50%; background: var(--acc); color: #141414; font: 700 11px/19px -apple-system, sans-serif; text-align: center; box-shadow: 0 0 0 2px rgba(20,20,30,.7); }
+  #top { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; padding: 6px; border-radius: 14px; }
+  #top div { padding: 8px 12px; border-radius: 9px; background: rgba(255,255,255,.06); font-size: 13px; white-space: nowrap; }
+  #top div.k { background: none; font-weight: 650; padding-right: 6px; }
+  #top div.on { background: var(--acc); color: #141414; font-weight: 650; }
+  #top span { opacity: .65; }
+  #bottom { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); display: flex; gap: 6px; align-items: center; }
+  #next { padding: 12px 22px; border-radius: 14px; background: var(--acc); color: #141414; font-weight: 700; font-size: 15px; border: 0; box-shadow: 0 8px 24px rgba(255, 230, 0, .25); }
+  #next kbd { font: 600 11px ui-monospace, Menlo, monospace; border: 1px solid rgba(0,0,0,.3); border-radius: 5px; padding: 1px 5px; margin-left: 8px; }
+  #bottom .seg { display: flex; border-radius: 14px; overflow: hidden; }
+  #bottom .seg span { padding: 12px 16px; font-size: 14px; border-right: 1px solid var(--edge); }
+  #bottom .seg span:last-child { border-right: 0; }
+  #card { position: fixed; right: 4.5%; top: 50%; width: 400px; border-radius: 20px; padding: 20px; transform: translateY(-50%); opacity: 0; }
+  #card .k { font: 600 11px ui-monospace, Menlo, monospace; letter-spacing: .08em; color: var(--acc); display: flex; align-items: center; gap: 8px; }
+  #card .av { width: 22px; height: 22px; border-radius: 50%; background: #ff8a65; display: inline-flex; align-items: center; justify-content: center; color: #141414; font-weight: 800; font-size: 11px; }
+  #card h2 { font-size: 22px; line-height: 1.2; letter-spacing: -.02em; margin: 12px 0 14px; font-weight: 700; }
+  .opts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+  .opt { border-radius: 14px; padding: 10px; background: rgba(255,255,255,.06); border: 1px solid var(--edge); position: relative; }
+  .opt.rec { background: rgba(255,230,0,.12); border-color: var(--acc); }
+  .opt .room { height: 62px; border-radius: 9px; margin-bottom: 9px; position: relative; overflow: hidden; }
+  .opt .room i { position: absolute; width: 5px; height: 5px; border-radius: 50%; background: rgba(255,255,255,.85); }
+  .opt .p { font-size: 18px; font-weight: 750; letter-spacing: -.02em; }
+  .opt .s { font-size: 11px; opacity: .7; margin-top: 2px; }
+  .opt .tag { position: absolute; top: -9px; left: 10px; background: var(--acc); color: #141414; font: 700 10px/1 -apple-system, sans-serif; padding: 4px 6px; border-radius: 6px; letter-spacing: .02em; }
+  .rev { display: flex; align-items: center; gap: 12px; margin: 16px 0; font-size: 12.5px; opacity: .9; }
+  .rev svg { flex: none; }
+  .acts { display: flex; gap: 8px; }
+  .acts span { flex: 1; text-align: center; padding: 12px; border-radius: 12px; font-weight: 650; font-size: 14px; }
+  .acts .yes { background: var(--acc); color: #141414; }
+  .acts .no { background: rgba(255,255,255,.08); border: 1px solid var(--edge); }
+  #toast { position: fixed; left: 50%; bottom: 84px; transform: translateX(-50%); padding: 11px 16px; border-radius: 12px; font-size: 13.5px; opacity: 0; white-space: nowrap; }
+  #toast b { color: var(--acc); }
+  #mini { position: fixed; left: 20px; bottom: 20px; width: 150px; height: 112px; border-radius: 14px; }
+  #mini i { position: absolute; border-radius: 50%; background: rgba(255,255,255,.22); }
+  #mini i.a { background: var(--acc); box-shadow: 0 0 10px var(--acc); }
+  #mini span { position: absolute; left: 10px; bottom: 8px; font: 10px ui-monospace, Menlo, monospace; opacity: .6; }
+  #note { position: fixed; right: 18px; bottom: 22px; font: 11px ui-monospace, Menlo, monospace; opacity: .55; text-align: right; line-height: 1.5; }
+  #note a { color: inherit; }
+  @media (max-width: 760px) { #card { left: 50%; right: auto; top: auto; bottom: 84px; width: calc(100% - 24px); padding: 16px; } #card h2 { font-size: 19px; } #mini, #note, #top div:nth-child(3), #top div.k, #bottom .seg span:nth-child(n+2) { display: none; } #next { white-space: nowrap; } .chip small { display: none; } .chip b { font-size: 12px; } .chip { padding: 5px 8px; } #toast { white-space: normal; width: calc(100% - 24px); } }
+</style>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js", "three/addons/": "./vendor/" } }</script>
+</head>
+<body>
+<div id="labels"></div>
+
+<div id="top" class="glass">
+  <div class="k">Worldwide Studios</div>
+  <div><span>Tue</span> <b id="clock">10:20am</b></div>
+  <div><span>Agents did</span> <b id="acts">167</b> <span>things</span></div>
+  <div class="on" id="onyou">On you · 2</div>
+</div>
+
+<div id="bottom">
+  <button id="next" type="button">Next · <span id="left">2</span> left<kbd>⏎</kbd></button>
+  <div class="seg glass"><span>Board</span><span>Changes</span><span>Ask</span></div>
+</div>
+
+<div id="mini" class="glass" aria-hidden="true"></div>
+
+<div id="card" class="glass" role="dialog" aria-label="Briefing">
+  <div class="k"><span class="av">S</span>SCOUT · EVENTS · NEEDS YOU</div>
+  <h2>Foundry raised March to $4,200. Counter?</h2>
+  <div class="opts">
+    <div class="opt"><div class="room" style="background:linear-gradient(135deg,#ff9a76,#c2557a)"><svg viewBox="0 0 104 62" width="100%" height="62" aria-hidden="true"><rect x="3" y="3" width="98" height="56" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="30.0" y="7" width="44" height="6" rx="2" fill="#ffd1bd"/><circle cx="10.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/></svg></div><div class="p">$4,200</div><div class="s">Foundry · 120</div></div>
+    <div class="opt rec"><span class="tag">REC</span><div class="room" style="background:linear-gradient(135deg,#ffb36e,#e8674f)"><svg viewBox="0 0 104 62" width="100%" height="62" aria-hidden="true"><rect x="3" y="3" width="98" height="56" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="30.0" y="7" width="44" height="6" rx="2" fill="#fff2c4"/><circle cx="10.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="24.9" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="29.7" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="34.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="39.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="44.3" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="49.1" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="54.0" r="1.5" fill="rgba(255,255,255,.85)"/><g transform="translate(84,42)"><circle r="9" cx="7" cy="7" fill="#ffe600"/><path d="M7 2v5l3 2" stroke="#141414" stroke-width="1.6" fill="none" stroke-linecap="round"/></g></svg></div><div class="p">$3,700</div><div class="s">Counter · 9pm stop</div></div>
+    <div class="opt"><div class="room" style="background:linear-gradient(135deg,#7fb2ff,#6a5bd6)"><svg viewBox="0 0 104 62" width="100%" height="62" aria-hidden="true"><rect x="3" y="3" width="98" height="56" rx="6" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1.5"/><rect x="30.0" y="7" width="44" height="6" rx="2" fill="#d7e4ff"/><circle cx="10.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="20.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="25.2" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="30.4" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="35.6" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="40.8" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="10.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="16.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="22.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="28.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="34.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="40.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="46.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="52.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="58.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="64.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="70.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="76.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="82.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="88.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/><circle cx="94.0" cy="46.0" r="1.5" fill="rgba(255,255,255,.85)"/></svg></div><div class="p">$3,900</div><div class="s">Shack15 · 90</div></div>
+  </div>
+  <div class="rev">
+    <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="16" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="4"/><circle id="ring" cx="20" cy="20" r="16" fill="none" stroke="#ffe600" stroke-width="4" stroke-linecap="round" stroke-dasharray="100.5" stroke-dashoffset="30" transform="rotate(-90 20 20)"/></svg>
+    <div><b>Defaults to the counter at 4:00pm.</b><br>Saves $500. Withdrawable until Foundry replies.</div>
+  </div>
+  <div class="acts"><span class="yes" id="yes">Counter at $3,700</span><span class="no">Talk it through</span></div>
+</div>
+
+<div id="toast" class="glass">Scout is countering Foundry at <b>$3,700</b> · invite draft unblocked</div>
+
+<div id="note">Mockup · simulated data<br><a href="../beyond-the-decision-inbox.html">Beyond the decision inbox</a></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { RoundedBoxGeometry } from 'three/addons/RoundedBoxGeometry.js';
+
+const CAPTURE = new URLSearchParams(location.search).has('capture');
+const LOOP = 14;
+
+// ---------- helpers
+function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const R = rng(2027);
+const ease = x => x <= 0 ? 0 : x >= 1 ? 1 : x * x * (3 - 2 * x);
+const seg = (t, a, b) => ease((t - a) / (b - a));
+const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .72, metalness: 0, ...o });
+
+// ---------- renderer, scene, camera
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: CAPTURE });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.prepend(renderer.domElement);
+
+const scene = new THREE.Scene();
+const HORIZON = new THREE.Color('#e9a98f');
+scene.fog = new THREE.Fog('#3a3566', 40, 90);
+const camera = new THREE.PerspectiveCamera(38, innerWidth / innerHeight, .1, 400);
+
+// sky dome
+{
+  const g = new THREE.SphereGeometry(220, 32, 16);
+  const m = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, fog: false,
+    uniforms: { top: { value: new THREE.Color('#141a3a') }, mid: { value: new THREE.Color('#4d4a80') }, hor: { value: HORIZON } },
+    vertexShader: 'varying vec3 vp; void main(){ vp = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
+    fragmentShader: 'uniform vec3 top; uniform vec3 mid; uniform vec3 hor; varying vec3 vp; void main(){ float y = vp.y; vec3 deep = vec3(0.09,0.09,0.2); vec3 low = vec3(0.33,0.28,0.5); vec3 c = mix(deep, low, smoothstep(-0.9, -0.05, y)); c = mix(c, hor, smoothstep(-0.05, 0.05, y)); c = mix(c, mid, smoothstep(0.05, 0.3, y)); c = mix(c, top, smoothstep(0.3, 0.85, y)); float g = pow(max(dot(vp, normalize(vec3(-0.25,0.05,-1.))),0.), 6.); c += vec3(1.,.72,.5)*g*.35; gl_FragColor = vec4(c, 1.); }'
+  });
+  scene.add(new THREE.Mesh(g, m));
+  // sun disc
+  const sun = new THREE.Mesh(new THREE.CircleGeometry(5, 48), new THREE.MeshBasicMaterial({ color: '#fff2c4', fog: false, transparent: true, opacity: .95 }));
+  sun.position.set(-38, 14, -150); sun.lookAt(0, 0, 0); scene.add(sun);
+  const halo = new THREE.Mesh(new THREE.CircleGeometry(16, 48), new THREE.MeshBasicMaterial({ color: '#ffd49a', fog: false, transparent: true, opacity: .18 }));
+  halo.position.copy(sun.position).add(new THREE.Vector3(0, 0, .5)); halo.lookAt(0, 0, 0); scene.add(halo);
+}
+
+// lights
+scene.add(new THREE.HemisphereLight('#bfc8ff', '#7a4d63', .9));
+const sunL = new THREE.DirectionalLight('#ffd7b0', 2.6);
+sunL.position.set(-14, 22, 8);
+sunL.castShadow = true;
+sunL.shadow.mapSize.set(2048, 2048);
+Object.assign(sunL.shadow.camera, { left: -18, right: 18, top: 18, bottom: -18, near: 1, far: 70 });
+sunL.shadow.bias = -0.0004; sunL.shadow.radius = 4;
+scene.add(sunL);
+const rim = new THREE.DirectionalLight('#8fa2ff', .8); rim.position.set(12, 6, -14); scene.add(rim);
+
+// cloud sea
+{
+  const geo = new THREE.IcosahedronGeometry(1, 3);
+  const m = new THREE.MeshStandardMaterial({ color: '#f7e6ef', roughness: 1, emissive: '#5a3f6e', emissiveIntensity: .32 });
+  const base = new THREE.Mesh(new THREE.CircleGeometry(160, 48), new THREE.MeshBasicMaterial({ color: '#8a7299' }));
+  base.visible = false;
+  const sp = new THREE.BufferGeometry(); const P = []; for (let i = 0; i < 700; i++) { P.push((R() - .5) * 90, -14 + R() * 26, (R() - .5) * 90 - 8); }
+  sp.setAttribute('position', new THREE.Float32BufferAttribute(P, 3));
+  scene.add(new THREE.Points(sp, new THREE.PointsMaterial({ color: '#ffe8c8', size: .09, transparent: true, opacity: .7, fog: true })));
+  const N = 0, inst = new THREE.InstancedMesh(geo, m, N);
+  const d = new THREE.Object3D();
+  for (let i = 0; i < N; i++) {
+    const a = R() * Math.PI * 2, r = 4 + Math.pow(R(), .8) * 70;
+    d.position.set(Math.cos(a) * r, -12 - R() * 1.5, Math.sin(a) * r - 6);
+    const s = 1.2 + R() * 2.6; d.scale.set(s * 1.6, s * .45, s * 1.2);
+    d.updateMatrix(); inst.setMatrixAt(i, d.matrix);
+  }
+  scene.add(inst);
+}
+
+// ---------- islands
+const W = {};
+function island(key, x, z, r, color, sides = 8) {
+  const g = new THREE.Group(); g.position.set(x, 0, z);
+  const slab = new THREE.Mesh(new THREE.CylinderGeometry(r, r * .97, .55, sides), mat('#f3ece2'));
+  slab.position.y = -.28; slab.castShadow = slab.receiveShadow = true; g.add(slab);
+  const top = new THREE.Mesh(new THREE.CylinderGeometry(r * .9, r * .9, .06, sides), mat(color, { roughness: .9 }));
+  top.position.y = .02; top.receiveShadow = true; g.add(top);
+  const edge = new THREE.Mesh(new THREE.TorusGeometry(r * .995, .035, 6, sides), new THREE.MeshBasicMaterial({ color }));
+  edge.rotation.x = Math.PI / 2; edge.rotation.z = Math.PI / sides; edge.position.y = -.02; g.add(edge);
+  const rock = new THREE.Mesh(new THREE.ConeGeometry(r * .92, r * 1.1, sides, 2), mat('#8a6f93', { flatShading: true, emissive: '#2a1f3a', emissiveIntensity: .6 }));
+  rock.rotation.x = Math.PI; rock.position.y = -.55 - r * .55; rock.castShadow = true; g.add(rock);
+  // grid lines on top
+  const lines = new THREE.Group();
+  const lm = new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: .16 });
+  for (let i = -2; i <= 2; i++) {
+    const a = new THREE.Mesh(new THREE.BoxGeometry(r * 1.6, .005, .02), lm); a.position.set(0, .056, i * r * .3); lines.add(a);
+    const b = new THREE.Mesh(new THREE.BoxGeometry(.02, .005, r * 1.6), lm); b.position.set(i * r * .3, .056, 0); lines.add(b);
+  }
+  g.add(lines);
+  scene.add(g); W[key] = { g, r, color, x, z };
+  return g;
+}
+
+function box(w, h, d, c, o) { const m = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, Math.min(w, h, d) * .12), mat(c, o)); m.castShadow = m.receiveShadow = true; return m; }
+function roof(w, d, h, c) {
+  const s = new THREE.Shape(); s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(0, h); s.lineTo(-w / 2, 0);
+  const geo = new THREE.ExtrudeGeometry(s, { depth: d, bevelEnabled: false }); geo.translate(0, 0, -d / 2);
+  const m = new THREE.Mesh(geo, mat(c, { flatShading: true })); m.castShadow = true; return m;
+}
+function house(w, h, d, wall, roofC) {
+  const g = new THREE.Group();
+  const b = box(w, h, d, wall); b.position.y = h / 2; g.add(b);
+  const r = roof(w * 1.08, d * 1.06, h * .6, roofC); r.position.y = h; g.add(r);
+  const winM = new THREE.MeshStandardMaterial({ color: '#ffe7a8', emissive: '#ffc560', emissiveIntensity: 1.4 });
+  const n = Math.max(2, Math.round(w / .35));
+  for (let i = 0; i < n; i++) { const wn = new THREE.Mesh(new THREE.BoxGeometry(.12, .16, .02), winM); wn.position.set(-w / 2 + (i + .5) * w / n, h * .55, d / 2 + .005); g.add(wn); }
+  return g;
+}
+function tree(s = 1) {
+  const g = new THREE.Group();
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.04 * s, .06 * s, .35 * s, 6), mat('#7a5a4a')); t.position.y = .17 * s; g.add(t);
+  const c = new THREE.Mesh(new THREE.IcosahedronGeometry(.32 * s, 0), mat('#5fae7b', { flatShading: true })); c.position.y = .55 * s; c.castShadow = true; g.add(c);
+  return g;
+}
+const robots = [];
+function robot(color, x, z, parent, phase = 0, walk = 0) {
+  const g = new THREE.Group();
+  const body = new THREE.Mesh(new THREE.CapsuleGeometry(.13, .16, 4, 12), mat('#f7f7fa', { roughness: .35 })); body.position.y = .27; body.castShadow = true; g.add(body);
+  const visor = new THREE.Mesh(new THREE.SphereGeometry(.105, 16, 10, 0, Math.PI * 2, 0, Math.PI / 2.4), mat('#1a1d2b', { roughness: .2 }));
+  visor.rotation.x = Math.PI / 2; visor.position.set(0, .34, .05); g.add(visor);
+  const ant = new THREE.Mesh(new THREE.CylinderGeometry(.01, .01, .14, 4), mat('#ddd')); ant.position.y = .5; g.add(ant);
+  const lamp = new THREE.Mesh(new THREE.SphereGeometry(.04, 10, 8), new THREE.MeshBasicMaterial({ color })); lamp.position.y = .58; g.add(lamp);
+  g.position.set(x, 0, z); parent.add(g);
+  robots.push({ g, phase, walk, x, z }); return g;
+}
+
+// layout
+const C = { events: '#ff8a65', fellow: '#7cc49a', lab: '#6fa8ff', content: '#b48cff', hub: '#ffd34d' };
+island('hub', 0, 0.5, 2.1, C.hub, 24);
+island('events', -7.4, -1.6, 3.4, C.events, 8);
+island('lab', 7.2, -2.4, 3.4, C.lab, 8);
+island('fellow', -4.8, 6.4, 3.0, C.fellow, 6);
+island('content', 5.4, 6.0, 3.0, C.content, 6);
+
+// hub: control tower
+{
+  const g = W.hub.g;
+  const t = new THREE.Mesh(new THREE.CylinderGeometry(.35, .55, 2.2, 16), mat('#f3ece2')); t.position.y = 1.1; t.castShadow = true; g.add(t);
+  const cab = new THREE.Mesh(new THREE.CylinderGeometry(.75, .55, .5, 16), mat('#2b2f45', { roughness: .3 })); cab.position.y = 2.45; cab.castShadow = true; g.add(cab);
+  const glow = new THREE.Mesh(new THREE.CylinderGeometry(.76, .76, .14, 16), new THREE.MeshBasicMaterial({ color: '#ffe08a' })); glow.position.y = 2.45; g.add(glow);
+  const cap = new THREE.Mesh(new THREE.ConeGeometry(.5, .45, 16), mat('#f3ece2')); cap.position.y = 2.93; g.add(cap);
+  for (let i = 0; i < 3; i++) { const ring = new THREE.Mesh(new THREE.TorusGeometry(1.2 + i * .35, .025, 6, 64), new THREE.MeshBasicMaterial({ color: '#fff0b0', transparent: true, opacity: .5 - i * .12 })); ring.rotation.x = Math.PI / 2; ring.position.y = .12 + i * .02; g.add(ring); W.hub['ring' + i] = ring; }
+  robot('#ffd34d', 1.0, 1.1, g, 1.2);
+}
+
+// events: venue hall, stage, seats
+{
+  const g = W.events.g;
+  const hall = house(2.2, .95, 1.4, '#fff4ea', '#d9674a'); hall.position.set(-.6, 0, -1.0); g.add(hall);
+  W.events.venue = new THREE.Vector3(-.6, 1.9, -1.0);
+  const stage = box(1.6, .18, .8, '#3a3550'); stage.position.set(1.2, .09, .2); g.add(stage);
+  const screen = new THREE.Mesh(new THREE.PlaneGeometry(1.3, .6), new THREE.MeshBasicMaterial({ color: '#ffb28e' })); screen.position.set(1.2, .65, -.18); g.add(screen);
+  const seatG = new THREE.BoxGeometry(.13, .1, .13), seatM = mat('#ffd1bd');
+  const seats = new THREE.InstancedMesh(seatG, seatM, 30); const d = new THREE.Object3D(); let k = 0;
+  for (let r = 0; r < 3; r++) for (let c = 0; c < 10; c++) { d.position.set(.45 + c * .17, .05, .95 + r * .25); d.updateMatrix(); seats.setMatrixAt(k++, d.matrix); }
+  seats.castShadow = true; g.add(seats);
+  const mail = box(.35, .45, .35, '#ffffff'); mail.position.set(-2.1, .22, .9); g.add(mail);
+  W.events.invite = new THREE.Vector3(-2.1, .8, .9);
+  W.events.stage = new THREE.Vector3(1.2, 1.1, .2);
+  W.events.seats = new THREE.Vector3(1.2, .5, 1.3);
+  robot(C.events, .2, -.2, g, 0, .8); robot(C.events, -1.6, .2, g, 2.1); robot(C.events, 1.9, 1.6, g, 3.3, .5);
+  g.add(tree(.9).translateX(2.4).translateZ(-1.4)); g.add(tree(.7).translateX(-2.6).translateZ(-.4));
+}
+
+// lab: Flex robot in a glass box, two arms
+const arms = [];
+{
+  const g = W.lab.g;
+  const base = box(2.0, .14, 1.4, '#e9edf5'); base.position.set(-.5, .07, -.4); g.add(base);
+  const deck = box(1.8, .06, 1.2, '#cfd8e8'); deck.position.set(-.5, .17, -.4); g.add(deck);
+  const wellG = new THREE.CylinderGeometry(.03, .03, .04, 8), wellM = mat('#6fa8ff');
+  const wells = new THREE.InstancedMesh(wellG, wellM, 96); const d = new THREE.Object3D(); let k = 0;
+  for (let p = 0; p < 2; p++) for (let r = 0; r < 6; r++) for (let c = 0; c < 8; c++) { d.position.set(-1.25 + p * .85 + c * .085, .22, -.75 + r * .09); d.updateMatrix(); wells.setMatrixAt(k++, d.matrix); }
+  g.add(wells);
+  const tips = new THREE.InstancedMesh(new THREE.ConeGeometry(.022, .1, 6), mat('#ffffff'), 40); k = 0;
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 8; c++) { d.position.set(-1.25 + c * .085, .27, -.05 + r * .09); d.rotation.x = Math.PI; d.updateMatrix(); tips.setMatrixAt(k++, d.matrix); }
+  g.add(tips);
+  const glass = new THREE.Mesh(new THREE.BoxGeometry(2.0, 1.25, 1.4), new THREE.MeshStandardMaterial({ color: '#cfe3ff', transparent: true, opacity: .16, roughness: .05 }));
+  glass.position.set(-.5, .76, -.4); g.add(glass);
+  const fr = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(2.0, 1.25, 1.4)), new THREE.LineBasicMaterial({ color: '#ffffff', transparent: true, opacity: .7 }));
+  fr.position.copy(glass.position); g.add(fr);
+  const gantry = box(1.9, .08, .1, '#2b2f45'); gantry.position.set(-.5, 1.25, -.4); g.add(gantry); W.lab.gantry = gantry;
+  const head = box(.16, .3, .16, '#6fa8ff'); head.position.set(0, -.18, 0); gantry.add(head); W.lab.head = head;
+  W.lab.ask = new THREE.Vector3(-.5, 2.0, -.4);
+  for (const [ax, az] of [[1.5, .6], [1.5, -1.3]]) {
+    const a = new THREE.Group(); a.position.set(ax, 0, az); g.add(a);
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(.16, .2, .2, 12), mat('#2b2f45')); b.position.y = .1; a.add(b);
+    const sh = new THREE.Group(); sh.position.y = .22; a.add(sh);
+    const l1 = box(.1, .6, .1, '#f7f7fa'); l1.position.y = .3; sh.add(l1);
+    const el = new THREE.Group(); el.position.y = .6; sh.add(el);
+    const l2 = box(.08, .5, .08, '#f7f7fa'); l2.position.y = .25; el.add(l2);
+    const gr = box(.12, .08, .12, '#6fa8ff'); gr.position.y = .52; el.add(gr);
+    arms.push({ a, sh, el });
+  }
+  robot(C.lab, 1.0, 1.6, g, .7, .6); robot(C.lab, -2.2, 1.2, g, 1.9);
+}
+
+// fellowship: campus
+{
+  const g = W.fellow.g;
+  const h1 = house(1.1, .7, .8, '#f6fff4', '#3f8f63'); h1.position.set(-.8, 0, -.7); g.add(h1);
+  const h2 = house(.8, .55, .7, '#f6fff4', '#3f8f63'); h2.position.set(.9, 0, -.9); h2.rotation.y = -.4; g.add(h2);
+  const amp = new THREE.Mesh(new THREE.CylinderGeometry(.9, 1.0, .12, 24, 1, false, 0, Math.PI), mat('#e2f1e2')); amp.position.set(.2, .06, .8); amp.rotation.y = Math.PI; g.add(amp);
+  for (const [x, z, s] of [[-1.9, .6, 1], [1.8, .4, .8], [-.2, -1.8, .7], [1.4, 1.5, .9], [-1.5, -1.5, .6]]) g.add(tree(s).translateX(x).translateZ(z));
+  robot(C.fellow, .2, .3, g, .4, .5); robot(C.fellow, -.9, .5, g, 2.6);
+  W.fellow.lbl = new THREE.Vector3(-.8, 1.4, -.7);
+}
+
+// content: studio with camera and screen
+{
+  const g = W.content.g;
+  const st = box(1.5, .8, 1.1, '#f7f1ff'); st.position.set(-.6, .4, -.7); g.add(st);
+  const scr = new THREE.Mesh(new THREE.PlaneGeometry(1.1, .62), new THREE.MeshBasicMaterial({ color: '#c9b2ff' })); scr.position.set(.9, .75, -.6); scr.rotation.y = -.35; g.add(scr);
+  const scrB = box(1.18, .7, .05, '#2b2f45'); scrB.position.set(.91, .75, -.63); scrB.rotation.y = -.35; g.add(scrB);
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(.03, .03, .5, 6), mat('#2b2f45')); pole.position.set(.9, .25, -.6); g.add(pole);
+  const tri = new THREE.Group(); tri.position.set(.3, 0, .9); g.add(tri);
+  for (let i = 0; i < 3; i++) { const l = new THREE.Mesh(new THREE.CylinderGeometry(.015, .015, .6, 4), mat('#2b2f45')); l.position.set(Math.cos(i * 2.1) * .12, .28, Math.sin(i * 2.1) * .12); l.rotation.z = Math.cos(i * 2.1) * .3; l.rotation.x = -Math.sin(i * 2.1) * .3; tri.add(l); }
+  const cam = box(.28, .18, .18, '#1a1d2b'); cam.position.y = .62; tri.add(cam);
+  const ringL = new THREE.Mesh(new THREE.TorusGeometry(.22, .03, 8, 24), new THREE.MeshBasicMaterial({ color: '#fff' })); ringL.position.set(-.5, .6, .9); g.add(ringL);
+  robot(C.content, -.2, .3, g, 1.4, .4); robot(C.content, 1.6, .9, g, 3.0);
+  W.content.lbl = new THREE.Vector3(-.6, 1.4, -.7);
+}
+
+// bridges with moving pods
+const bridges = [];
+for (const key of ['events', 'lab', 'fellow', 'content']) {
+  const a = new THREE.Vector3(0, .25, .5), b = new THREE.Vector3(W[key].x, .25, W[key].z);
+  const mid = a.clone().lerp(b, .5); mid.y = 1.6;
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 48, .025, 6), new THREE.MeshBasicMaterial({ color: W[key].color, transparent: true, opacity: .55 }));
+  scene.add(tube);
+  const pods = [];
+  for (let i = 0; i < 3; i++) { const p = new THREE.Mesh(new THREE.SphereGeometry(.09, 12, 8), new THREE.MeshBasicMaterial({ color: '#ffffff' })); scene.add(p); pods.push({ p, off: i / 3 + R() * .1, dir: i % 2 ? 1 : -1 }); }
+  bridges.push({ curve, pods, speed: .05 + R() * .03 });
+}
+// dependency arc: newsletter (content) waits on invite (events)
+{
+  const a = new THREE.Vector3(W.events.x - 2.1, .8, W.events.z + .9);
+  const b = new THREE.Vector3(W.content.x - .6, .9, W.content.z - .7);
+  const mid = a.clone().lerp(b, .5); mid.y = 3.4;
+  const curve = new THREE.QuadraticBezierCurve3(a, mid, b);
+  const geo = new THREE.BufferGeometry().setFromPoints(curve.getPoints(80));
+  const line = new THREE.Line(geo, new THREE.LineDashedMaterial({ color: '#ffffff', dashSize: .18, gapSize: .14, transparent: true, opacity: .55 }));
+  line.computeLineDistances(); scene.add(line); W.dep = line;
+}
+
+// pings: yellow beacon on events venue and lab deck
+function beacon(pos) {
+  const g = new THREE.Group(); g.position.copy(pos);
+  const col = new THREE.Mesh(new THREE.CylinderGeometry(.05, .2, 2.2, 16, 1, true), new THREE.MeshBasicMaterial({ color: '#ffe600', transparent: true, opacity: .22, side: THREE.DoubleSide, depthWrite: false, blending: THREE.AdditiveBlending }));
+  col.position.y = 1.1; g.add(col);
+  const gem = new THREE.Mesh(new THREE.OctahedronGeometry(.2), new THREE.MeshBasicMaterial({ color: '#ffe600' })); gem.position.y = .5; g.add(gem);
+  const ring = new THREE.Mesh(new THREE.RingGeometry(.3, .38, 40), new THREE.MeshBasicMaterial({ color: '#ffe600', transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+  ring.rotation.x = -Math.PI / 2; ring.position.y = -.9; g.add(ring);
+  scene.add(g); return { g, col, gem, ring };
+}
+const pEvents = beacon(new THREE.Vector3(W.events.x - .6, 1.2, W.events.z - 1.0));
+const pLab = beacon(new THREE.Vector3(W.lab.x - .5, 1.5, W.lab.z - .4));
+const done = new THREE.Mesh(new THREE.TorusGeometry(.22, .05, 8, 32), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0 }));
+done.position.copy(pEvents.g.position).add(new THREE.Vector3(0, .5, 0)); scene.add(done);
+
+// ---------- labels
+const LB = document.getElementById('labels');
+const labels = [];
+function label(html, cls, worldPos) { const el = document.createElement('div'); el.className = 'chip glass ' + (cls || ''); el.innerHTML = html; LB.appendChild(el); const l = { el, pos: worldPos, op: 1 }; labels.push(l); return l; }
+const wp = (k, v) => new THREE.Vector3(W[k].x + v.x, v.y, W[k].z + v.z);
+const L = {
+  events: label('<span class="dot" style="background:' + C.events + '"></span><b>Events<i>6</i></b><small>4 moving · 1 waiting</small><span class="badge">1</span>', '', wp('events', new THREE.Vector3(2.4, 1.9, -2.2))),
+  lab: label('<span class="dot" style="background:' + C.lab + '"></span><b>Lab<i>4</i></b><small>run 14 at 62% · 2 arms</small><span class="badge">1</span>', '', wp('lab', new THREE.Vector3(3.4, 1.3, .2))),
+  fellow: label('<span class="dot" style="background:' + C.fellow + '"></span><b>Fellowship<i>3</i></b><small>3 moving</small>', '', wp('fellow', new THREE.Vector3(-3.3, .7, 1.4))),
+  content: label('<span class="dot" style="background:' + C.content + '"></span><b>Content<i>3</i></b><small>1 waiting on Events</small>', '', wp('content', new THREE.Vector3(3.3, .7, 1.4))),
+  hub: label('<b>Ops</b><small>10 agents · 16 open loops</small>', '', new THREE.Vector3(0, 3.7, .5)),
+  askE: label('<b>March venue</b><small>Scout · defaults 4pm</small>', 'ask', wp('events', new THREE.Vector3(-.6, 2.25, -1.0))),
+  askL: label('<b>Tip shortfall</b><small>Pipette · run 14</small>', 'ask', wp('lab', new THREE.Vector3(-.5, 2.55, -.4))),
+  tInvite: label('Invite draft<small>waits on venue</small>', 'thread', wp('events', new THREE.Vector3(-2.1, 1.0, .9))),
+  tStage: label('Run of show<small>Clerk · moving</small>', 'thread', wp('events', new THREE.Vector3(1.2, 1.25, .1))),
+  tSeats: label('RSVPs 165<small>Herald</small>', 'thread', wp('events', new THREE.Vector3(1.4, .55, 1.6))),
+};
+const threadL = [L.tInvite, L.tStage, L.tSeats];
+
+// minimap
+{
+  const m = document.getElementById('mini');
+  const pts = [['hub', 0, .5, 12], ['events', -7.4, -1.6, 20], ['lab', 7.2, -2.4, 20], ['fellow', -4.8, 6.4, 17], ['content', 5.4, 6.0, 17]];
+  for (const [k, x, z, s] of pts) { const i = document.createElement('i'); i.style.cssText = `width:${s}px;height:${s}px;left:${75 + x * 6.5 - s / 2}px;top:${50 + z * 5.5 - s / 2}px`; m.appendChild(i); }
+  for (const [x, z] of [[-8, -2.6], [6.7, -2.8]]) { const i = document.createElement('i'); i.className = 'a'; i.style.cssText = `width:7px;height:7px;left:${75 + x * 6.5}px;top:${50 + z * 5.5}px`; m.appendChild(i); }
+  const s = document.createElement('span'); s.textContent = 'N ▲'; m.appendChild(s);
+}
+
+// ---------- timeline
+const camOver = { p: new THREE.Vector3(1.2, 12.2, 23.5), t: new THREE.Vector3(0, -.9, 1.4) };
+const camEv = { p: new THREE.Vector3(-4.2, 6.6, 7.6), t: new THREE.Vector3(-6.2, .4, -1.4) };
+const vP = new THREE.Vector3(), vT = new THREE.Vector3();
+const card = document.getElementById('card'), toast = document.getElementById('toast'), yes = document.getElementById('yes');
+const ringEl = document.getElementById('ring');
+
+function render(t) {
+  t = ((t % LOOP) + LOOP) % LOOP;
+  // camera: overview orbit -> fly to events -> back
+  const fly = seg(t, 4.2, 6.6) * (1 - seg(t, 11.2, 13.4));
+  const orbit = (t < 7 ? t : t > 11 ? t - 4 : 7) * .018 - .06;
+  const op = camOver.p.clone().applyAxisAngle(new THREE.Vector3(0, 1, 0), orbit);
+  vP.lerpVectors(op, camEv.p, fly); vT.lerpVectors(camOver.t, camEv.t, fly);
+  vP.y += Math.sin(fly * Math.PI) * 2.2;
+  const kz = Math.max(1, Math.pow(1.5 / camera.aspect, .55)); vP.sub(vT).multiplyScalar(kz).add(vT); scene.fog.near = 40 * kz; scene.fog.far = 90 * kz;
+  camera.position.copy(vP); camera.lookAt(vT);
+
+  // life
+  for (const r of robots) {
+    r.g.position.y = Math.abs(Math.sin(t * 3 + r.phase)) * .05;
+    if (r.walk) { r.g.position.x = r.x + Math.sin(t * .6 + r.phase) * r.walk; r.g.position.z = r.z + Math.cos(t * .45 + r.phase) * r.walk * .6; r.g.rotation.y = Math.atan2(Math.cos(t * .6 + r.phase), -Math.sin(t * .45 + r.phase) * .6); }
+    else r.g.rotation.y = Math.sin(t * .8 + r.phase) * .6;
+  }
+  for (const b of bridges) for (const p of b.pods) { let u = (t * b.speed * p.dir + p.off) % 1; if (u < 0) u += 1; p.p.position.copy(b.curve.getPoint(u)); }
+  for (const a of arms) { a.a.rotation.y = Math.sin(t * .9 + a.a.position.z) * .9; a.sh.rotation.z = -.4 + Math.sin(t * 1.3) * .25; a.el.rotation.z = .9 + Math.sin(t * 1.7 + 1) * .35; }
+  W.lab.gantry.position.z = -.4 + Math.sin(t * .8) * .45; W.lab.head.position.x = Math.sin(t * 1.4) * .7;
+  for (let i = 0; i < 3; i++) W.hub['ring' + i].rotation.z = t * (.15 + i * .08) * (i % 2 ? -1 : 1);
+  W.dep.material.dashOffset = -t * .6;
+
+  // pings
+  const resolved = seg(t, 10.0, 10.6) * (1 - seg(t, 13.6, 14));
+  for (const [p, alive] of [[pEvents, 1 - resolved], [pLab, 1]]) {
+    const u = (t % 1.6) / 1.6;
+    p.ring.scale.setScalar(1 + u * 3.2); p.ring.material.opacity = (1 - u) * .9 * alive;
+    p.gem.rotation.y = t * 2; p.gem.position.y = .5 + Math.sin(t * 2.4) * .08; p.gem.scale.setScalar(alive || .001);
+    p.col.material.opacity = (.22 + Math.sin(t * 4) * .06) * alive;
+  }
+  done.material.opacity = resolved; done.rotation.x = Math.PI / 2; done.scale.setScalar(.6 + resolved * .4);
+
+  // labels
+  const w = innerWidth, h = innerHeight, v = new THREE.Vector3();
+  const overview = 1 - fly, threads = seg(t, 6.2, 7.0) * (1 - seg(t, 10.8, 11.4));
+  const op2 = { events: overview, lab: overview, fellow: overview, content: overview, hub: overview, askE: 1 - resolved, askL: overview };
+  for (const [k, l] of Object.entries(L)) {
+    v.copy(l.pos).project(camera);
+    const x = (v.x * .5 + .5) * w, y = (-v.y * .5 + .5) * h;
+    let o = threadL.includes(l) ? threads : (op2[k] ?? 1);
+    if (v.z > 1) o = 0;
+    l.el.style.opacity = o.toFixed(3);
+    l.el.style.transform = `translate(${x.toFixed(1)}px, ${y.toFixed(1)}px) translate(-50%, -100%)`;
+  }
+
+  // card + toast + counters
+  const cIn = seg(t, 6.9, 7.6), cOut = seg(t, 10.1, 10.5);
+  card.style.opacity = (cIn * (1 - cOut)).toFixed(3);
+  card.style.transform = innerWidth < 760 ? `translateX(-50%) translateY(${((1 - cIn) * 30).toFixed(1)}px)` : `translateY(-50%) translateX(${((1 - cIn) * 40 + cOut * 30).toFixed(1)}px) scale(${(1 - cOut * .04).toFixed(3)})`;
+  const press = t > 9.7 && t < 10.15;
+  yes.style.transform = press ? 'scale(.96)' : ''; yes.style.filter = press ? 'brightness(.9)' : '';
+  ringEl.setAttribute('stroke-dashoffset', (30 + seg(t, 7, 10) * 6).toFixed(1));
+  const tIn = seg(t, 10.3, 10.8) * (1 - seg(t, 12.8, 13.4));
+  toast.style.opacity = tIn.toFixed(3); toast.style.transform = `translateX(-50%) translateY(${((1 - tIn) * 12).toFixed(1)}px)`;
+  const left = t > 10.2 && t < 13.8 ? 1 : 2;
+  document.getElementById('left').textContent = left;
+  document.getElementById('onyou').textContent = 'On you · ' + left;
+  document.getElementById('acts').textContent = 167 + Math.floor(t * 1.4);
+  const mins = 20 + Math.floor(t * .6); document.getElementById('clock').textContent = '10:' + String(mins).padStart(2, '0') + 'am';
+  document.getElementById('next').style.transform = left === 1 && t < 11 ? `scale(${1 + Math.sin((t - 10.2) * 12) * .03})` : '';
+
+  renderer.render(scene, camera);
+}
+
+function resize() { camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix(); renderer.setSize(innerWidth, innerHeight); }
+addEventListener('resize', resize);
+window.renderAt = t => { render(t); return true; };
+window.ready = true;
+if (!CAPTURE) {
+  const t0 = performance.now(); let paused = false, tp = 0;
+  addEventListener('keydown', e => { if (e.code === 'Space') { paused = !paused; tp = (performance.now() - t0) / 1000; } });
+  (function loop() { if (!paused) render((performance.now() - t0) / 1000); requestAnimationFrame(loop); })();
+} else render(0);
+</script>
+</body>
+</html>

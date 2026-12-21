@@ -62,25 +62,8 @@
   .protos a.p:hover b, .protos a.p:focus b { text-decoration: underline; }
   ol.recs { padding-left: 22px; margin: 0 0 14px; }
   ol.recs li { margin: 0 0 12px; }
-  .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
-  .mock { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 14px; line-height: 1.45; border-top: 1px solid var(--ink); padding-top: 14px; }
-  .mock .lbl { font: 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin: 0 0 8px; }
-  .mock .card { border: 1px solid var(--ink); padding: 14px; }
-  .mock .card.thin { border-color: var(--line); }
-  .mock .tag { display: inline-block; font: 11px ui-monospace, "SF Mono", Menlo, monospace; border: 1px solid var(--ink); padding: 1px 6px; margin-bottom: 6px; }
-  .mock .t { font-weight: 700; font-size: 15px; margin: 0 0 2px; }
-  .mock .who { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); margin: 0 0 8px; }
-  .mock .row { margin: 0 0 4px; }
-  .mock .row b { font: 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; margin-right: 6px; }
-  .mock .btns { display: flex; gap: 8px; margin-top: 12px; }
-  .mock .btns span { flex: 1; text-align: center; border: 1px solid var(--ink); padding: 6px 0; font-size: 13px; }
-  .mock .btns span.on { background: var(--ink); color: var(--bg); }
-  .mock .dep { border: 1px dashed var(--ink); padding: 4px 8px; margin-top: 8px; font: 12px ui-monospace, "SF Mono", Menlo, monospace; text-align: center; }
-  .anat { border-top: 1px solid var(--ink); padding-top: 14px; font-size: 14px; line-height: 1.45; }
-  .anat .a { display: grid; grid-template-columns: 9.5em minmax(0, 1fr); gap: 14px; padding: 10px 0; border-bottom: 1px solid var(--line); }
-  .anat .a > span:first-child { font: 11px ui-monospace, "SF Mono", Menlo, monospace; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding-top: 2px; }
-  .anat ol { margin: 0; padding-left: 18px; }
-  @media (max-width: 520px) { .mock { grid-template-columns: 1fr; } .anat .a { grid-template-columns: 1fr; gap: 4px; } }
+  .shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #1a1830; }
+  .hero { margin: -8px 0 40px; }
 </style>
 </head>
 <body>
@@ -96,6 +79,11 @@
     <p>Build the main surface around open threads that always show their next step, keep a fleet-wide view you glance at, and let the inbox shrink to a lane of two or three briefings a day. Measure it by ask precision: the share of asks where you actually changed the outcome.</p>
   </div>
 
+  <figure class="shot hero">
+    <video src="agent-ux/media/studio-world.mp4" poster="agent-ux/media/studio-world.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="Mockup: a studio's agents as floating islands. Two yellow pings need a person; the camera flies to the Events island, a briefing with three priced options appears, the counter is accepted and the ping clears."></video>
+    <figcaption>Mockup, simulated data. <a href="agent-ux/studio-world.html">Studio world</a>: each area of the studio is an island, agents work on it, and only two yellow pings need you. Press Next and the camera flies to the call, shows a briefing with a default, and clears it.</figcaption>
+  </figure>
+
   <section>
     <h2><span class="n">01</span>Everyone on X agreed on the problem and split on the fix</h2>
     <p>On Dec 17 Savannah Feder called the decision inbox the biggest UX pattern of 2027: intelligence scales, attention does not, so replace chat with a ranked queue that learns your taste.<sup><a href="#fn2" id="r2">2</a></sup> Three days later Cole Murray answered that an inbox is the same wall of chat in summarized form, because "the problem is decision being needed, not how it's presented."<sup><a href="#fn1">1</a></sup> I hand-coded the 31 replies loaded under his post on the afternoon of Dec 20.</p>
@@ -110,6 +98,10 @@
       <figcaption>Replies to Cole Murray's post, Dec 20, 2026, coded by position (n = 31, excluding his own replies). A sample of a self-selected thread, so read it as the shape of the argument, not a poll.</figcaption>
     </figure>
     <p>The builders who tried it were the sharpest critics. Ayman Nadeem prototyped one at Nuanced and did not ship it: clearing it felt like admin, asks arrived stripped of context, and decisions were rarely independent.<sup><a href="#fn3" id="r3">3</a></sup> Alfred Lua noted it casts you as a CEO receiving plans, when real CEOs read, consult and ask.<sup><a href="#fn4" id="r4">4</a></sup> Clement Hoang put the endgame plainly: an employee who sends 40 approvals a day isn't ready for the job, and the asks that remain will look like a short meeting.<sup><a href="#fn5" id="r5">5</a></sup></p>
+    <figure class="shot">
+      <img src="agent-ux/media/decision-inbox.jpg" width="1600" height="900" alt="Mockup of a decision inbox organized by thread. One decision shows two newsletter covers side by side, a recommended pick, a default if you do nothing, and a voice reply bar." loading="lazy">
+      <figcaption>Mockup, simulated data. <a href="agent-ux/decision-inbox.html">The inbox at its best</a>, in the spirit of Savannah Feder's demo: the sidebar is threads, the options are the work itself, and doing nothing has a stated default. Kept this way, the inbox is a fine interrupt lane.<sup><a href="#fn2">2</a></sup></figcaption>
+    </figure>
     <p class="implication">The camps disagree on the surface. All of them are describing the cost of context.</p>
   </section>
 
@@ -130,32 +122,6 @@
       </div>
       <figcaption>Share of items that needed a human. Agent inbox: 3 "needs you" against 53 notifications in a screenshot Cole Murray described, Dec 20, 2026.<sup><a href="#fn1">1</a></sup> ICU: the actionable complement of the 72-99% non-actionable range.<sup><a href="#fn9">9</a></sup> Target is this memo's recommendation.</figcaption>
     </figure>
-    <figure>
-      <div class="mock" role="img" aria-label="Mockup: the same agent ask as an inbox card and as a thread strip">
-        <div>
-          <p class="lbl">Inbox card</p>
-          <div class="card thin">
-            <p class="t">Approve venue contract?</p>
-            <p class="who">Scout · 10:19am</p>
-            <p class="row">Foundry SF, March 12, $4,200.</p>
-            <div class="btns"><span>Reject</span><span class="on">Approve</span></div>
-          </div>
-        </div>
-        <div>
-          <p class="lbl">Thread strip</p>
-          <div class="card">
-            <span class="tag">E1 EVENTS</span>
-            <p class="t">Venue contract, March meetup</p>
-            <p class="who">Scout · changed 10:19am</p>
-            <p class="row"><b>NEXT</b>Decide on Foundry's revised quote</p>
-            <p class="row"><b>PICK UP AT</b>Revised quote PDF, page 2</p>
-            <p class="row"><b>WAITING ON</b>You. Defaults at 4:00pm</p>
-            <div class="dep">Blocks E2 Invite draft</div>
-          </div>
-        </div>
-      </div>
-      <figcaption>Mockup. The card asks for a yes or no and forgets the rest. The strip carries the next step, where to resume, who it waits on, when it defaults and what it blocks, so the loop closes in your head even before you answer.</figcaption>
-    </figure>
     <p class="implication">A thread is closed in your head when its next step is visible and trusted. Done can come later.</p>
   </section>
 
@@ -164,8 +130,8 @@
     <p>Paris air traffic controllers kept paper flight strips for decades because each strip is a placeholder for one commitment that can be moved, annotated and seen by the team; Wendy Mackay's four-month study argued for augmenting them, not replacing them.<sup><a href="#fn12" id="r12">12</a></sup> Radar gives the spatial overview and conflict alerts stay rare. Waymo is the real decision inbox: about 70 remote assistants for roughly 3,000 cars, near 1 to 43, and it works because each ask is narrow, framed and independent, and the car can still refuse the guidance.<sup><a href="#fn13" id="r13">13</a></sup> Knowledge work rarely has asks that clean.</p>
     <p>That is why the open world idea deserves a place beside the board. Harj Taggar, a YC partner, posted on Dec 19 that the more his OpenClaw setup could do, the more open loops he had to track across his life. A to-do list or queue view failed him, so he had a model build those loops into a 3D Civilization-style map, with his real house and the YC office drawn as places on it.<sup><a href="#fn14" id="r14">14</a></sup> The post drew 586K views and more bookmarks (4.8K) than likes (2.8K), which suggests people saved it as a pattern to copy. His framing matches the replies under Cole's post: the unit is the open loop. The lineage is Ender commanding fleets through squad leaders, or a StarCraft player running hundreds of units with a minimap, control groups and alerts that jump you to the trouble. Same monitoring, same treatment of action, different surface. The constraint comes from Chris Noessel's reading of Iron Man: JARVIS does the flying, and the dense HUD mostly keeps Tony feeling in control.<sup><a href="#fn15" id="r15">15</a></sup> Every glyph on a map must lead to an action, or it is a placebo.</p>
     <figure class="shot">
-      <img src="agent-ux/media/open-world.gif" width="960" height="600" alt="Open world prototype: two yellow pings in the needs-you list; clicking one flies the camera to the venue site and opens its briefing" loading="lazy">
-      <figcaption>Open world prototype, simulated day at 16x. Click a ping and the camera flies to the site and opens the briefing. Stale sites go hatched; everything else runs without you.</figcaption>
+      <img src="agent-ux/media/studio-world-brief.jpg" width="1600" height="900" alt="Close-up of the Events island with thread labels for the invite draft, run of show and RSVPs, and a briefing card offering $4,200, a $3,700 counter or $3,900 at another venue." loading="lazy">
+      <figcaption>Mockup. Close on one island, threads show as small labels on the things they touch, and the one call arrives as a briefing: three priced options drawn as floor plans, a recommendation, and the time it defaults.</figcaption>
     </figure>
     <table class="data">
       <thead><tr><th>Surface</th><th>Fits when</th><th>Fails when</th></tr></thead>
@@ -200,25 +166,15 @@
   </section>
 
   <section>
-    <h2><span class="n">05</span>Three prototypes, same simulated studio</h2>
+    <h2><span class="n">05</span>Two mockups and three working prototypes, same simulated studio</h2>
     <p>Each runs one simulated day for a small studio with hardware meetups, an AI-for-science fellowship, a robot lab and a newsletter. The data is generated from a fixed seed.</p>
     <div class="protos">
+      <a class="p" href="agent-ux/studio-world.html"><span class="n">★</span><span><b>Studio world (mockup)</b><span class="d">The hero view in 3D. Islands per area, agents at work, yellow pings, and a Next button that flies you to each call.</span></span></a>
+      <a class="p" href="agent-ux/decision-inbox.html"><span class="n">★</span><span><b>Decision inbox, done well (mockup)</b><span class="d">The interrupt lane: threads in the sidebar, the options shown as the work itself, a default if you do nothing.</span></span></a>
       <a class="p" href="agent-ux/loop-board.html"><span class="n">A</span><span><b>Loop board</b><span class="d">Flight strips for agent threads. Every strip shows next step, resume point and what it waits on, with dependencies, an interrupt budget and per-agent autonomy dials.</span></span></a>
       <a class="p" href="agent-ux/open-world.html"><span class="n">B</span><span><b>Open world</b><span class="d">The same work as a map you command. Fog over stale threads, rare pings that jump the camera, control groups, and one intent that fans out to a squad.</span></span></a>
       <a class="p" href="agent-ux/briefing-room.html"><span class="n">C</span><span><b>Briefing room</b><span class="d">The same 60 asks shown as an inbox and as gated briefings, side by side, with a trust slider that opens gates week by week.</span></span></a>
     </div>
-    <figure class="shot">
-      <img src="agent-ux/media/loop-board.gif" width="960" height="600" alt="Loop board prototype: strips move between Moving, Waiting and Closed at 16x until the first needs-you briefing slides in at 10:20am" loading="lazy">
-      <figcaption>A · Loop board at 16x. Strips move on their own from 7:30am; the first real call arrives at 10:20am as a briefing with options, a recommendation and a default time.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="agent-ux/media/open-world-brief.jpg" width="1280" height="800" alt="Open world prototype with the Jan meetup venue briefing open beside the map" loading="lazy">
-      <figcaption>B · Open world. The venue ping, its dependency arrow to the invite draft, and the briefing in the side panel. Control groups and the intent bar sit along the bottom.</figcaption>
-    </figure>
-    <figure class="shot">
-      <img src="agent-ux/media/briefing-room.jpg" width="1280" height="800" alt="Briefing room prototype header: 60 asks, 19 reach you, 290 vs 36 minutes, precision 16% to 24%" loading="lazy">
-      <figcaption>C · Briefing room at week 0: 60 asks generated, 19 reach you, 290 minutes of inbox against 36 of briefings.</figcaption>
-    </figure>
   </section>
 
   <section>
@@ -232,16 +188,6 @@
       <li><b>Open gates on a schedule and keep one call in ten human.</b> Review gates every two weeks by category; sample low-stakes calls back to the human so the skill stays warm (Bainbridge's irony).<sup><a href="#fn17" id="r17">17</a></sup></li>
       <li><b>Apply it at home first.</b> Reorganize <a href="open-relay.html">Open Relay</a> from one card per connector to one strip per thread, and pilot the map view on the Flex lab, where the deck is already a map and the <a href="flex-run-watcher-workshop.html">run watcher</a> already produces the events.</li>
     </ol>
-    <figure>
-      <div class="anat" role="img" aria-label="Mockup: anatomy of a briefing, mapped to recommendation 4">
-        <div class="a"><span>Header</span><span><b>Venue contract, March meetup</b><br>E1 · Events · Scout asked at 10:19am</span></div>
-        <div class="a"><span>Since you last looked</span><span>Foundry confirmed 120 cap and in-house AV. Price rose from $3,600 to $4,200 because March 12 is a peak Thursday. Shack15 is open at $3,900 with a 90 cap.</span></div>
-        <div class="a"><span>Options</span><ol type="A"><li>Sign Foundry at $4,200</li><li><b>Counter at $3,700 with a 9pm hard stop</b> (recommended)</li><li>Switch to Shack15 at $3,900</li></ol></div>
-        <div class="a"><span>Why</span><span>Saves $500 and keeps the room that fits the usual 104 people. The date hold lasts long enough for one reply.</span></div>
-        <div class="a"><span>Reversible until</span><span>4:00pm. With no answer, Scout takes the recommendation. A counter can be withdrawn until Foundry replies.</span></div>
-      </div>
-      <figcaption>Mockup of recommendation 4, taken from the Loop board's first briefing. Every ask carries these five parts. A yes/no card carries one.</figcaption>
-    </figure>
   </section>
 
   <div class="bottom">
