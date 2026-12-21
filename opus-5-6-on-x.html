@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opus 5.6 and Sonnet 5.6 on X: launch day</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, .meta, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 12px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: 0 0 20px; }
+  .meta { font-size: 12px; color: var(--muted); padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 0 0 32px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula div + div { color: var(--muted); margin-top: 6px; }
+  pre { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .demo { border: 1px solid var(--ink); padding: 18px 20px; margin: 8px 0 24px; }
+  .demo label { display: flex; justify-content: space-between; gap: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; margin: 0 0 6px; }
+  .demo input[type=range] { width: 100%; accent-color: var(--ink); margin: 0 0 14px; }
+  .demo output { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+    .tweets { display: grid; gap: 4px; }
+  .tweets figure { margin: 0 0 12px; }
+  blockquote.twitter-tweet { margin: 0; padding: 14px 18px; border: 1px solid var(--line); background: var(--inset); font-size: 15px; }
+  blockquote.twitter-tweet p { margin: 0 0 8px; }
+  .twitter-tweet-rendered { margin: 0 auto !important; }
+
+  .tweets.two { grid-template-columns: 1fr 1fr; gap: 0 16px; }
+  @media (max-width: 760px) { .tweets.two { grid-template-columns: 1fr; } }
+  main.wide { max-width: 900px; }
+  .tweets figcaption b { color: var(--ink); font-weight: 600; }
+</style>
+</head>
+<body>
+<main class="wide">
+  <p class="kicker">MEMO · OPUS 5.6 ON X</p>
+  <h1>Opus 5.6 and Sonnet 5.6 on X: what people built on launch day</h1>
+  <p class="subtitle">The most-liked posts, the best demos and the fringe cases, with the posts embedded</p>
+  <p class="meta">December 21, 2026 · Claude · about 140 posts read in Chrome · 4 min read</p>
+
+  <div class="point">
+    <h2>TL;DR</h2>
+    <p><strong>The story is 3D and space.</strong> Anthropic led with vision and spatial awareness, and nearly every top demo is a simulation, game or 3D scene, built in code with no engine or assets.</p>
+    <p><strong>The friction is the safeguards.</strong> The new frontier-AI and bio safeguards are deliberately strict. The third most-liked post of the launch is a joke about them, and benchmarks and builders are hitting refusals.</p>
+    <p><strong>Hardware is the fringe.</strong> Robot arms, PCB motors and materials science show up, and one real-arm benchmark puts every model near zero on everyday tasks.</p>
+  </div>
+
+  <div class="stats">
+    <div><b>70.8k</b><span>likes, launch post</span></div>
+    <div><b>~140</b><span>posts read</span></div>
+    <div><b>Jan 3</b><span>2x usage ends</span></div>
+    <div><b>24 / 30</b><span>robot-arm games won vs 5.5</span></div>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Most engagement</h2>
+    <p>Ranked by likes, because X search results don't show view counts.</p>
+    <table class="data">
+      <tr><th class="num">Likes</th><th>Account</th><th>What it is</th></tr>
+      <tr><td class="num">70.8k</td><td><a href="https://x.com/claudeai/status/2135097185549070631">@claudeai</a></td><td>The launch post.</td></tr>
+      <tr><td class="num">29k</td><td><a href="https://x.com/ClaudeDevs/status/2135099285721289000">@ClaudeDevs</a></td><td>Holiday usage boost, posted alongside the launch.</td></tr>
+      <tr><td class="num">14.7k</td><td><a href="https://x.com/spicey_lemonade/status/2134362712088219705">@spicey_lemonade</a></td><td>A joke about the new AI-research safeguards, quoting Anthropic&#x27;s safeguards post.</td></tr>
+      <tr><td class="num">14.4k</td><td><a href="https://x.com/alexalbert__/status/2135100921264971953">@alexalbert__</a></td><td>Opus 4.5 vs 5.6, one prompt, side by side.</td></tr>
+      <tr><td class="num">8.9k</td><td><a href="https://x.com/claudeai/status/2135097186740224220">@claudeai</a></td><td>The headline claim: vision and spatial awareness.</td></tr>
+      <tr><td class="num">6.6k</td><td><a href="https://x.com/claudeai/status/2135097194029949001">@claudeai</a></td><td>Simulation and visualization demo.</td></tr>
+      <tr><td class="num">6.4k</td><td><a href="https://x.com/theo/status/2135097713289232403">@theo</a></td><td>Early-access verdict: new default model.</td></tr>
+      <tr><td class="num">5k</td><td><a href="https://x.com/theo/status/2135116259197145310">@theo</a></td><td>The best honest list: cursed faces, a lighthouse obsession, slightly worse to talk to.</td></tr>
+    </table>
+    <div class="tweets two">
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Introducing Claude Opus 5.6 and Claude Sonnet 5.6.</p>@claudeai <a href="https://x.com/claudeai/status/2135097185549070631">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 70.8k likes · The launch post.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Up to 2x usage until Jan 3.</p>@ClaudeDevs <a href="https://x.com/ClaudeDevs/status/2135099285721289000">December 21, 2026</a></blockquote>
+        <figcaption><b>@ClaudeDevs</b> · 29k likes · Holiday usage boost, posted alongside the launch.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Just typed the word “gradient descent” into opus 5.6</p>@spicey_lemonade <a href="https://x.com/spicey_lemonade/status/2134362712088219705">December 19, 2026</a></blockquote>
+        <figcaption><b>@spicey_lemonade</b> · 14.7k likes · A joke about the new AI-research safeguards, quoting Anthropic's safeguards post.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">left: opus 4.5, right: opus 5.6, same prompt</p>@alexalbert__ <a href="https://x.com/alexalbert__/status/2135100921264971953">December 21, 2026</a></blockquote>
+        <figcaption><b>@alexalbert__</b> · 14.4k likes · Opus 4.5 vs 5.6, one prompt, side by side.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 is a substantial improvement on Opus 5.5, particularly in vision and spatial awareness.</p>@claudeai <a href="https://x.com/claudeai/status/2135097186740224220">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 8.9k likes · The headline claim: vision and spatial awareness.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">One continuous zoom from a redwood forest down to the atoms.</p>@claudeai <a href="https://x.com/claudeai/status/2135097194029949001">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 6.6k likes · Simulation and visualization demo.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Anthropic let me test Opus 5.6 early.</p>@theo <a href="https://x.com/theo/status/2135097713289232403">December 21, 2026</a></blockquote>
+        <figcaption><b>@theo</b> · 6.4k likes · Early-access verdict: new default model.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 weaknesses</p>@theo <a href="https://x.com/theo/status/2135116259197145310">December 21, 2026</a></blockquote>
+        <figcaption><b>@theo</b> · 5k likes · The best honest list: cursed faces, a lighthouse obsession, slightly worse to talk to.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>Best demos</h2>
+    <p>Games, simulations and films, mostly one-shot and all code. The surprise is how many are explorable worlds, not clips.</p>
+    <div class="tweets two">
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Racing sim Opus 5.6 one shot entirely in code</p>@alexalbert__ <a href="https://x.com/alexalbert__/status/2135115179168072052">December 21, 2026</a></blockquote>
+        <figcaption><b>@alexalbert__</b> · 4k likes · Racing sim, one shot, all code.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">26 letters teach themselves to cross a room in a physics simulation, then they race.</p>@claudeai <a href="https://x.com/claudeai/status/2135145195868155910">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 2.6k likes · Letters that learn to walk, then race. Built by an early tester.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 and Opus 5.5 solve the same jigsaw puzzle.</p>@claudeai <a href="https://x.com/claudeai/status/2135097195284324682">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 3.5k likes · Computer use: same jigsaw, same time limit, 5.5 vs 5.6.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">This ant sim absolutely mogged Astra 6.3.</p>@ForwardEditor <a href="https://x.com/ForwardEditor/status/2135105319038865833">December 21, 2026</a></blockquote>
+        <figcaption><b>@ForwardEditor</b> · 1.4k likes · Ant colony sim vs three days of hand-steering.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">I&#x27;ve turned my hometown in Germany into a giant open world sandbox.</p>@felixrieseberg <a href="https://x.com/felixrieseberg/status/2135104418165211159">December 21, 2026</a></blockquote>
+        <figcaption><b>@felixrieseberg</b> · 1.5k likes · A personal build instead of a one-shot demo.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">500 cities as snow globes, nested within one another.</p>@edwinarbus <a href="https://x.com/edwinarbus/status/2135116148907888835">December 21, 2026</a></blockquote>
+        <figcaption><b>@edwinarbus</b> · 618 likes · Explorable nested snow-globe cities.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">A snowboarding game you can play with your body.</p>@maxleiter <a href="https://x.com/maxleiter/status/2135110195638628677">December 21, 2026</a></blockquote>
+        <figcaption><b>@maxleiter</b> · 509 likes · Artifacts can use your camera now.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">A team of 20 subagents, 44 minutes, a photorealistic shooter in the browser.</p>@dummerspast39 <a href="https://x.com/dummerspast39/status/2135111025188065743">December 21, 2026</a></blockquote>
+        <figcaption><b>@dummerspast39</b> · 589 likes · Subagent swarm to a browser shooter.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Physics simulations for a slow-motion video.</p>@alexmichael <a href="https://x.com/alexmichael/status/2135099854766682270">December 21, 2026</a></blockquote>
+        <figcaption><b>@alexmichael</b> · 194 likes · Water balloon, milk splash, match, popcorn, all simulated.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">cool, make a movie. 70 minutes later:</p>@lenny_enderle <a href="https://x.com/lenny_enderle/status/2135125370705944919">December 21, 2026</a></blockquote>
+        <figcaption><b>@lenny_enderle</b> · 482 likes · “Make a movie.”</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">I had a chance to try Opus 5.6 before release.</p>@emollick <a href="https://x.com/emollick/status/2135097816351699390">December 21, 2026</a></blockquote>
+        <figcaption><b>@emollick</b> · 913 likes · Ethan Mollick's early-access roundup: games, a movie and more.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">A dinosaur in a forest, made in 3D software, 5.5 vs 5.6.</p>@claudeai <a href="https://x.com/claudeai/status/2135145199773073510">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 325 likes · 3D software, same prompt.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>Fringe examples</h2>
+    <p>Hardware, science and the odd uses, the ones closest to labs and robots.</p>
+    <div class="tweets two">
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 vs Opus 5.5 at dots and boxes, using a robot arm on a whiteboard.</p>@claudeai <a href="https://x.com/claudeai/status/2135145197570859121">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 307 likes · A robot arm on a whiteboard at Adom Industries. 5.6 won 24 of 30.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 scores 0.8% (1 of 120) on Six Easy Tasks on real robot arms.</p>@robocurve <a href="https://x.com/robocurve/status/2135153662658068630">December 21, 2026</a></blockquote>
+        <figcaption><b>@robocurve</b> · 7 likes · The reality check: everyday tasks on real arms are still nearly zero for every model.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Can Claude do real materials science and hardware engineering work?</p>@JinghanOng <a href="https://x.com/JinghanOng/status/2135123000131477856">December 21, 2026</a></blockquote>
+        <figcaption><b>@JinghanOng</b> · 19 likes · A thread from someone working on this at Anthropic.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.5 vs Opus 5.6 designing a PCB motor.</p>@Michaelskywal <a href="https://x.com/Michaelskywal/status/2135100685297299545">December 21, 2026</a></blockquote>
+        <figcaption><b>@Michaelskywal</b> · 41 likes · Hardware and mechanical design test.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Research the layout of SFO airport, then build an animation.</p>@simonw <a href="https://x.com/simonw/status/2135105357316071447">December 21, 2026</a></blockquote>
+        <figcaption><b>@simonw</b> · 352 likes · Research first, then 3D.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">I gave an early version some music I made.</p>@kieranklaassen <a href="https://x.com/kieranklaassen/status/2135098380602982533">December 21, 2026</a></blockquote>
+        <figcaption><b>@kieranklaassen</b> · 93 likes · The slow use case: listening and feedback, not flashy visuals.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">148 million tokens building an entire city in a single Blender scene.</p>@axultan <a href="https://x.com/axultan/status/2135136532034093296">December 21, 2026</a></blockquote>
+        <figcaption><b>@axultan</b> · 335 likes · AAA-scale Blender city.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Using Opus 5.6 to draft an Out of Office email for the holidays</p>@BoringBiz_ <a href="https://x.com/BoringBiz_/status/2135104084604493846">December 21, 2026</a></blockquote>
+        <figcaption><b>@BoringBiz_</b> · 3.4k likes · The joke that lands every launch.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Safeguard friction</h2>
+    <p>Anthropic says it would rather start too strict and narrow the safeguards later. These are the edges people are hitting on day one.</p>
+    <div class="tweets two">
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">#1 on RSI Index tasks it completed, but refused Compression and LM Training.</p>@ValsAI <a href="https://x.com/ValsAI/status/2135098969021903277">December 21, 2026</a></blockquote>
+        <figcaption><b>@ValsAI</b> · 659 likes · Top score, but refused the pre-training tasks under the new safeguard.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 is refusing to create SVG of controllers.</p>@kdnbmb <a href="https://x.com/kdnbmb/status/2135102837952540957">December 21, 2026</a></blockquote>
+        <figcaption><b>@kdnbmb</b> · 124 likes · An odd refusal: game-controller SVGs.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Flagging local AI questions as risky.</p>@songjun <a href="https://x.com/songjun/status/2134541502718398843">December 2026</a></blockquote>
+        <figcaption><b>@songjun</b> · 2.6k likes · Questions about running local models get flagged.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">At present the models’ safeguards are conservative.</p>@claudeai <a href="https://x.com/claudeai/status/2135097190540304471">December 21, 2026</a></blockquote>
+        <figcaption><b>@claudeai</b> · 2.3k likes · Anthropic's own note: start strict, then narrow.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Tips going around</h2>
+    <div class="tweets two">
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">When you switch to Opus 5.6, delete your claudemd files.</p>@theo <a href="https://x.com/theo/status/2135112875991805995">December 21, 2026</a></blockquote>
+        <figcaption><b>@theo</b> · 2.6k likes · Old CLAUDE.md rules may hurt more than help.</figcaption>
+      </figure>
+      <figure>
+        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Give it the full problem and a way to check its own work.</p>@ClaudeDevs <a href="https://x.com/ClaudeDevs/status/2135116570699657491">December 21, 2026</a></blockquote>
+        <figcaption><b>@ClaudeDevs</b> · 6.1k likes · The official guide, run side by side on 5.5 and 5.6.</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <h2>Bottom line</h2>
+    <p>For a hardware and lab-automation community, the useful signals are the robot-arm game, the PCB motor and the real-arm benchmark: 5.6 plans better in space, but it still can't do everyday tasks on a real arm. That gap is a good hack prompt.</p>
+  </div>
+
+  <div class="footnotes">
+    <p>Method: X searches for “opus 5.6”, “sonnet 5.6”, video-only results, likes over 1,500, and hardware and science keywords, read in Chrome on December 21, 2026. Like counts were taken then and will have changed. If embeds are blocked, each post falls back to a short quote and a link.</p>
+  </div>
+</main>
+<script>
+/* X embeds: the one external script on this page; posts fall back to quoted text + link if it is blocked */
+document.querySelectorAll('blockquote.twitter-tweet').forEach(b=>{if(matchMedia('(prefers-color-scheme: dark)').matches)b.setAttribute('data-theme','dark');});
+const s=document.createElement('script');s.async=true;s.src='https://platform.twitter.com/widgets.js';document.body.appendChild(s);
+</script>
+</body>
+</html>

@@ -29,6 +29,10 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 - [Build agent interfaces around open threads and keep the inbox nearly empty](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): a memo on the decision inbox debate on X, what attention research and fleet operators (air traffic control, Waymo) say, a hand-coded tally of the replies, and seven recommendations with numbers. Two design mockups, [Studio world](https://michaelraspuzzi.github.io/memos/agent-ux/studio-world.html) (3D) and [Decision inbox, done well](https://michaelraspuzzi.github.io/memos/agent-ux/decision-inbox.html), plus three prototypes on simulated data: [Loop board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html), [Open world](https://michaelraspuzzi.github.io/memos/agent-ux/open-world.html), [Briefing room](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html). December 2026.
 
+## Launch roundups
+
+- [Opus 5.6 and Sonnet 5.6 on X](https://michaelraspuzzi.github.io/memos/opus-5-6-on-x.html): what people built on launch day. The most-liked posts, the best demos (racing sims, nested snow-globe cities, body-controlled games), fringe cases (a robot arm playing dots and boxes, PCB motors, a real-arm benchmark near zero) and safeguard refusals, with 34 X posts embedded. December 2026.
+
 ## Open source
 
 - [Open Relay](https://michaelraspuzzi.github.io/memos/open-relay.html): a decision interface for your agents, one glass card per connector on your Mac, and the [code](https://github.com/michaelraspuzzi/open-relay) to build your own. October 2026.
