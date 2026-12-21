@@ -59,15 +59,52 @@
   .tweets.two { grid-template-columns: 1fr 1fr; gap: 0 16px; }
   @media (max-width: 760px) { .tweets.two { grid-template-columns: 1fr; } }
   main.wide { max-width: 900px; }
-  .tweets figcaption b { color: var(--ink); font-weight: 600; }
+  .card { border: 1px solid var(--line); background: var(--inset); border-radius: 14px; padding: 14px 16px; margin: 0 0 16px; break-inside: avoid; }
+  .card .hd { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .card .hd b { display: block; font-size: 15px; line-height: 1.2; }
+  .card .hd span { font-size: 13px; color: var(--muted); }
+  .card .hd .x { margin-left: auto; text-decoration: none; font-size: 18px; }
+  .card .av { width: 40px; height: 40px; border-radius: 50%; background: var(--line); flex: none; object-fit: cover; }
+  .card .tx { font-size: 15px; line-height: 1.5; margin: 0 0 10px; }
+  .card .qt { font-size: 13px; color: var(--muted); border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin: 0 0 10px; }
+  .card .media { margin: 0 0 8px; border-radius: 10px; overflow: hidden; background: #000; position: relative; }
+  .card .media video, .card .media img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: contain; background: #000; }
+  .card .media.grid2, .card .media.grid3, .card .media.grid4 { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .card .media.grid2 img, .card .media.grid3 img, .card .media.grid4 img { aspect-ratio: 1; object-fit: cover; }
+  .card .clip { position: absolute; top: 8px; right: 8px; font: 11px ui-monospace, Menlo, monospace; background: rgba(0,0,0,.65); color: #fff; padding: 3px 7px; border-radius: 6px; }
+  .card .clip a { color: #fff; }
+  .card figcaption { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; margin: 0; }
+  .card figcaption span:first-child { color: var(--ink); font-weight: 600; }
+  .card figcaption a { margin-left: auto; white-space: nowrap; }
+  .tweets.two { display: block; columns: 2; column-gap: 16px; }
+  @media (max-width: 760px) { .tweets.two { columns: 1; } }
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; margin: 0 0 32px; border-radius: 12px; overflow: hidden; }
+  .strip video { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; background: #000; }
+  @media (max-width: 620px) { .strip { grid-template-columns: repeat(2, 1fr); } }
+  .bars { margin: 8px 0 24px; }
+  .bars .row { display: grid; grid-template-columns: 130px 1fr 56px; gap: 10px; align-items: center; font-size: 13px; margin: 0 0 6px; }
+  .bars .row a { font-family: ui-monospace, Menlo, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bars .bar { height: 18px; background: var(--ink); border-radius: 3px; min-width: 3px; }
+  .bars .n { font-family: ui-monospace, Menlo, monospace; text-align: right; color: var(--muted); }
 </style>
 </head>
 <body>
 <main class="wide">
   <p class="kicker">MEMO · OPUS 5.6 ON X</p>
   <h1>Opus 5.6 and Sonnet 5.6 on X: what people built on launch day</h1>
-  <p class="subtitle">The most-liked posts, the best demos and the fringe cases, with the posts embedded</p>
+  <p class="subtitle">The most-liked posts, the best demos and the fringe cases, with the posts, images and clips</p>
   <p class="meta">December 21, 2026 · Claude · about 140 posts read in Chrome · 4 min read</p>
+
+  <div class="strip">
+    <video src="media/opus-5-6/2135115179168072052.mp4" poster="media/opus-5-6/2135115179168072052-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135116148907888835.mp4" poster="media/opus-5-6/2135116148907888835-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135145197570859121.mp4" poster="media/opus-5-6/2135145197570859121-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135110195638628677.mp4" poster="media/opus-5-6/2135110195638628677-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135105319038865833.mp4" poster="media/opus-5-6/2135105319038865833-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135099854766682270.mp4" poster="media/opus-5-6/2135099854766682270-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135145195868155910.mp4" poster="media/opus-5-6/2135145195868155910-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+    <video src="media/opus-5-6/2135104418165211159.mp4" poster="media/opus-5-6/2135104418165211159-0.jpg" muted loop playsinline autoplay preload="metadata"></video>
+  </div>
 
   <div class="point">
     <h2>TL;DR</h2>
@@ -86,49 +123,64 @@
   <section>
     <h2><span class="n">01</span>Most engagement</h2>
     <p>Ranked by likes, because X search results don't show view counts.</p>
-    <table class="data">
-      <tr><th class="num">Likes</th><th>Account</th><th>What it is</th></tr>
-      <tr><td class="num">70.8k</td><td><a href="https://x.com/claudeai/status/2135097185549070631">@claudeai</a></td><td>The launch post.</td></tr>
-      <tr><td class="num">29k</td><td><a href="https://x.com/ClaudeDevs/status/2135099285721289000">@ClaudeDevs</a></td><td>Holiday usage boost, posted alongside the launch.</td></tr>
-      <tr><td class="num">14.7k</td><td><a href="https://x.com/spicey_lemonade/status/2134362712088219705">@spicey_lemonade</a></td><td>A joke about the new AI-research safeguards, quoting Anthropic&#x27;s safeguards post.</td></tr>
-      <tr><td class="num">14.4k</td><td><a href="https://x.com/alexalbert__/status/2135100921264971953">@alexalbert__</a></td><td>Opus 4.5 vs 5.6, one prompt, side by side.</td></tr>
-      <tr><td class="num">8.9k</td><td><a href="https://x.com/claudeai/status/2135097186740224220">@claudeai</a></td><td>The headline claim: vision and spatial awareness.</td></tr>
-      <tr><td class="num">6.6k</td><td><a href="https://x.com/claudeai/status/2135097194029949001">@claudeai</a></td><td>Simulation and visualization demo.</td></tr>
-      <tr><td class="num">6.4k</td><td><a href="https://x.com/theo/status/2135097713289232403">@theo</a></td><td>Early-access verdict: new default model.</td></tr>
-      <tr><td class="num">5k</td><td><a href="https://x.com/theo/status/2135116259197145310">@theo</a></td><td>The best honest list: cursed faces, a lighthouse obsession, slightly worse to talk to.</td></tr>
-    </table>
+    <div class="bars">
+      <div class="row"><a href="https://x.com/claudeai/status/2135097185549070631">@claudeai</a><div class="bar" style="width:100.0%"></div><span class="n">70.8k</span></div>
+      <div class="row"><a href="https://x.com/ClaudeDevs/status/2135099285721289000">@ClaudeDevs</a><div class="bar" style="width:41.0%"></div><span class="n">29k</span></div>
+      <div class="row"><a href="https://x.com/spicey_lemonade/status/2134362712088219705">@spicey_lemonade</a><div class="bar" style="width:20.8%"></div><span class="n">14.7k</span></div>
+      <div class="row"><a href="https://x.com/alexalbert__/status/2135100921264971953">@alexalbert__</a><div class="bar" style="width:20.3%"></div><span class="n">14.4k</span></div>
+      <div class="row"><a href="https://x.com/claudeai/status/2135097186740224220">@claudeai</a><div class="bar" style="width:12.6%"></div><span class="n">8.9k</span></div>
+      <div class="row"><a href="https://x.com/claudeai/status/2135097194029949001">@claudeai</a><div class="bar" style="width:9.3%"></div><span class="n">6.6k</span></div>
+      <div class="row"><a href="https://x.com/theo/status/2135097713289232403">@theo</a><div class="bar" style="width:9.0%"></div><span class="n">6.4k</span></div>
+      <div class="row"><a href="https://x.com/theo/status/2135116259197145310">@theo</a><div class="bar" style="width:7.1%"></div><span class="n">5k</span></div>
+    </div>
     <div class="tweets two">
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Introducing Claude Opus 5.6 and Claude Sonnet 5.6.</p>@claudeai <a href="https://x.com/claudeai/status/2135097185549070631">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 70.8k likes · The launch post.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097185549070631.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135097185549070631" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.</p>
+        <div class="media"><video src="media/opus-5-6/2135097185549070631.mp4" poster="media/opus-5-6/2135097185549070631-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/claudeai/status/2135097185549070631">full video on X</a></span></div>
+        <figcaption><span>♥ 70.8k</span><span>The launch post.</span><a href="https://x.com/claudeai/status/2135097185549070631">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Up to 2x usage until Jan 3.</p>@ClaudeDevs <a href="https://x.com/ClaudeDevs/status/2135099285721289000">December 21, 2026</a></blockquote>
-        <figcaption><b>@ClaudeDevs</b> · 29k likes · Holiday usage boost, posted alongside the launch.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135099285721289000.jpg" alt="" loading="lazy"><div><b>ClaudeDevs</b><span>@ClaudeDevs · December 21</span></div><a class="x" href="https://x.com/ClaudeDevs/status/2135099285721289000" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Happy holidays! We’re giving you up to 2x usage until Jan 3, 4pm PT <br><br>You get it automatically if you’re on an eligible Pro, Max, Ultra or Team plan and your account was created before Dec 21, 10am PT. Have fun with Opus 5.6!<br><br>Terms apply https://support.claude.com/en/articles/19096155…</p>
+        <div class="media"><video src="media/opus-5-6/2135099285721289000.mp4" poster="media/opus-5-6/2135099285721289000-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/ClaudeDevs/status/2135099285721289000">full video on X</a></span></div>
+        <figcaption><span>♥ 29k</span><span>Holiday usage boost, posted alongside the launch.</span><a href="https://x.com/ClaudeDevs/status/2135099285721289000">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Just typed the word “gradient descent” into opus 5.6</p>@spicey_lemonade <a href="https://x.com/spicey_lemonade/status/2134362712088219705">December 19, 2026</a></blockquote>
-        <figcaption><b>@spicey_lemonade</b> · 14.7k likes · A joke about the new AI-research safeguards, quoting Anthropic's safeguards post.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2134362712088219705.jpg" alt="" loading="lazy"><div><b>spicylemonade</b><span>@spicey_lemonade · December 19</span></div><a class="x" href="https://x.com/spicey_lemonade/status/2134362712088219705" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Just typed the word “gradient descent” into opus 5.6</p><div class="qt">We’re expanding our safeguards on the use of Claude for AI research. Starting with our next Opus model, we’ll block research on LLM pretraining. These blocks will be visible, and blocked work will fall back to an earlier…</div>
+        <div class="media"><video src="media/opus-5-6/2134362712088219705.mp4" poster="media/opus-5-6/2134362712088219705-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/spicey_lemonade/status/2134362712088219705">full video on X</a></span></div>
+        <figcaption><span>♥ 14.7k</span><span>A joke about the new AI-research safeguards, quoting Anthropic&#x27;s safeguards post.</span><a href="https://x.com/spicey_lemonade/status/2134362712088219705">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">left: opus 4.5, right: opus 5.6, same prompt</p>@alexalbert__ <a href="https://x.com/alexalbert__/status/2135100921264971953">December 21, 2026</a></blockquote>
-        <figcaption><b>@alexalbert__</b> · 14.4k likes · Opus 4.5 vs 5.6, one prompt, side by side.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135100921264971953.jpg" alt="" loading="lazy"><div><b>Alex Albert</b><span>@alexalbert__ · December 21</span></div><a class="x" href="https://x.com/alexalbert__/status/2135100921264971953" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">left: opus 4.5 (best model at the start of 2026)<br><br>right: opus 5.6 (best model at the end of 2026)<br><br>same prompt given to both</p>
+        <div class="media grid1"><img src="media/opus-5-6/2135100921264971953-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 14.4k</span><span>Opus 4.5 vs 5.6, one prompt, side by side.</span><a href="https://x.com/alexalbert__/status/2135100921264971953">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 is a substantial improvement on Opus 5.5, particularly in vision and spatial awareness.</p>@claudeai <a href="https://x.com/claudeai/status/2135097186740224220">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 8.9k likes · The headline claim: vision and spatial awareness.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097186740224220.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135097186740224220" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 is a substantial improvement on Opus 5.5, particularly in vision and spatial awareness.<br><br>Sonnet 5.6 also shows greatly improved intelligence compared to Sonnet 5.5, and is more dependable for high-volume work.</p>
+        <div class="media grid1"><img src="media/opus-5-6/2135097186740224220-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 8.9k</span><span>The headline claim: vision and spatial awareness.</span><a href="https://x.com/claudeai/status/2135097186740224220">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">One continuous zoom from a redwood forest down to the atoms.</p>@claudeai <a href="https://x.com/claudeai/status/2135097194029949001">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 6.6k likes · Simulation and visualization demo.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097194029949001.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135097194029949001" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 is much better than Opus 5.5 at building simulations and visualizations.<br><br>Here, it used code to build one continuous zoom from a redwood forest down to the atoms, with a scale bar showing the zoom level.</p>
+        <div class="media"><video src="media/opus-5-6/2135097194029949001.mp4" poster="media/opus-5-6/2135097194029949001-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/claudeai/status/2135097194029949001">full video on X</a></span></div>
+        <figcaption><span>♥ 6.6k</span><span>Simulation and visualization demo.</span><a href="https://x.com/claudeai/status/2135097194029949001">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Anthropic let me test Opus 5.6 early.</p>@theo <a href="https://x.com/theo/status/2135097713289232403">December 21, 2026</a></blockquote>
-        <figcaption><b>@theo</b> · 6.4k likes · Early-access verdict: new default model.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097713289232403.jpg" alt="" loading="lazy"><div><b>Theo - t3.gg</b><span>@theo · December 21</span></div><a class="x" href="https://x.com/theo/status/2135097713289232403" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Anthropic let me test Opus 5.6 early. It’s absolutely nuts. My new default model. Will share more soon :)</p><div class="qt">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.</div>
+        <div class="media grid1"><img src="media/opus-5-6/2135097713289232403-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 6.4k</span><span>Early-access verdict: new default model.</span><a href="https://x.com/theo/status/2135097713289232403">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 weaknesses</p>@theo <a href="https://x.com/theo/status/2135116259197145310">December 21, 2026</a></blockquote>
-        <figcaption><b>@theo</b> · 5k likes · The best honest list: cursed faces, a lighthouse obsession, slightly worse to talk to.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135116259197145310.jpg" alt="" loading="lazy"><div><b>Theo - t3.gg</b><span>@theo · December 21</span></div><a class="x" href="https://x.com/theo/status/2135116259197145310" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 weaknesses:<br>- Sucks at modeling humans. Makes cursed faces.<br>- Weird obsession with lighthouses, similar to Astra and bells<br>- It is slightly worse to talk to than Opus 5.5, doesn’t catch up to the new bar set by Astra and Neon<br>- It’s absolute ass at writing copy</p>
+        
+        <figcaption><span>♥ 5k</span><span>The best honest list: cursed faces, a lighthouse obsession, slightly worse to talk to.</span><a href="https://x.com/theo/status/2135116259197145310">Open on X →</a></figcaption>
       </figure>
     </div>
   </section>
@@ -137,53 +189,77 @@
     <h2><span class="n">02</span>Best demos</h2>
     <p>Games, simulations and films, mostly one-shot and all code. The surprise is how many are explorable worlds, not clips.</p>
     <div class="tweets two">
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Racing sim Opus 5.6 one shot entirely in code</p>@alexalbert__ <a href="https://x.com/alexalbert__/status/2135115179168072052">December 21, 2026</a></blockquote>
-        <figcaption><b>@alexalbert__</b> · 4k likes · Racing sim, one shot, all code.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135115179168072052.jpg" alt="" loading="lazy"><div><b>Alex Albert</b><span>@alexalbert__ · December 21</span></div><a class="x" href="https://x.com/alexalbert__/status/2135115179168072052" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Racing sim Opus 5.6 one shot entirely in code is looking pretty good</p>
+        <div class="media"><video src="media/opus-5-6/2135115179168072052.mp4" poster="media/opus-5-6/2135115179168072052-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/alexalbert__/status/2135115179168072052">full video on X</a></span></div>
+        <figcaption><span>♥ 4k</span><span>Racing sim, one shot, all code.</span><a href="https://x.com/alexalbert__/status/2135115179168072052">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">26 letters teach themselves to cross a room in a physics simulation, then they race.</p>@claudeai <a href="https://x.com/claudeai/status/2135145195868155910">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 2.6k likes · Letters that learn to walk, then race. Built by an early tester.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135145195868155910.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135145195868155910" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Some early experiments with Claude Opus 5.6 and Claude Sonnet 5.6: <br><br>26 letters teach themselves to cross a room in a physics simulation, then they race. Built by @TylerNishida with Opus 5.6.</p>
+        <div class="media"><video src="media/opus-5-6/2135145195868155910.mp4" poster="media/opus-5-6/2135145195868155910-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/claudeai/status/2135145195868155910">full video on X</a></span></div>
+        <figcaption><span>♥ 2.6k</span><span>Letters that learn to walk, then race. Built by an early tester.</span><a href="https://x.com/claudeai/status/2135145195868155910">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 and Opus 5.5 solve the same jigsaw puzzle.</p>@claudeai <a href="https://x.com/claudeai/status/2135097195284324682">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 3.5k likes · Computer use: same jigsaw, same time limit, 5.5 vs 5.6.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097195284324682.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135097195284324682" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6’s improvements in vision and spatial awareness also apply to computer use.<br><br>We asked Opus 5.6 and Opus 5.5 to solve the same jigsaw puzzle with the same time limit. Opus 5.6 finished in all five runs in 13 to 17 minutes. Opus 5.5 did not finish any.</p>
+        <div class="media"><video src="media/opus-5-6/2135097195284324682.mp4" poster="media/opus-5-6/2135097195284324682-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/claudeai/status/2135097195284324682">full video on X</a></span></div>
+        <figcaption><span>♥ 3.5k</span><span>Computer use: same jigsaw, same time limit, 5.5 vs 5.6.</span><a href="https://x.com/claudeai/status/2135097195284324682">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">This ant sim absolutely mogged Astra 6.3.</p>@ForwardEditor <a href="https://x.com/ForwardEditor/status/2135105319038865833">December 21, 2026</a></blockquote>
-        <figcaption><b>@ForwardEditor</b> · 1.4k likes · Ant colony sim vs three days of hand-steering.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135105319038865833.jpg" alt="" loading="lazy"><div><b>Future Brian</b><span>@ForwardEditor · December 21</span></div><a class="x" href="https://x.com/ForwardEditor/status/2135105319038865833" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">I had early access to Claude Opus 5.6<br><br>This ant sim absolutely mogged Astra 6.3 and made me sad, not joking. I was making my ant sim for 3 days and steering it and asking for more, more, more, then popped this into Opus 5.6 and let it run overnight. I GASPED in the morning when I …</p>
+        <div class="media"><video src="media/opus-5-6/2135105319038865833.mp4" poster="media/opus-5-6/2135105319038865833-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/ForwardEditor/status/2135105319038865833">full video on X</a></span></div>
+        <figcaption><span>♥ 1.4k</span><span>Ant colony sim vs three days of hand-steering.</span><a href="https://x.com/ForwardEditor/status/2135105319038865833">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">I&#x27;ve turned my hometown in Germany into a giant open world sandbox.</p>@felixrieseberg <a href="https://x.com/felixrieseberg/status/2135104418165211159">December 21, 2026</a></blockquote>
-        <figcaption><b>@felixrieseberg</b> · 1.5k likes · A personal build instead of a one-shot demo.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135104418165211159.jpg" alt="" loading="lazy"><div><b>Felix Rieseberg</b><span>@felixrieseberg · December 21</span></div><a class="x" href="https://x.com/felixrieseberg/status/2135104418165211159" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Instead of making some one-shot demos with Opus 5.6, I&#x27;ve been building something more personal: I&#x27;ve turned my hometown in Germany into a giant open world sandbox.<br><br>You should check it out, it&#x27;s really fun: https://ruhrside.com</p>
+        <div class="media"><video src="media/opus-5-6/2135104418165211159.mp4" poster="media/opus-5-6/2135104418165211159-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/felixrieseberg/status/2135104418165211159">full video on X</a></span></div>
+        <figcaption><span>♥ 1.5k</span><span>A personal build instead of a one-shot demo.</span><a href="https://x.com/felixrieseberg/status/2135104418165211159">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">500 cities as snow globes, nested within one another.</p>@edwinarbus <a href="https://x.com/edwinarbus/status/2135116148907888835">December 21, 2026</a></blockquote>
-        <figcaption><b>@edwinarbus</b> · 618 likes · Explorable nested snow-globe cities.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135116148907888835.jpg" alt="" loading="lazy"><div><b>edwin</b><span>@edwinarbus · December 21</span></div><a class="x" href="https://x.com/edwinarbus/status/2135116148907888835" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 built mini-models of 500 cities as snow globes, and nested them within one another. They are all fully explorable environments (this is a screen recording!).<br><br>5.6 is incredibly creative and detailed. It coded up each snow globe with its own style and material! Tokyo is …</p>
+        <div class="media"><video src="media/opus-5-6/2135116148907888835.mp4" poster="media/opus-5-6/2135116148907888835-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/edwinarbus/status/2135116148907888835">full video on X</a></span></div>
+        <figcaption><span>♥ 618</span><span>Explorable nested snow-globe cities.</span><a href="https://x.com/edwinarbus/status/2135116148907888835">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">A snowboarding game you can play with your body.</p>@maxleiter <a href="https://x.com/maxleiter/status/2135110195638628677">December 21, 2026</a></blockquote>
-        <figcaption><b>@maxleiter</b> · 509 likes · Artifacts can use your camera now.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135110195638628677.jpg" alt="" loading="lazy"><div><b>Max Leiter</b><span>@maxleiter · December 21</span></div><a class="x" href="https://x.com/maxleiter/status/2135110195638628677" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 and I made a snowboarding game you can play with your body<br><br>Claude artifacts can use your camera now, so you can too: <br><br>https://claude.ai/artifact/RcbnU7bwzvEfy3DLerYxSz?sk=kQ7u0Ou0XD5TywQZg23w_A…</p>
+        <div class="media"><video src="media/opus-5-6/2135110195638628677.mp4" poster="media/opus-5-6/2135110195638628677-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/maxleiter/status/2135110195638628677">full video on X</a></span></div>
+        <figcaption><span>♥ 509</span><span>Artifacts can use your camera now.</span><a href="https://x.com/maxleiter/status/2135110195638628677">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">A team of 20 subagents, 44 minutes, a photorealistic shooter in the browser.</p>@dummerspast39 <a href="https://x.com/dummerspast39/status/2135111025188065743">December 21, 2026</a></blockquote>
-        <figcaption><b>@dummerspast39</b> · 589 likes · Subagent swarm to a browser shooter.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135111025188065743.jpg" alt="" loading="lazy"><div><b>Binkg</b><span>@dummerspast39 · December 21</span></div><a class="x" href="https://x.com/dummerspast39/status/2135111025188065743" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">I gave Claude Opus 5.6 a team of 20 subagents and told it to go completely crazy.<br><br>44 minutes later I had a photorealistic shooter running in my browser, for about 4% of my Ultra plan&#x27;s weekly limit.<br><br>A flooded neon street at 2 AM in the middle of a thunderstorm. You crash …</p>
+        <div class="media"><video src="media/opus-5-6/2135111025188065743.mp4" poster="media/opus-5-6/2135111025188065743-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/dummerspast39/status/2135111025188065743">full video on X</a></span></div>
+        <figcaption><span>♥ 589</span><span>Subagent swarm to a browser shooter.</span><a href="https://x.com/dummerspast39/status/2135111025188065743">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Physics simulations for a slow-motion video.</p>@alexmichael <a href="https://x.com/alexmichael/status/2135099854766682270">December 21, 2026</a></blockquote>
-        <figcaption><b>@alexmichael</b> · 194 likes · Water balloon, milk splash, match, popcorn, all simulated.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135099854766682270.jpg" alt="" loading="lazy"><div><b>Alex</b><span>@alexmichael · December 21</span></div><a class="x" href="https://x.com/alexmichael/status/2135099854766682270" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Claude Opus 5.6 wrote physics simulations to make this slow-motion video <br><br>A water balloon bursting, milk splashing, a match flaring, and popcorn popping, all simulated</p>
+        <div class="media"><video src="media/opus-5-6/2135099854766682270.mp4" poster="media/opus-5-6/2135099854766682270-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/alexmichael/status/2135099854766682270">full video on X</a></span></div>
+        <figcaption><span>♥ 194</span><span>Water balloon, milk splash, match, popcorn, all simulated.</span><a href="https://x.com/alexmichael/status/2135099854766682270">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">cool, make a movie. 70 minutes later:</p>@lenny_enderle <a href="https://x.com/lenny_enderle/status/2135125370705944919">December 21, 2026</a></blockquote>
-        <figcaption><b>@lenny_enderle</b> · 482 likes · “Make a movie.”</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135125370705944919.jpg" alt="" loading="lazy"><div><b>Lenny Enderle</b><span>@lenny_enderle · December 21</span></div><a class="x" href="https://x.com/lenny_enderle/status/2135125370705944919" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">anthropic: here&#x27;s opus 5.6, look at these benchmarks.<br><br>me: cool, make a movie.<br><br>70 minutes later:</p>
+        <div class="media"><video src="media/opus-5-6/2135125370705944919.mp4" poster="media/opus-5-6/2135125370705944919-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/lenny_enderle/status/2135125370705944919">full video on X</a></span></div>
+        <figcaption><span>♥ 482</span><span>“Make a movie.”</span><a href="https://x.com/lenny_enderle/status/2135125370705944919">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">I had a chance to try Opus 5.6 before release.</p>@emollick <a href="https://x.com/emollick/status/2135097816351699390">December 21, 2026</a></blockquote>
-        <figcaption><b>@emollick</b> · 913 likes · Ethan Mollick's early-access roundup: games, a movie and more.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097816351699390.jpg" alt="" loading="lazy"><div><b>Ethan Mollick</b><span>@emollick · December 21</span></div><a class="x" href="https://x.com/emollick/status/2135097816351699390" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">I had a chance to try Opus 5.6 before release &amp; the takeoff in AI ability is now obvious.<br><br>I have many things to share. In this post alone: novel video games, a movie, 30 years of human research done in a prompt and a language model made of brass &amp; gears. https://open.substack.com/pub/oneusefulthing/p/machines-i-built-in-my-sleep?r=i5f7&amp;utm_campaign=post&amp;utm_medium=web&amp;showWelcomeOnShare=true…</p>
+        <div class="media"><video src="media/opus-5-6/2135097816351699390.mp4" poster="media/opus-5-6/2135097816351699390-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/emollick/status/2135097816351699390">full video on X</a></span></div>
+        <figcaption><span>♥ 913</span><span>Ethan Mollick&#x27;s early-access roundup: games, a movie and more.</span><a href="https://x.com/emollick/status/2135097816351699390">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">A dinosaur in a forest, made in 3D software, 5.5 vs 5.6.</p>@claudeai <a href="https://x.com/claudeai/status/2135145199773073510">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 325 likes · 3D software, same prompt.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135145199773073510.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135145199773073510" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Claude Opus 5.5 and Claude Opus 5.6 got the same prompt for a dinosaur in a forest, made in 3D software.</p>
+        <div class="media"><video src="media/opus-5-6/2135145199773073510.mp4" poster="media/opus-5-6/2135145199773073510-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/claudeai/status/2135145199773073510">full video on X</a></span></div>
+        <figcaption><span>♥ 325</span><span>3D software, same prompt.</span><a href="https://x.com/claudeai/status/2135145199773073510">Open on X →</a></figcaption>
       </figure>
     </div>
   </section>
@@ -192,37 +268,60 @@
     <h2><span class="n">03</span>Fringe examples</h2>
     <p>Hardware, science and the odd uses, the ones closest to labs and robots.</p>
     <div class="tweets two">
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 vs Opus 5.5 at dots and boxes, using a robot arm on a whiteboard.</p>@claudeai <a href="https://x.com/claudeai/status/2135145197570859121">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 307 likes · A robot arm on a whiteboard at Adom Industries. 5.6 won 24 of 30.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135145197570859121.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135145197570859121" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Claude Opus 5.6 takes on Opus 5.5 at dots and boxes, using a robot arm on a whiteboard at @Adom_Industries&#x27; electronics-prototyping lab. Opus 5.6 won 24 of 30 games.</p>
+        <div class="media"><video src="media/opus-5-6/2135145197570859121.mp4" poster="media/opus-5-6/2135145197570859121-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/claudeai/status/2135145197570859121">full video on X</a></span></div>
+        <figcaption><span>♥ 307</span><span>A robot arm on a whiteboard at Adom Industries. 5.6 won 24 of 30.</span><a href="https://x.com/claudeai/status/2135145197570859121">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 scores 0.8% (1 of 120) on Six Easy Tasks on real robot arms.</p>@robocurve <a href="https://x.com/robocurve/status/2135153662658068630">December 21, 2026</a></blockquote>
-        <figcaption><b>@robocurve</b> · 7 likes · The reality check: everyday tasks on real arms are still nearly zero for every model.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135153662658068630.jpg" alt="" loading="lazy"><div><b>Robocurve</b><span>@robocurve · December 21</span></div><a class="x" href="https://x.com/robocurve/status/2135153662658068630" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Claude Opus 5.6 scores 0.8% (1 of 120) on Six Easy Tasks (SET), our benchmark of everyday tasks for AI models on real robot arms.<br><br>GPT-6.3 Astra scores 1.7% (2 of 120). The models are too close to rank (95% CIs: Opus 0.1-4.6%, Astra 0.5-5.9%).<br><br>A human teleoperator scores 100%.</p>
+        <div class="media"><video src="media/opus-5-6/2135153662658068630.mp4" poster="media/opus-5-6/2135153662658068630-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/robocurve/status/2135153662658068630">full video on X</a></span></div>
+        <figcaption><span>♥ 7</span><span>The reality check: everyday tasks on real arms are still nearly zero for every model.</span><a href="https://x.com/robocurve/status/2135153662658068630">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Can Claude do real materials science and hardware engineering work?</p>@JinghanOng <a href="https://x.com/JinghanOng/status/2135123000131477856">December 21, 2026</a></blockquote>
-        <figcaption><b>@JinghanOng</b> · 19 likes · A thread from someone working on this at Anthropic.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135123000131477856.jpg" alt="" loading="lazy"><div><b>jing</b><span>@JinghanOng · December 21</span></div><a class="x" href="https://x.com/JinghanOng/status/2135123000131477856" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">1/ Can Claude do real materials science and hardware engineering work? I work on this at Anthropic, and Opus 5.6 is out today, so I wanted to share a few things we tried, side by side with Opus 5.5! </p><div class="qt">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.</div>
+        <div class="media grid1"><img src="media/opus-5-6/2135123000131477856-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 19</span><span>A thread from someone working on this at Anthropic.</span><a href="https://x.com/JinghanOng/status/2135123000131477856">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.5 vs Opus 5.6 designing a PCB motor.</p>@Michaelskywal <a href="https://x.com/Michaelskywal/status/2135100685297299545">December 21, 2026</a></blockquote>
-        <figcaption><b>@Michaelskywal</b> · 41 likes · Hardware and mechanical design test.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135100685297299545.jpg" alt="" loading="lazy"><div><b>Michael W.</b><span>@Michaelskywal · December 21</span></div><a class="x" href="https://x.com/Michaelskywal/status/2135100685297299545" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Anthropic published a video of Opus 5.5 vs opus 5.6 designing a PCB motor, thats a pretty good task to test a models hardware design skills and mechanical design skills<br>https://anthropic.com/claude-opus-5-6-and-sonnet-5-6…<br>&lt;Opus 5.5    Opus 5.6&gt;</p>
+        <div class="media grid1"><img src="media/opus-5-6/2135100685297299545-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 41</span><span>Hardware and mechanical design test.</span><a href="https://x.com/Michaelskywal/status/2135100685297299545">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Research the layout of SFO airport, then build an animation.</p>@simonw <a href="https://x.com/simonw/status/2135105357316071447">December 21, 2026</a></blockquote>
-        <figcaption><b>@simonw</b> · 352 likes · Research first, then 3D.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135105357316071447.jpg" alt="" loading="lazy"><div><b>Simon Willison</b><span>@simonw · December 21</span></div><a class="x" href="https://x.com/simonw/status/2135105357316071447" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 is apparently better at 3D, so...<br><br>&gt; Research detailed diagram maps of the layout of SFO airport, and then build me an animation where the airport terminal buildings all stand up together into a giant stomping mech robot and stomp around a bit, make sure the physics of …</p>
+        <div class="media"><video src="media/opus-5-6/2135105357316071447.mp4" poster="media/opus-5-6/2135105357316071447-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/simonw/status/2135105357316071447">full video on X</a></span></div>
+        <figcaption><span>♥ 352</span><span>Research first, then 3D.</span><a href="https://x.com/simonw/status/2135105357316071447">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">I gave an early version some music I made.</p>@kieranklaassen <a href="https://x.com/kieranklaassen/status/2135098380602982533">December 21, 2026</a></blockquote>
-        <figcaption><b>@kieranklaassen</b> · 93 likes · The slow use case: listening and feedback, not flashy visuals.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135098380602982533.jpg" alt="" loading="lazy"><div><b>Kieran Klaassen</b><span>@kieranklaassen · December 21</span></div><a class="x" href="https://x.com/kieranklaassen/status/2135098380602982533" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">I love Opus 5.6, and not because of the flashy visuals and amazing one-shotted shit. I prefer fine-dining over fast food most days.<br><br>I gave an early version some music I made 3 years ago and prompted it with this:<br><br>“Make a music video for this track by me, Kieran Klaassen. Make …</p><div class="qt">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.</div>
+        <div class="media"><video src="media/opus-5-6/2135098380602982533.mp4" poster="media/opus-5-6/2135098380602982533-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/kieranklaassen/status/2135098380602982533">full video on X</a></span></div>
+        <figcaption><span>♥ 93</span><span>The slow use case: listening and feedback, not flashy visuals.</span><a href="https://x.com/kieranklaassen/status/2135098380602982533">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">148 million tokens building an entire city in a single Blender scene.</p>@axultan <a href="https://x.com/axultan/status/2135136532034093296">December 21, 2026</a></blockquote>
-        <figcaption><b>@axultan</b> · 335 likes · AAA-scale Blender city.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135136532034093296.jpg" alt="" loading="lazy"><div><b>Axultan</b><span>@axultan · December 21</span></div><a class="x" href="https://x.com/axultan/status/2135136532034093296" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">I wanted to see how far we can push Claude Opus 5.6 to build an AAA-level game<br><br>we spent 148 MILLION tokens at @higgsfield building an entire city in a single Blender scene<br><br>&gt; 10,960 individual objects<br>&gt; 29 million unique triangles<br>&gt; 2,231 light sources<br><br>Claude Opus 5.6 for code …</p><div class="qt">Meet Higgsfield x Claude Opus 5.6 for Meta Ads.
+
+Powered by Muse Video 2, Claude takes your product and generates high-converting paid ad creatives.
+
+With Higgsfield MCP, Claude will:
+
+&gt; Launch the campaign
+&gt; Test every …</div>
+        <div class="media"><video src="media/opus-5-6/2135136532034093296.mp4" poster="media/opus-5-6/2135136532034093296-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/axultan/status/2135136532034093296">full video on X</a></span></div>
+        <figcaption><span>♥ 335</span><span>AAA-scale Blender city.</span><a href="https://x.com/axultan/status/2135136532034093296">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Using Opus 5.6 to draft an Out of Office email for the holidays</p>@BoringBiz_ <a href="https://x.com/BoringBiz_/status/2135104084604493846">December 21, 2026</a></blockquote>
-        <figcaption><b>@BoringBiz_</b> · 3.4k likes · The joke that lands every launch.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135104084604493846.jpg" alt="" loading="lazy"><div><b>Boring_Business</b><span>@BoringBiz_ · December 21</span></div><a class="x" href="https://x.com/BoringBiz_/status/2135104084604493846" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Using Opus 5.6 to draft an Out of Office outlook email for the holidays</p><div class="qt">Introducing Claude Opus 5.6 and Claude Sonnet 5.6, two much more intelligent models for coding, analysis, and design, with strong safeguards in high-risk areas.</div>
+        <div class="media"><video src="media/opus-5-6/2135104084604493846.mp4" poster="media/opus-5-6/2135104084604493846-0.jpg" muted loop playsinline preload="none" controls></video><span class="clip">20s clip · <a href="https://x.com/BoringBiz_/status/2135104084604493846">full video on X</a></span></div>
+        <figcaption><span>♥ 3.4k</span><span>The joke that lands every launch.</span><a href="https://x.com/BoringBiz_/status/2135104084604493846">Open on X →</a></figcaption>
       </figure>
     </div>
   </section>
@@ -231,21 +330,29 @@
     <h2><span class="n">04</span>Safeguard friction</h2>
     <p>Anthropic says it would rather start too strict and narrow the safeguards later. These are the edges people are hitting on day one.</p>
     <div class="tweets two">
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">#1 on RSI Index tasks it completed, but refused Compression and LM Training.</p>@ValsAI <a href="https://x.com/ValsAI/status/2135098969021903277">December 21, 2026</a></blockquote>
-        <figcaption><b>@ValsAI</b> · 659 likes · Top score, but refused the pre-training tasks under the new safeguard.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135098969021903277.jpg" alt="" loading="lazy"><div><b>Vals AI</b><span>@ValsAI · December 21</span></div><a class="x" href="https://x.com/ValsAI/status/2135098969021903277" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 from @AnthropicAI is #1 on RSI Index tasks it completed, but refused Compression and LM Training under a new frontier LLM safeguard, particularly pre-training.<br><br>With Opus 5.5&#x27;s scores for those, it&#x27;s #1 at 43.4% (GPT-Ada 38.3%). Scored as zero, it&#x27;s 18.5% (#27 of 33).</p>
+        <div class="media grid1"><img src="media/opus-5-6/2135098969021903277-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 659</span><span>Top score, but refused the pre-training tasks under the new safeguard.</span><a href="https://x.com/ValsAI/status/2135098969021903277">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Opus 5.6 is refusing to create SVG of controllers.</p>@kdnbmb <a href="https://x.com/kdnbmb/status/2135102837952540957">December 21, 2026</a></blockquote>
-        <figcaption><b>@kdnbmb</b> · 124 likes · An odd refusal: game-controller SVGs.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135102837952540957.jpg" alt="" loading="lazy"><div><b>Intius</b><span>@kdnbmb · December 21</span></div><a class="x" href="https://x.com/kdnbmb/status/2135102837952540957" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Opus 5.6 is refusing to create SVG of controllers...<br><br>Apparently it&#x27;s some type of model rule.<br><br>I find it extremely weird, OpenAI and Google models have got 0 issues with such requests. <br><br>Sure i guess.</p>
+        <div class="media grid1"><img src="media/opus-5-6/2135102837952540957-0.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 124</span><span>An odd refusal: game-controller SVGs.</span><a href="https://x.com/kdnbmb/status/2135102837952540957">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Flagging local AI questions as risky.</p>@songjun <a href="https://x.com/songjun/status/2134541502718398843">December 2026</a></blockquote>
-        <figcaption><b>@songjun</b> · 2.6k likes · Questions about running local models get flagged.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2134541502718398843.jpg" alt="" loading="lazy"><div><b>Jun Song</b><span>@songjun · December 2026</span></div><a class="x" href="https://x.com/songjun/status/2134541502718398843" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Looks like the model (likely routed to Opus-5.6 with stricter guardrails) is flagging local AI questions as risky.<br><br>Not even working with uncensored models. Just asked for hardware recommendations to run local AI.<br><br>They aren&#x27;t just banning training anymore. They&#x27;re trying to stop …</p>
+        <div class="media grid4"><img src="media/opus-5-6/2134541502718398843-0.jpg" alt="" loading="lazy"><img src="media/opus-5-6/2134541502718398843-1.jpg" alt="" loading="lazy"><img src="media/opus-5-6/2134541502718398843-2.jpg" alt="" loading="lazy"><img src="media/opus-5-6/2134541502718398843-3.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 2.6k</span><span>Questions about running local models get flagged.</span><a href="https://x.com/songjun/status/2134541502718398843">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">At present the models’ safeguards are conservative.</p>@claudeai <a href="https://x.com/claudeai/status/2135097190540304471">December 21, 2026</a></blockquote>
-        <figcaption><b>@claudeai</b> · 2.3k likes · Anthropic's own note: start strict, then narrow.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135097190540304471.jpg" alt="" loading="lazy"><div><b>Claude</b><span>@claudeai · December 21</span></div><a class="x" href="https://x.com/claudeai/status/2135097190540304471" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">At present the models’ safeguards are conservative, and we know they might prevent some users from doing valuable work.<br><br>We’d rather start too strict, and narrow the safeguards as we reduce false positives over time, than risk harm.</p>
+        <div class="media grid1"><img src="media/opus-5-6/2135097190540304471-3.jpg" alt="" loading="lazy"></div>
+        <figcaption><span>♥ 2.3k</span><span>Anthropic&#x27;s own note: start strict, then narrow.</span><a href="https://x.com/claudeai/status/2135097190540304471">Open on X →</a></figcaption>
       </figure>
     </div>
   </section>
@@ -253,13 +360,17 @@
   <section>
     <h2><span class="n">05</span>Tips going around</h2>
     <div class="tweets two">
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">When you switch to Opus 5.6, delete your claudemd files.</p>@theo <a href="https://x.com/theo/status/2135112875991805995">December 21, 2026</a></blockquote>
-        <figcaption><b>@theo</b> · 2.6k likes · Old CLAUDE.md rules may hurt more than help.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135112875991805995.jpg" alt="" loading="lazy"><div><b>Theo - t3.gg</b><span>@theo · December 21</span></div><a class="x" href="https://x.com/theo/status/2135112875991805995" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">Random observations about Opus 5.6 in my testing:<br><br>- Huge leap in ability to grind out performance fixes. First model to beat Neon here.<br>- Significant bump in understanding of &quot;time&quot;. Better at planning around a schedule. Can make a well-paced game, trailer, video edit, etc<br>-</p>
+        
+        <figcaption><span>♥ 2.6k</span><span>Old CLAUDE.md rules may hurt more than help.</span><a href="https://x.com/theo/status/2135112875991805995">Open on X →</a></figcaption>
       </figure>
-      <figure>
-        <blockquote class="twitter-tweet" data-dnt="true" data-conversation="none"><p lang="en">Give it the full problem and a way to check its own work.</p>@ClaudeDevs <a href="https://x.com/ClaudeDevs/status/2135116570699657491">December 21, 2026</a></blockquote>
-        <figcaption><b>@ClaudeDevs</b> · 6.1k likes · The official guide, run side by side on 5.5 and 5.6.</figcaption>
+      <figure class="card">
+        <div class="hd"><img class="av" src="media/opus-5-6/av-2135116570699657491.jpg" alt="" loading="lazy"><div><b>ClaudeDevs</b><span>@ClaudeDevs · December 21</span></div><a class="x" href="https://x.com/ClaudeDevs/status/2135116570699657491" aria-label="Open on X">𝕏</a></div>
+        <p class="tx">You can hand Opus 5.6 bigger jobs once you give it the full problem and a way to check its own work.<br><br>We wrote a guide that runs the same prompts on Opus 5.5 and 5.6 side by side, with what we learned about getting the most out of it.</p>
+        
+        <figcaption><span>♥ 6.1k</span><span>The official guide, run side by side on 5.5 and 5.6.</span><a href="https://x.com/ClaudeDevs/status/2135116570699657491">Open on X →</a></figcaption>
       </figure>
     </div>
   </section>
@@ -270,13 +381,13 @@
   </div>
 
   <div class="footnotes">
-    <p>Method: X searches for “opus 5.6”, “sonnet 5.6”, video-only results, likes over 1,500, and hardware and science keywords, read in Chrome on December 21, 2026. Like counts were taken then and will have changed. If embeds are blocked, each post falls back to a short quote and a link.</p>
+    <p>Method: X searches for “opus 5.6”, “sonnet 5.6”, video-only results, likes over 1,500, and hardware and science keywords, read in Chrome on December 21, 2026. Like counts were taken then and will have changed. Images and 20-second silent clips are saved copies of each post's media; every card links to the original post for full video and sound.</p>
   </div>
 </main>
 <script>
-/* X embeds: the one external script on this page; posts fall back to quoted text + link if it is blocked */
-document.querySelectorAll('blockquote.twitter-tweet').forEach(b=>{if(matchMedia('(prefers-color-scheme: dark)').matches)b.setAttribute('data-theme','dark');});
-const s=document.createElement('script');s.async=true;s.src='https://platform.twitter.com/widgets.js';document.body.appendChild(s);
+/* play clips only while on screen */
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload="auto";v.play().catch(()=>{});}else v.pause();}),{threshold:.35});
+document.querySelectorAll('video').forEach(v=>io.observe(v));
 </script>
 </body>
 </html>
