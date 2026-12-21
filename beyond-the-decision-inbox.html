@@ -62,7 +62,7 @@
   .protos a.p:hover b, .protos a.p:focus b { text-decoration: underline; }
   ol.recs { padding-left: 22px; margin: 0 0 14px; }
   ol.recs li { margin: 0 0 12px; }
-  .shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #1a1830; }
+  .shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #2a8c99; }
   .hero { margin: -8px 0 40px; }
 </style>
 </head>
@@ -70,8 +70,8 @@
 <main>
   <p class="kicker">MEMO · AGENT INTERFACES</p>
   <h1>Build agent interfaces around open threads and keep the inbox nearly empty</h1>
-  <p class="subtitle">What the decision inbox debate gets right, what attention research and fleet operators say, and three prototypes to try.</p>
-  <p class="meta">Dec 20, 2026 · Matt · Memo Writer · 8 min read</p>
+  <p class="subtitle">What the decision inbox debate gets right, what attention research and fleet operators say, and four working prototypes to try.</p>
+  <p class="meta">Dec 21, 2026 · Matt · Memo Writer · 9 min read</p>
 
   <div class="point">
     <h2>The Point</h2>
@@ -80,8 +80,8 @@
   </div>
 
   <figure class="shot hero">
-    <video src="agent-ux/media/studio-world.mp4" poster="agent-ux/media/studio-world.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="Mockup: a studio's agents as floating islands. Two yellow pings need a person; the camera flies to the Events island, a briefing with three priced options appears, the counter is accepted and the ping clears."></video>
-    <figcaption>Mockup, simulated data. <a href="agent-ux/studio-world.html">Studio world</a>: each area of the studio is an island, agents work on it, and only two yellow pings need you. Press Next and the camera flies to the call, shows a briefing with a default, and clears it.</figcaption>
+    <video src="agent-ux/media/studio-world.mp4" poster="agent-ux/media/studio-world.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="A studio's agents on five small islands. A yellow balloon rises over the Events island. The camera flies in, three venue options appear on the ground in turn, the counter-offer is accepted, and three new threads start on three islands."></video>
+    <figcaption><a href="agent-ux/studio-world.html">Studio world</a>, playable, simulated data. Every thread is a building going up. A yellow balloon means an agent needs you, and it sinks as the deadline nears. Point at an option and it appears on the island before you commit.</figcaption>
   </figure>
 
   <section>
@@ -99,8 +99,8 @@
     </figure>
     <p>The builders who tried it were the sharpest critics. Ayman Nadeem prototyped one at Nuanced and did not ship it: clearing it felt like admin, asks arrived stripped of context, and decisions were rarely independent.<sup><a href="#fn3" id="r3">3</a></sup> Alfred Lua noted it casts you as a CEO receiving plans, when real CEOs read, consult and ask.<sup><a href="#fn4" id="r4">4</a></sup> Clement Hoang put the endgame plainly: an employee who sends 40 approvals a day isn't ready for the job, and the asks that remain will look like a short meeting.<sup><a href="#fn5" id="r5">5</a></sup></p>
     <figure class="shot">
-      <img src="agent-ux/media/decision-inbox.jpg" width="1600" height="900" alt="Mockup of a decision inbox organized by thread. One decision shows two newsletter covers side by side, a recommended pick, a default if you do nothing, and a voice reply bar." loading="lazy">
-      <figcaption>Mockup, simulated data. <a href="agent-ux/decision-inbox.html">The inbox at its best</a>, in the spirit of Savannah Feder's demo: the sidebar is threads, the options are the work itself, and doing nothing has a stated default. Kept this way, the inbox is a fine interrupt lane.<sup><a href="#fn2">2</a></sup></figcaption>
+      <img src="agent-ux/media/decision-inbox.jpg" width="1600" height="900" alt="A decision inbox showing one question, which venue to book. Each of three options is drawn as the room with a dot per guest; the smallest leaves 14 red dots outside." loading="lazy">
+      <figcaption><a href="agent-ux/decision-inbox.html">The inbox at its best</a>, working, simulated data, in the spirit of Savannah Feder's demo.<sup><a href="#fn2">2</a></sup> One question at a time, each option drawn as the room with a dot per guest, and the effect on later work printed beneath. The rail also says when the next question is due, so you can stop checking.</figcaption>
     </figure>
     <p class="implication">The camps disagree on the surface. All of them are describing the cost of context.</p>
   </section>
@@ -128,10 +128,11 @@
   <section>
     <h2><span class="n">03</span>People who already supervise fleets run boards and maps, with rare precise alerts</h2>
     <p>Paris air traffic controllers kept paper flight strips for decades because each strip is a placeholder for one commitment that can be moved, annotated and seen by the team; Wendy Mackay's four-month study argued for augmenting them, not replacing them.<sup><a href="#fn12" id="r12">12</a></sup> Radar gives the spatial overview and conflict alerts stay rare. Waymo is the real decision inbox: about 70 remote assistants for roughly 3,000 cars, near 1 to 43, and it works because each ask is narrow, framed and independent, and the car can still refuse the guidance.<sup><a href="#fn13" id="r13">13</a></sup> Knowledge work rarely has asks that clean.</p>
-    <p>That is why the open world idea deserves a place beside the board. Harj Taggar, a YC partner, posted on Dec 19 that the more his OpenClaw setup could do, the more open loops he had to track across his life. A to-do list or queue view failed him, so he had a model build those loops into a 3D Civilization-style map, with his real house and the YC office drawn as places on it.<sup><a href="#fn14" id="r14">14</a></sup> The post drew 586K views and more bookmarks (4.8K) than likes (2.8K), which suggests people saved it as a pattern to copy. His framing matches the replies under Cole's post: the unit is the open loop. The lineage is Ender commanding fleets through squad leaders, or a StarCraft player running hundreds of units with a minimap, control groups and alerts that jump you to the trouble. Same monitoring, same treatment of action, different surface. The constraint comes from Chris Noessel's reading of Iron Man: JARVIS does the flying, and the dense HUD mostly keeps Tony feeling in control.<sup><a href="#fn15" id="r15">15</a></sup> Every glyph on a map must lead to an action, or it is a placebo.</p>
+    <p>That is why the open world idea deserves a place beside the board. Harj Taggar, a YC partner, posted on Dec 19 that the more his OpenClaw setup could do, the more open loops he had to track across his life. A to-do list or queue view failed him, so he had a model build those loops into a 3D Civilization-style map, with his real house and the YC office drawn as places on it.<sup><a href="#fn14" id="r14">14</a></sup> The post drew 586K views and more bookmarks (4.8K) than likes (2.8K), which suggests people saved it as a pattern to copy. His framing matches the replies under Cole's post: the unit is the open loop. The lineage is Ender commanding fleets through squad leaders, or a StarCraft player running hundreds of units with a minimap, control groups and alerts that jump you to the trouble. Same monitoring, same treatment of action, different surface. The constraint comes from Chris Noessel's reading of Iron Man: JARVIS does the flying, and the dense HUD mostly keeps Tony feeling in control.<sup><a href="#fn16" id="r16">16</a></sup> Every glyph on a map must lead to an action, or it is a placebo.</p>
+    <p>Two public tools reached the same signal independently. Ido Salomon's AgentCraft puts coding agents on a strategy-game map as heroes and raises a question mark over any hero that needs you. Pixel Agents, at 10.7k GitHub stars, seats them in a tiny office and pops a speech bubble when one is stuck waiting for input.<sup><a href="#fn15" id="r15">15</a></sup> Both show who is waiting. Neither page describes showing what your answer would change, and that is the gap worth building into.</p>
     <figure class="shot">
-      <img src="agent-ux/media/studio-world-brief.jpg" width="1600" height="900" alt="Close-up of the Events island with thread labels for the invite draft, run of show and RSVPs, and a briefing card offering $4,200, a $3,700 counter or $3,900 at another venue." loading="lazy">
-      <figcaption>Mockup. Close on one island, threads show as small labels on the things they touch, and the one call arrives as a briefing: three priced options drawn as floor plans, a recommendation, and the time it defaults.</figcaption>
+      <img src="agent-ux/media/studio-world-brief.jpg" width="1600" height="900" alt="Close-up of the Events island. A translucent blue pier building previews the third venue option beside a briefing card with three illustrated choices." loading="lazy">
+      <figcaption>Studio world, one call. The third option is selected, so the pier venue stands on the shore as a preview. The card shows when the invite and newsletter would go out if you pick it.</figcaption>
     </figure>
     <table class="data">
       <thead><tr><th>Surface</th><th>Fits when</th><th>Fails when</th></tr></thead>
@@ -147,7 +148,7 @@
 
   <section>
     <h2><span class="n">04</span>A good inbox empties itself, and you can watch it happen</h2>
-    <p>Minna Wang and Omar Ghandour made the same structural point from opposite sides: every decision should teach the agents your judgment, and gates should open as models and workflows improve. Omar's sharper move is to ask first whether an item needs any person at all, and which one.<sup><a href="#fn16" id="r16">16</a></sup> The <a href="agent-ux/briefing-room.html">Briefing room prototype</a> runs one simulated studio day of 60 agent asks through three policies, then lets you open gates week by week.</p>
+    <p>Minna Wang and Omar Ghandour made the same structural point from opposite sides: every decision should teach the agents your judgment, and gates should open as models and workflows improve. Omar's sharper move is to ask first whether an item needs any person at all, and which one.<sup><a href="#fn17" id="r17">17</a></sup> The <a href="agent-ux/briefing-room.html">Briefing room prototype</a> runs one simulated studio day of 60 agent asks through three policies, then lets you open gates week by week.</p>
     <div class="stats">
       <div><b>290</b><span>your minutes, ranked inbox</span></div>
       <div><b>36</b><span>your minutes, gated briefings</span></div>
@@ -159,22 +160,32 @@
     </figure>
     <p>The simulation surprised me. Gating cuts your minutes by about 8x on day one, almost all of it from bundling by thread and routing to the right owner. Opening gates over twelve weeks only takes asks from 19 to 14 a day, because high-stakes and irreversible calls set a floor while volume keeps growing.</p>
     <figure class="shot">
-      <img src="agent-ux/media/briefing-room.gif" width="960" height="386" alt="Briefing room prototype: the weeks-of-trust slider moves from week 0 to 12, gates open one by one, and the gated line stays near the floor" loading="lazy">
-      <figcaption>Briefing room prototype. Dragging the trust slider from week 0 to 12 opens gates one by one. The gated line barely moves, because the high-stakes floor holds.</figcaption>
+      <img src="agent-ux/media/briefing-room.gif" width="960" height="448" alt="Briefing room prototype: as the trust slider moves from day one to week 12, colored dots move out of the yellow tray marked reach you and into the tray marked agents just do" loading="lazy">
+      <figcaption>Briefing room prototype. Each dot is one ask. Moving the slider from day one to week 12 takes the same 60 asks from 19 reaching you to 10. Dots with a white center are high stakes, and those stay.</figcaption>
     </figure>
     <p class="implication">Spend the first month on routing and bundling. Autonomy gains come slower than the hype suggests.</p>
   </section>
 
   <section>
-    <h2><span class="n">05</span>Two mockups and three working prototypes, same simulated studio</h2>
-    <p>Each runs one simulated day for a small studio with hardware meetups, an AI-for-science fellowship, a robot lab and a newsletter. The data is generated from a fixed seed.</p>
-    <div class="protos">
-      <a class="p" href="agent-ux/studio-world.html"><span class="n">★</span><span><b>Studio world (mockup)</b><span class="d">The hero view in 3D. Islands per area, agents at work, yellow pings, and a Next button that flies you to each call.</span></span></a>
-      <a class="p" href="agent-ux/decision-inbox.html"><span class="n">★</span><span><b>Decision inbox, done well (mockup)</b><span class="d">The interrupt lane: threads in the sidebar, the options shown as the work itself, a default if you do nothing.</span></span></a>
-      <a class="p" href="agent-ux/loop-board.html"><span class="n">A</span><span><b>Loop board</b><span class="d">Flight strips for agent threads. Every strip shows next step, resume point and what it waits on, with dependencies, an interrupt budget and per-agent autonomy dials.</span></span></a>
-      <a class="p" href="agent-ux/open-world.html"><span class="n">B</span><span><b>Open world</b><span class="d">The same work as a map you command. Fog over stale threads, rare pings that jump the camera, control groups, and one intent that fans out to a squad.</span></span></a>
-      <a class="p" href="agent-ux/briefing-room.html"><span class="n">C</span><span><b>Briefing room</b><span class="d">The same 60 asks shown as an inbox and as gated briefings, side by side, with a trust slider that opens gates week by week.</span></span></a>
+    <h2><span class="n">05</span>Answering early mattered more than answering well</h2>
+    <p>I built four views of one simulated studio day: 16 threads, ten agents, a fixed seed. The World, Board and Inbox run the same day and carry it between them, so a call made in one shows up in the others. Because the day is a simulation, each view can replay it forward and show what an answer does before you give it.</p>
+    <div class="stats">
+      <div><b>15 of 16</b><span>threads close if you answer the venue ask at 10:27am</span></div>
+      <div><b>13 of 16</b><span>if it sits until its 4pm default</span></div>
+      <div><b>2 of 16</b><span>if all ten agents must ask and nobody answers</span></div>
     </div>
+    <p>All three venue options close the same 15 threads. The choice moves $500 and an hour. The delay costs the meetup invite and the newsletter, because both wait on the venue. A ranked queue hides that chain, and the board draws it.</p>
+    <figure class="shot">
+      <img src="agent-ux/media/loop-board.jpg" width="1600" height="980" alt="Loop board: sixteen threads as horizontal tracks across one day, solid for what happened and pale for the forecast, with yellow blocks where a person is needed and a briefing open at the right." loading="lazy">
+      <figcaption>Loop board. Left of the line happened, right of it is forecast. Selecting an option slides every downstream thread to its new finish time.</figcaption>
+    </figure>
+    <div class="protos">
+      <a class="p" href="agent-ux/studio-world.html"><span class="n">A</span><span><b>Studio world</b><span class="d">The map. Fly to each call, preview options on the ground, set how much each agent does alone, or give one intent and watch it fan out across islands.</span></span></a>
+      <a class="p" href="agent-ux/loop-board.html"><span class="n">B</span><span><b>Loop board</b><span class="d">The timeline. When each thread closes, what it waits on, and an interrupt budget of three that reacts as you turn agents up or down.</span></span></a>
+      <a class="p" href="agent-ux/decision-inbox.html"><span class="n">C</span><span><b>Decision inbox, done well</b><span class="d">The interrupt lane. One illustrated question at a time, hold to talk (scripted here), undo, and the time of the next question.</span></span></a>
+      <a class="p" href="agent-ux/briefing-room.html"><span class="n">D</span><span><b>Briefing room</b><span class="d">The evidence. The same 60 asks as an inbox and as briefings, drawn to one scale, with a trust slider.</span></span></a>
+    </div>
+    <p class="implication">Show what an answer unblocks, next to the answer.</p>
   </section>
 
   <section>
@@ -183,9 +194,9 @@
       <li><b>Make the thread the unit.</b> Every agent thread carries a next step, owner, resume point and blocker. Test: anyone can pick a thread back up from its strip in under 60 seconds.</li>
       <li><b>Set an interrupt budget of three a day per person.</b> When agents exceed it, lower their ask rate or raise their autonomy. Your standards stay put.</li>
       <li><b>Track ask precision and hold it at 50% or better.</b> Below 20% you are in alarm-fatigue territory and people will start rubber-stamping.</li>
-      <li><b>Ship every ask as a briefing.</b> Since you last looked, options, a recommendation, and the time it stops being reversible. Irreversible calls always reach a human.</li>
+      <li><b>Ship every ask as a briefing.</b> What changed, options drawn as the thing itself, a recommendation, what each option unblocks, and the time it defaults. Irreversible calls always reach a human.</li>
       <li><b>Choose the surface by geography.</b> Lab decks, robot fleets and venues get a map; writing, sponsorships and code get a board. Both share the briefing lane.</li>
-      <li><b>Open gates on a schedule and keep one call in ten human.</b> Review gates every two weeks by category; sample low-stakes calls back to the human so the skill stays warm (Bainbridge's irony).<sup><a href="#fn17" id="r17">17</a></sup></li>
+      <li><b>Open gates on a schedule and keep one call in ten human.</b> Review gates every two weeks by category; sample low-stakes calls back to the human so the skill stays warm (Bainbridge's irony).<sup><a href="#fn18" id="r18">18</a></sup></li>
       <li><b>Apply it at home first.</b> Reorganize <a href="open-relay.html">Open Relay</a> from one card per connector to one strip per thread, and pilot the map view on the Flex lab, where the deck is already a map and the <a href="flex-run-watcher-workshop.html">run watcher</a> already produces the events.</li>
     </ol>
   </section>
@@ -211,9 +222,10 @@
       <li id="fn12"><a href="https://www.lri.fr/~mackay/pdffiles/TOCHI2000.SaferPaper.pdf">Wendy Mackay, "Is paper safer? The role of paper flight strips in air traffic control"</a>, ACM TOCHI, 1999. <a href="#r12">↩</a></li>
       <li id="fn13"><a href="https://humanprogress.org/waymo-reveals-key-stat-70-people-oversee-its-3000-vehicle-fleet/">Waymo reveals 70 people oversee its 3,000-vehicle fleet</a>, Human Progress, Feb 2026. <a href="#r13">↩</a></li>
       <li id="fn14"><a href="https://x.com/harjtaggar/status/2134376096921739721">Harj Taggar on turning open loops into a Civilization-style map</a>, X, Dec 19, 2026; views, likes and bookmarks as of Dec 20. <a href="#r14">↩</a></li>
-      <li id="fn15"><a href="https://scifiinterfaces.com/2015/09/15/tony-stark-is-being-lied-to-by-his-own-creation/">Chris Noessel, "Tony Stark is being lied to by his own creation"</a>, scifiinterfaces.com, 2015. <a href="#r15">↩</a></li>
-      <li id="fn16">Minna Wang, X, Dec 19, 2026; <a href="https://x.com/omarships/status/2134423261605679433">Omar Ghandour on routing and gates</a>, X, Dec 19, 2026. <a href="#r16">↩</a></li>
-      <li id="fn17">Lisanne Bainbridge, "Ironies of Automation," Automatica, 1983. <a href="#r17">↩</a></li>
+      <li id="fn15"><a href="https://gitnation.com/contents/agentcraft-putting-the-orc-in-agent-orchestration">Ido Salomon, "AgentCraft: Putting the Orc in Agent Orchestration"</a>, AI Coding Summit, Feb 26, 2026 (talk transcript); <a href="https://github.com/pablodelucca/pixel-agents">Pixel Agents README</a>, GitHub, stars as of Dec 21, 2026. <a href="#r15">↩</a></li>
+      <li id="fn16"><a href="https://scifiinterfaces.com/2015/09/15/tony-stark-is-being-lied-to-by-his-own-creation/">Chris Noessel, "Tony Stark is being lied to by his own creation"</a>, scifiinterfaces.com, 2015. <a href="#r16">↩</a></li>
+      <li id="fn17">Minna Wang, X, Dec 19, 2026; <a href="https://x.com/omarships/status/2134423261605679433">Omar Ghandour on routing and gates</a>, X, Dec 19, 2026. <a href="#r17">↩</a></li>
+      <li id="fn18">Lisanne Bainbridge, "Ironies of Automation," Automatica, 1983. <a href="#r18">↩</a></li>
     </ol>
   </div>
 </main>

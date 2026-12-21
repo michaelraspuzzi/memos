@@ -2,301 +2,47 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Briefing room</title>
-<meta name="description" content="The same 60 agent asks, two ways: a ranked inbox and a gated briefing room. Simulated data.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Briefing room: 60 asks, two ways to answer them</title>
+<meta name="description" content="A model of one simulated day. The same 60 asks answered from an inbox and from briefings, and what changes as agents earn trust.">
+<link rel="stylesheet" href="ui.css">
 <style>
-:root{
-  --bg:#ffffff; --ink:#111111; --g1:#555555; --g2:#8a8a8a; --g3:#d6d6d6; --g4:#ededed; --g5:#f6f6f6;
-  --acc:#ffe600; --acc-ink:#111111;
-  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
-  --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
-  color-scheme:light dark;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#0b0b0b; --ink:#ededed; --g1:#a8a8a8; --g2:#767676; --g3:#2e2e2e; --g4:#1c1c1c; --g5:#141414; }
-}
-*{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink)}
-body{font-family:var(--sans);font-size:15px;line-height:1.45;-webkit-font-smoothing:antialiased}
-a{color:var(--ink);text-underline-offset:2px}
-.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:0}
-.num{font-variant-numeric:tabular-nums}
-button,input,label.sw{font:inherit;color:inherit}
-:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-.wrap{max-width:1280px;margin:0 auto;padding:28px 24px 64px}
-
-header h1{font-size:28px;letter-spacing:-0.01em;margin:0 0 4px;font-weight:650}
-header .lede{margin:0 0 6px;color:var(--ink);max-width:70ch}
-header .meta{margin:0;font-size:12px;color:var(--g1)}
-header .meta a{color:var(--g1)}
-header .sibs{margin-top:10px;display:flex;gap:16px;flex-wrap:wrap;font-size:12px}
-header .sibs a{font-family:var(--mono);text-decoration:none;border-bottom:1px solid var(--g3);padding:10px 0 2px;min-height:44px;display:inline-flex;align-items:flex-end}
-header .sibs a:hover{border-color:var(--ink)}
-
-.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:24px 0 0;border-top:1px solid var(--ink);border-bottom:1px solid var(--g3)}
-.tile{padding:14px 16px 14px 0;border-right:1px solid var(--g3);margin-right:16px}
-.tile:last-child{border-right:0;margin-right:0}
-.tile .k{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g1)}
-.tile .v{font-family:var(--mono);font-variant-numeric:tabular-nums;font-size:30px;line-height:1.1;margin:6px 0 2px;font-weight:600}
-.tile .v small{font-size:15px;color:var(--g1);font-weight:400}
-.tile .s{font-size:12px;color:var(--g1)}
-.tile .v .hl{background:linear-gradient(transparent 62%,var(--acc) 62%);color:var(--ink)}
-@media (prefers-color-scheme:dark){ .tile .v .hl{background:none;box-shadow:inset 0 -6px 0 rgba(255,230,0,.55)} }
-
-.controls{display:grid;grid-template-columns:minmax(280px,1fr) minmax(300px,1.3fr);gap:28px;padding:20px 0;border-bottom:1px solid var(--g3)}
-.ctl-h{font-family:var(--mono);font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--g1);margin:0 0 8px}
-.dial-row{display:flex;align-items:center;gap:14px}
-.dial-row output{font-family:var(--mono);font-size:22px;min-width:5.5ch;font-variant-numeric:tabular-nums;font-weight:600}
-input[type=range]{flex:1;height:44px;-webkit-appearance:none;appearance:none;background:transparent;cursor:pointer}
-input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink)}
-input[type=range]::-moz-range-track{height:2px;background:var(--ink)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--bg);border:2px solid var(--ink);margin-top:-10px}
-input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--bg);border:2px solid var(--ink)}
-.ticks{display:flex;justify-content:space-between;font-family:var(--mono);font-size:10px;color:var(--g2);padding:0 4px;margin-top:-6px}
-.dial-note{font-size:13px;color:var(--g1);margin:8px 0 0;min-height:2.9em}
-.toggles{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
-label.sw{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--g3);border-radius:22px;cursor:pointer;font-size:13px;user-select:none}
-label.sw input{position:absolute;opacity:0;width:1px;height:1px}
-label.sw .kn{width:30px;height:18px;border-radius:9px;border:1.5px solid var(--ink);position:relative;flex:none}
-label.sw .kn::after{content:"";position:absolute;top:2px;left:2px;width:11px;height:11px;border-radius:50%;background:var(--ink);transition:left .15s}
-label.sw input:checked + .kn{background:var(--ink)}
-label.sw input:checked + .kn::after{left:14px;background:var(--bg)}
-label.sw:focus-within{outline:2px solid var(--ink);outline-offset:2px}
-.seg{display:inline-flex;border:1px solid var(--g3);border-radius:22px;overflow:hidden}
-.seg button{min-height:44px;padding:0 14px;background:transparent;border:0;cursor:pointer;font-size:13px}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-
-.gates{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:2px 18px;font-size:12.5px}
-.gates li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px dotted var(--g3)}
-.gates .dot{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ink);flex:none}
-.gates li.open .dot{background:var(--ink)}
-.gates li.never .dot{background:var(--acc);border-color:var(--acc-ink)}
-.gates .lbl{flex:1}
-.gates .wk{font-family:var(--mono);font-size:11px;color:var(--g1);white-space:nowrap}
-.gates li.open .lbl{color:var(--g1)}
-
-.chartbox{padding:18px 0 8px;border-bottom:1px solid var(--g3)}
-.chartbox .cap{font-size:12px;color:var(--g1);margin:4px 0 0;max-width:90ch}
-#chart{width:100%;height:230px;display:block;overflow:visible}
-#chart text{font-family:var(--mono);font-size:10.5px;fill:var(--g1)}
-#chart .ax{stroke:var(--g3);stroke-width:1}
-#chart .grid{stroke:var(--g4);stroke-width:1}
-#chart .l-raw{fill:none;stroke:var(--g2);stroke-width:1.5;stroke-dasharray:4 3}
-#chart .l-rank{fill:none;stroke:var(--g1);stroke-width:1.5}
-#chart .l-gate{fill:none;stroke:var(--ink);stroke-width:2.5}
-#chart .now{stroke:var(--ink);stroke-width:1;stroke-dasharray:2 2}
-#chart .dot-raw{fill:var(--bg);stroke:var(--g2);stroke-width:1.5}
-#chart .dot-rank{fill:var(--bg);stroke:var(--g1);stroke-width:1.5}
-#chart .dot-gate{fill:var(--acc);stroke:var(--acc-ink);stroke-width:1.5}
-#chart text.ll{font-family:var(--sans);font-size:12px}
-#chart text.ll-gate{fill:var(--ink);font-weight:600}
-#chart text.vv{fill:var(--ink);font-weight:600}
-
-.viewswitch{display:none;margin:18px 0 0}
-.viewswitch .seg{width:100%}
-.viewswitch .seg button{flex:1}
-
-.views{display:grid;grid-template-columns:minmax(0,0.85fr) minmax(0,1.15fr);gap:28px;margin-top:22px}
-.col-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:2px solid var(--ink);padding-top:10px}
-.col-h h2{font-size:18px;margin:0;font-weight:650}
-.col-h .tag{font-family:var(--mono);font-size:11px;color:var(--g1)}
-.counters{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 8px}
-.counters div{border-left:1px solid var(--g3);padding-left:10px}
-.counters .ck{font-family:var(--mono);font-size:10.5px;color:var(--g1);text-transform:uppercase;letter-spacing:.05em}
-.counters .cv{font-family:var(--mono);font-size:20px;font-weight:600;font-variant-numeric:tabular-nums}
-.formula{font-family:var(--mono);font-size:11.5px;color:var(--g1);background:var(--g5);padding:8px 10px;margin:0 0 10px;border-radius:3px;line-height:1.55}
-.formula b{color:var(--ink);font-weight:600}
-.legend{font-size:12px;color:var(--g1);margin:0 0 8px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-.legend i{display:inline-block;width:10px;height:10px;vertical-align:-1px;margin-right:5px}
-.legend i.acc{background:var(--acc);outline:1px solid var(--acc-ink)}
-.legend i.grey{background:var(--g4);outline:1px solid var(--g3)}
-
-.scroll{max-height:1180px;overflow:auto;border-top:1px solid var(--g3);overscroll-behavior:contain}
-ol.inbox{list-style:none;margin:0;padding:0}
-.card{display:flex;gap:10px;align-items:center;padding:9px 0 9px 12px;border-bottom:1px solid var(--g4);position:relative}
-.card::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:4px;background:var(--g4)}
-.card.need::before{background:var(--acc);outline:1px solid var(--acc-ink)}
-.card .cm{flex:1;min-width:0}
-.card .meta{font-family:var(--mono);font-size:10.5px;color:var(--g1);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.card .txt{font-size:13.5px;margin:1px 0}
-.card .tg{font-family:var(--mono);font-size:10.5px;color:var(--g2)}
-.card .who{font-family:var(--mono);font-size:10px;padding:1px 5px;border-radius:2px;margin-left:6px;background:var(--acc);color:var(--acc-ink)}
-.card .ca{display:flex;gap:6px;flex:none}
-.card .ca button{min-width:44px;min-height:44px;border:1px solid var(--g3);background:transparent;border-radius:4px;cursor:pointer;font-size:12.5px}
-.card .ca button:hover{border-color:var(--ink)}
-.card.done{opacity:.4}
-.card.done .ca button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.sw-mark{font-family:var(--mono);font-size:10px;color:var(--g2);padding:6px 0 0 12px;border-top:1px dashed var(--g3)}
-
-.room-summary{font-size:13px;color:var(--g1);margin:0 0 12px}
-.room-summary b{color:var(--ink)}
-.brief{border:1px solid var(--g3);border-radius:6px;padding:16px 18px 14px;margin:0 0 16px;background:var(--bg)}
-.brief.mine{border-color:var(--ink)}
-.brief.resolved{opacity:.62}
-.brief .bh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
-.brief .bt{font-size:16px;font-weight:650;margin:0}
-.brief .owner{font-family:var(--mono);font-size:11px;white-space:nowrap;padding:3px 7px;border-radius:3px;border:1px solid var(--g3)}
-.brief.mine .owner{background:var(--acc);color:var(--acc-ink);border-color:var(--acc-ink)}
-.brief .bsub{font-family:var(--mono);font-size:11px;color:var(--g1);margin:2px 0 10px}
-.brief h4{font-family:var(--mono);font-size:10.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--g1);margin:14px 0 5px;font-weight:500}
-.brief ul{margin:0;padding:0;list-style:none}
-.since li{font-size:13px;color:var(--g1);padding:2px 0;display:flex;gap:8px}
-.since li .t{font-family:var(--mono);font-size:11px;color:var(--g2);flex:none;padding-top:1px}
-.bundle li{font-size:13.5px;padding:6px 0 6px 12px;border-bottom:1px solid var(--g4);position:relative}
-.bundle li::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:4px;background:var(--acc);outline:1px solid var(--acc-ink)}
-.bundle li.practice::before{background:transparent;outline:1.5px dashed var(--ink)}
-.bundle li .tg{display:block;font-family:var(--mono);font-size:10.5px;color:var(--g2)}
-.bundle li .pc{font-family:var(--mono);font-size:10px;border:1px dashed var(--ink);padding:0 4px;margin-left:6px;border-radius:2px}
-.opts li{font-size:13.5px;padding:3px 0;display:flex;gap:8px}
-.opts li .l{font-family:var(--mono);font-weight:600;flex:none;width:1.4em}
-.opts li.rec .l{background:var(--acc);color:var(--acc-ink);text-align:center;border-radius:2px}
-.recbox{font-size:13.5px;margin:0}
-.recbox b{font-weight:650}
-.untl{font-family:var(--mono);font-size:12px}
-.untl .irr{background:var(--acc);color:var(--acc-ink);padding:1px 5px;border-radius:2px}
-.bgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 22px}
-.graph svg{width:100%;height:auto;display:block;max-height:220px}
-.graph text{font-family:var(--mono);font-size:9px;fill:var(--ink)}
-.graph .e{stroke:var(--g2);stroke-width:1.2;fill:none}
-.graph .n-auto{fill:var(--g4);stroke:var(--g2);stroke-width:1}
-.graph .n-hum{fill:var(--acc);stroke:var(--acc-ink);stroke-width:1.5}
-.graph .n-pr{fill:var(--bg);stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 2}
-.graph .t-hum{fill:var(--acc-ink)}
-.graph .ah{fill:var(--g2)}
-.graph .gcap{font-size:11px;color:var(--g1);margin-top:2px}
-.bact{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
-.bact button{min-height:44px;padding:0 14px;border:1px solid var(--g3);background:transparent;border-radius:4px;cursor:pointer;font-size:13px}
-.bact button:hover{border-color:var(--ink)}
-.bact button.pri{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.bact button[aria-expanded=true]{border-color:var(--ink);box-shadow:inset 0 -2px 0 var(--ink)}
-.drawer{margin-top:10px;padding:10px 12px;background:var(--g5);border-radius:4px;font-size:13px}
-.drawer p{margin:4px 0}
-.drawer .who{font-family:var(--mono);font-size:11px;color:var(--g1);display:inline-block;width:5.5em}
-.drawer label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
-.drawer input[type=radio]{width:18px;height:18px;accent-color:var(--ink)}
-.drawer ol{margin:0;padding:0;list-style:none}
-.drawer ol li{font-size:12.5px;padding:3px 0;display:flex;gap:8px}
-.drawer ol li .t{font-family:var(--mono);font-size:11px;color:var(--g2);flex:none}
-.drawer ol li .s{font-family:var(--mono);font-size:10px;flex:none;padding:0 4px;border-radius:2px;border:1px solid var(--g3);height:fit-content}
-.drawer ol li .s.h{background:var(--acc);color:var(--acc-ink);border-color:var(--acc-ink)}
-.status{font-family:var(--mono);font-size:12px;margin-top:10px}
-.empty{padding:20px;border:1px dashed var(--g3);border-radius:6px;color:var(--g1);font-size:13.5px}
-.auto-sum{font-size:12.5px;color:var(--g1);border-top:1px solid var(--g3);padding-top:10px;margin-top:6px}
-footer{margin-top:36px;font-size:12px;color:var(--g1);border-top:1px solid var(--g3);padding-top:12px;max-width:90ch}
-
-@media (max-width:980px){
-  .controls{grid-template-columns:1fr}
-  .tiles{grid-template-columns:repeat(2,1fr)}
-  .tile:nth-child(2){border-right:0;margin-right:0}
-  .tile:nth-child(-n+2){border-bottom:1px solid var(--g3)}
-}
-@media (max-width:760px){
-  .wrap{padding:18px 14px 48px}
-  header h1{font-size:24px}
-  .viewswitch{display:block;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
-  .views{grid-template-columns:1fr;margin-top:8px}
-  body[data-view=inbox] #roomCol{display:none}
-  body[data-view=room] #inboxCol{display:none}
-  .gates{grid-template-columns:1fr}
-  .bgrid{grid-template-columns:1fr}
-  .scroll{max-height:none}
-  .tile .v{font-size:24px}
-  #chart{height:200px}
-  .counters .cv{font-size:17px}
-}
-@media (prefers-reduced-motion:reduce){
-  *{transition:none !important;animation:none !important;scroll-behavior:auto !important}
-}
+body { background: #f3efe6; --meetup: #ee5a2c; --fellow: #3f8f55; --flex: #2c6bd9; --arms: #1b97a8; --news: #b23f78; --money: #8d6b2a; }
+main { max-width: 1240px; margin: auto; padding: 12px 24px 70px; }
+h1 { font-size: clamp(34px, 5.4vw, 70px); line-height: 1.06; letter-spacing: -.04em; font-weight: 760; max-width: 17ch; text-wrap: balance; } h1 mark { background: linear-gradient(var(--ask), var(--ask)) 0 58% / 100% 82% no-repeat; color: inherit; padding: 0 .1em; }
+h2 { font-size: 26px; letter-spacing: -.025em; line-height: 1.15; } .lead { font-size: 17px; max-width: 60ch; margin-top: 14px; color: #3d5359; }
+.rib { margin: 34px 0 0; } .rib .t { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; margin-bottom: 7px; flex-wrap: wrap; } .rib .t b { font-size: 18px; } .rib .t span { color: #4c6067; }
+.bar { height: 74px; display: flex; border-radius: 12px; overflow: hidden; width: fit-content; max-width: 100%; transition: width .5s cubic-bezier(.3,.8,.3,1); } .bar i { display: block; height: 100%; flex: none; } .bar i.s { background: repeating-linear-gradient(135deg, #d9d2c2 0 3px, #f3efe6 3px 6px); }
+.seg { display: inline-flex; background: #e6dfd0; border-radius: 12px; padding: 4px; } .seg button { min-height: 40px; padding: 0 14px; border-radius: 9px; font-weight: 600; font-size: 14px; } .seg button[aria-pressed=true] { background: #fff; box-shadow: 0 1px 4px rgba(8,40,48,.16); }
+.legend { display: flex; gap: 6px 18px; flex-wrap: wrap; font-size: 14px; margin-top: 14px; } .legend span { display: flex; gap: 7px; align-items: center; } .legend i { width: 13px; height: 13px; border-radius: 4px; } .legend i.s { background: repeating-linear-gradient(135deg, #b9b09b 0 2px, #f3efe6 2px 4px); }
+.trust { margin-top: 56px; } .slide { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px 26px; align-items: center; margin: 18px 0 20px; } .slide output { font-size: 20px; font-weight: 750; min-width: 92px; } .slide p { grid-column: 2; }
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 44px; background: none; cursor: pointer; margin: 0; } input[type=range]::-webkit-slider-runnable-track { height: 10px; border-radius: 6px; background: linear-gradient(90deg, var(--ink) var(--p), #dcd4c2 var(--p)); } input[type=range]::-moz-range-track { height: 10px; border-radius: 6px; background: #dcd4c2; } input[type=range]::-moz-range-progress { height: 10px; border-radius: 6px; background: var(--ink); } input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 32px; height: 32px; margin-top: -11px; border-radius: 50%; background: var(--ask); border: 3px solid var(--ink); } input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: var(--ask); border: 3px solid var(--ink); }
+.trays { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 14px; } .tray { background: #fff; border-radius: 20px; padding: 18px 20px 20px; min-height: 236px; } .tray.me { background: var(--ask); } .tray h3 { display: flex; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 650; margin-bottom: 12px; } .tray h3 b { font-size: 44px; letter-spacing: -.04em; line-height: 1; font-weight: 760; }
+.dots { display: flex; flex-wrap: wrap; gap: 5px; } .dots button { width: 30px; height: 30px; border-radius: 50%; background: var(--c); display: grid; place-items: center; transition: box-shadow .15s; } .dots button:hover, .dots button[aria-pressed=true] { box-shadow: 0 0 0 3px #fff, 0 0 0 6px var(--ink); } .dots button.hi::after { content: ""; width: 10px; height: 10px; background: #fff; border-radius: 50%; } .dots button.pr { background: #fff; box-shadow: inset 0 0 0 4px var(--c); }
+.cap { display: flex; justify-content: space-between; gap: 14px 30px; margin-top: 14px; min-height: 48px; align-items: center; flex-wrap: wrap; } .cap label { display: flex; gap: 10px; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; } .cap input { width: 20px; height: 20px; accent-color: var(--ink); } .cap p { flex: 1 1 340px; }
+.three { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 18px; align-items: start; } .bf { background: #fff; border-radius: 20px; padding: 20px; border-top: 0; } .bf .face { width: 34px; height: 34px; } .bf header { display: flex; align-items: center; gap: 11px; font-weight: 650; line-height: 1.2; } .bf .r { font-size: 19px; line-height: 1.3; font-weight: 650; letter-spacing: -.01em; margin: 16px 0 10px; text-wrap: pretty; } .bf .y { color: #3d5359; margin-bottom: 16px; } .bf .acts { display: flex; gap: 8px; } .bf.ok { background: #e3efe2; } .bf details { margin-top: 12px; } .bf summary { cursor: pointer; font-weight: 600; font-size: 14px; min-height: 32px; } .bf details li { font-size: 14px; padding: 6px 0; border-top: 1px solid var(--line); } .talk { margin: 0 0 16px; }
+.grow { margin-top: 56px; } .grow svg { width: 100%; height: auto; display: block; margin-top: 14px; overflow: visible; } .grow text { font: 600 15px "Hanken", sans-serif; fill: var(--ink); } .grow .ax { font-weight: 450; font-size: 13px; fill: #5b6d72; }
+.model { margin-top: 44px; font-size: 14px; color: #4c6067; max-width: 78ch; }
+@media (max-width: 900px) { .three { grid-template-columns: 1fr; } .trays { gap: 8px; } .tray { padding: 14px 12px; border-radius: 16px; } .tray h3 { display: block; font-size: 14px; } .tray h3 b { display: block; font-size: 36px; margin-bottom: 4px; } }
+@media (max-width: 560px) { main { padding: 8px 14px 50px; } .bar { height: 56px; border-radius: 8px; } .dots { gap: 4px; } .dots button { width: 24px; height: 24px; } .slide { grid-template-columns: 1fr; gap: 2px; } .slide p { grid-column: 1; } .trust, .grow { margin-top: 40px; } }
 </style>
 </head>
-<body data-view="room">
-<div class="wrap">
-<header>
-  <h1>Briefing room</h1>
-  <p class="lede">The same 60 agent asks from one studio day, two ways: a ranked inbox of yes/no cards on the left, and the asks passed through gates, owners and bundles on the right.</p>
-  <p class="meta">Simulated data. Prototype for the memo <a href="../beyond-the-decision-inbox.html">Beyond the decision inbox</a>.</p>
-  <nav class="sibs" aria-label="Sibling prototypes">
-    <a href="loop-board.html">loop-board.html</a>
-    <a href="open-world.html">open-world.html</a>
-  </nav>
-</header>
-
-<section class="tiles" aria-label="Key numbers">
-  <div class="tile"><div class="k">Asks generated</div><div class="v" id="tAsks">60</div><div class="s" id="tAsksS">6 threads, 6 agents, one day</div></div>
-  <div class="tile"><div class="k">Reach you</div><div class="v" id="tReach">0</div><div class="s" id="tReachS"></div></div>
-  <div class="tile"><div class="k">Your minutes</div><div class="v" id="tMin">0</div><div class="s" id="tMinS">inbox vs briefing room</div></div>
-  <div class="tile"><div class="k">Ask precision</div><div class="v" id="tPrec">0</div><div class="s" id="tPrecS">share of reviewed asks where you would change the outcome</div></div>
-</section>
-
-<section class="controls" aria-label="Controls">
-  <div>
-    <p class="ctl-h" id="dialLbl">Autonomy dial: weeks of earned trust</p>
-    <div class="dial-row">
-      <input type="range" id="week" min="0" max="12" step="1" value="0" aria-labelledby="dialLbl" aria-describedby="dialNote">
-      <output id="weekOut" for="week">Wk 0</output>
-    </div>
-    <div class="ticks" aria-hidden="true"><span>0</span><span>2</span><span>4</span><span>6</span><span>8</span><span>10</span><span>12</span></div>
-    <p class="dial-note" id="dialNote"></p>
-    <div class="toggles">
-      <label class="sw"><input type="checkbox" id="practice"><span class="kn" aria-hidden="true"></span>Keep 1 in 10 calls human</label>
-      <div class="seg" role="group" aria-label="Inbox order">
-        <button type="button" id="ordRank" aria-pressed="true">Ranked inbox</button>
-        <button type="button" id="ordRaw" aria-pressed="false">Arrival order</button>
-      </div>
-    </div>
-  </div>
-  <div>
-    <p class="ctl-h">Gate policy: what the agents may do without asking</p>
-    <ul class="gates" id="gates"></ul>
-  </div>
-</section>
-
-<section class="chartbox" aria-label="Asks reaching you per day over 12 weeks">
-  <p class="ctl-h">Asks reaching you per day, 12 simulated weeks</p>
-  <svg id="chart" role="img" aria-labelledby="chartDesc"></svg>
-  <p class="cap" id="chartDesc">Daily ask volume grows 3.5% a week as agents take on more work. Raw inbox: every ask. Ranked inbox: low stakes folded below the line, the rest still lands on you. Gated briefings: only what the gate policy sends to you, after owners take theirs.</p>
-</section>
-
-<div class="viewswitch">
-  <div class="seg" role="group" aria-label="Choose view">
-    <button type="button" id="vInbox" aria-pressed="false">Inbox</button>
-    <button type="button" id="vRoom" aria-pressed="true">Briefing room</button>
-  </div>
-</div>
-
-<main class="views">
-  <section id="inboxCol" aria-labelledby="inboxH">
-    <div class="col-h"><h2 id="inboxH">Inbox</h2><span class="tag" id="inboxTag">ranked by stakes</span></div>
-    <div class="counters">
-      <div><div class="ck">Items</div><div class="cv" id="iItems">60</div></div>
-      <div><div class="ck">Est. minutes</div><div class="cv" id="iMin">0</div></div>
-      <div><div class="ck">Signal share</div><div class="cv" id="iSig">0%</div></div>
-    </div>
-    <p class="formula" id="iFormula"></p>
-    <p class="legend"><span><i class="acc"></i>needed a human under the gate policy</span><span><i class="grey"></i>could have been handled</span></p>
-    <div class="scroll"><ol class="inbox" id="inbox"></ol></div>
-  </section>
-
-  <section id="roomCol" aria-labelledby="roomH">
-    <div class="col-h"><h2 id="roomH">Briefing room</h2><span class="tag" id="roomTag"></span></div>
-    <div class="counters">
-      <div><div class="ck">Briefings</div><div class="cv" id="rBriefs">0</div></div>
-      <div><div class="ck">Your minutes</div><div class="cv" id="rMin">0</div></div>
-      <div><div class="ck">Auto-handled</div><div class="cv" id="rAuto">0</div></div>
-    </div>
-    <p class="formula" id="rFormula"></p>
-    <p class="room-summary" id="rSummary"></p>
-    <div id="briefs"></div>
-    <p class="auto-sum" id="rAutoSum"></p>
-  </section>
+<body>
+<header class="top"><nav class="panel views" aria-label="Views"><a href="studio-world.html">World</a><a href="loop-board.html">Board</a><a href="decision-inbox.html">Inbox</a><a href="briefing-room.html" aria-current="page">Proof</a></nav></header>
+<main>
+<h1 id="hl"></h1>
+<p class="lead">One simulated day, six agents, 60 asks. Both bars are drawn to the same scale. Color is the thread you have to hold in your head.</p>
+<div class="rib"><div class="t"><b id="iT"></b><span class="seg"><button id="ordRank" aria-pressed="true">By stakes</button><button id="ordRaw" aria-pressed="false">As they arrive</button></span></div><div class="bar" id="iBar" role="img"></div></div>
+<div class="rib"><div class="t"><b id="bT"></b></div><div class="bar" id="bBar" role="img"></div></div>
+<div class="legend" id="legend"></div>
+<section class="trust"><h2>Let agents earn it, week by week</h2>
+<div class="slide"><output id="weekOut" for="week"></output><input type="range" id="week" min="0" max="12" step="1" value="0" aria-label="Weeks of trust"><p id="dialNote"></p></div>
+<div class="trays"><div class="tray me"><h3><b id="nMe"></b> reach you</h3><div class="dots" id="dMe"></div></div><div class="tray"><h3><b id="nTeam"></b> go to Priya and Sam</h3><div class="dots" id="dTeam"></div></div><div class="tray"><h3><b id="nAuto"></b> agents just do</h3><div class="dots" id="dAuto"></div></div></div>
+<div class="cap"><p id="cap" aria-live="polite"></p><label><input type="checkbox" id="practice"> Send 1 in 10 back, so you stay sharp</label></div></section>
+<section class="trust"><h2 id="bh"></h2><div class="three" id="briefs"></div></section>
+<section class="grow"><h2>What lands on you each day, as agents do more</h2><div id="chart"></div></section>
+<p class="model">This is a model, and these are its assumptions: 1.5 minutes per ask, 4 minutes each time you change thread, 3 minutes to read a briefing and 1 minute per call inside it, and 3.5 percent more asks every week. Data is simulated with a fixed seed. <a href="../beyond-the-decision-inbox.html">Read the memo</a></p>
 </main>
-
-<footer>
-  Model notes. Every ask, time, dependency and override probability comes from a seeded generator (mulberry32, seed 20270114), so the page shows the same day on every load. Override probability per ask: 3% low stakes, 14% medium, 38% high, plus 8 points if irreversible. Minutes are a deliberately simple model: 1.5 min per inbox decision plus 4 min to rebuild context whenever the next card is from a different thread. Real resumption costs run far longer; Gloria Mark measured about 23 minutes before interrupted work is resumed.
-</footer>
-</div>
-
 <script>
 {
 /*MODEL START*/
@@ -499,8 +245,6 @@ function weekly(practice) {
   return out;
 }
 /*MODEL END*/
-
-// ---------- copy per thread ----------
 const COPY = {
   meetup: {
     c: 'Hold the waitlist post and overflow room until the Jan 13 RSVP count, then decide both together',
@@ -534,244 +278,44 @@ const COPY = {
   }
 };
 
-// ---------- DOM ----------
-const $ = id => document.getElementById(id);
-const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-const fmtMin = m => Math.round(m);
-const pct = x => Math.round(x * 100) + '%';
-const revTxt = a => a.rv === 1 ? 'reversible until ' + a.until : REV[a.rv];
 
-const state = { week: 0, practice: false, order: 'ranked', inbox: {}, briefs: {} };
-const bstate = id => (state.briefs[id] = state.briefs[id] || { status: null, choice: null, open: null });
-
-const DIAL_NOTES = [
-  [0, 'Week 0. New agents. Only low stakes, reversible steps run on their own. Everything else asks.'],
-  [2, 'Medium tool and lab steps that can be undone now run on their own, after two clean weeks.'],
-  [3, 'Low stakes asks with a deadline now run, since the agent has hit every deadline so far.'],
-  [5, 'Routine scheduling opens. Calendars are cheap to fix.'],
-  [7, 'Small spend under $500 opens, with a running weekly cap.'],
-  [9, 'Most medium, time-boxed asks open. What is left is high stakes or cannot be undone.'],
-  [11, 'Low stakes irreversible steps open. High stakes and irreversible medium calls stay human for good.']
-];
-
-function renderGates() {
-  const w = state.week;
-  $('gates').innerHTML = RULES.map(r => `<li class="${r.open <= w ? 'open' : ''}"><span class="dot" aria-hidden="true"></span><span class="lbl">${esc(r.label)}</span><span class="wk">${r.open <= w ? 'auto' : 'opens wk ' + r.open}</span></li>`).join('')
-    + NEVER.map(n => `<li class="never"><span class="dot" aria-hidden="true"></span><span class="lbl">${esc(n)}</span><span class="wk">never auto</span></li>`).join('');
-  let note = DIAL_NOTES[0][1];
-  DIAL_NOTES.forEach(d => { if (d[0] <= w) note = d[1]; });
-  $('dialNote').textContent = note;
-  $('weekOut').textContent = 'Wk ' + w;
+const $ = id => document.getElementById(id), esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const col = t => `var(--${t})`, st = { week: 0, practice: false, order: 'ranked', done: {}, talk: {}, open: {}, sel: null };
+const NOTES = [[0, 'New agents. Only small steps that can be undone run alone.'], [2, 'Two clean weeks. Medium tool and lab steps that can be undone now run too.'], [3, 'Small asks with a deadline now run. No deadline has been missed.'], [5, 'Routine scheduling opens. Calendars are cheap to fix.'], [7, 'Spending under $500 opens, with a weekly cap.'], [9, 'Most medium asks open. What is left is high stakes or permanent.'], [11, 'Low stakes permanent steps open. The big calls stay with people for good.']];
+const GO = { fellow: 'Do it this way', news: 'Hold the send', money: 'Do it this way' }, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+$('legend').innerHTML = THREADS.map(t => `<span><i style="background:${col(t.id)}"></i>${esc(t.short)}</span>`).join('') + '<span><i class="s"></i>Time lost changing thread</span>';
+const btn = {};
+ASKS.forEach(a => { const b = document.createElement('button'); b.style.setProperty('--c', col(a.thread)); b.setAttribute('aria-label', a.text); b.onclick = b.onmouseenter = b.onfocus = () => { st.sel = a.id; cap(); }; btn[a.id] = b; });
+function cap() { const a = BY_ID[st.sel]; ASKS.forEach(x => btn[x.id].setAttribute('aria-pressed', x.id === st.sel)); $('cap').innerHTML = a ? `<b>${esc(a.text)}</b><br>${['Low', 'Medium', 'High'][a.st]} stakes, ${a.rv === 0 ? 'can be undone' : a.rv === 1 ? 'can be undone until ' + esc(a.until) : 'cannot be undone'}` : 'Point at a dot to see the ask. A white center means high stakes.'; }
+function trays(d) {
+  const from = {}; if (!still) ASKS.forEach(a => { if (btn[a.id].isConnected) from[a.id] = btn[a.id].getBoundingClientRect(); });
+  const auto = new Set(d.auto.map(a => a.id)), n = { dMe: 0, dTeam: 0, dAuto: 0 }, ord = ASKS.slice().sort((x, y) => THREADS.indexOf(TH[x.thread]) - THREADS.indexOf(TH[y.thread]) || y.st - x.st || x.id - y.id);
+  ord.forEach(a => { const p = d.pSet.has(a.id), t = auto.has(a.id) && !p ? 'dAuto' : a.owner === 'me' ? 'dMe' : 'dTeam'; n[t]++; btn[a.id].className = (a.st === 2 ? 'hi' : '') + (p ? ' pr' : ''); $(t).appendChild(btn[a.id]); });
+  $('nMe').textContent = n.dMe; $('nTeam').textContent = n.dTeam; $('nAuto').textContent = n.dAuto;
+  ASKS.forEach(a => { const f = from[a.id]; if (!f) return; const r = btn[a.id].getBoundingClientRect(), x = f.left - r.left, y = f.top - r.top; if (Math.abs(x) + Math.abs(y) > 2) btn[a.id].animate([{ transform: `translate(${x}px,${y}px)` }, { transform: 'none' }], { duration: 520, easing: 'cubic-bezier(.3,.9,.3,1)' }); });
 }
-
-function renderTiles(d) {
-  $('tReach').innerHTML = `<span class="hl">${d.youAsks}</span> <small>of 60</small>`;
-  $('tReachS').textContent = `inbox sends you all 60 · ${d.teamAsks} routed to Priya and Sam · ${d.auto.length - d.practiceIds.length} auto-handled`;
-  $('tMin').innerHTML = `${fmtMin(d.inboxMin)} <small>vs</small> <span class="hl">${fmtMin(d.briefMin)}</span>`;
-  $('tMinS').textContent = `inbox vs briefing room, ${Math.round((1 - d.briefMin / d.inboxMin) * 100)}% less of your day`;
-  $('tPrec').innerHTML = `${pct(d.precInbox)} <small>to</small> <span class="hl">${pct(d.precBrief)}</span>`;
-  $('tPrecS').textContent = 'share of reviewed asks where you would change the outcome, inbox to briefing room';
+function ribbons(d) {
+  const S = 100 / 290, W = Math.max(d.inboxMin, 290), pct = v => (v / W * 100).toFixed(3) + '%'; let h = '', prev = null;
+  d.list.forEach(a => { if (prev && prev !== a.thread) h += `<i class="s" style="width:${(C.sw / d.inboxMin * 100).toFixed(3)}%"></i>`; prev = a.thread; h += `<i style="width:${(C.decide / d.inboxMin * 100).toFixed(3)}%;background:${col(a.thread)}"></i>`; });
+  $('iBar').innerHTML = h; $('iBar').style.width = pct(d.inboxMin); $('iT').textContent = `Inbox: ${Math.round(d.inboxMin)} minutes, ${d.sw} changes of thread`; $('iBar').setAttribute('aria-label', $('iT').textContent);
+  h = ''; d.mine.forEach((b, i) => { const m = C.read + b.hum.length; if (i) h += `<i class="s" style="width:${C.sw / d.briefMin * 100}%"></i>`; h += `<i style="width:${m / d.briefMin * 100}%;background:${col(b.th.id)}"></i>`; });
+  $('bBar').innerHTML = h; $('bBar').style.width = pct(d.briefMin); $('bT').textContent = `Briefings: ${Math.round(d.briefMin)} minutes, ${d.mine.length - 1} changes of thread`; $('bBar').setAttribute('aria-label', $('bT').textContent);
 }
-
-function renderInbox(d) {
-  $('inboxTag').textContent = state.order === 'ranked' ? 'ranked by stakes' : 'in arrival order';
-  $('iItems').textContent = d.list.length;
-  $('iMin').textContent = fmtMin(d.inboxMin);
-  $('iSig').innerHTML = `<span>${pct(d.signal)}</span>`;
-  $('iFormula').innerHTML = `T = 1.5 min × n + 4 min × thread switches<br>= 1.5 × ${d.list.length} + 4 × ${d.sw} = <b>${fmtMin(d.inboxMin)} min</b><br>signal share = asks that needed any human ÷ items = ${d.human.length} ÷ 60 (${pct(d.signalYou)} needed you)`;
-  const hset = new Set(d.human.map(a => a.id));
-  let html = '', prev = null;
-  d.list.forEach(a => {
-    if (prev && prev !== a.thread) html += `<li class="sw-mark" aria-hidden="true">thread switch: ${esc(TH[prev].short)} to ${esc(TH[a.thread].short)}, +4 min</li>`;
-    prev = a.thread;
-    const need = hset.has(a.id);
-    const dec = state.inbox[a.id];
-    html += `<li class="card${need ? ' need' : ''}${dec ? ' done' : ''}">
-      <div class="cm"><div class="meta">#${a.id} · ${a.time} · ${esc(a.agent)}</div>
-      <div class="txt">${esc(a.text)}</div>
-      <div class="tg">${TYPE_LABEL[a.type]} · ${STK[a.st]} · ${esc(revTxt(a))}${need ? `<span class="who">${a.owner === 'me' ? 'needed you' : 'needed ' + OWNERS[a.owner].name}</span>` : ''}</div></div>
-      <div class="ca"><button type="button" data-yn="yes" data-id="${a.id}" aria-pressed="${dec === 'yes'}" aria-label="Approve ask ${a.id}">Yes</button><button type="button" data-yn="no" data-id="${a.id}" aria-pressed="${dec === 'no'}" aria-label="Reject ask ${a.id}">No</button></div>
-    </li>`;
-  });
-  $('inbox').innerHTML = html;
+function briefs(d) {
+  $('bh').textContent = `Your day, as ${d.mine.length} briefings`;
+  $('briefs').innerHTML = d.mine.map(b => { const id = b.th.id, k = COPY[id], ok = st.done[id], rec = k.rec.replace(/^[ABC]\. /, '').replace(' Approve the drafts, hold the send until approvals land.', ''), head = k.rec[0] === 'C' ? k.c : 'Approve the drafts, hold the send until the logos are in';
+    return `<article class="bf${ok ? ' ok' : ''}" data-id="${id}"><header><span class="face" style="--c:${col(id)}">${b.th.agent[0]}</span><span>${esc(b.th.name)}<br><span class="note">${b.hum.length} calls in one${b.auto.length ? ', ' + b.auto.length + ' handled' : ''}</span></span></header><p class="r">${esc(head)}</p>${st.talk[id] ? '<div class="talk">' + k.talk.map(l => `<p class="${l[0] === 'You' ? 'me' : ''}">${esc(l[1])}</p>`).join('') + '</div>' : `<p class="y">${esc(rec)}</p>`}<div class="acts">${ok ? '<button class="btn" data-k="undo">Undo</button>' : `<button class="btn go" data-k="go">${GO[id]}</button><button class="btn" data-k="talk">${st.talk[id] ? 'See why' : 'Talk it through'}</button>`}</div><details${st.open[id] ? ' open' : ''}><summary>The ${b.hum.length} calls inside</summary><ul>${b.hum.map(a => `<li>${esc(a.text)}</li>`).join('')}</ul></details></article>`; }).join('');
+  $('briefs').querySelectorAll('.bf').forEach(e => { const id = e.dataset.id; e.querySelector('details').ontoggle = ev => { st.open[id] = ev.target.open; }; e.querySelectorAll('[data-k]').forEach(x => { x.onclick = () => { if (x.dataset.k === 'talk') st.talk[id] = !st.talk[id]; else st.done[id] = x.dataset.k === 'go'; briefs(d); $('briefs').querySelector(`[data-id=${id}] .acts button`).focus({ preventScroll: true }); }; }); });
 }
-
-function depGraph(b, pSet) {
-  const ids = new Set(b.all.map(a => a.id));
-  const lvl = {};
-  b.all.forEach(a => { lvl[a.id] = a.deps.filter(x => ids.has(x)).reduce((m, x) => Math.max(m, (lvl[x] || 0) + 1), 0); });
-  const cols = {};
-  b.all.forEach(a => { (cols[lvl[a.id]] = cols[lvl[a.id]] || []).push(a); });
-  const nCols = Object.keys(cols).length;
-  const maxRows = Math.max(...Object.values(cols).map(c => c.length));
-  const dx = 64, dy = 30, padX = 18, padY = 16;
-  const W = padX * 2 + (nCols - 1) * dx + 24, H = padY * 2 + (maxRows - 1) * dy;
-  const pos = {};
-  Object.entries(cols).forEach(([l, list]) => {
-    const off = (maxRows - list.length) * dy / 2;
-    list.forEach((a, i) => { pos[a.id] = { x: padX + 12 + l * dx, y: padY + off + i * dy }; });
-  });
-  const hum = new Set(b.hum.map(a => a.id));
-  let edges = '', nodes = '';
-  const r = 11;
-  b.all.forEach(a => a.deps.filter(x => ids.has(x)).forEach(x => {
-    const p = pos[x], q = pos[a.id];
-    const ang = Math.atan2(q.y - p.y, q.x - p.x);
-    const x1 = p.x + Math.cos(ang) * r, y1 = p.y + Math.sin(ang) * r;
-    const x2 = q.x - Math.cos(ang) * (r + 4), y2 = q.y - Math.sin(ang) * (r + 4);
-    edges += `<line class="e" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" marker-end="url(#ah-${b.th.id})"/>`;
-  }));
-  b.all.forEach(a => {
-    const p = pos[a.id];
-    const cls = pSet.has(a.id) ? 'n-pr' : hum.has(a.id) ? 'n-hum' : 'n-auto';
-    nodes += `<g><title>#${a.id} ${esc(a.text)} (${hum.has(a.id) ? (pSet.has(a.id) ? 'practice call' : 'needs a call') : 'auto-handled'})</title><circle class="${cls}" cx="${p.x}" cy="${p.y}" r="${r}"/><text x="${p.x}" y="${p.y + 3}" text-anchor="middle" class="${cls === 'n-hum' ? 't-hum' : ''}">${a.id}</text></g>`;
-  });
-  const nEdges = b.all.reduce((s, a) => s + a.deps.filter(x => ids.has(x)).length, 0);
-  const x = b.all.flatMap(a => a.xdeps.map(id => ({ a, o: BY_ID[id] })));
-  const xs = x.length ? ' Cross-thread: ' + x.map(e => `#${e.a.id} waits on #${e.o.id} in ${TH[e.o.thread].short}`).join('; ') + '.' : '';
-  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Dependency graph, ${b.all.length} asks, ${nEdges} dependencies"><defs><marker id="ah-${b.th.id}" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto"><path class="ah" d="M0,0 L8,4 L0,8 z"/></marker></defs>${edges}${nodes}</svg>
-    <div class="gcap">${b.all.length} asks, ${nEdges} links. Arrow points from what must happen first. Yellow needs a call.${esc(xs)}</div>`;
+function chart() {
+  const D = weekly(st.practice), nar = innerWidth < 620, W = nar ? 360 : 1100, H = nar ? 280 : 320, L = 8, R = nar ? 104 : 210, x = w => L + w / 12 * (W - L - R), y = v => H - 34 - v / 90 * (H - 56);
+  const line = (k, c, w) => `<path d="${D.map((d, i) => (i ? 'L' : 'M') + x(d.w).toFixed(1) + ' ' + y(d[k]).toFixed(1)).join('')}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;
+  const lab = (k, c, t) => `<circle cx="${x(st.week)}" cy="${y(D[st.week][k])}" r="7" fill="${k === 'gate' ? '#ffe600' : '#f3efe6'}" stroke="${c}" stroke-width="3"/><text x="${x(12) + 14}" y="${y(D[12][k]) + 5}">${D[12][k]} <tspan style="font-weight:450">${t}</tspan></text>`;
+  $('chart').innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="By week 12, ${D[12].raw} asks a day in a raw inbox, ${D[12].rank} in a ranked inbox, ${D[12].gate} with briefings"><path d="M${L} ${y(0)}H${x(12)}" stroke="#cfc6b2"/><path d="M${x(st.week)} ${y(88)}V${y(0)}" stroke="#cfc6b2" stroke-dasharray="3 5"/>${[0, 4, 8, 12].map(w => `<text class="ax" x="${x(w)}" y="${H - 10}" text-anchor="${w ? 'middle' : 'start'}">${w ? 'week ' + w : 'today'}</text>`).join('')}${line('raw', '#a99f89', 4)}${line('rank', '#5b7078', 4)}${line('gate', '#10262e', 7)}${lab('raw', '#a99f89', nar ? 'inbox' : 'plain inbox')}${lab('rank', '#5b7078', nar ? 'ranked' : 'ranked inbox')}${lab('gate', '#10262e', nar ? 'briefed' : 'briefings and gates')}</svg>`;
 }
-
-function renderBrief(b, d) {
-  const th = b.th, st = bstate(th.id), cp = COPY[th.id];
-  const mine = th.owner === 'me';
-  const irr = b.hum.filter(a => a.rv === 2 && !d.pSet.has(a.id));
-  const timed = b.hum.filter(a => a.rv === 1).sort((x, y) => x.untilH - y.untilH);
-  const real = b.hum.filter(a => !d.pSet.has(a.id));
-  const optB = irr.length ? `Approve the ${real.length - irr.length} reversible asks now; hold the ${irr.length} irreversible ${irr.length === 1 ? 'one' : 'ones'} until you have read ${irr.length === 1 ? 'it' : 'them'}` : 'Approve now, but have the agent check back before the first deadline';
-  const recLetter = cp.rec.charAt(0);
-  const opts = [['A', `Approve all ${real.length} as proposed`], ['B', optB], ['C', cp.c]];
-  const since = b.auto.slice().reverse();
-  const sinceList = since.slice(0, 4).map(a => `<li><span class="t">${a.time}</span><span>Done on its own: ${esc(a.text.charAt(0).toLowerCase() + a.text.slice(1))}</span></li>`).join('')
-    + (since.length > 4 ? `<li><span class="t">+${since.length - 4}</span><span>more handled under open gates</span></li>` : '')
-    + (since.length === 0 ? '<li><span>Nothing ran on its own in this thread yet; every step is gated at this trust level.</span></li>' : '');
-  const bundle = b.hum.map(a => `<li class="${d.pSet.has(a.id) ? 'practice' : ''}">#${a.id} ${esc(a.text)}${d.pSet.has(a.id) ? '<span class="pc">practice call</span>' : ''}<span class="tg">${TYPE_LABEL[a.type]} · ${STK[a.st]} · ${esc(revTxt(a))}${a.deps.length ? ' · after #' + a.deps.join(', #') : ''}</span></li>`).join('');
-  const until = irr.length
-    ? `<span class="irr">${irr.length} irreversible</span> ${esc(irr[0].text.split(',')[0])}${timed.length ? ` · rest reversible until ${esc(timed[0].until)}` : ''}`
-    : timed.length ? `Reversible until <b>${esc(timed[0].until)}</b>` : 'Fully reversible';
-  let drawer = '';
-  if (st.open === 'talk') drawer = `<div class="drawer" role="region" aria-label="Conversation">${cp.talk.map(l => `<p><span class="who">${esc(l[0])}</span>${esc(l[1])}</p>`).join('')}</div>`;
-  if (st.open === 'change') drawer = `<div class="drawer" role="radiogroup" aria-label="Pick a different option">${opts.map(o => `<label><input type="radio" name="opt-${th.id}" value="${o[0]}" data-act="pick" data-th="${th.id}"${st.choice === o[0] ? ' checked' : ''}> <span><b class="mono">${o[0]}</b> ${esc(o[1])}</span></label>`).join('')}</div>`;
-  if (st.open === 'thread') {
-    const hset = new Set(b.hum.map(a => a.id));
-    drawer = `<div class="drawer" role="region" aria-label="Full thread"><ol>${b.all.map(a => `<li><span class="t">${a.time}</span><span class="s${hset.has(a.id) ? ' h' : ''}">${hset.has(a.id) ? (d.pSet.has(a.id) ? 'practice' : 'ask') : 'auto'}</span><span>#${a.id} ${esc(a.agent)}: ${esc(a.text)}</span></li>`).join('')}</ol></div>`;
-  }
-  const status = st.status === 'accepted' ? `Accepted option ${recLetter}. ${real.length} asks resolved, agents resumed.`
-    : st.status === 'changed' ? `Changed to option ${st.choice}. Agents re-planning ${real.length} asks.` : '';
-  const b1 = (act, label, pri) => `<button type="button" data-act="${act}" data-th="${th.id}"${pri ? ' class="pri"' : ''}${['talk', 'change', 'thread'].includes(act) ? ` aria-expanded="${st.open === act}"` : ''}>${label}</button>`;
-  return `<article class="brief${mine ? ' mine' : ''}${st.status ? ' resolved' : ''}" aria-labelledby="bt-${th.id}">
-    <div class="bh"><h3 class="bt" id="bt-${th.id}">${esc(th.name)}</h3><span class="owner">${esc(OWNERS[th.owner].label)}</span></div>
-    <div class="bsub">${b.all.length} asks bundled · ${real.length} need a call${b.practice.length ? ' · ' + b.practice.length + ' practice' : ''} · ${b.auto.length} handled · from ${esc(th.agent)}</div>
-    <div class="bgrid">
-      <div>
-        <h4>Since you last looked</h4><ul class="since">${sinceList}</ul>
-        <h4>What's bundled here (${b.hum.length} asks)</h4><ul class="bundle">${bundle}</ul>
-      </div>
-      <div>
-        <h4>Options</h4><ul class="opts">${opts.map(o => `<li class="${o[0] === recLetter ? 'rec' : ''}"><span class="l">${o[0]}</span><span>${esc(o[1])}</span></li>`).join('')}</ul>
-        <h4>Recommendation</h4><p class="recbox"><b>${esc(cp.rec.slice(0, 2))}</b>${esc(cp.rec.slice(2))}</p>
-        <h4>Reversible until</h4><p class="untl" style="margin:0">${until}</p>
-        <h4>Dependencies</h4><div class="graph">${depGraph(b, d.pSet)}</div>
-      </div>
-    </div>
-    <div class="bact">${b1('accept', 'Accept ' + recLetter, true)}${b1('change', 'Change')}${b1('talk', 'Talk it through')}${b1('thread', 'Open thread')}</div>
-    ${drawer}
-    ${status ? `<p class="status" role="status">${esc(status)}</p>` : ''}
-  </article>`;
-}
-
-function renderRoom(d) {
-  $('roomTag').textContent = `gated · week ${d.w}`;
-  $('rBriefs').textContent = d.briefs.length;
-  $('rMin').textContent = fmtMin(d.briefMin);
-  $('rAuto').textContent = d.auto.length - d.practiceIds.length;
-  const mine = d.mine;
-  const terms = mine.map(b => `(3 + ${b.hum.length})`).join(' + ') || '0';
-  $('rFormula').innerHTML = `T = Σ over your briefings (3 min read + 1 min × calls) + 4 min × (briefings − 1)<br>= ${terms}${mine.length > 1 ? ' + 4 × ' + (mine.length - 1) : ''} = <b>${fmtMin(d.briefMin)} min</b>`;
-  $('rSummary').innerHTML = `<b>${d.youAsks}</b> asks reach you in <b>${mine.length}</b> briefing${mine.length === 1 ? '' : 's'}. <b>${d.teamAsks}</b> go to their owners. ${d.practiceIds.length ? `<b>${d.practiceIds.length}</b> practice call${d.practiceIds.length === 1 ? '' : 's'} sampled back in. ` : ''}The rest ran under open gates.`;
-  $('briefs').innerHTML = d.briefs.length ? d.briefs.map(b => renderBrief(b, d)).join('') : '<div class="empty">Nothing needs a human today.</div>';
-  $('rAutoSum').textContent = `Cost of gating, stated plainly: of the ${d.auto.length - d.practiceIds.length} auto-handled asks, the model expects you would have changed about ${d.missed.toFixed(1)} had you seen them. All were reversible or low stakes, and each is in its thread log.`;
-}
-
-// ---------- chart ----------
-const chart = $('chart');
-function drawChart() {
-  const data = weekly(state.practice);
-  const W = chart.clientWidth || 600, H = chart.clientHeight || 230;
-  const narrow = W < 520;
-  const m = { l: 34, r: narrow ? 96 : 130, t: 12, b: 26 };
-  const iw = Math.max(50, W - m.l - m.r), ih = H - m.t - m.b;
-  const ymax = Math.ceil(Math.max(...data.map(d => d.raw)) / 20) * 20;
-  const x = w => m.l + (w / 12) * iw, y = v => m.t + ih - (v / ymax) * ih;
-  let s = '';
-  for (let v = 0; v <= ymax; v += 20) s += `<line class="${v ? 'grid' : 'ax'}" x1="${m.l}" x2="${m.l + iw}" y1="${y(v)}" y2="${y(v)}"/><text x="${m.l - 6}" y="${y(v) + 3.5}" text-anchor="end">${v}</text>`;
-  for (let w = 0; w <= 12; w += narrow ? 3 : 1) s += `<text x="${x(w)}" y="${H - 8}" text-anchor="middle">${narrow ? 'w' + w : (w === 0 ? 'wk 0' : w)}</text>`;
-  const path = k => data.map((d, i) => (i ? 'L' : 'M') + x(d.w).toFixed(1) + ',' + y(d[k]).toFixed(1)).join('');
-  s += `<path class="l-raw" d="${path('raw')}"/><path class="l-rank" d="${path('rank')}"/><path class="l-gate" d="${path('gate')}"/>`;
-  const cw = state.week, cd = data[cw];
-  s += `<line class="now" x1="${x(cw)}" x2="${x(cw)}" y1="${m.t}" y2="${m.t + ih}"/>`;
-  s += `<circle class="dot-raw" cx="${x(cw)}" cy="${y(cd.raw)}" r="3.5"/><circle class="dot-rank" cx="${x(cw)}" cy="${y(cd.rank)}" r="3.5"/><circle class="dot-gate" cx="${x(cw)}" cy="${y(cd.gate)}" r="4.5"/>`;
-  const vx = cw > 9 ? x(cw) - 6 : x(cw) + 6, anc = cw > 9 ? 'end' : 'start';
-  s += `<text class="vv" x="${vx}" y="${y(cd.gate) - 7}" text-anchor="${anc}">${cd.gate}/day</text>`;
-  const last = data[12];
-  const labels = [
-    { k: 'raw', v: last.raw, t: narrow ? 'Raw' : 'Raw inbox', c: 'll' },
-    { k: 'rank', v: last.rank, t: narrow ? 'Ranked' : 'Ranked inbox', c: 'll' },
-    { k: 'gate', v: last.gate, t: narrow ? 'Gated' : 'Gated briefings', c: 'll ll-gate' }
-  ].map(l => ({ ...l, y: y(l.v) + 4 })).sort((a, b) => a.y - b.y);
-  for (let i = 1; i < labels.length; i++) if (labels[i].y - labels[i - 1].y < 15) labels[i].y = labels[i - 1].y + 15;
-  labels.forEach(l => { s += `<text class="${l.c}" x="${x(12) + 8}" y="${l.y}">${l.t} <tspan class="mono" style="font-family:var(--mono);font-size:10.5px">${l.v}</tspan></text>`; });
-  chart.innerHTML = s;
-}
-if ('ResizeObserver' in window) new ResizeObserver(() => drawChart()).observe(chart);
-else window.addEventListener('resize', drawChart);
-
-// ---------- render ----------
-function render() {
-  const d = computeDay(state.week, state.practice, state.order);
-  renderGates(); renderTiles(d); renderInbox(d); renderRoom(d); drawChart();
-}
-
-$('week').addEventListener('input', e => { state.week = +e.target.value; render(); });
-$('practice').addEventListener('change', e => { state.practice = e.target.checked; render(); });
-const setOrder = o => { state.order = o; $('ordRank').setAttribute('aria-pressed', o === 'ranked'); $('ordRaw').setAttribute('aria-pressed', o === 'raw'); render(); };
-$('ordRank').addEventListener('click', () => setOrder('ranked'));
-$('ordRaw').addEventListener('click', () => setOrder('raw'));
-const setView = v => { document.body.dataset.view = v; $('vInbox').setAttribute('aria-pressed', v === 'inbox'); $('vRoom').setAttribute('aria-pressed', v === 'room'); };
-$('vInbox').addEventListener('click', () => setView('inbox'));
-$('vRoom').addEventListener('click', () => setView('room'));
-
-$('inbox').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-yn]'); if (!btn) return;
-  const id = +btn.dataset.id;
-  state.inbox[id] = state.inbox[id] === btn.dataset.yn ? undefined : btn.dataset.yn;
-  const card = btn.closest('.card');
-  card.classList.toggle('done', !!state.inbox[id]);
-  card.querySelectorAll('button[data-yn]').forEach(b => b.setAttribute('aria-pressed', b.dataset.yn === state.inbox[id]));
-});
-
-function refocus(th, act) {
-  const el = document.querySelector(`#briefs [data-th="${th}"][data-act="${act}"]`);
-  if (el) el.focus({ preventScroll: true });
-}
-$('briefs').addEventListener('click', e => {
-  const btn = e.target.closest('button[data-act]'); if (!btn) return;
-  const th = btn.dataset.th, act = btn.dataset.act, st = bstate(th);
-  if (act === 'accept') { st.status = st.status === 'accepted' ? null : 'accepted'; st.open = null; }
-  else st.open = st.open === act ? null : act;
-  render(); refocus(th, act);
-});
-$('briefs').addEventListener('change', e => {
-  const r = e.target.closest('input[data-act="pick"]'); if (!r) return;
-  const st = bstate(r.dataset.th);
-  st.choice = r.value; st.status = 'changed';
-  render();
-  const again = document.querySelector(`#briefs input[name="opt-${r.dataset.th}"][value="${r.value}"]`);
-  if (again) again.focus({ preventScroll: true });
-});
-
-render();
+function draw() { const d = computeDay(st.week, st.practice, st.order); $('hl').innerHTML = `60 asks. ${Math.round(d.inboxMin)} minutes as an inbox, <mark>${Math.round(d.briefMin)}</mark> as briefings.`; ribbons(d); $('weekOut').textContent = st.week ? 'Week ' + st.week : 'Day one'; $('week').style.setProperty('--p', st.week / 12 * 100 + '%'); let n = ''; NOTES.forEach(x => { if (x[0] <= st.week) n = x[1]; }); $('dialNote').textContent = n; trays(d); briefs(d); chart(); $('ordRank').setAttribute('aria-pressed', st.order === 'ranked'); $('ordRaw').setAttribute('aria-pressed', st.order !== 'ranked'); window.proof = { you: d.youAsks, inbox: d.inboxMin, brief: d.briefMin, pi: d.precInbox, pb: d.precBrief, weekly: weekly(st.practice) }; }
+$('week').oninput = e => { st.week = +e.target.value; draw(); }; $('practice').onchange = e => { st.practice = e.target.checked; draw(); }; $('ordRank').onclick = () => { st.order = 'ranked'; draw(); }; $('ordRaw').onclick = () => { st.order = 'raw'; draw(); }; addEventListener('resize', chart);
+cap(); draw(); window.ready = true;
 }
 </script>
 </body>
