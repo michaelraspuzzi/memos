@@ -155,7 +155,7 @@ const hint = t => { const h = $('#hint'); if (h) h.textContent = t };
   const lampL = new T.PointLight('#ff9a3d', 0, 14, 1.6); lampL.position.set(0, 4, -2.4); g.add(lampL);
   const glyphs = ['M18 52Q50 18 82 52M50 36V100M30 100H70', 'M22 65Q36 44 50 65T78 65', 'M24 38H76V92H24ZM50 64V66', 'M26 30V100M50 46V84M74 30V100', 'M24 38L50 70L76 38M24 68L50 100L76 68', 'M24 32H76L24 98H76Z'], big = new T.RoundedBoxGeometry(1.5, .26, 1.95, 3, .08);
   glyphs.forEach((d, k) => { const t = new T.Group(), f = new T.Mesh(new T.PlaneGeometry(1.4, 1.82), mat('#fff', 1, { transparent: true, map: paint(256, 332, (c, w, h) => { c.scale(w / 100, h / 130); c.lineWidth = 9; c.lineCap = c.lineJoin = 'round'; c.strokeStyle = '#1d2a2b'; c.stroke(new Path2D(d)) }) })); f.rotation.x = -Math.PI / 2; f.position.y = .135; put(t, new T.Mesh(big, ivoryM)); t.add(f); const up = k < 2; t.position.set(up ? (k - 1) * 1.75 : (k - 3.5) * 2.1, .15, up ? -.6 : 2.6); if (up) t.scale.setScalar(.9); g.add(t) });
-  const card = () => { const s = store('syllabus3shift'); return s ? [press('Work it again', enter), el('span', {}, 'Done. On to the bill.')] : [press('Start the night shift', enter, 'go'), el('span', {}, 'About five minutes. Or press Next to skip it.')] };
+  const card = () => { const s = store('syllabus3shift'); return s ? [press('Work it again', enter), el('span', {}, 'Done. On to the bill.')] : [press('Start the night shift', enter, 'go'), el('span', {}, 'About five minutes. Press Scene 6 to skip it.')] };
   return {
     g, p: { on: 0 }, hits: [], draw(p, dt, now) { lampL.intensity = 60 * p.on; who.position.set(Math.sin(now / 4000) * .35 + .4, 4.55 + Math.sin(now / 900) * .04, -4.1) },
     beats: [
