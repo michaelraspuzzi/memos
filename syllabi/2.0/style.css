@@ -5,8 +5,9 @@ html{background:#fff}
 body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;color:#000;background:#fff;margin:0}
 main,footer{max-width:760px;margin:0 auto;padding:1em 20px}
 .tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;background:#fff;border-bottom:1px solid #d1d9e0;font:16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
-.tabs a{flex:0 1 200px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:#59636e;border-bottom:3px solid transparent}.tabs a:hover{color:#000;background:#f6f8fa}.tabs a[aria-current]{color:#000;border-color:#000}
-@media(max-width:480px){.tabs a{flex:1;padding:12px 4px 9px}.tabs span{display:block;font-size:14px}}
+.tabs i{font-style:normal}
+.tabs a{flex:0 1 220px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:#59636e;border-bottom:3px solid transparent}.tabs a:hover{color:#000;background:#f6f8fa}.tabs a[aria-current]{color:#000;border-color:#000}
+@media(max-width:480px){.tabs a{flex:1;padding:12px 0 9px}.tabs i{display:none}.tabs span{display:block;font-size:13.5px;white-space:nowrap}}
 h1{border-bottom:1px solid #eaecef;padding-bottom:.3em;font-size:2em;font-weight:600;line-height:1.25;margin:.6em 0 16px}
 h2{font-size:1.5em;border-bottom:1px solid #eaecef;padding-bottom:.3em;font-weight:600;line-height:1.25;margin:40px 0 16px}
 p,li,td,th,summary{font-size:16px;line-height:1.5}p{margin:0 0 16px}

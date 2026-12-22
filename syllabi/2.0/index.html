@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>How to think about LLMs</title>
+<html lang="en"><head><meta charset="utf-8"><title>Syllabus 2.0 - Internet Playlist</title>
 <meta name="claude:search" content="A 20-minute self-study guide to large language models (LLMs). A plain white page of numbered sections with short video clips, highlighted quotes, code, and small working demos: a tiny language model you can run, an agent loop, a context window, a price chart and a cost-of-electricity calculator. Each section ends with a question that points to what to do next. Also known as a microsyllabus, crash course or explainer.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -10,8 +10,9 @@ html{background:#fff}
 body{font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif,Apple Color Emoji,Segoe UI Emoji;color:#000;background:#fff;margin:0}
 main,footer{max-width:760px;margin:0 auto;padding:1em 20px}
 .tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;background:#fff;border-bottom:1px solid #d1d9e0;font:16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
-.tabs a{flex:0 1 200px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:#59636e;border-bottom:3px solid transparent}.tabs a:hover{color:#000;background:#f6f8fa}.tabs a[aria-current]{color:#000;border-color:#000}
-@media(max-width:480px){.tabs a{flex:1;padding:12px 4px 9px}.tabs span{display:block;font-size:14px}}
+.tabs i{font-style:normal}
+.tabs a{flex:0 1 220px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:#59636e;border-bottom:3px solid transparent}.tabs a:hover{color:#000;background:#f6f8fa}.tabs a[aria-current]{color:#000;border-color:#000}
+@media(max-width:480px){.tabs a{flex:1;padding:12px 0 9px}.tabs i{display:none}.tabs span{display:block;font-size:13.5px;white-space:nowrap}}
 h1{border-bottom:1px solid #eaecef;padding-bottom:.3em;font-size:2em;font-weight:600;line-height:1.25;margin:.6em 0 16px}
 h2{font-size:1.5em;border-bottom:1px solid #eaecef;padding-bottom:.3em;font-weight:600;line-height:1.25;margin:40px 0 16px}
 p,li,td,th,summary{font-size:16px;line-height:1.5}p{margin:0 0 16px}
@@ -74,7 +75,7 @@ button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px soli
 .demo textarea+button{margin-bottom:16px}
 strong,b{font-weight:400}h2{scroll-margin-top:64px}
 </style></head><body>
-<nav class="tabs" aria-label="Syllabi"><a href="../1.0/">1.0 <span>Read it</span></a><a href="../2.0/" aria-current="page">2.0 <span>Watch it</span></a><a href="../3.0/">3.0 <span>Step inside</span></a></nav>
+<nav class="tabs" aria-label="Syllabi"><a href="../1.0/">1.0<i> - </i><span>Trad Text</span></a><a href="../2.0/" aria-current="page">2.0<i> - </i><span>Internet Playlist</span></a><a href="../3.0/">3.0<i> - </i><span>Generated Visuals</span></a></nav>
 <main><h1>How to think about LLMs</h1>
 <p>⌚️ Time required: 20 minutes.</p>
 <p>A large language model, or LLM, is a program that predicts the next piece of text. The program is the model. Products built on it, like a chatbot, are apps. Text goes in and out in small chunks called tokens, each about the size of a short word. Those are all the words you need to start.</p>

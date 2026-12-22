@@ -113,12 +113,12 @@ def page(title, about, body, foot, root='', embed=True, scripts=''):
     up = '../' if embed else 'https://michaelraspuzzi.github.io/memos/syllabi/'
     if root: body = body.replace('src="img/', f'src="{root}img/')
     return f'''<!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><title>{title}</title>
+<html lang="en"><head><meta charset="utf-8"><title>Syllabus 2.0 - Internet Playlist</title>
 <meta name="claude:search" content="{about}">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 {open(HERE + "/style.css").read()}</style></head><body>
-<nav class="tabs" aria-label="Syllabi"><a href="{up}1.0/">1.0 <span>Read it</span></a><a href="{up}2.0/" aria-current="page">2.0 <span>Watch it</span></a><a href="{up}3.0/">3.0 <span>Step inside</span></a></nav>
+<nav class="tabs" aria-label="Syllabi"><a href="{up}1.0/">1.0<i> - </i><span>Trad Text</span></a><a href="{up}2.0/" aria-current="page">2.0<i> - </i><span>Internet Playlist</span></a><a href="{up}3.0/">3.0<i> - </i><span>Generated Visuals</span></a></nav>
 <main>{body}</main>
 <footer>{foot}</footer>
 <script>{{{PLAY if embed else ""}

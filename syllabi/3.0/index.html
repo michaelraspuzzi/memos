@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Syllabus 3.0: Inside a language model</title>
+<title>Syllabus 3.0 - Generated Visuals</title>
 <meta name="description" content="Follow one question through a language model in six 3D scenes you can play with.">
 <meta name="claude:search" content="Syllabus 3.0, an interactive 3D course on large language models (LLMs). Six animated scenes you can touch: next-word prediction and temperature, word embeddings trained live, attention, gradient descent, a night shift where you play the model (hallucination, context window, tools), and the cost of a million tokens. Like an interactive 3Blue1Brown video, visual explainer, lesson or microsyllabus.">
 <style>
@@ -18,7 +18,8 @@ button:hover{background:#354a52}button.go{background:var(--amber);color:#1c1206}
 button:disabled{opacity:.4;cursor:default}
 button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7fd4ff;outline-offset:2px}
 .tabs{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:center;background:#0d1a1f;border-bottom:1px solid #34454b;font:16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
-.tabs a{flex:0 1 200px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}.tabs a:hover{color:#fff;background:#17272e}.tabs a[aria-current]{color:#fff;border-color:var(--amber)}
+.tabs i{font-style:normal}
+.tabs a{flex:0 1 220px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}.tabs a:hover{color:#fff;background:#17272e}.tabs a[aria-current]{color:#fff;border-color:var(--amber)}
 #units{position:fixed;z-index:5;top:53px;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
 #units button{flex:none;background:#0d1a1fcc;font-weight:500;font-size:16px;color:var(--soft);padding:8px 13px;min-height:44px}#units button:hover{background:#2a3b42;color:#fff}
 #units button[aria-current]{background:var(--ink);color:#14201f}#units .seen::after{content:" ✓"}
@@ -46,11 +47,11 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
  #title h1{font-size:32px;margin-bottom:10px}#title p{margin-bottom:10px;font-size:17px}#title .ask{font-size:17px;padding:10px 14px}#title .acts{margin-top:14px}
  #panel{padding:14px 16px 12px;bottom:10px}#say{font-size:18px}#tags span,#tags button{font-size:15px}#tags .place{padding:7px 10px}
 }
-@media(max-width:480px){.tabs a{flex:1;padding:9px 4px 6px}.tabs span{display:block;font-size:14px}}
+@media(max-width:480px){.tabs a{flex:1;padding:9px 0 6px}.tabs i{display:none}.tabs span{display:block;font-size:13.5px;white-space:nowrap}}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Syllabi"><a href="../1.0/">1.0 <span>Read it</span></a><a href="../2.0/">2.0 <span>Watch it</span></a><a href="../3.0/" aria-current="page">3.0 <span>Step inside</span></a></nav>
+<nav class="tabs" aria-label="Syllabi"><a href="../1.0/">1.0<i> - </i><span>Trad Text</span></a><a href="../2.0/">2.0<i> - </i><span>Internet Playlist</span></a><a href="../3.0/" aria-current="page">3.0<i> - </i><span>Generated Visuals</span></a></nav>
 <canvas id="world" aria-hidden="true"></canvas>
 <div id="tags"></div>
 <nav id="units" aria-label="Scenes"></nav>
