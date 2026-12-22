@@ -25,6 +25,14 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - [Dream-1 to SO-101: the data loop and the ghost arm](https://michaelraspuzzi.github.io/memos/dream-ghost-arm.html): a visual explainer of what goes from an SO-101 to the Dream Labs Dream-1 API and back. Real camera frames, the real 48-row reply, timing, ticks vs. radians, GIFs of a one-arm SO-101 run and a two-arm sim success, and three ways to test a one-arm "ghost arm" setup on a two-arm model. December 2026.
 - [AI for CAD and Electronics: Make something](https://michaelraspuzzi.github.io/memos/text-to-cad-workshop.html): a 1h45m participant guide. Three tracks: print a part on a Bambu printer (SO-101 gripper tip, labware or a logo pin), build a demo on one of ten ESP32 dev kits (three lab automation, two fun), or print a part for your kit. Shared-plate print rules, example STL/STEP files with real print times, and fold-open starter prompts linked to each kit's docs. December 2026.
 
+## Syllabi
+
+One subject, how language models work, [taught three ways](https://michaelraspuzzi.github.io/memos/syllabi/). Inspired by USV's [Looking For Syllabus 2.0](https://www.usv.com/writing/2018/11/looking-for-syllabus-2-0/).
+
+- [Syllabus 1.0: read it](https://michaelraspuzzi.github.io/memos/syllabi/1.0/): eight weeks, sixteen readings, Times New Roman. December 2026.
+- [Syllabus 2.0: watch it and try it](https://michaelraspuzzi.github.io/memos/syllabi/2.0/): about half an hour of short clips, a tiny model you can run, code, the cost curve, and a check after each part that tells you where to go next. December 2026.
+- [Syllabus 3.0: be it](https://michaelraspuzzi.github.io/memos/syllabi/3.0/): you are the language model. A five-minute 3D night shift in a language you've never seen, then the lights come on and you find out what you said. December 2026.
+
 ## Agent interfaces
 
 - [Build agent interfaces around open threads and keep the inbox nearly empty](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): a memo on the decision inbox debate on X, what attention research and fleet operators (air traffic control, Waymo) say, a hand-coded tally of the replies, and seven recommendations with numbers. Five working prototypes on simulated data, starting with [one question in eight forms](https://michaelraspuzzi.github.io/memos/agent-ux/one-task.html); the next three share one studio day: [Studio world](https://michaelraspuzzi.github.io/memos/agent-ux/studio-world.html) (a playable 3D map), [Loop board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html) (a live forecast of when each thread closes), [Decision inbox, done well](https://michaelraspuzzi.github.io/memos/agent-ux/decision-inbox.html) and [Briefing room](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html). December 2026.
