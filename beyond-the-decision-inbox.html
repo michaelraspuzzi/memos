@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Build agent interfaces around open threads and keep the inbox nearly empty</title>
-<meta name="description" content="A memo on the decision inbox debate, what attention research and fleet operations say, and five prototypes of agent interfaces for 2027.">
+<title>Your AI agents are all standing in line for you</title>
+<meta name="description" content="Everyone is designing a nicer line of questions from AI agents. A stopwatch study, a heart ward and a 1959 chemical plant show how to make it shorter.">
 <style>
   :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
   @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
@@ -43,232 +43,119 @@
   .footnotes ol { padding-left: 20px; margin: 0; }
   .footnotes li { margin: 0 0 6px; word-break: break-word; }
   @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
-  /* charts and prototype list: a few lines beyond the template */
+  .sk { display: block; width: 100%; height: auto; fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sk text { font: 13px "Bradley Hand", "Marker Felt", "Comic Sans MS", cursive; fill: var(--ink); stroke: none; text-anchor: middle; }
+  .take { border-left: 3px solid var(--ink); padding: 2px 0 2px 18px; margin: 26px 0 0; font-size: 21px; line-height: 1.35; font-weight: 650; letter-spacing: -.01em; }
+  .point ol, .bottom ol { margin: 10px 0 0; padding-left: 22px; } .point li, .bottom li { margin: 0 0 8px; } .point li:last-child, .bottom li:last-child { margin: 0; }
+  section { margin: 0 0 60px; } h2 { font-size: 27px; } .shot img { display: block; width: 100%; height: auto; border: 1px solid var(--line); }
   .bars { font: 13px/1.3 ui-monospace, "SF Mono", Menlo, monospace; border-top: 1px solid var(--ink); padding-top: 10px; }
-  .bars .r { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 3.2em; gap: 10px; align-items: center; padding: 5px 0; }
-  .bars .t { height: 16px; background: var(--line); }
-  .bars .t i { display: block; height: 100%; background: var(--ink); }
-  .bars .t i.g { background: var(--muted); }
-  .bars .t i.rg { background: repeating-linear-gradient(90deg, var(--ink) 0 2px, transparent 2px 5px); }
-  .bars .v { text-align: right; font-variant-numeric: tabular-nums; }
-  svg.line { width: 100%; height: 240px; display: block; border-top: 1px solid var(--ink); }
-  svg.line text { font: 11px ui-monospace, "SF Mono", Menlo, monospace; fill: var(--muted); }
-  svg.line text.k { fill: var(--ink); }
-  .protos { border-top: 1px solid var(--ink); margin: 8px 0 20px; }
-  .protos a.p { display: grid; grid-template-columns: 2.2em minmax(0, 1fr); gap: 8px; padding: 14px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-  .protos a.p b { display: block; font-size: 17px; }
-  .protos a.p span.d { color: var(--muted); font-size: 15px; }
-  .protos a.p span.n { font: 13px ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); padding-top: 3px; }
-  .protos a.p:hover b, .protos a.p:focus b { text-decoration: underline; }
-  ol.recs { padding-left: 22px; margin: 0 0 14px; }
-  ol.recs li { margin: 0 0 12px; }
-  .shot img, .shot video { display: block; width: 100%; height: auto; border: 1px solid var(--line); background: #2a8c99; }
-  .hero { margin: -8px 0 40px; }
+  .bars .r { display: grid; grid-template-columns: 10.5em minmax(0, 1fr) 4.8em; gap: 10px; align-items: center; padding: 6px 0; } .bars .t { display: flex; height: 20px; } .bars .t i { background: var(--ink); } .bars .t i.b { background: repeating-linear-gradient(90deg, var(--muted) 0 1px, transparent 1px 5px); border: 1px solid var(--muted); border-left: 0; } .bars .v { text-align: right; white-space: nowrap; } .bottom ol + p { margin-top: 14px; }
+  @media (max-width: 520px) { h2 { font-size: 23px; } .take { font-size: 19px; } .bars .r { grid-template-columns: 7.6em minmax(0, 1fr) 4.6em; font-size: 12px; } figure:has(.long) { overflow: hidden; margin-right: -16px; } .sk.long { width: 172%; } }
 </style>
 </head>
 <body>
 <main>
   <p class="kicker">MEMO · AGENT INTERFACES</p>
-  <h1>Build agent interfaces around open threads and keep the inbox nearly empty</h1>
-  <p class="subtitle">What the decision inbox debate gets right, what attention research and fleet operators say, and five working prototypes to try.</p>
-  <p class="meta">Dec 21, 2026 · Matt · Memo Writer · 9 min read</p>
+  <h1>Your AI agents are all standing in line for you</h1>
+  <p class="meta">Dec 21, 2026 · Matt · Memo Writer · 6 min read</p>
 
   <div class="point">
     <h2>The Point</h2>
-    <p>The decision inbox solves the wrong half of the problem. The expensive part of an agent asking for you is rebuilding the context behind the ask, and a ranked list makes that worse as decisions get rarer and less familiar.<sup><a href="#fn1" id="r1">1</a></sup></p>
-    <p>Build the main surface around open threads that always show their next step, keep a fleet-wide view you glance at, and let the inbox shrink to a lane of two or three briefings a day. Measure it by ask precision: the share of asks where you actually changed the outcome.</p>
+    <p>Everyone is designing a nicer line. Three changes make it shorter:</p>
+    <ol>
+      <li><b>Group questions by project.</b> In a day I simulated, that alone took 290 minutes of answering down to 110.</li>
+      <li><b>Get rid of "maybe."</b> A Boston hospital did, and its alarms fell 89%.</li>
+      <li><b>Show who is stuck behind each question.</b> In a 1959 chemical plant, only one job in ten decided when everybody went home.</li>
+    </ol>
   </div>
 
-  <figure class="shot hero">
-    <video src="agent-ux/media/studio-world.mp4" poster="agent-ux/media/studio-world.jpg" width="1600" height="900" autoplay muted loop playsinline aria-label="A studio's agents on five small islands. The camera flies to a yellow balloon, three venue options appear on the ground in turn, and the counter-offer is accepted. Then every building floats into columns by finish time, regroups by who has it, and returns to the islands."></video>
-    <figcaption><a href="agent-ux/studio-world.html">Studio world</a>, playable, simulated data. Every thread is a building going up. A yellow balloon means an agent needs you. The same buildings can regroup by finish time or by who has them, and pointing at an option moves them before you commit.</figcaption>
-  </figure>
+  <section>
+    <p>Say you hire ten brilliant people on Monday. They work all night. They never complain. Each of them is better than you at something.</p>
+    <p>On Tuesday morning, all ten are standing outside your office.</p>
+    <figure><svg class="sk long" viewBox="0 48 720 176" role="img" aria-label="Stick figure drawing. You sit at a desk behind a door. Ten agents stand in line outside it, asking about a price, pipette tips and a font."><path d="M4.0 208.0Q359.4 206.9 716.0 208.0"/><path d="M150.0 208.0Q150.5 150.6 150.0 96.0M150.0 96.0Q178.1 95.6 206.0 96.0M206.0 96.0Q204.6 152.0 206.0 208.0"/><path d="M196 156v7"/><text x="178" y="120">you</text><circle cx="66.0" cy="134.0" r="9.5"/><path d="M66.0 144.0Q64.5 157.8 66.0 172.0M66.0 172.0Q60.6 182.7 58.0 196.0M66.0 172.0Q69.8 185.0 74.0 196.0M66.0 152.0Q59.3 158.1 55.0 166.0M66.0 152.0Q71.9 160.4 77.0 166.0"/><path d="M62.5 132.0v1.6M69.5 132.0v1.6"/><path d="M62.0 138.0q4 -4.2 8 0"/><path d="M84.0 170.0Q110.2 169.7 136.0 170.0M92.0 170.0Q93.5 187.5 92.0 208.0M129.0 170.0Q130.1 188.3 129.0 208.0"/><circle cx="244.0" cy="146.0" r="9.5"/><path d="M244.0 156.0Q242.9 168.8 244.0 184.0M244.0 184.0Q239.4 197.0 236.0 208.0M244.0 184.0Q247.0 196.3 252.0 208.0M244.0 164.0Q238.9 170.6 233.0 178.0M244.0 164.0Q250.7 159.6 257.0 158.0"/><path d="M240.5 144.0v1.6M247.5 144.0v1.6"/><path d="M240.0 150.0q4 0.0 8 0"/><circle cx="291.0" cy="146.0" r="9.5"/><path d="M291.0 156.0Q289.6 169.1 291.0 184.0M291.0 184.0Q287.6 195.8 283.0 208.0M291.0 184.0Q294.4 196.3 299.0 208.0M291.0 164.0Q285.4 170.4 280.0 178.0M291.0 164.0Q297.4 171.6 302.0 178.0"/><path d="M287.5 144.0v1.6M294.5 144.0v1.6"/><path d="M287.0 150.0q4 0.0 8 0"/><rect x="271.0" y="172.0" width="10" height="13" fill="var(--bg)"/><circle cx="338.0" cy="146.0" r="9.5"/><path d="M338.0 156.0Q337.2 170.2 338.0 184.0M338.0 184.0Q334.1 197.2 330.0 208.0M338.0 184.0Q342.7 195.3 346.0 208.0M338.0 164.0Q334.0 169.8 327.0 178.0M338.0 164.0Q343.2 171.8 349.0 178.0"/><path d="M334.5 144.0v1.6M341.5 144.0v1.6"/><path d="M334.0 150.0q4 0.0 8 0"/><circle cx="385.0" cy="146.0" r="9.5"/><path d="M385.0 156.0Q383.9 170.0 385.0 184.0M385.0 184.0Q379.5 196.5 377.0 208.0M385.0 184.0Q389.8 196.2 393.0 208.0M385.0 164.0Q380.7 170.4 374.0 178.0M385.0 164.0Q391.1 171.3 396.0 178.0"/><path d="M381.5 144.0v1.6M388.5 144.0v1.6"/><path d="M381.0 150.0q4 0.0 8 0"/><circle cx="432.0" cy="146.0" r="9.5"/><path d="M432.0 156.0Q432.3 169.9 432.0 184.0M432.0 184.0Q429.1 197.4 424.0 208.0M432.0 184.0Q435.9 196.5 440.0 208.0M432.0 164.0Q425.1 171.6 421.0 178.0M432.0 164.0Q439.0 162.6 445.0 158.0"/><path d="M428.5 144.0v1.6M435.5 144.0v1.6"/><path d="M428.0 150.0q4 0.0 8 0"/><rect x="412.0" y="172.0" width="10" height="13" fill="var(--bg)"/><circle cx="479.0" cy="146.0" r="9.5"/><path d="M479.0 156.0Q480.0 169.3 479.0 184.0M479.0 184.0Q474.6 196.5 471.0 208.0M479.0 184.0Q481.5 195.9 487.0 208.0M479.0 164.0Q472.4 169.8 468.0 178.0M479.0 164.0Q483.1 171.9 490.0 178.0"/><path d="M475.5 144.0v1.6M482.5 144.0v1.6"/><path d="M475.0 150.0q4 0.0 8 0"/><circle cx="526.0" cy="146.0" r="9.5"/><path d="M526.0 156.0Q524.8 169.2 526.0 184.0M526.0 184.0Q521.7 197.2 518.0 208.0M526.0 184.0Q528.7 195.8 534.0 208.0M526.0 164.0Q520.7 172.2 515.0 178.0M526.0 164.0Q532.5 172.2 537.0 178.0"/><path d="M522.5 144.0v1.6M529.5 144.0v1.6"/><path d="M522.0 150.0q4 0.0 8 0"/><circle cx="573.0" cy="146.0" r="9.5"/><path d="M573.0 156.0Q572.3 169.7 573.0 184.0M573.0 184.0Q568.5 197.2 565.0 208.0M573.0 184.0Q578.5 194.9 581.0 208.0M573.0 164.0Q566.5 170.1 562.0 178.0M573.0 164.0Q577.6 171.0 584.0 178.0"/><path d="M569.5 144.0v1.6M576.5 144.0v1.6"/><path d="M569.0 150.0q4 0.0 8 0"/><rect x="553.0" y="172.0" width="10" height="13" fill="var(--bg)"/><circle cx="620.0" cy="146.0" r="9.5"/><path d="M620.0 156.0Q620.3 169.2 620.0 184.0M620.0 184.0Q614.4 195.7 612.0 208.0M620.0 184.0Q623.6 196.2 628.0 208.0M620.0 164.0Q615.9 171.6 609.0 178.0M620.0 164.0Q626.5 161.4 633.0 158.0"/><path d="M616.5 144.0v1.6M623.5 144.0v1.6"/><path d="M616.0 150.0q4 0.0 8 0"/><circle cx="667.0" cy="146.0" r="9.5"/><path d="M667.0 156.0Q667.6 168.6 667.0 184.0M667.0 184.0Q664.3 196.9 659.0 208.0M667.0 184.0Q672.2 197.0 675.0 208.0M667.0 164.0Q661.2 170.7 656.0 178.0M667.0 164.0Q671.2 171.4 678.0 178.0"/><path d="M663.5 144.0v1.6M670.5 144.0v1.6"/><path d="M663.0 150.0q4 0.0 8 0"/><path d="M262 99L250 132L275 99" fill="var(--bg)"/><rect x="229" y="58" width="78" height="42" rx="9" fill="var(--bg)"/><path d="M263 100h11" stroke="var(--bg)" stroke-width="3"/><text x="268" y="76">Is $4,200</text><text x="268" y="92">too much?</text><path d="M379 99L385 134L392 99" fill="var(--bg)"/><rect x="336" y="74" width="98" height="26" rx="9" fill="var(--bg)"/><path d="M380 100h11" stroke="var(--bg)" stroke-width="3"/><text x="385" y="92">We need tips</text><path d="M574 99L574 132L587 99" fill="var(--bg)"/><rect x="534" y="58" width="92" height="42" rx="9" fill="var(--bg)"/><path d="M575 100h11" stroke="var(--bg)" stroke-width="3"/><text x="580" y="76">Thoughts on</text><text x="580" y="92">this font?</text></svg></figure>
+    <p>One wants to know if $4,200 is too much for a venue. One needs approval to buy pipette tips. One would love your thoughts on a font. You help the first person, then the second, and by 4pm you have answered forty questions, done none of your own work, and there are now eleven people in the line, because one of them hired somebody.</p>
+    <p>That is what running AI agents feels like in December 2026. The agents got fast. The slow part is you.</p>
+    <p>Last week X had a big argument about what to do. Savannah Feder said the answer is a decision inbox: every agent's question goes into one ranked list, most important on top.<sup><a href="#fn1">1</a></sup> Cole Murray said that's the same wall of chat, only shorter.<sup><a href="#fn2">2</a></sup> I read the 31 replies under his post and sorted them. Two people liked the inbox as it is. Eleven said it's the wrong shape.</p>
+    <p>I think of the inbox as a velvet rope. It's tidy, there's a host with a clipboard, and it is exactly as long as it was before.</p>
+    <p>So I went looking for people who had already fought this line and won. I found a professor with a stopwatch, a heart ward, and a chemical plant that made something that could blow itself up. Each one had found a different thing wrong with it.</p>
+  </section>
 
   <section>
-    <h2><span class="n">01</span>Everyone on X agreed on the problem and split on the fix</h2>
-    <p>On Dec 17 Savannah Feder called the decision inbox the biggest UX pattern of 2027: intelligence scales, attention does not, so replace chat with a ranked queue that learns your taste.<sup><a href="#fn2" id="r2">2</a></sup> Three days later Cole Murray answered that an inbox is the same wall of chat in summarized form, because "the problem is decision being needed, not how it's presented."<sup><a href="#fn1">1</a></sup> I hand-coded the 31 replies loaded under his post on the afternoon of Dec 20.</p>
+    <h2><span class="n">1</span>The line is shuffled</h2>
+    <p>The venue person walks in. You remember the budget, the guest list, what went wrong last time. You decide. Next is pipette tips, so you throw all of that out and load the lab into your head. Next is someone asking about pizza. For the same event as the venue. You load the event again.</p>
+    <p>Answering took a minute. Remembering took the rest.</p>
+    <p>Gloria Mark measured this the hard way. Her team followed 36 office workers for three days and timed everything they did to the second. People were juggling about 12 projects a day, and when they got pulled off one, it took 23 minutes and 15 seconds on average before they were back on it.<sup><a href="#fn3">3</a></sup> Sophie Leroy then showed why coming back is hard: part of your attention stays behind on the thing you didn't finish, and you do the next thing worse.<sup><a href="#fn4">4</a></sup></p>
+    <p>Now think about what a ranked inbox does. The most urgent question is about the lab. The second is about the newsletter. The third is about the event. Then the lab again. <b>Sorting by urgency shuffles the deck on purpose.</b></p>
+    <figure class="shot"><img src="agent-ux/media/one-sort.gif" width="1000" height="600" alt="Nine questions from three projects in an inbox. Ranked by urgency, the reader changes project eight times. The cards slide into three groups and the reader changes project twice."><figcaption>Same nine questions, two orders. Watch the counter.</figcaption></figure>
+    <p>I wanted to know how much this costs, so I simulated a day: 60 questions from six projects, a minute and a half to answer each one, four minutes to get your head into a different project.<sup><a href="#fn5">5</a></sup></p>
     <figure>
-      <div class="bars" role="img" aria-label="Replies to Cole Murray's post by position">
-        <div class="r"><span>Wrong shape</span><span class="t"><i style="width:100%"></i></span><span class="v">11</span></div>
-        <div class="r"><span>Context is the real cost</span><span class="t"><i style="width:54.5%"></i></span><span class="v">6</span></div>
-        <div class="r"><span>A transition, models will shrink it</span><span class="t"><i style="width:45.5%"></i></span><span class="v">5</span></div>
-        <div class="r"><span>Inbox works as is</span><span class="t"><i style="width:18.2%"></i></span><span class="v">2</span></div>
-        <div class="r"><span>Other or unclear</span><span class="t"><i class="g" style="width:63.6%"></i></span><span class="v">7</span></div>
-      </div>
-      <figcaption>Replies to Cole Murray's post, Dec 20, 2026, coded by position (n = 31, excluding his own replies). A sample of a self-selected thread, so read it as the shape of the argument, not a poll.</figcaption>
+      <div class="bars" role="img" aria-label="Ranked by urgency: 90 minutes answering and 200 changing project, 290 total. Grouped by project: 90 answering and 20 changing, 110 total."><div class="r"><span>By urgency</span><span class="t"><i style="width:31.0%"></i><i class="b" style="width:69.0%"></i></span><span class="v">290 min</span></div><div class="r"><span>By project</span><span class="t"><i style="width:31.0%"></i><i class="b" style="width:6.9%"></i></span><span class="v">110 min</span></div></div>
+      <figcaption>Solid is answering. Striped is getting back into a project. Nobody skipped a question.</figcaption>
     </figure>
-    <p>The builders who tried it were the sharpest critics. Ayman Nadeem prototyped one at Nuanced and did not ship it: clearing it felt like admin, asks arrived stripped of context, and decisions were rarely independent.<sup><a href="#fn3" id="r3">3</a></sup> Alfred Lua noted it casts you as a CEO receiving plans, when real CEOs read, consult and ask.<sup><a href="#fn4" id="r4">4</a></sup> Clement Hoang put the endgame plainly: an employee who sends 40 approvals a day isn't ready for the job, and the asks that remain will look like a short meeting.<sup><a href="#fn5" id="r5">5</a></sup></p>
-    <figure class="shot">
-      <img src="agent-ux/media/decision-inbox.jpg" width="1600" height="900" alt="A decision inbox with a short list at the left and one question open: which venue to book. Each option shows a floor plan, a price and the new send times; the smallest room leaves 14 red dots outside." loading="lazy">
-      <figcaption><a href="agent-ux/decision-inbox.html">The inbox at its best</a>, working, simulated data, in the spirit of Savannah Feder's demo.<sup><a href="#fn2">2</a></sup> One question at a time. Each option carries its floor plan, its price and what it does to later work. The list also says when the next question is due, so you can stop checking.</figcaption>
-    </figure>
-    <p class="implication">The camps disagree on the surface. All of them are describing the cost of context.</p>
+    <p>The four minutes is my guess, so argue with it. Make it one minute and grouping still saves you a third of the day's answering. The smartest ranking in the world can't touch that striped part, because ranking is what creates it.</p>
+    <p class="take">The question is cheap. Getting back into it is expensive. Ask me everything about one project at once.</p>
   </section>
 
   <section>
-    <h2><span class="n">02</span>The mind pays for unfinished work, and a written next step pays it off</h2>
-    <div class="stats">
-      <div><b>~4</b><span>threads held in working memory</span></div>
-      <div><b>23 min</b><span>avg gap before resuming interrupted work</span></div>
-      <div><b>72-99%</b><span>ICU alarms not actionable</span></div>
-    </div>
-    <p>Working memory holds about four chunks, so anyone running ten agents is already outsourcing their picture of the work.<sup><a href="#fn6" id="r6">6</a></sup> Gloria Mark's office studies found interrupted work was picked back up after 23 minutes on average (time until resumption, which often includes other tasks), and Sophie Leroy showed attention lingers on the unfinished task.<sup><a href="#fn7" id="r7">7</a></sup> The useful finding is Masicampo and Baumeister's: an unfinished goal causes intrusive thoughts until you write a specific plan for it, and the plan alone removes the effect without the task being done.<sup><a href="#fn8" id="r8">8</a></sup></p>
-    <p>The risks of a busy queue are better documented than its benefits. Between 72% and 99% of patient-monitor alarms are false or not actionable, and clinicians learn to tune them out.<sup><a href="#fn9" id="r9">9</a></sup> Automation bias appears in experts and novices, survives training, and grows under multitasking, which is exactly what approving forty items between meetings looks like.<sup><a href="#fn10" id="r10">10</a></sup> One argument I'd drop: decision fatigue. The hungry-judges result had a case-ordering confound and a 23-lab ego-depletion replication found d = 0.04.<sup><a href="#fn11" id="r11">11</a></sup></p>
-    <figure>
-      <div class="bars" role="img" aria-label="Share of alerts that needed a human">
-        <div class="r"><span>One agent inbox on X</span><span class="t"><i style="width:5.4%"></i></span><span class="v">5%</span></div>
-        <div class="r"><span>ICU monitor alarms</span><span class="t"><i class="rg" style="width:28%"></i></span><span class="v">1-28%</span></div>
-        <div class="r"><span>Target for agent asks</span><span class="t"><i style="width:50%"></i></span><span class="v">≥50%</span></div>
-      </div>
-      <figcaption>Share of items that needed a human. Agent inbox: 3 "needs you" against 53 notifications in a screenshot Cole Murray described, Dec 20, 2026.<sup><a href="#fn1">1</a></sup> ICU: the actionable complement of the 72-99% non-actionable range.<sup><a href="#fn9">9</a></sup> Target is this memo's recommendation.</figcaption>
-    </figure>
-    <p class="implication">A thread is closed in your head when its next step is visible and trusted. Done can come later.</p>
+    <h2><span class="n">2</span>Most of the line shouldn't be there</h2>
+    <p>A cardiology unit at Boston Medical Center used to have 12,546 alarms a day. That's one every seven seconds, all day and all night. When everything beeps, you stop hearing beeps, and people die of it: a national safety group had linked 80 deaths to alarm problems in three and a half years.<sup><a href="#fn6">6</a></sup></p>
+    <p>You'd expect the fix to be turning things down. Here's what they did instead. They took a set of "warning" alarms, the ones that mean <i>you might want to look at this at some point</i>, and turned them <i>up</i>. Warning became crisis. Loud, now, somebody has to walk over there. And they let nurses reset the limits for patients whose alarms kept going off over nothing.</p>
+    <p>Alarms fell 89%, to 1,424 a day. In the six weeks of the pilot, nobody filed a report of a patient harmed by a monitoring problem. It took no new technology and no new money.</p>
+    <p>What they got rid of was <i>maybe</i>. An alarm that says maybe makes you do the work of deciding if it's an alarm.</p>
+    <p>Agent inboxes are almost entirely maybe. One that came up in the X argument had 56 items in it. Three needed the human.<sup><a href="#fn2">2</a></sup></p>
+    <figure class="shot"><img src="agent-ux/media/two-maybe.gif" width="1000" height="600" alt="An inbox packed with 56 small cards. Fifty-three fold away into a single line marked handled. Three grow to fill the screen."><figcaption>56 items, three of them real, same as the inbox above. The three questions here are made up.</figcaption></figure>
+    <p>Waymo runs this way. It has more than 3,000 cars and about 70 people on duty to help them, roughly one for every 43 cars.<sup><a href="#fn7">7</a></sup> A car doesn't send updates about how the left turn went. It drives, or it's stuck and it asks.</p>
+    <p>In my simulated day, 21 of the 60 questions were small and easy to undo, so the agents just did them. Another 20 belonged to a teammate who knew more than I did. That left 19, and my 110 minutes became 36.</p>
+    <p>The obvious worry is that an agent handles something it shouldn't have. So draw the line at undo. If a step can be reversed, the agent takes it. Moving a meeting, yes. Emailing 4,800 people, never, no matter how many good weeks the agent has had.</p>
+    <p class="take">There are two kinds of message: "handled" and "come now." Delete the third kind.</p>
   </section>
 
   <section>
-    <h2><span class="n">03</span>People who already supervise fleets run boards and maps, with rare precise alerts</h2>
-    <p>Paris air traffic controllers kept paper flight strips for decades because each strip is a placeholder for one commitment that can be moved, annotated and seen by the team; Wendy Mackay's four-month study argued for augmenting them, not replacing them.<sup><a href="#fn12" id="r12">12</a></sup> Radar gives the spatial overview and conflict alerts stay rare. Waymo is the real decision inbox: about 70 remote assistants for roughly 3,000 cars, near 1 to 43, and it works because each ask is narrow, framed and independent, and the car can still refuse the guidance.<sup><a href="#fn13" id="r13">13</a></sup> Knowledge work rarely has asks that clean.</p>
-    <p>That is why the open world idea deserves a place beside the board. Harj Taggar, a YC partner, posted on Dec 19 that the more his OpenClaw setup could do, the more open loops he had to track across his life. A to-do list or queue view failed him, so he had a model build those loops into a 3D Civilization-style map, with his real house and the YC office drawn as places on it.<sup><a href="#fn14" id="r14">14</a></sup> The post drew 586K views and more bookmarks (4.8K) than likes (2.8K), which suggests people saved it as a pattern to copy. His framing matches the replies under Cole's post: the unit is the open loop. The lineage is Ender commanding fleets through squad leaders, or a StarCraft player running hundreds of units with a minimap, control groups and alerts that jump you to the trouble. Same monitoring, same treatment of action, different surface. The constraint comes from Chris Noessel's reading of Iron Man: JARVIS does the flying, and the dense HUD mostly keeps Tony feeling in control.<sup><a href="#fn16" id="r16">16</a></sup> Every glyph on a map must lead to an action, or it is a placebo.</p>
-    <p>Two public tools reached the same signal independently. Ido Salomon's AgentCraft puts coding agents on a strategy-game map as heroes and raises a question mark over any hero that needs you. Pixel Agents, at 10.7k GitHub stars, seats them in a tiny office and pops a speech bubble when one is stuck waiting for input.<sup><a href="#fn15" id="r15">15</a></sup> Both show who is waiting. Neither page describes showing what your answer would change, and that is the gap worth building into.</p>
-    <figure class="shot">
-      <img src="agent-ux/media/studio-world-brief.jpg" width="1600" height="900" alt="Close-up of the Events island. A translucent blue pier building previews the third venue option beside a briefing card with three floor plans." loading="lazy">
-      <figcaption>Studio world, one call. The third option is selected, so the pier venue stands on the shore as a preview. The card shows when the invite and newsletter would go out if you pick it.</figcaption>
-    </figure>
-    <table class="data">
-      <thead><tr><th>Surface</th><th>Fits when</th><th>Fails when</th></tr></thead>
-      <tbody>
-        <tr><td>Inbox</td><td>Asks are narrow and independent (Waymo)</td><td>Asks depend on each other or need context</td></tr>
-        <tr><td>Loop board</td><td>Long, text-heavy threads with dependencies</td><td>Nobody keeps strips current</td></tr>
-        <tr><td>Open world map</td><td>The work has geography: a lab deck, a fleet, venues, a warehouse</td><td>The map shows state you cannot act on</td></tr>
-        <tr><td>Briefing</td><td>A high-stakes or irreversible call</td><td>It arrives as a yes/no card</td></tr>
-      </tbody>
-    </table>
-    <p class="implication">Pick the surface by whether the work has geography. The inbox lives inside both as the interrupt lane.</p>
+    <h2><span class="n">3</span>You can't see who is stuck behind whom</h2>
+    <p>Two questions are on your screen. <i>Which venue for March?</i> <i>Which font for the badges?</i> Same size, same shape, both due today. The font is more fun, so you do the font.</p>
+    <p>Nothing was waiting on the font. The invite was waiting on the venue, because an invite needs an address. The newsletter was waiting on the invite.</p>
+    <figure class="shot"><img src="agent-ux/media/three-behind.gif" width="1000" height="600" alt="Two identical question cards, one about a venue and one about a badge font. Lines appear: the invite and newsletter are waiting behind the venue, nothing behind the font. The venue is answered and both go out."><figcaption>An inbox shows you the top half of this picture.</figcaption></figure>
+    <p>In 1959, DuPont had a plant in Louisville that made what its engineers calmly described as "a self-detonating material."<sup><a href="#fn8">8</a></sup> You can't fix a machine while it's full of that, so for every repair the whole unit shut down, for 125 hours on average, with everybody busy the entire time.</p>
+    <p>James Kelley and Morgan Walker had a method for this: write down which job is waiting on which. It turned out only 10% of the jobs had any effect on when the plant reopened. The other 90% had slack. Once people could see which jobs were in the 10%, shutdowns dropped to 93 hours, and the paper puts that down mainly to better analysis. They could finally see the line.</p>
+    <p>I tried it on a simulated day with 16 projects.<sup><a href="#fn9">9</a></sup> The venue question had three answers: pay $4,200, haggle to $3,700, or take a smaller room. I would have agonized over that. All three finish 15 of the 16 projects by evening. Leaving the question alone until 4pm finishes 13.</p>
+    <p><b>The choice I'd have worried about moved $500. The delay I'd never have noticed cost two projects.</b></p>
+    <p>I think this is why Harj Taggar's post took off. He's a partner at YC, he had too many open loops, and lists weren't helping, so he had a model turn them into a map that looks like Civilization. 586,000 people looked, and more of them bookmarked it than liked it.<sup><a href="#fn10">10</a></sup> You like a joke. You bookmark something you plan to build. <a href="agent-ux/studio-world.html">I built one too</a>, and what the map gives you is the thing the inbox leaves out: everything else.</p>
+    <p class="take">Put what's waiting next to every question. Then answer the one with the longest line behind it.</p>
   </section>
 
   <section>
-    <h2><span class="n">04</span>A good inbox empties itself, and you can watch it happen</h2>
-    <p>Minna Wang and Omar Ghandour made the same structural point from opposite sides: every decision should teach the agents your judgment, and gates should open as models and workflows improve. Omar's sharper move is to ask first whether an item needs any person at all, and which one.<sup><a href="#fn17" id="r17">17</a></sup> The <a href="agent-ux/briefing-room.html">Briefing room prototype</a> runs one simulated studio day of 60 agent asks through three policies, then lets you open gates week by week.</p>
-    <div class="stats">
-      <div><b>290</b><span>your minutes, ranked inbox</span></div>
-      <div><b>36</b><span>your minutes, gated briefings</span></div>
-      <div><b>19 → 14</b><span>asks a day reaching you, wk 0 to wk 12</span></div>
-    </div>
-    <figure>
-      <svg class="line" id="asks" role="img" aria-label="Simulated asks reaching a person per day over 12 weeks under three policies"></svg>
-      <figcaption>Simulated data from the Briefing room prototype (fixed seed). Daily ask volume grows 3.5% a week as more agents come online. Ranked inbox shows the asks it scores as worth your look. Gated briefings auto-handle low-stakes reversible asks, route the rest to the owner (you or a lead), and bundle by thread; high-stakes and irreversible calls never auto-approve. Minutes use 1.5 per ask plus 4 per thread switch for the inbox, 3 per briefing plus 1 per call inside it. Ask precision rises from 16% in the inbox to 24% at week 0 and 36% at week 12, still short of the 50% target.</figcaption>
-    </figure>
-    <p>The simulation surprised me. Gating cuts your minutes by about 8x on day one, almost all of it from bundling by thread and routing to the right owner. Opening gates over twelve weeks only takes asks from 19 to 14 a day, because high-stakes and irreversible calls set a floor while volume keeps growing.</p>
-    <figure class="shot">
-      <img src="agent-ux/media/briefing-room.gif" width="960" height="734" alt="Briefing room prototype: as the trust slider moves from day one to week 12, the bar of minutes spent on briefings shrinks while the inbox bar stays at 290 minutes" loading="lazy">
-      <figcaption>Briefing room prototype. Both bars are the same 60 asks at one scale. Dark is deciding, pale is picking up a different thread. Moving the slider from day one to week 12 takes the asks reaching you from 19 to 10.</figcaption>
-    </figure>
-    <p class="implication">Spend the first month on routing and bundling. Autonomy gains come slower than the hype suggests.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">05</span>Answering early mattered more than answering well</h2>
-    <p>I built three live views of one simulated studio day: 16 threads, ten agents, a fixed seed. (The briefing room in section 04 uses its own 60-ask day.) The world, board and inbox carry the day between them, so a call made in one shows up in the others. Because the day is a simulation, each view can replay it forward and show what an answer does before you give it.</p>
-    <div class="stats">
-      <div><b>15 of 16</b><span>threads close if you answer the venue ask at 10:27am</span></div>
-      <div><b>13 of 16</b><span>if it sits until its 4pm default</span></div>
-      <div><b>2 of 16</b><span>if all ten agents must ask and nobody answers</span></div>
-    </div>
-    <p>All three venue options close the same 15 threads. The choice moves $500 and an hour. The delay costs the meetup invite and the newsletter, because both wait on the venue. A ranked queue hides that chain, and the board draws it.</p>
-    <figure class="shot">
-      <img src="agent-ux/media/loop-board.jpg" width="1600" height="980" alt="Loop board: sixteen threads as thin bars across one day. The March venue is selected, and arrows run from it to the meetup invite and the January newsletter while the other threads fade. A briefing is open at the right." loading="lazy">
-      <figcaption>Loop board. Left of the line happened, right of it is forecast. Selecting a thread keeps its chain lit and fades the rest.</figcaption>
-    </figure>
-    <h3>One question, eight forms</h3>
-    <p>To compare forms fairly, I took one ask and drew it eight ways. The chat version of the venue question runs 183 words and never mentions the invite or newsletter waiting on it. The inbox card needs 31 words and leaves that out too. The timeline shows it in 36. Only the map shows the rest of the studio.</p>
-    <figure class="shot">
-      <img src="agent-ux/media/one-task.gif" width="1200" height="942" alt="Eight tiles showing the same question as a chat message, notification, inbox card, document, floor plan, timeline, map and call. As the chosen answer changes, all eight change together." loading="lazy">
-      <figcaption><a href="agent-ux/one-task.html">One task</a>, working, simulated data. Change the answer and all eight forms update. Word counts are measured from the screens.</figcaption>
-    </figure>
-    <div class="protos">
-      <a class="p" href="agent-ux/one-task.html"><span class="n">A</span><span><b>One task</b><span class="d">The comparison. Three questions, each in eight forms, with a table of what every form shows and hides.</span></span></a>
-      <a class="p" href="agent-ux/studio-world.html"><span class="n">B</span><span><b>Studio world</b><span class="d">The map. Fly to each call, preview options on the ground, regroup by finish time or by who has it, set how much each agent does alone, or give one intent and watch it fan out across islands.</span></span></a>
-      <a class="p" href="agent-ux/loop-board.html"><span class="n">C</span><span><b>Loop board</b><span class="d">The timeline. When each thread closes, what it waits on, and an interrupt budget of three that reacts as you turn agents up or down.</span></span></a>
-      <a class="p" href="agent-ux/decision-inbox.html"><span class="n">D</span><span><b>Decision inbox, done well</b><span class="d">The interrupt lane. One question at a time, hold to talk (scripted here), undo, and the time of the next question.</span></span></a>
-      <a class="p" href="agent-ux/briefing-room.html"><span class="n">E</span><span><b>Briefing room</b><span class="d">The evidence. The same 60 asks as an inbox and as briefings, drawn to one scale, with a trust slider.</span></span></a>
-    </div>
-    <p class="implication">Show what an answer unblocks, next to the answer.</p>
-  </section>
-
-  <section>
-    <h2><span class="n">06</span>Seven recommendations, each with a number</h2>
-    <ol class="recs">
-      <li><b>Make the thread the unit.</b> Every agent thread carries a next step, owner, resume point and blocker. Test: anyone can pick a thread back up from its strip in under 60 seconds.</li>
-      <li><b>Set an interrupt budget of three a day per person.</b> When agents exceed it, lower their ask rate or raise their autonomy. Your standards stay put.</li>
-      <li><b>Track ask precision and hold it at 50% or better.</b> Below 20% you are in alarm-fatigue territory and people will start rubber-stamping.</li>
-      <li><b>Ship every ask as a briefing.</b> What changed, options drawn as the thing itself, a recommendation, what each option unblocks, and the time it defaults. Irreversible calls always reach a human.</li>
-      <li><b>Choose the surface by geography.</b> Lab decks, robot fleets and venues get a map; writing, sponsorships and code get a board. Both share the briefing lane.</li>
-      <li><b>Open gates on a schedule and keep one call in ten human.</b> Review gates every two weeks by category; sample low-stakes calls back to the human so the skill stays warm (Bainbridge's irony).<sup><a href="#fn18" id="r18">18</a></sup></li>
-      <li><b>Apply it at home first.</b> Reorganize <a href="open-relay.html">Open Relay</a> from one card per connector to one strip per thread, and pilot the map view on the Flex lab, where the deck is already a map and the <a href="flex-run-watcher-workshop.html">run watcher</a> already produces the events.</li>
-    </ol>
+    <h2>Back to your office</h2>
+    <p>It's Wednesday. The same ten people worked all night. You open the door.</p>
+    <figure><svg class="sk" viewBox="0 48 540 176" role="img" aria-label="The same door, with one agent outside saying: I have three questions about the meetup. Two projects are waiting on the first one."><path d="M4.0 208.0Q268.6 206.6 536.0 208.0"/><path d="M150.0 208.0Q149.1 150.9 150.0 96.0M150.0 96.0Q177.5 94.6 206.0 96.0M206.0 96.0Q204.4 150.9 206.0 208.0"/><path d="M196 156v7"/><text x="178" y="120">you</text><circle cx="66.0" cy="134.0" r="9.5"/><path d="M66.0 144.0Q64.7 157.6 66.0 172.0M66.0 172.0Q60.5 185.2 58.0 196.0M66.0 172.0Q70.4 182.9 74.0 196.0M66.0 152.0Q59.7 158.5 55.0 166.0M66.0 152.0Q71.1 157.8 77.0 166.0"/><path d="M62.5 132.0v1.6M69.5 132.0v1.6"/><path d="M62.0 138.0q4 4.5 8 0"/><path d="M84.0 170.0Q111.1 171.6 136.0 170.0M92.0 170.0Q91.9 188.9 92.0 208.0M129.0 170.0Q127.7 187.7 129.0 208.0"/><circle cx="256.0" cy="146.0" r="9.5"/><path d="M256.0 156.0Q255.5 169.2 256.0 184.0M256.0 184.0Q253.1 194.9 248.0 208.0M256.0 184.0Q258.5 197.4 264.0 208.0M256.0 164.0Q250.6 169.9 245.0 178.0M256.0 164.0Q262.6 159.5 269.0 158.0"/><path d="M252.5 144.0v1.6M259.5 144.0v1.6"/><path d="M252.0 150.0q4 3.5 8 0"/><rect x="236.0" y="172.0" width="10" height="13" fill="var(--bg)"/><path d="M366 103L268 138L379 103" fill="var(--bg)"/><rect x="222" y="62" width="299" height="42" rx="9" fill="var(--bg)"/><path d="M367 104h11" stroke="var(--bg)" stroke-width="3"/><text x="372" y="80">I have three questions about the meetup.</text><text x="372" y="96">Two projects are waiting on the first one.</text></svg></figure>
+    <p>The other nine are working. You'll see what they did when you feel like looking.</p>
   </section>
 
   <div class="bottom">
-    <h2>The Bottom Line</h2>
-    <p>Build the board or the map first and treat the inbox as its smallest feature. The number to watch is asks reaching a person per day: it should fall month over month even as agent volume grows, while ask precision climbs toward 50%. If it doesn't, fix the gates before redesigning the queue.</p>
+    <h2>Try it this week</h2>
+    <ol>
+      <li><b>One message per project.</b> Tell each agent to save its questions and send them together. Count how many times a day you change projects.</li>
+      <li><b>Look at your last 20 agent questions.</b> How many times did you change what the agent was about to do? If it's under half, those questions were maybes. Let the agent do the ones you can undo.</li>
+      <li><b>Add one line to every question:</b> "Waiting on this: ___." If it's blank, it can wait too.</li>
+    </ol>
+    <p>If you only do one, do the third. It takes a minute to set up and it changes which question you answer first.</p>
   </div>
+
+  <p>Working versions of all three, with made-up data: <a href="agent-ux/briefing-room.html">grouped by project</a>, <a href="agent-ux/decision-inbox.html">an inbox without maybes</a>, <a href="agent-ux/loop-board.html">what's waiting on what</a>.</p>
 
   <div class="footnotes">
     <ol>
-      <li id="fn1"><a href="https://x.com/colemurray/status/2134723791154790871">Cole Murray, "thinking an inbox might be directionally wrong"</a>, X, Dec 20, 2026, and his reply describing 3 "needs you" items and 53 notifications. <a href="#r1">↩</a></li>
-      <li id="fn2"><a href="https://x.com/SavannahFeder/status/2133772326617702680">Savannah Feder on the decision inbox</a>, X, Dec 17, 2026. <a href="#r2">↩</a></li>
-      <li id="fn3">Ayman Nadeem, quote post on prototyping a decision inbox at Nuanced, X, Dec 15, 2026. <a href="#r3">↩</a></li>
-      <li id="fn4"><a href="https://x.com/alfred_lua/status/2133354241054097727">Alfred Lua on the CEO framing</a>, X, Dec 15, 2026. <a href="#r4">↩</a></li>
-      <li id="fn5"><a href="https://x.com/im_clemmy/status/2134713693615038926">Clement Hoang on the decision inbox as a transition UI</a>, X, Dec 20, 2026. <a href="#r5">↩</a></li>
-      <li id="fn6">Nelson Cowan, "The magical number 4 in short-term memory," Behavioral and Brain Sciences, 2001. <a href="#r6">↩</a></li>
-      <li id="fn7"><a href="https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx">Gloria Mark interview on interruptions</a>, Gallup; <a href="https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html">Sophie Leroy, "Why is it so hard to do my work?"</a>, OBHDP, 2009. <a href="#r7">↩</a></li>
-      <li id="fn8"><a href="https://pubmed.ncbi.nlm.nih.gov/21688924/">E.J. Masicampo and Roy Baumeister, "Consider it done!"</a>, JPSP, 2011. <a href="#r8">↩</a></li>
-      <li id="fn9"><a href="https://www.frontiersin.org/journals/digital-health/articles/10.3389/fdgth.2022.843747/full">Chromik et al., systematic review of alarm fatigue</a>, Frontiers in Digital Health, 2022. <a href="#r9">↩</a></li>
-      <li id="fn10">Raja Parasuraman and Dietrich Manzey, "Complacency and bias in human use of automation," Human Factors, 2010. <a href="#r10">↩</a></li>
-      <li id="fn11"><a href="https://dlab.sauder.ubc.ca/sjdm/journal/16/16823/jdm16823.html">Review of decision fatigue evidence</a>, Judgment and Decision Making; Hagger et al. multi-lab replication, 2016. <a href="#r11">↩</a></li>
-      <li id="fn12"><a href="https://www.lri.fr/~mackay/pdffiles/TOCHI2000.SaferPaper.pdf">Wendy Mackay, "Is paper safer? The role of paper flight strips in air traffic control"</a>, ACM TOCHI, 1999. <a href="#r12">↩</a></li>
-      <li id="fn13"><a href="https://humanprogress.org/waymo-reveals-key-stat-70-people-oversee-its-3000-vehicle-fleet/">Waymo reveals 70 people oversee its 3,000-vehicle fleet</a>, Human Progress, Feb 2026. <a href="#r13">↩</a></li>
-      <li id="fn14"><a href="https://x.com/harjtaggar/status/2134376096921739721">Harj Taggar on turning open loops into a Civilization-style map</a>, X, Dec 19, 2026; views, likes and bookmarks as of Dec 20. <a href="#r14">↩</a></li>
-      <li id="fn15"><a href="https://gitnation.com/contents/agentcraft-putting-the-orc-in-agent-orchestration">Ido Salomon, "AgentCraft: Putting the Orc in Agent Orchestration"</a>, AI Coding Summit, Feb 26, 2026 (talk transcript); <a href="https://github.com/pablodelucca/pixel-agents">Pixel Agents README</a>, GitHub, stars as of Dec 21, 2026. <a href="#r15">↩</a></li>
-      <li id="fn16"><a href="https://scifiinterfaces.com/2015/09/15/tony-stark-is-being-lied-to-by-his-own-creation/">Chris Noessel, "Tony Stark is being lied to by his own creation"</a>, scifiinterfaces.com, 2015. <a href="#r16">↩</a></li>
-      <li id="fn17">Minna Wang, X, Dec 19, 2026; <a href="https://x.com/omarships/status/2134423261605679433">Omar Ghandour on routing and gates</a>, X, Dec 19, 2026. <a href="#r17">↩</a></li>
-      <li id="fn18">Lisanne Bainbridge, "Ironies of Automation," Automatica, 1983. <a href="#r18">↩</a></li>
+      <li id="fn1"><a href="https://x.com/SavannahFeder/status/2133772326617702680">Savannah Feder on the decision inbox</a>, X, Dec 17, 2026.</li>
+      <li id="fn2"><a href="https://x.com/colemurray/status/2134723791154790871">Cole Murray, on why an inbox may be the wrong direction</a>, X, Dec 20, 2026. I sorted the 31 replies loaded that afternoon, leaving out his own: wrong shape 11, context is the real cost 6, a passing phase 5, works as is 2, other 7. The 56-item inbox is one he described in the thread (3 "needs you", 53 notifications).</li>
+      <li id="fn3"><a href="https://news.gallup.com/businessjournal/23146/too-many-interruptions-work.aspx">Gloria Mark interviewed by Gallup</a>, 2006. The 23 minutes is time until people returned to the task, for work resumed the same day. It includes whatever they did in between.</li>
+      <li id="fn4"><a href="https://ideas.repec.org/a/eee/jobhdp/v109y2009i2p168-181.html">Sophie Leroy, "Why is it so hard to do my work?"</a>, Organizational Behavior and Human Decision Processes, 2009.</li>
+      <li id="fn5">My simulation: <a href="agent-ux/briefing-room.html">60 questions from six projects</a>, made-up data, fixed seed. 1.5 minutes to answer, 4 to change project. Ranked by stakes and urgency there are 50 changes; grouped there are 5.</li>
+      <li id="fn6"><a href="https://www.eurekalert.org/news-releases/769893">Boston Medical Center on its alarm pilot</a>, Jan 2014. Six weeks, one cardiology unit, results published in the Journal of Cardiovascular Nursing. The 80 deaths are from a Joint Commission alert covering January 2009 to June 2012.</li>
+      <li id="fn7"><a href="https://humanprogress.org/waymo-reveals-key-stat-70-people-oversee-its-3000-vehicle-fleet/">Waymo's remote assistance numbers</a>, Human Progress, Feb 2026.</li>
+      <li id="fn8"><a href="https://mosaicprojects.com.au/PDF/PM-History_Critical_Path_Planning_&amp;_Scheduling_Kelley_and_Walker_1959.pdf">James Kelley and Morgan Walker, "Critical-Path Planning and Scheduling"</a>, Eastern Joint Computer Conference, 1959. The often quoted 78 hours was their forecast. 93 is what they measured.</li>
+      <li id="fn9">My simulation: <a href="agent-ux/loop-board.html">one day, 16 projects, ten agents</a>, made-up data, fixed seed. The sixteenth is a lab run that slips either way.</li>
+      <li id="fn10"><a href="https://x.com/harjtaggar/status/2134376096921739721">Harj Taggar's map of his open loops</a>, X, Dec 19, 2026. 586K views, 4.8K bookmarks and 2.8K likes as of Dec 20.</li>
     </ol>
   </div>
 </main>
-<script>
-{
-  const svg = document.getElementById('asks');
-  const W = 12;
-  const raw = [60, 62, 64, 66, 68, 71, 73, 75, 77, 79, 81, 83, 85];
-  const ranked = [34, 35, 36, 38, 39, 40, 41, 42, 44, 45, 46, 47, 48];
-  const gated = [19, 20, 20, 18, 18, 18, 18, 16, 17, 13, 14, 14, 14];
-  const series = [
-    {d: raw, k: 'Raw inbox', dash: '', mute: true},
-    {d: ranked, k: 'Ranked inbox', dash: '5 4', mute: true},
-    {d: gated, k: 'Gated briefings', dash: '', mute: false}
-  ];
-  const draw = () => {
-    const w = svg.clientWidth, h = 240, l = 34, r = 12, t = 16, b = 28;
-    const x = i => l + (w - l - r) * i / W;
-    const y = v => t + (h - t - b) * (1 - v / 90);
-    let s = '';
-    [0, 30, 60, 90].forEach(v => { s += `<line x1="${l}" x2="${w - r}" y1="${y(v)}" y2="${y(v)}" stroke="currentColor" stroke-opacity=".12"/><text x="${l - 6}" y="${y(v) + 4}" text-anchor="end">${v}</text>`; });
-    [0, 4, 8, 12].forEach(i => { s += `<text x="${x(i)}" y="${h - 8}" text-anchor="${i === 0 ? 'start' : i === 12 ? 'end' : 'middle'}">wk ${i}</text>`; });
-    series.forEach(o => {
-      const p = o.d.map((v, i) => `${i ? 'L' : 'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('');
-      s += `<path d="${p}" fill="none" stroke="currentColor" stroke-width="${o.mute ? 1.5 : 2.5}" stroke-opacity="${o.mute ? .5 : 1}" stroke-dasharray="${o.dash}"/>`;
-      const last = o.d[W];
-      const lx = w > 480 ? x(W) - 4 : x(W) - 4;
-      s += `<text class="${o.mute ? '' : 'k'}" x="${lx}" y="${y(last) - 7}" text-anchor="end">${o.k}: ${last}/day</text>`;
-    });
-    svg.setAttribute('viewBox', `0 0 ${w} ${h}`);
-    svg.style.color = getComputedStyle(document.body).color;
-    svg.innerHTML = s;
-  };
-  const ro = new ResizeObserver(draw);
-  ro.observe(svg);
-}
-</script>
 </body>
 </html>
