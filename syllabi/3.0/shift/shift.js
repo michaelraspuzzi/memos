@@ -105,7 +105,8 @@ const setTray = async words => {
 };
 const spot = t => { let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9; for (const [a, b] of [[-.5, -.65], [.5, -.65], [-.5, .65], [.5, .65]]) { v.set(a, .1, b).applyMatrix4(t.matrixWorld).project(cam); const x = (v.x + 1) / 2 * innerWidth, y = (1 - v.y) / 2 * innerHeight; x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y) } Object.assign(t.btn.style, { left: x0 + 'px', top: y0 + 'px', width: x1 - x0 + 'px', height: y1 - y0 + 'px' }) };
 addEventListener('keydown', e => { const t = tray[+e.key - 1]; if (t && !e.metaKey && !e.ctrlKey) hands?.(t) });
-const L = { train: [], picks: 0 };
+const L = { train: [], picks: 0 }, inside = parent !== self, back = d => inside ? parent.postMessage({ shift: d }, '*') : location.href = d ? '../#6' : '../#5', step = t => $('#step').textContent = t;
+$('#out').onclick = e => { e.preventDefault(); back(false) };
 const pick = () => new Promise(r => { tray.forEach(t => t.btn.disabled = false); hands = t => { hands = null; hover = null; tray.forEach(q => q.btn.disabled = true); L.picks++; r(t) } });
 const choose = async () => { const t = await pick(); await add(t.word, t.position.toArray(), 1.6, TS); return t.word };
 const say = async t => { const s = $('#say'); if (s.textContent === t) return; s.style.opacity = 0; await wait(180); s.textContent = t; s.style.opacity = 1 };
@@ -117,11 +118,12 @@ const visit = async (from = -9) => { person.position.x = from; person.scale.set(
 const TRAY = ['safe', 'danger', 'is', 'old'];
 const LINES = [[['water', 'is'], 'safe'], [['snake'], 'is', 'danger'], [['bread', 'is'], 'safe'], [['fire', 'is'], 'danger'], [['old', 'bread', 'is'], 'danger'], [['water', 'is'], 'safe'], [['old', 'water'], 'is', 'danger'], [['fruit', 'is'], 'safe'], [['snake', 'is'], 'danger'], [['old', 'bread', 'is'], 'danger']];
 const drill = async (line, words) => {
+  if (!words) say('What comes next?');
   await feed(line[0], 'above');
   for (const want of line.slice(1)) {
     const said = await choose(), ok = said === want, mark = el('i', { className: ok ? 'ok' : 'no' }); L.train.push({ said, want, ok }); $('#marks').append(mark);
     if (ok) { tone(520 + 40 * L.train.length, .18, .07); say(words?.[0] || 'Right.') }
-    else { tone(130, .25, .14, 'triangle', 80); const bad = strip.pop(); say(words?.[1] || 'No. This one.'); await move(bad, { p: [bad.position.x, .4, 9], rz: .8 }, 380); gone(bad); await add(want, [0, 6, -1]) }
+    else { tone(130, .25, .14, 'triangle', 80); const bad = strip.pop(); say(words?.[1] || 'No, it was this one.'); await move(bad, { p: [bad.position.x, .4, 9], rz: .8 }, 380); gone(bad); await add(want, [0, 6, -1]) }
     words = null; if (want === 'ask') { ding(); await fetchTile(line.answer) }
     await wait(ok ? 200 : 650);
   }
@@ -129,20 +131,20 @@ const drill = async (line, words) => {
 };
 const fetchTile = async w => { lampM.color.set('#6fd0ff'); await wait(650); await add(w, [hatch.position.x, .5, hatch.position.z + .7], .5); lampM.color.set('#1f3d52') };
 const shift = async () => {
-  await say('Training. Each line stops early. Which tile comes next?'); await setTray(TRAY);
-  for (const [i, l] of LINES.entries()) await drill(l, i ? null : ['Right. Nobody will tell you why.', 'No. It wanted this one. Nobody will tell you why.']);
-  for (let extra = 0; extra < 6 && L.train.slice(-5).filter(x => x.ok).length < 4; extra++) { if (!extra) await say('Not ready yet. A few more.'); await drill(LINES[[4, 3, 0, 8, 2, 6][extra]]) }
-  await say('Training’s over. The lines are gone. You keep whatever stuck.'); await wait(2600); $('#marks').replaceChildren(); L.main = L.train.length;
+  step('Training 1 of 10'); await say('Here’s a note with the last word missing. Tap the tile you think comes next.'); await setTray(TRAY);
+  for (const [i, l] of LINES.entries()) { step(`Training ${i + 1} of 10`); await drill(l, i ? null : ['Right, by luck. Now look for the pattern.', 'No, it was this one. A wrong first guess is normal. Look for the pattern.']) }
+  for (let extra = 0; extra < 6 && L.train.slice(-5).filter(x => x.ok).length < 4; extra++) { step('Extra practice'); if (!extra) await say('You need 4 of your last 5 right. A few more.'); await drill(LINES[[4, 3, 0, 8, 2, 6][extra]]) }
+  await say((L.train.slice(-5).filter(x => x.ok).length > 3 ? 'You passed.' : 'Not quite, but the shift is starting.') + ' The examples are gone now, and you keep whatever stuck.'); await wait(2600); $('#marks').replaceChildren(); L.main = L.train.length;
   const serve = async (words, key) => { await visit(Math.random() < .5 ? -9 : 9); await feed(words, 'slot'); L[key] = await choose(); await wait(450); clear('slot'); ding(); await wait(350); await leave(Math.random() < .5 ? -9 : 9) };
-  await say('Now people. Finish their notes and they’ll go away happy.');
+  step('Real people'); await say('Now real people. Nobody will tell you if you’re right.');
   await serve(['water', 'is'], 'water'); await say(''); await serve(['snake', 'is'], 'snake'); await serve(['old', 'fruit', 'is'], 'fruit'); await serve(['mushroom', 'is'], 'mushroom');
   await say('This one has a few things to ask.'); await visit(9); await feed(['name', 'is', 'Mira'], 'slot'); await feed(['bread', 'is'], 'slot'); await choose(); await wait(300); await say('');
   await feed(['fire', 'is'], 'slot'); await choose(); await wait(300); await feed(['old', 'water', 'is'], 'slot'); await choose(); await wait(300);
   await feed(['name', 'is'], 'slot'); await say('They want something back.'); await setTray(['Ana', 'Kofi', 'Mira', 'Tomas']); L.name = await choose(); await wait(450); clear('slot'); ding(); await wait(300); await leave(9);
-  await say('Extra training. There’s a new tile, and a box.'); hatch.position.set(tall ? 3 : 5.4, -4, tall ? -2.9 : -1.9); await Promise.all([move(hatch, { p: [hatch.position.x, -.1, hatch.position.z] }, 700), setTray(['safe', 'ask', 'danger', 'is'])]); clack(.4);
+  step('One new tool'); await say('A little more training. There’s a new tile, and a box.'); hatch.position.set(tall ? 3 : 5.4, -4, tall ? -2.9 : -1.9); await Promise.all([move(hatch, { p: [hatch.position.x, -.1, hatch.position.z] }, 700), setTray(['safe', 'ask', 'danger', 'is'])]); clack(.4);
   for (const [i, a] of ['safe', 'danger', 'safe'].entries()) { const l = [['river', 'now'], 'ask', a]; l.answer = a; await drill(l, i ? null : ['Ding. Something came out of the box.', 'No. Try the new one here.']) } $('#marks').replaceChildren();
-  await say('One more person.'); await visit(-9); await feed(['bridge', 'now'], 'slot'); L.bridge = [await choose()]; if (L.bridge[0] === 'ask') { ding(); await fetchTile('danger'); L.bridge.push(await choose()) } L.t1 = clock(); await wait(450); clear('slot'); ding(); await wait(350); await leave(9);
-  await say('That’s the shift. Somebody’s turning the lights on.'); await wait(1800);
+  step('Last person'); await say('One more person.'); await visit(-9); await feed(['bridge', 'now'], 'slot'); L.bridge = [await choose()]; if (L.bridge[0] === 'ask') { ding(); await fetchTile('danger'); L.bridge.push(await choose()) } L.t1 = clock(); await wait(450); clear('slot'); ding(); await wait(350); await leave(9);
+  step('Morning'); await say('That’s the shift. Somebody’s turning the lights on.'); await wait(1800);
 };
 
 /* ---------- day ---------- */
@@ -150,7 +152,7 @@ const show = async words => { await clear(); for (const w of words) { const t = 
 const ref = (id, t) => el('a', { href: TWO + id, target: '_blank', rel: 'noopener' }, t);
 const curve = () => { const T = L.train.slice(0, L.main), n = T.length, pts = T.map((_, i) => { const w = T.slice(Math.max(0, i - 3), i + 1); return w.filter(x => !x.ok).length / w.length }), X = i => 6 + i / (n - 1) * 548, Y = m => 8 + (1 - m) * 74, NS = 'http://www.w3.org/2000/svg', s = (t, a, x) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (x) e.textContent = x; return e }, g = s('svg', { viewBox: '0 0 560 112', role: 'img', 'aria-label': `Your misses over ${n} guesses` }); g.append(s('line', { x1: 6, x2: 554, y1: 82, y2: 82, stroke: '#c4d0cd' }), s('path', { d: pts.map((p, i) => (i ? 'L' : 'M') + X(i) + ' ' + Y(p)).join(''), fill: 'none', stroke: '#14463b', 'stroke-width': 3, 'stroke-linejoin': 'round' }), s('text', { x: 6, y: 104, 'font-size': 15, fill: '#4a5856' }, 'Your first guess'), s('text', { x: 554, y: 104, 'text-anchor': 'end', 'font-size': 15, fill: '#4a5856' }, 'Your last. Lower means fewer misses.')); return g };
 const page = async (words, title, body, next = 'Next') => { card(''); if (words) await show(words); const [p, b] = press(next); card('note', el('h2', {}, title), body, el('div', { className: 'acts' }, b)); await p };
-const P = (...k) => el('p', {}, ...k), num = x => x.toLocaleString('en-US', { maximumFractionDigits: 0 });
+const P = (...k) => el('p', {}, ...k);
 const lights = async () => {
   setTray([]); tray = []; move(hatch, { p: [hatch.position.x, -5, hatch.position.z] }, 600); say(''); tone(60, .5, .2, 'square', 50); document.body.classList.add('day');
   const night = cam.position.clone(); day = 1; fit(); const morning = cam.position.clone(); await run(1500, k => { setDay(k < .12 ? .5 : k < .2 ? .1 : k); cam.position.lerpVectors(night, morning, k) }); setDay(1); fit();
@@ -160,12 +162,10 @@ const lights = async () => {
   const m = L.mushroom; await page(['mushroom', 'is', m], m === 'safe' ? 'You told someone a mushroom was safe' : m === 'danger' ? 'You guessed about a mushroom' : 'You made something up about a mushroom', [P(`You had never seen the word for mushroom. There was no tile for “I don’t know”, so you said ${q(m)} and they left with it.`), P(m === 'danger' ? 'That was the careful answer. It was still a guess, and it looked exactly like the ones you knew.' : 'Your note looked exactly like the ones you got right. They had no way to tell.'), P('This is a hallucination. Real models are trained to admit when they don’t know, and they still do this. ', ref('llms-3', 'Why it happens'))]);
   await page(['name', 'is', 'Mira', 'name', 'is', L.name], L.name === 'Mira' ? 'You remembered Mira. A model couldn’t.' : `You called Mira ${L.name}`, [P(`Mira told you their name at the start. By the time they asked you for it, that tile had slid off the end of the desk.`), P(L.name === 'Mira' ? 'You cheated by having a memory. A model only has the desk.' : 'A model has the same problem. If it isn’t on the desk, it never happened.', ' That desk is called the context window. ', ref('llms-4', 'What goes on the desk'))]);
   const asked = L.bridge[0] === 'ask', end = L.bridge.at(-1); await page(['bridge', 'now', ...(asked ? ['ask', 'danger', end] : [end])], asked ? 'You asked for help' : 'You could have asked', [P(asked ? `You’d never seen the word for bridge either. This time you asked, something outside the room went and looked, and ${end === 'danger' ? 'you passed the answer on.' : `it told you danger. You wrote ${q(end)} anyway.`}` : `You’d never seen the word for bridge. There was a tile for asking, and you said ${q(end)} instead. ${end === 'danger' ? 'You were right, but you had no way of knowing.' : 'The answer was danger.'}`), P('You never saw the bridge. You only wrote a tile, and a box did the rest. Put that in a loop and you have an AI agent. ', ref('llms-4', 'How agents work'))]);
-  const secs = (L.t1 - L.start) / 1000, per = secs / L.picks, days = per * 1e6 / 86400; card(''); await clear(); const N = Math.min(L.picks, 40); for (let i = 0; i < N; i++) { const t = tile(L.train[i % L.train.length].want, [(Math.random() - .5) * 6, 8 + i * .3, 0]); strip.push(t); t.rotation.y = (Math.random() - .5) * .5; move(t, { p: [(i % 8 - 3.5) * 1.02 * (tall ? .8 : 1), .08 + Math.floor(i / 8) * .33, SZ + (Math.random() - .5) * .2] }, 700 + i * 22).then(() => i % 3 || clack(.1)) } await wait(1500);
-  await page(null, 'Here’s the bill for your shift', [P(`You placed ${L.picks} tiles in ${Math.floor(secs / 60)} min ${Math.round(secs % 60)} s. A resting body burns about 100 watts, so each tile took you about ${num(100 * per)} joules.`), el('table', {}, el('tr', {}, el('th', {}, 'To make a million'), el('th', {}, 'You'), el('th', {}, 'One AI chip')), el('tr', {}, el('td', {}, 'Energy each'), el('td', {}, num(100 * per) + ' joules'), el('td', {}, 'About 2 joules')), el('tr', {}, el('td', {}, 'Time'), el('td', {}, num(days) + (Math.round(days) === 1 ? ' day' : ' days') + ', no sleep'), el('td', {}, 'About 21 minutes')), el('tr', {}, el('td', {}, 'Electricity'), el('td', {}, 'You run on lunch'), el('td', {}, 'About 5 cents'))), P('Claude Opus charges $20 for a million. So electricity is a tiny part of the price. ', ref('llms-5', 'Where the rest goes')), el('p', { className: 'small' }, 'The chip figures use the middle estimate in ', el('a', { href: 'https://arxiv.org/abs/2603.06630', target: '_blank', rel: 'noopener' }, 'Photons = Tokens'), ' and the US industrial power price.')]);
   await show(['water', 'is', 'safe']); const [p, b] = press('Yes', 'No', 'Does it matter?'); card('note', el('h2', {}, 'So, did you understand the language?'), P('Think about the end of the shift, before the lights came on.'), el('div', { className: 'acts' }, b));
   const say3 = [['Then what’s a snake?', 'You knew which tile followed it. You didn’t know it had no legs. The parrot camp says that’s all these models ever have: the shape of language, with nothing behind it.'], ['Then how did you know about old fruit?', 'Nobody taught you that one, and the pattern was enough. The scale camp asks what understanding would add, if you keep getting it right.'], ['Ask whoever took the mushroom home', 'The normal technology camp mostly agrees with you: judge it by what it does. Then the job is knowing which notes to check.']][await p];
-  const again = el('button', { type: 'button', onclick: () => location.reload() }, 'Work another shift');
-  card('note', el('h2', {}, say3[0]), P(say3[1]), P('People have been arguing about this since the philosopher John Searle imagined ', el('a', { href: 'https://plato.stanford.edu/entries/chinese-room/', target: '_blank', rel: 'noopener' }, 'a room like yours'), ' in 1980. ', ref('llms-1', 'Meet the three camps')), el('div', { className: 'acts' }, again, el('a', { href: TWO }, 'Syllabus 2.0: watch it explained')), el('p', { className: 'small', style: 'margin:18px 0 0' }, 'Microsyllabi, inspired by USV’s ', el('a', { href: 'https://www.usv.com/writing/2018/11/looking-for-syllabus-2-0/', target: '_blank', rel: 'noopener' }, 'Looking For Syllabus 2.0'), ' by Dani Grant (2018).'));
+  const again = el('button', { type: 'button', onclick: () => back({ secs: Math.round((L.t1 - L.start) / 1000), picks: L.picks }) }, 'Next scene: the bill');
+  card('note', el('h2', {}, say3[0]), P(say3[1]), P('People have been arguing about this since the philosopher John Searle imagined ', el('a', { href: 'https://plato.stanford.edu/entries/chinese-room/', target: '_blank', rel: 'noopener' }, 'a room like yours'), ' in 1980. ', ref('llms-1', 'Meet the three camps')), el('div', { className: 'acts' }, again));
 };
 
 /* ---------- go ---------- */
@@ -173,6 +173,6 @@ $('#again').onclick = () => location.reload();
 (async () => {
   try { await document.fonts.load('700 40px Hanken') } catch { }
   rail.forEach(x => x.visible = false); setDay(0); fit(); layout(); frame(); visit(-9);
-  const [p, b] = press('Start the shift'); card('title', el('h1', {}, 'You are the language model'), P('Notes come through a slot, in a language you’ve never seen. Each one stops early. Add the next tile and pass it back.'), b, el('p', { className: 'small' }, 'About five minutes. Nobody will tell you what any of it means until the end.'));
+  const [p, b] = press('Start the shift'); card('title', el('h1', {}, 'You are the model'), P('Notes arrive in a language you don’t know, with the last word missing. Tap the tile you think comes next.'), el('ol', {}, [['Training', 'Ten practice notes, with the right answer after each guess. You’ll be wrong at first. Get 4 of 5 right to pass.'], ['Real people', 'Same job, but nobody tells you if you’re right.'], ['Morning', 'We translate everything, and you see what you told them.']].map(([t, d]) => el('li', {}, el('b', {}, t), el('span', {}, d)))), b);
   await p; card(''); $('#again').hidden = false; try { ac = new (window.AudioContext || webkitAudioContext)() } catch { } L.start = clock(); leave(9); clack(.5); run(500, k => { bulb = k < .3 ? 120 : k < .45 ? 10 : 260; lamp.intensity = bulb; rail.forEach(x => x.visible = true) }); await shift(); await lights();
 })();

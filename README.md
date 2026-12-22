@@ -30,8 +30,8 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 One subject, how language models work, [taught three ways](https://michaelraspuzzi.github.io/memos/syllabi/). Inspired by USV's [Looking For Syllabus 2.0](https://www.usv.com/writing/2018/11/looking-for-syllabus-2-0/).
 
 - [Syllabus 1.0: read it](https://michaelraspuzzi.github.io/memos/syllabi/1.0/): eight weeks, sixteen readings, Times New Roman. December 2026.
-- [Syllabus 2.0: watch it and try it](https://michaelraspuzzi.github.io/memos/syllabi/2.0/): about half an hour of short clips, a tiny model you can run, code, the cost curve, and a check after each part that tells you where to go next. December 2026.
-- [Syllabus 3.0: be it](https://michaelraspuzzi.github.io/memos/syllabi/3.0/): you are the language model. A five-minute 3D night shift in a language you've never seen, then the lights come on and you find out what you said. December 2026.
+- [Syllabus 2.0: watch it and try it](https://michaelraspuzzi.github.io/memos/syllabi/2.0/): about twenty minutes, with one clip or working demo per section and a check after each part that tells you where to go next. December 2026.
+- [Syllabus 3.0: step inside](https://michaelraspuzzi.github.io/memos/syllabi/3.0/): follow one question through a language model in six interactive 3D scenes: guess the next word, watch words find their meaning, roll down the error landscape, work a shift as the model, and pay the bill. December 2026.
 
 ## Agent interfaces
 

@@ -3,85 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Large Language Models: Course Syllabus</title>
+<title>Syllabus 1.0: Large Language Models</title>
+<meta name="description" content="An eight-week university-style syllabus on large language models: calendar, readings, problem sets, grading and policies.">
 <style>
-body { font-family: "Times New Roman", Times, serif; font-size: 16px; line-height: 1.35; color: #000; background: #fff; max-width: 42em; margin: 3em auto; padding: 0 1.2em; }
-h1 { font-size: 1.25em; text-align: center; margin: 0; }
-h2 { font-size: 1em; margin: 1.8em 0 .4em; }
-.c { text-align: center; margin: 0; }
-ol { margin: 0; padding-left: 2em; }
-li { margin-bottom: .3em; }
-hr { border: 0; border-top: 1px solid #000; margin: 1.5em 0; }
-table { border-collapse: collapse; } td { padding: .1em 2em .1em 0; vertical-align: top; }
+body { font-family: "Times New Roman", Times, serif; font-size: 18px; line-height: 1.42; color: #000; background: #fff; margin: 0; }
+main { max-width: 44em; margin: 0 auto; padding: 2.5em 20px 4em; }
+.tabs{position:sticky;top:0;z-index:5;display:flex;justify-content:center;background:#fff;border-bottom:1px solid #d1d9e0;font:16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
+.tabs a{box-sizing:border-box;flex:0 1 200px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:#59636e;border-bottom:3px solid transparent}.tabs a:hover{color:#000;background:#f6f8fa}.tabs a[aria-current]{color:#000;border-color:#000}
+@media(max-width:480px){.tabs a{flex:1;padding:12px 4px 9px}.tabs span{display:block;font-size:14px}}
+h1 { font-size: 1.6em; line-height: 1.2; margin: 0 0 .2em; }
+h2 { font-size: 1.25em; margin: 2.2em 0 .5em; border-bottom: 1px solid #000; padding-bottom: .15em; scroll-margin-top: 70px; }
+h3 { font-size: 1.05em; margin: 1.8em 0 .3em; scroll-margin-top: 70px; }
+p { margin: 0 0 .8em; } ul, ol { margin: 0 0 .8em; padding-left: 1.6em; } li { margin-bottom: .35em; }
+.sub { font-style: italic; margin-bottom: 1.4em; }
+table { border-collapse: collapse; width: 100%; margin: 0 0 1em; } td, th { border: 1px solid #000; padding: .35em .6em; vertical-align: top; text-align: left; }
+.info td, .info th { border: 0; padding: .1em 1em .1em 0; font-weight: normal; } .info th { width: 9em; font-style: italic; }
+dl { margin: 0 0 .8em; } dt { font-style: italic; } dd { margin: 0 0 .5em 1.6em; }
+.scroll { overflow-x: auto; }
+@media (max-width: 480px) { body { font-size: 17px; } .cal td, .cal th { padding: .3em .4em; font-size: .94em; } .info th { width: 7em; } }
 </style>
 </head>
 <body>
-<h1>LARGE LANGUAGE MODELS</h1>
-<p class="c">Course Syllabus, Version 1.0</p>
-<p class="c">December 2026</p>
-<hr>
-<table>
-<tr><td>Prerequisites:</td><td>None.</td></tr>
-<tr><td>Materials:</td><td>All readings are free online.</td></tr>
-<tr><td>Format:</td><td>Read the readings in the order given.</td></tr>
+<nav class="tabs" aria-label="Syllabi"><a href="../1.0/" aria-current="page">1.0 <span>Read it</span></a><a href="../2.0/">2.0 <span>Watch it</span></a><a href="../3.0/">3.0 <span>Step inside</span></a></nav>
+<main>
+<h1>Large Language Models: How They Work, Fail and Pay</h1>
+<p class="sub">Course syllabus, version 1.0. December 2026.</p>
+
+<table class="info">
+<tr><th>Level</th><td>Introductory. No math beyond reading a chart.</td></tr>
+<tr><th>Length</th><td>Eight weeks, about five hours a week</td></tr>
+<tr><th>Weekly load</th><td>2 hours reading, 1 hour discussion, 2 hours on assignments</td></tr>
+<tr><th>Instructor</th><td>You. This course is self-taught.</td></tr>
+<tr><th>Office hours</th><td>Any time you can get a friend to sit down</td></tr>
+<tr><th>Materials</th><td>All readings are free online. Bring a notebook, and any chatbot to argue with.</td></tr>
 </table>
 
-<h2>Course Description</h2>
-<p>This course surveys how large language models work, where they fail, what they cost to run, and who profits from them. Students will read the assigned readings.</p>
+<h2>Course description</h2>
+<p>In 2017 eight researchers published a paper about translating between English and German. The design in it now answers homework questions, writes code and argues with people at midnight. This course asks how that happened and what to make of it.</p>
+<p>We start with the arguments, because you will meet those first. Then we open the machine: what it is trained to do, why more data and computing power kept making it better, and why it states false things in the same calm voice as true ones. In the second half we follow the money, from the electricity in a single word up to who keeps the profit. By the end you should be able to hear a claim about AI and know which question to ask next.</p>
 
-<h2>Learning Objectives</h2>
-<p>By the end of the course, the student will have read the readings.</p>
+<h2>Prerequisites</h2>
+<p>None that are formal. You should be comfortable reading a graph, and willing to read a paper you only half understand. Several of these papers are hard. The notes below say which parts to read and which to skip, and skipping them is not cheating.</p>
 
-<h2>Week 1. What people believe about language models</h2>
+<h2>Learning objectives</h2>
+<p>By the end of the course, you should be able to:</p>
 <ol>
-<li>Sutton, R. (2019). <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>.</li>
-<li>Bender, E., Gebru, T., et al. (2021). <a href="https://dl.acm.org/doi/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots</a>.</li>
-<li>Narayanan, A. and Kapoor, S. (2025). <a href="https://knightcolumbia.org/content/ai-as-normal-technology">AI as Normal Technology</a>.</li>
+<li>Explain to someone at dinner how a language model produces a sentence, without using the word “neural”.</li>
+<li>Describe three views of what these systems are, and give the strongest case for the one you like least.</li>
+<li>Predict which kinds of questions a model is likely to get wrong, and design a quick check for each.</li>
+<li>Sketch a simple agent: a model, some tools, and a loop.</li>
+<li>Work out, from watts up, roughly what it costs to generate a million words.</li>
+<li>Judge whether a particular task is worth handing over.</li>
 </ol>
 
-<h2>Week 2. How they work</h2>
-<ol start="4">
-<li>Vaswani, A., et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>.</li>
-<li>Brown, T., et al. (2020). <a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>.</li>
-<li>Kaplan, J., et al. (2020). <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a>.</li>
-</ol>
+<h2>How each week works</h2>
+<p>Read first, with the week's question beside you. Then talk it over for an hour with one other person. If nobody is available, write a page answering the question as if to someone who disagrees. Do the assignment last. It is usually where you find out what you didn't understand.</p>
 
-<h2>Week 3. Why they are wrong</h2>
-<ol start="7">
-<li>Kalai, A., et al. (2025). <a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a>.</li>
-<li>Ouyang, L., et al. (2022). <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>.</li>
-</ol>
+<h2>Calendar</h2>
+<div class="scroll"><table class="cal">
+<tr><th>Week</th><th>Topic</th><th>The question</th><th>Due</th></tr>
+<tr><td>1</td><td><a href="#w1">Three ways to see it</a></td><td>Is it a mind, a parrot or a power tool?</td><td></td></tr>
+<tr><td>2</td><td><a href="#w2">How they work</a></td><td>Why does guessing the next word get you so far?</td><td>Problem set 1</td></tr>
+<tr><td>3</td><td><a href="#w3">Why they are wrong</a></td><td>Why doesn't it just say “I don't know”?</td><td>Problem set 2</td></tr>
+<tr><td>4</td><td><a href="#w4">Building on them</a></td><td>What does it take to turn text into action?</td><td>Project proposal</td></tr>
+<tr><td>5</td><td><a href="#w5">What they cost</a></td><td>Where does the money for a token go?</td><td>Problem set 3</td></tr>
+<tr><td>6</td><td><a href="#w6">Who makes money</a></td><td>Models, apps, or neither?</td><td></td></tr>
+<tr><td>7</td><td><a href="#w7">How good they are getting</a></td><td>What would you need to see to change your mind?</td><td>Project draft</td></tr>
+<tr><td>8</td><td><a href="#w8">Review and presentations</a></td><td>Which camp are you in now?</td><td>Final project</td></tr>
+</table></div>
 
-<h2>Week 4. Building on them</h2>
-<ol start="9">
-<li>Liu, N., et al. (2023). <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>.</li>
-<li>Yao, S., et al. (2022). <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>.</li>
-<li>Anthropic (2024). <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>.</li>
-</ol>
+<h2>Weekly topics and readings</h2>
 
-<h2>Week 5. What they cost</h2>
-<ol start="12">
-<li>Erdil, E. (2025). <a href="https://arxiv.org/abs/2506.04645">Inference economics of language models</a>.</li>
-<li>Litowitz, Polson and Sokolov (2026). <a href="https://arxiv.org/abs/2603.06630">Photons = Tokens: The Physics of AI and the Economics of Knowledge</a>.</li>
-</ol>
+<h3 id="w1">Week 1. Three ways to see it</h3>
+<p>Most arguments about AI are between people picturing different things. This week you learn the pictures. Read all three as if you agreed with them, then decide.</p>
+<ul>
+<li>Sutton, R. (2019). <a href="http://www.incompleteideas.net/IncIdeas/BitterLesson.html">The Bitter Lesson</a>. Barely over a page, and still being argued about.</li>
+<li>Bender, E., Gebru, T., et al. (2021). <a href="https://dl.acm.org/doi/10.1145/3442188.3445922">On the Dangers of Stochastic Parrots</a>. The source of the parrot. Look for what they mean by “meaning”.</li>
+<li>Narayanan, A. and Kapoor, S. (2025). <a href="https://knightcolumbia.org/content/ai-as-normal-technology">AI as Normal Technology</a>. Long. Read the introduction and Part I, then skim.</li>
+</ul>
+<p>For discussion: pick one thing a chatbot did for you recently. How would each author explain it?</p>
 
-<h2>Week 6. Who makes money</h2>
-<ol start="14">
-<li>Sequoia Capital (2024). <a href="https://sequoiacap.com/article/ais-600b-question/">AI's $600B Question</a>.</li>
-<li>Union Square Ventures. <a href="https://www.usv.com/writing/four-futures">Four Futures</a>.</li>
-</ol>
+<h3 id="w2">Week 2. How they work</h3>
+<p>A language model is trained to do one thing: given some text, guess what comes next. The surprise of the last ten years is how much has to be learned to do that well. To finish “the capital of France is”, it helps to know some geography.</p>
+<ul>
+<li>Vaswani, A., et al. (2017). <a href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. Read the introduction and look hard at Figure 1. The equations can wait.</li>
+<li>Brown, T., et al. (2020). <a href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>. The GPT-3 paper. Read the introduction for the moment people noticed that size alone was teaching it new skills.</li>
+<li>Kaplan, J., et al. (2020). <a href="https://arxiv.org/abs/2001.08361">Scaling Laws for Neural Language Models</a>. Look at Figure 1. Those straight lines helped persuade people to spend billions.</li>
+</ul>
+<p>For discussion: if you had to finish a stranger's sentences all day, what would you end up learning about them?</p>
 
-<h2>Week 7. How good they are getting</h2>
-<ol start="16">
-<li>METR. <a href="https://metr.org/time-horizons/">Task-Completion Time Horizons of Frontier AI Models</a>.</li>
-</ol>
+<h3 id="w3">Week 3. Why they are wrong</h3>
+<p>A model that has never heard of something will often describe it anyway, politely and in detail. This week is about why, and about the step after training where people teach the model what a good answer looks like.</p>
+<ul>
+<li>Kalai, A., et al. (2025). <a href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a>. The argument in one line: we grade models like students on a test with no penalty for guessing, so they guess.</li>
+<li>Ouyang, L., et al. (2022). <a href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>. Figure 2 shows how a next-word guesser was turned into something that answers you.</li>
+</ul>
+<p>For discussion: when did you last guess on a test instead of leaving it blank? Was that dishonest?</p>
 
-<h2>Week 8. Review</h2>
-<p>There are no readings this week. Students should review Weeks 1 through 7.</p>
+<h3 id="w4">Week 4. Building on them</h3>
+<p>On its own a model can only produce text. Give it a way to search, run code or send a message, let it choose the next step, and you have an agent. The hard part turns out to be deciding what to put in front of it.</p>
+<ul>
+<li>Liu, N., et al. (2023). <a href="https://arxiv.org/abs/2307.03172">Lost in the Middle: How Language Models Use Long Contexts</a>. Models remembered the start and end of a long document better than the middle. So do people.</li>
+<li>Yao, S., et al. (2022). <a href="https://arxiv.org/abs/2210.03629">ReAct: Synergizing Reasoning and Acting in Language Models</a>. An early version of the agent loop. Figure 1 is enough.</li>
+<li>Anthropic (2024). <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a>. Practical, and mostly an argument for keeping things simple.</li>
+</ul>
+<p>For discussion: which of your weekly chores would you hand to an agent, and what would it need permission to touch?</p>
+
+<h3 id="w5">Week 5. What they cost</h3>
+<p>A chip turns electricity into words, so you can work out a floor on the price with multiplication. The floor is far below what you pay. This week finds out what fills the gap.</p>
+<ul>
+<li>Litowitz, Polson and Sokolov (2026). <a href="https://arxiv.org/abs/2603.06630">Photons = Tokens: The Physics of AI and the Economics of Knowledge</a>. Builds the cost of a token from physics up.</li>
+<li>Erdil, E. (2025). <a href="https://arxiv.org/abs/2506.04645">Inference economics of language models</a>. On why fast answers cost more than slow ones. Dense. Read the introduction and conclusion.</li>
+</ul>
+<p>For discussion: if tokens were free, what would still be expensive?</p>
+
+<h3 id="w6">Week 6. Who makes money</h3>
+<p>Railways changed the world and ruined many of the people who paid for them. We read two short pieces on whether the profit in AI goes to those who build the models, those who build on top, or their customers.</p>
+<ul>
+<li>Sequoia Capital (2024). <a href="https://sequoiacap.com/article/ais-600b-question/">AI's $600B Question</a>. How much revenue would it take to pay for all those chips?</li>
+<li>Union Square Ventures. <a href="https://www.usv.com/writing/four-futures">Four Futures</a>. Two questions, four outcomes, five minutes.</li>
+</ul>
+<p>For discussion: name a company built on someone else's model. What do they have that the model maker can't copy?</p>
+
+<h3 id="w7">Week 7. How good they are getting</h3>
+<p>Exam scores are a poor guide to usefulness. This reading asks a better question: how long a job can a model finish on its own?</p>
+<ul>
+<li>METR. <a href="https://metr.org/time-horizons/">Task-Completion Time Horizons of Frontier AI Models</a>. Spend your time on the chart, then on the caveats. Notice how wide the error bars are.</li>
+</ul>
+<p>For discussion: write down a task you're sure a model can't do today. Seal it, with a date to open it.</p>
+
+<h3 id="w8">Week 8. Review and presentations</h3>
+<p>No new readings. Go back to The Bitter Lesson from Week 1 and see whether you read it differently. Present your project to at least one person who did not ask to hear about it.</p>
+
+<h2>Assignments</h2>
+<dl>
+<dt>Problem set 1. Be the model (Week 2)</dt>
+<dd>Take a page from any book. Cover it, and uncover one word at a time, writing down your guess for each. Score yourself. Then mark which guesses needed grammar, which needed facts, and which needed you to understand the story. If you'd rather do it on a computer, scene 5 of <a href="../3.0/#5">Syllabus 3.0</a> is the same exercise in a language you can't read.</dd>
+<dt>Problem set 2. Catch it out (Week 3)</dt>
+<dd>Find three questions a chatbot gets wrong with confidence. Real questions, not riddles. For each, write down how you know it's wrong and how long it took to check.</dd>
+<dt>Problem set 3. The electric bill (Week 5)</dt>
+<dd>A chip system draws 1.4 kilowatts and produces 780 tokens a second. Power costs 9.5 cents a kilowatt-hour. What does the electricity for a million tokens cost? How many times higher is the price you pay? Show your work, then read the answer in <a href="../2.0/#llms-6">Syllabus 2.0, section 6</a>.</dd>
+<dt>Final project (Weeks 4 to 8)</dt>
+<dd>Choose one real task from your own week. Do it by hand and time it. Then do it with a model, and time that too, including checking. Write two pages on whether it was worth it, and what would have to change for your answer to flip. The proposal is one paragraph. The draft can be ugly.</dd>
+</dl>
 
 <h2>Grading</h2>
-<p>There is no assessment. The course has no way of knowing whether you learned anything.</p>
-<hr>
-<p>Microsyllabi, inspired by USV's <a href="https://www.usv.com/writing/2018/11/looking-for-syllabus-2-0/">Looking For Syllabus 2.0</a> by Dani Grant (2018). See also <a href="../2.0/">Version 2.0</a> and <a href="../3.0/">Version 3.0</a>.</p>
+<table>
+<tr><th>Activity</th><th>Share</th></tr>
+<tr><td>Weekly discussion</td><td>30%</td></tr>
+<tr><td>Three problem sets, 10% each</td><td>30%</td></tr>
+<tr><td>Final project</td><td>40%</td></tr>
+</table>
+<p>You are also the grader, so this only works if you are honest. A useful rule: full marks for a discussion if the other person changed your mind about something, however small.</p>
+
+<h2>Course policies</h2>
+<dl>
+<dt>Using AI on assignments</dt>
+<dd>Encouraged for everything except Problem set 1, where you are supposed to be the model. Keep a note of what you asked it. That note is often more interesting than the answer.</dd>
+<dt>Late work</dt>
+<dd>There is no deadline, which is the main reason people don't finish courses like this. Put the weeks in your calendar and tell someone.</dd>
+<dt>Working together</dt>
+<dd>Better in every way. Two people is enough.</dd>
+<dt>Out-of-date readings</dt>
+<dd>Some of this will age badly, and prices fastest of all. If a paper from 2023 says models can't do something, try it before you repeat it.</dd>
+</dl>
+
+<h2>If you only have an evening</h2>
+<p>Read The Bitter Lesson, the first part of Why Language Models Hallucinate, and Four Futures. Then do Problem set 2. Or take the same course in another form: <a href="../2.0/">version 2.0</a> is twenty minutes of clips and working demos, and <a href="../3.0/">version 3.0</a> takes you inside one.</p>
+
+<p style="margin-top:3em;font-size:.9em">Microsyllabi, inspired by USV's <a href="https://www.usv.com/writing/2018/11/looking-for-syllabus-2-0/">Looking For Syllabus 2.0</a> by Dani Grant (2018).</p>
+</main>
 </body>
 </html>

@@ -68,7 +68,7 @@ def render(path):
             q, i = lines[i+1][2:], i + 2; opts = []
             for o in take('- ['): why = o[2:].strip().split(' | '); opts.append((o[0] == 'x', *why))
             more = lines[i][8:]; i += 1
-            out.append(f'<div class="check"><p>👉&nbsp; <strong>Remember:</strong> {inline(l[2:])}</p><p>🤔&nbsp; <strong>Check yourself:</strong> {inline(q)}</p><div class="opts">'
+            out.append(f'<div class="check"><p>👉&nbsp; Remember: {inline(l[2:])}</p><p>🤔&nbsp; Check yourself: {inline(q)}</p><div class="opts">'
                 + ''.join(f'<button type="button" data-ok="{int(ok)}" data-why="{html.escape(why)}">{inline(t)}</button>' for ok, t, why in opts)
                 + f'</div><div class="then" aria-live="polite" hidden><p class="why"></p><p class="path"><a class="next"></a><span>Go deeper: {inline(more)}</span></p></div></div>'); continue
         if l.startswith('- '): out.append('<ul>' + ''.join(f'<li>{inline(x)}</li>' for x in take('- ')) + '</ul>'); continue
@@ -84,7 +84,7 @@ def render(path):
         if l.startswith('# '): out.append(f'<h1>{inline(l[2:])}</h1>')
         elif l.startswith('## '): n += 1; out.append(f'<h2 id="{name}-{n}">{n}. {inline(l[3:])}</h2>')
         elif l.startswith('source: '): out.append(f'<p class="citation">{inline(l)}</p>')
-        elif l.startswith('~ '): out.append(f'<div class="article short"><p><b>In short (our words)</b>{inline(l[2:])}</p></div>')
+        elif l.startswith('~ '): out.append(f'<div class="article short"><p><span>In short (our words)</span>{inline(l[2:])}</p></div>')
         elif l.startswith('!video '): v, s = video(l[7:]); watch += s; out.append(v)
         elif l.startswith('!demo '):
             w, _, o = l[6:].partition(' '); demos += 1
@@ -106,10 +106,11 @@ CHECK = """document.querySelectorAll('.check').forEach(c=>{
   if(d&&!d.id)d.id='try-'+Math.random().toString(36).slice(2,7);
   c.querySelectorAll('button').forEach(b=>b.onclick=()=>{
     const ok=b.dataset.ok==='1';c.querySelectorAll('button').forEach(x=>x.className=x===b?(ok?'right':'wrong'):'');
-    why.innerHTML='<strong></strong> <span></span>';why.firstChild.textContent=ok?'Yes.':'Not quite.';why.lastChild.textContent=b.dataset.why;
+    why.innerHTML='<span></span> <span></span>';why.firstChild.textContent=ok?'Yes.':'Not quite.';why.lastChild.textContent=b.dataset.why;
     next.href='#'+(ok?h.id:d.id);next.textContent=ok?'Next: '+h.textContent.replace(/^\\d+\\. /,'')+' ↓':'Go back and look again ↑';then.hidden=false})});"""
 
 def page(title, about, body, foot, root='', embed=True, scripts=''):
+    up = '../' if embed else 'https://michaelraspuzzi.github.io/memos/syllabi/'
     if root: body = body.replace('src="img/', f'src="{root}img/')
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><title>{title}</title>
@@ -117,17 +118,18 @@ def page(title, about, body, foot, root='', embed=True, scripts=''):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
 {open(HERE + "/style.css").read()}</style></head><body>
+<nav class="tabs" aria-label="Syllabi"><a href="{up}1.0/">1.0 <span>Read it</span></a><a href="{up}2.0/" aria-current="page">2.0 <span>Watch it</span></a><a href="{up}3.0/">3.0 <span>Step inside</span></a></nav>
 <main>{body}</main>
 <footer>{foot}</footer>
 <script>{{{PLAY if embed else ""}
 {scripts}}}</script></body></html>'''
 
 USV = '<a href="https://www.usv.com/writing/2018/11/looking-for-syllabus-2-0/">Looking For Syllabus 2.0</a>'
-FOOT = f'Microsyllabi, inspired by USV’s {USV} by Dani Grant (2018). See also <a href="https://michaelraspuzzi.github.io/memos/syllabi/1.0/">1.0</a>, the reading list, and <a href="https://michaelraspuzzi.github.io/memos/syllabi/3.0/">3.0</a>, where you are the model. Yellow highlights are ours. Facts and links checked December 21, 2026.'
+FOOT = f'Microsyllabi, inspired by USV’s {USV} by Dani Grant (2018). Yellow highlights are ours. Facts and links checked December 21, 2026.'
 write = lambda p, t: open(p, 'w').write(t)
 W = open(HERE + '/widgets.js').read()
 llms = render('llms')
-ABOUT = 'A 30-minute self-study guide to large language models (LLMs). A plain white page of numbered sections with video clips, highlighted quotes, code, and small working demos: a tiny language model you can run, an agent loop, a context window, a price chart and a cost-of-electricity calculator. Each section ends with a question that points to what to do next. Also known as a microsyllabus, crash course or explainer.'
+ABOUT = 'A 20-minute self-study guide to large language models (LLMs). A plain white page of numbered sections with short video clips, highlighted quotes, code, and small working demos: a tiny language model you can run, an agent loop, a context window, a price chart and a cost-of-electricity calculator. Each section ends with a question that points to what to do next. Also known as a microsyllabus, crash course or explainer.'
 llm = lambda embed: page('How to think about LLMs', ABOUT, llms, FOOT, '', embed, W + '\nmount(document);\n' + CHECK)
 write(f'{HERE}/index.html', llm(True))
 if len(sys.argv) > 1: write(sys.argv[1], llm(False))  # claude.ai blocks YouTube players, so this copy keeps the clickable cards
