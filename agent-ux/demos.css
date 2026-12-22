@@ -17,3 +17,8 @@
 @media (max-width: 800px) { .demo { margin: 0; } }
 @media (max-width: 560px) { .demo { padding: 13px; } .dtop { gap: 8px 14px; } .dnum { text-align: left; width: 100%; display: flex; align-items: baseline; gap: 6px; } .dnum span { margin: 0; } .dcols { min-height: 0; } .dcols { grid-template-columns: 1fr 1fr; } .drow { flex-wrap: wrap; } .drow.now .dact, .drow.big .dact { width: 100%; padding: 0 0 5px 25px; } .drow.now .dq, .drow.big .dq { flex-basis: 70%; padding-top: 5px; } .demo .dact button { min-height: 42px; } .demo .dseg button { min-height: 42px; } .demo .dlink { min-height: 40px; } }
 @media (prefers-reduced-motion: reduce) { .dwait { animation: none; } .dswitch i, .dswitch i::after { transition: none; } }
+/* original X posts: X's own embed, with a plain quote if it can't load */
+.posts { margin: 28px 0; } .posts .twitter-tweet { margin: 0 auto !important; } .posts.two { display: grid; gap: 14px; }
+@media (min-width: 820px) { .posts.two { grid-template-columns: 1fr 1fr; margin: 28px -70px; align-items: start; } }
+.posts blockquote { border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; font-size: 15px; } .posts blockquote p { margin: 0 0 10px; }
+.kicker ~ h1, main h1, header h1 { margin-bottom: 26px; }

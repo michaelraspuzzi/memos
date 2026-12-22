@@ -57,3 +57,9 @@ mount('demo-behind', function (el) {
   draw();
 });
 })();
+
+/* load X's official embeds, matching the page's light or dark mode */
+(function () {
+  if (matchMedia('(prefers-color-scheme: dark)').matches) document.querySelectorAll('.twitter-tweet').forEach(function (t) { t.dataset.theme = 'dark'; });
+  var x = document.createElement('script'); x.async = true; x.src = 'https://platform.twitter.com/widgets.js'; document.body.appendChild(x);
+})();
