@@ -8,39 +8,39 @@
 <meta name="claude:search" content="Syllabus 3.0, a playable 3D explainer of large language models (LLMs). You work a night shift as the model: guess the next tile in an unknown language, get trained, answer strangers, and then see the translation. Teaches training, generalization, hallucination, context window, tools and agents, energy per token. Also known as the Chinese Room game, interactive lesson or microsyllabus.">
 <style>
 @font-face{font-family:Hanken;src:url(../../../agent-ux/vendor/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--ink:#f3eee2;--soft:#c3cbc8}
+:root{color-scheme:dark;--ink:#f3f5fa;--soft:#b9c2d4}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:#0d1a1f;color:var(--ink);font:18px/1.5 Hanken,system-ui,sans-serif;overflow:hidden}
-body.day{color-scheme:light;--ink:#14201f;--soft:#4a5856;background:#dfe8e6}
+html,body{margin:0;height:100%;background:#0e121c;color:var(--ink);font:18px/1.5 Hanken,system-ui,sans-serif;overflow:hidden}
+body.day{color-scheme:light;--ink:#161a23;--soft:#535c6d;background:#f4f6f9}
 canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 a{color:inherit;text-underline-offset:3px}
-button{font:600 17px/1.2 Hanken,system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:8px;border:0;background:#ffb554;color:#1c1206;cursor:pointer}
-button:hover{background:#ffc67a}
-.day button{background:#14463b;color:#fff}.day button:hover{background:#1d5d4f}
-button:focus-visible,a:focus-visible{outline:3px solid #7fd4ff;outline-offset:3px}
+button{font:600 17px/1.2 Hanken,system-ui,sans-serif;min-height:48px;padding:12px 20px;border-radius:8px;border:0;background:#4f7dff;color:#0a0d14;cursor:pointer}
+button:hover{background:#7398ff}
+.day button{background:#2459f5;color:#fff}.day button:hover{background:#1744d1}
+button:focus-visible,a:focus-visible{outline:3px solid #8fb0ff;outline-offset:3px}
 header{position:fixed;z-index:3;top:0;left:0;right:0;display:flex;align-items:center;gap:8px;padding:12px 20px;font-size:15px;color:var(--soft)}
-header{display:grid;grid-template-columns:1fr auto 1fr}header a{justify-self:start;padding:10px 0}#step{color:var(--ink);font-weight:600;background:#0d1a1fe0;border-radius:8px;padding:9px 14px}#step:empty{display:none}.day #step{background:#fffffff0}.day header div{gap:8px}header div{grid-column:3;justify-self:end;display:flex}
-#card.title ol{list-style:none;margin:0 auto 26px;padding:0;max-width:30em;text-align:left;display:grid;gap:10px}#card.title li{display:grid;grid-template-columns:6.2em 1fr;gap:14px;border-top:1px solid #35474a;padding:10px 4px 0}#card.title li b{color:#ffb554}
+header{display:grid;grid-template-columns:1fr auto 1fr}header a{justify-self:start;padding:10px 0}#step{color:var(--ink);font-weight:600;background:#0e121ce0;border-radius:8px;padding:9px 14px}#step:empty{display:none}.day #step{background:#fffffff0}.day header div{gap:8px}header div{grid-column:3;justify-self:end;display:flex}
+#card.title ol{list-style:none;margin:0 auto 26px;padding:0;max-width:30em;text-align:left;display:grid;gap:10px}#card.title li{display:grid;grid-template-columns:6.2em 1fr;gap:14px;border-top:1px solid #333d54;padding:10px 4px 0}#card.title li b{color:#7398ff}
 @media(max-width:600px){#card.title li{grid-template-columns:1fr;gap:2px;}#card.title p{margin-bottom:16px}#again{display:none}.day #step{display:none}}
 header button,.day header button{background:none;color:var(--soft);font-size:15px;font-weight:500;padding:10px 12px;min-height:44px}
 header button:hover,.day header button:hover{background:none;color:var(--ink);text-decoration:underline}
-#say{position:fixed;z-index:2;left:0;right:0;transform:translateY(-100%);margin:0 auto;padding:10px 20px;width:fit-content;max-width:min(32em,100% - 24px);background:#0d1a1fe0;border-radius:12px;text-align:center;font-size:21px;line-height:1.35;font-weight:500;transition:opacity .25s;pointer-events:none;text-wrap:balance}
+#say{position:fixed;z-index:2;left:0;right:0;transform:translateY(-100%);margin:0 auto;padding:10px 20px;width:fit-content;max-width:min(32em,100% - 24px);background:#0e121ce0;border-radius:12px;text-align:center;font-size:21px;line-height:1.35;font-weight:500;transition:opacity .25s;pointer-events:none;text-wrap:balance}
 .day #say,#say:empty{display:none}
 .day header a,.day header button{background:#fffffff0;color:var(--ink);border-radius:8px;padding:10px 12px}.day header button:hover{background:#fff}
 #marks{position:fixed;z-index:2;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:7px;height:10px;pointer-events:none}
-#marks i{width:10px;height:10px;border-radius:50%;border:1.5px solid #8b9a97}#marks .ok{background:#ffb554;border-color:#ffb554}#marks .no{background:#8b9a97;opacity:.45}
+#marks i{width:10px;height:10px;border-radius:50%;border:1.5px solid #8a94aa}#marks .ok{background:#7398ff;border-color:#7398ff}#marks .no{background:#8a94aa;opacity:.45}
 #tray button{position:fixed;z-index:2;background:none;padding:0;min-height:0;border-radius:10px}#tray button:hover{background:none}
 #card{position:fixed;z-index:4;left:50%;transform:translateX(-50%);width:min(640px,100% - 24px)}
-#card.title{top:50%;transform:translate(-50%,-50%);text-align:center;padding:30px 24px 28px;background:#0d1a1fe6;border-radius:18px;max-height:calc(100% - 130px);overflow:auto}
+#card.title{top:50%;transform:translate(-50%,-50%);text-align:center;padding:30px 24px 28px;background:#0e121ce6;border-radius:18px;max-height:calc(100% - 130px);overflow:auto}
 #card.title h1{font-size:clamp(36px,6vw,56px);line-height:1;letter-spacing:-.03em;font-weight:700;margin:0 0 20px;text-wrap:balance}
-#card.title p{margin:0 auto 24px;max-width:28em;text-shadow:0 0 12px #0d1a1f}#card.title .small{font-size:15px;color:var(--soft);margin:18px auto 0;max-width:none;text-wrap:balance}
-#card.note{bottom:16px;background:#fff;color:#14201f;border-radius:14px;padding:24px 28px;max-height:56vh;overflow:auto;box-shadow:0 12px 40px #14201f33}
+#card.title p{margin:0 auto 24px;max-width:28em;text-shadow:0 0 12px #0e121c}#card.title .small{font-size:15px;color:var(--soft);margin:18px auto 0;max-width:none;text-wrap:balance}
+#card.note{bottom:16px;background:#fff;color:#161a23;border-radius:14px;padding:24px 28px;max-height:56vh;overflow:auto;box-shadow:0 12px 40px #1b2a5526}
 #card.note h2{font-size:26px;line-height:1.2;letter-spacing:-.015em;margin:0 0 10px;text-wrap:balance}#card.note p{margin:0 0 14px}#card.note .acts{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:18px 0 0}
-#card.note .acts button.alt{background:#e7eeec;color:#14201f}#card.note .acts button.alt:hover{background:#d6e1de}
+#card.note .acts button.alt{background:#e7ebf2;color:#161a23}#card.note .acts button.alt:hover{background:#d9dfe9}
 #card h2:focus,#card h1:focus{outline:none}
-#card table{width:100%;border-collapse:collapse;margin:0 0 14px;font-variant-numeric:tabular-nums}#card td,#card th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid #d5dfdc;vertical-align:top;font-weight:400}#card th{font-weight:600}
+#card table{width:100%;border-collapse:collapse;margin:0 0 14px;font-variant-numeric:tabular-nums}#card td,#card th{text-align:left;padding:8px 10px 8px 0;border-top:1px solid #dde2ea;vertical-align:top;font-weight:400}#card th{font-weight:600}
 #card svg{display:block;width:100%;height:auto;margin:0 0 12px}
-#card .small{font-size:15px;color:#4a5856}
+#card .small{font-size:15px;color:#535c6d}
 @media(max-width:600px){#say{font-size:18px}header{padding:8px 14px}#card.note{padding:20px;bottom:10px;max-height:62vh;font-size:17px}#card.note h2{font-size:23px}}
 </style>
 </head>

@@ -19,8 +19,9 @@ const Words = (() => {
   const size = Math.max(...shots.flat().map(v => Math.hypot(...v)));
   const place = (i, t) => { const x = Math.min(Math.max(t, 0), 1) * (shots.length - 1), a = Math.floor(x), b = Math.min(a + 1, shots.length - 1), k = x - a; return [0, 1, 2].map(d => (shots[a][i][d] * (1 - k) + shots[b][i][d] * k) / size) };
   const end = Object.fromEntries(words.map((w, i) => [w, place(i, 1)]));
-  // attention: how much one word looks at each other word, from how well their spots line up
-  const look = (list, i) => { const zero = [0, 0, 0], q = end[list[i]] || zero, cos = v => { const n = Math.hypot(...q) * Math.hypot(...v); return n ? dot(q, v) / n : 0 }, s = list.map((w, j) => j === i ? 0 : Math.exp(4 * cos(end[w] || zero))), z = s.reduce((a, b) => a + b); return s.map(x => x / z) };
+  // attention: how much one word looks at each other word, from how well their spots line up. It only looks back, never ahead,
+  // the way GPT-style models do (they also look at themselves; we leave that out to keep the picture simple)
+  const look = (list, i) => { const zero = [0, 0, 0], q = end[list[i]] || zero, cos = v => { const n = Math.hypot(...q) * Math.hypot(...v); return n ? dot(q, v) / n : 0 }, s = list.map((w, j) => j >= i ? 0 : Math.exp(4 * cos(end[w] || zero))), z = s.reduce((a, b) => a + b); return s.map((x, j) => z ? x / z : +(j === i)) };
   const blend = (list, i) => { const w = look(list, i), me = end[list[i]] || [0, 0, 0]; return [0, 1, 2].map(d => me[d] * .3 + list.reduce((a, x, j) => a + w[j] * (end[x] || [0, 0, 0])[d], 0)) };
   return { words, kind, place, end, look, blend, SENTENCES, dot };
 })();

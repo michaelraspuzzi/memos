@@ -8,44 +8,45 @@
 <meta name="claude:search" content="Syllabus 3.0, an interactive 3D course on large language models (LLMs). Six animated scenes you can touch: next-word prediction and temperature, word embeddings trained live, attention, gradient descent, a night shift where you play the model (hallucination, context window, tools), and the cost of a million tokens. Like an interactive 3Blue1Brown video, visual explainer, lesson or microsyllabus.">
 <style>
 @font-face{font-family:Hanken;src:url(../../agent-ux/vendor/hanken.woff2) format("woff2");font-weight:100 900;font-display:swap}
-:root{color-scheme:dark;--ink:#f3eee2;--soft:#c3cbc8;--dark:#0d1a1f;--amber:#ffb554}
+:root{color-scheme:light;--ink:#161a23;--soft:#535c6d;--paper:#f4f6f9;--line:#dde2ea;--blue:#2459f5}
 *{box-sizing:border-box}[hidden]{display:none!important}
-html,body{margin:0;height:100%;background:var(--dark);color:var(--ink);font:18px/1.5 Hanken,system-ui,sans-serif;overflow:hidden}
+html,body{margin:0;height:100%;background:var(--paper);color:var(--ink);font:18px/1.5 Hanken,system-ui,sans-serif;overflow:hidden}
 #world{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}#world:active{cursor:grabbing}#world.hot{cursor:pointer}
 a{color:inherit;text-underline-offset:3px}
-button{font:600 17px/1.2 Hanken,system-ui,sans-serif;min-height:46px;padding:11px 18px;border-radius:8px;border:0;background:#2a3b42;color:var(--ink);cursor:pointer}
-button:hover{background:#354a52}button.go{background:var(--amber);color:#1c1206}button.go:hover{background:#ffc67a}button[aria-pressed=true]{background:var(--ink);color:#14201f}
+button{font:600 17px/1.2 Hanken,system-ui,sans-serif;min-height:46px;padding:11px 18px;border-radius:8px;border:0;background:#e7ebf2;color:var(--ink);cursor:pointer}
+button:hover{background:#d9dfe9}button.go{background:var(--blue);color:#fff}button.go:hover{background:#1744d1}button[aria-pressed=true]{background:var(--ink);color:#fff}
 button:disabled{opacity:.4;cursor:default}
-button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #7fd4ff;outline-offset:2px}
-.tabs{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:center;background:#0d1a1f;border-bottom:1px solid #34454b;font:16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
+button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tabs{position:fixed;inset:0 0 auto;z-index:6;display:flex;justify-content:center;background:#fff;border-bottom:1px solid var(--line);font:16px/1.2 -apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif}
 .tabs i{font-style:normal}
-.tabs a{flex:0 1 220px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}.tabs a:hover{color:#fff;background:#17272e}.tabs a[aria-current]{color:#fff;border-color:var(--amber)}
+.tabs a{flex:0 1 220px;text-align:center;padding:16px 8px 13px;text-decoration:none;color:var(--soft);border-bottom:3px solid transparent}.tabs a:hover{color:#000;background:#f4f6f9}.tabs a[aria-current]{color:#000;border-color:var(--blue)}
 #units{position:fixed;z-index:5;top:53px;left:0;right:0;display:flex;justify-content:center;gap:4px;padding:8px 12px;overflow-x:auto;scrollbar-width:none}
-#units button{flex:none;background:#0d1a1fcc;font-weight:500;font-size:16px;color:var(--soft);padding:8px 13px;min-height:44px}#units button:hover{background:#2a3b42;color:#fff}
-#units button[aria-current]{background:var(--ink);color:#14201f}#units .seen::after{content:" ✓"}
+#units button{flex:none;background:#f4f6f9d9;font-weight:500;font-size:16px;color:var(--soft);padding:8px 13px;min-height:44px}#units button:hover{background:#e7ebf2;color:#000}
+#units button[aria-current]{background:var(--ink);color:#fff}#units .seen::after{content:" ✓"}
 #tags{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden}
 #tags span,#tags button{position:absolute;left:0;top:0;white-space:pre;text-align:center;font-size:17px;line-height:1.2;font-weight:600}
-#tags span{padding:3px 8px;border-radius:6px;background:#0d1a1fd9}#tags .plain{background:none;padding:0;text-shadow:0 0 6px #0d1a1f,0 0 3px #0d1a1f}#tags .amber{background:var(--amber);color:#1c1206}
-#tags .place{pointer-events:auto;background:var(--ink);color:#14201f;padding:9px 14px;min-height:44px}#tags .place:hover{background:var(--amber)}
-#panel{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:14px;width:min(720px,100% - 20px);background:#0d1a1ff2;border:1px solid #34454b;border-radius:14px;padding:18px 22px 14px}
+#tags span{padding:3px 8px;border-radius:6px;background:#ffffffeb;box-shadow:0 0 0 1px var(--line)}#tags .plain{background:none;box-shadow:none;padding:0;text-shadow:0 0 5px #f4f6f9,0 0 3px #f4f6f9,0 0 2px #f4f6f9}#tags .num{background:none;box-shadow:none;padding:0;font-variant-numeric:tabular-nums}#tags .key{background:var(--blue);box-shadow:none;color:#fff}#tags .ink{background:var(--ink);box-shadow:none;color:#fff}
+#tags .place{pointer-events:auto;background:#fff;box-shadow:0 0 0 1px var(--line),0 4px 14px #1b2a5514;padding:9px 14px;min-height:44px}#tags .place:hover{background:var(--blue);color:#fff}
+#panel{position:fixed;z-index:4;left:50%;transform:translateX(-50%);bottom:14px;width:min(720px,100% - 20px);background:#fffffff7;border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 36px #1b2a5517;padding:18px 22px 14px}
 #say{margin:0;font-size:20px;line-height:1.42;text-wrap:pretty}#say small{display:block;font-size:16px;color:var(--soft);margin-top:6px}
 #tools{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;margin-top:12px}#tools:empty{display:none}
 #tools label{display:grid;grid-template-columns:1fr auto;column-gap:12px;flex:1 1 260px;font-size:16px;color:var(--soft)}#tools output{color:var(--ink);font-weight:600;font-variant-numeric:tabular-nums}
-#tools input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--amber)}
-#nav{display:flex;align-items:center;gap:10px;margin-top:14px}#dots{flex:1;display:flex;justify-content:center;gap:7px}#dots i{width:9px;height:9px;border-radius:50%;background:#46585f}#dots .on{background:var(--amber)}
+#tools input{grid-column:1/-1;width:100%;height:30px;margin:0;accent-color:var(--blue)}
+#nav{display:flex;align-items:center;gap:10px;margin-top:14px}#dots{flex:1;display:flex;justify-content:center;gap:7px}#dots i{width:9px;height:9px;border-radius:50%;background:#cdd4e0}#dots .on{background:var(--blue)}
 #title{position:fixed;z-index:4;left:max(24px,5vw);top:50%;transform:translateY(-46%);width:min(30rem,100% - 48px)}
 #title h1{font-size:clamp(38px,5.4vw,64px);line-height:1.02;letter-spacing:-.03em;margin:0 0 18px;text-wrap:balance}#title p{margin:0 0 16px}
-#title .ask{background:#f4ecd8;color:#14201f;border-radius:14px 14px 14px 3px;padding:13px 18px;font-size:20px;line-height:1.35;font-weight:500;width:fit-content}
+#title .ask{background:var(--blue);color:#fff;border-radius:14px 14px 14px 3px;padding:13px 18px;font-size:20px;line-height:1.35;font-weight:500;width:fit-content}
 #title .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-#sheet{position:fixed;inset:0;z-index:8;background:var(--dark);overflow:auto;padding:24px 20px 60px}#sheet>div{max-width:780px;margin:0 auto}
-#sheet h2{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:18px 0 10px}#sheet ol{list-style:none;padding:0;margin:24px 0}#sheet li{border-top:1px solid #34454b;padding:18px 0}
+#sheet{position:fixed;inset:0;z-index:8;background:var(--paper);overflow:auto;padding:24px 20px 60px}#sheet>div{max-width:780px;margin:0 auto}
+#sheet h2{font-size:34px;line-height:1.1;letter-spacing:-.02em;margin:18px 0 10px}#sheet ol{list-style:none;padding:0;margin:24px 0}#sheet li{border-top:1px solid var(--line);padding:18px 0}
 #sheet h3{margin:0 0 4px;font-size:21px}#sheet p{margin:0 0 8px;max-width:40em}#sheet .small,#title .small{font-size:16px;color:var(--soft)}
-#frame{position:fixed;inset:53px 0 0;z-index:5;width:100%;height:calc(100% - 53px);border:0;background:var(--dark);opacity:0;transition:opacity .5s}#frame.in{opacity:1}
+#frame{position:fixed;inset:53px 0 0;z-index:5;width:100%;height:calc(100% - 53px);border:0;background:var(--paper);opacity:0;transition:opacity .5s}#frame.in{opacity:1}
+@media(min-width:1000px){#panel.side{left:24px;bottom:auto;top:calc(50% + 50px);transform:translateY(-50%);width:386px;max-height:calc(100% - 130px);overflow:auto}}
 @media(max-width:760px){
  #units{justify-content:flex-start}#units .n{display:none}
- #title{top:auto;bottom:14px;left:12px;width:calc(100% - 24px);transform:none;background:#0d1a1ff2;border:1px solid #34454b;border-radius:14px;padding:18px}
+ #title{top:auto;bottom:14px;left:12px;width:calc(100% - 24px);transform:none;background:#fffffff7;border:1px solid var(--line);border-radius:14px;padding:18px}
  #title h1{font-size:32px;margin-bottom:10px}#title p{margin-bottom:10px;font-size:17px}#title .ask{font-size:17px;padding:10px 14px}#title .acts{margin-top:14px}
- #panel{padding:14px 16px 12px;bottom:10px}#say{font-size:18px}#tags span,#tags button{font-size:15px}#tags .place{padding:7px 10px}
+ #panel{padding:14px 16px 12px;bottom:10px}#nav button{white-space:nowrap}#nav{gap:8px}#dots{gap:5px}#dots i{width:8px;height:8px}#say{font-size:18px}#tags span,#tags button{font-size:15px}#tags .place{padding:7px 10px}#tags .num{font-size:12px}
 }
 @media(max-width:480px){.tabs a{flex:1;padding:9px 0 6px}.tabs i{display:none}.tabs span{display:block;font-size:13.5px;white-space:nowrap}}
 </style>
@@ -62,12 +63,13 @@ button:focus-visible,a:focus-visible,input:focus-visible,summary:focus-visible{o
 <p class="ask">I found a mushroom by the river bank. Is it safe to eat?</p>
 <p>Follow the question in. Six scenes show what happens to it, and in one of them the model’s job is yours.</p>
 <div class="acts"><button class="go" id="start">Start with scene 1</button><button id="open">See the syllabus</button></div>
-<p class="small" style="margin:14px 0 0">About 15 minutes. Drag to look around.</p>
+<p class="small" style="margin:14px 0 0">About 20 minutes. Drag to look around.</p>
 </section>
 <section id="panel" hidden aria-label="Scene"><p id="say" aria-live="polite"></p><div id="tools"></div><div id="nav"><button id="back">Back</button><div id="dots" aria-hidden="true"></div><button id="next" class="go">Next</button></div></section>
 </main>
 <section id="sheet" hidden role="dialog" aria-label="Syllabus"></section>
 <script src="../../agent-ux/vendor/three-kit.min.js"></script>
+<script src="gpt2.js"></script>
 <script src="words.js"></script>
 <script src="course.js"></script>
 </body>
