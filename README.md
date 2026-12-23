@@ -14,6 +14,11 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - **Degrees:** [The bachelor's degree](memos/bachelors-degree.md) · [Harvard's hybrid master's](memos/harvard-hybrid-masters.md) · [Coursera](memos/coursera.md) · [Udacity](memos/udacity.md)
 - **Ratings:** [Chess](memos/chess-elo.md) · [Tennis](memos/tennis-rankings.md) · [Esports](memos/esports-rankings.md) · [Bouldering](memos/bouldering-grades.md) · [Michelin stars](memos/michelin-stars.md) · [Rating human performance](memos/human-performance-ratings.md)
 
+## Case studies: how it makes money
+
+- [IRONMAN](memos/ironman.md): a one-page look at a sport where the athlete is the customer. Entry fees, sponsors and host cities, and why owning races beat licensing the name. December 2026.
+- [Formula 1](memos/formula-1.md): a one-page look at a $3.87 billion show sold wholesale to broadcasters, promoters and sponsors, with a side-by-side against IRONMAN. December 2026.
+
 ## Diligence
 
 - [TrainLoop](memos/trainloop.md): a YC W25 post-training lab for biopharma and finance. Traction, founder pedigree, durability, and why someone would (or wouldn't) work there. October 2026.

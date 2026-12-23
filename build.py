@@ -34,6 +34,9 @@ MEMOS = [
     ("clickhouse", "ClickHouse"),
     ("supabase", "Supabase"),
     ("n8n", "n8n"),
+    # Case studies
+    ("ironman", "IRONMAN"),
+    ("formula-1", "Formula 1"),
     # Diligence
     ("trainloop", "TrainLoop"),
     ("supercell-explorer", "Supercell Explorer"),
@@ -42,6 +45,9 @@ MEMOS = [
     ("3d-lab-views", "3D Lab Views"),
     ("grok-bot-ccsf-hack", "Grok Bot at the CCSF robotics hack"),
 ]
+
+# Case studies that should print on a single sheet.
+ONE_PAGERS = {"ironman", "formula-1"}
 
 MEMO_SLUGS = {slug for slug, _ in MEMOS}
 
@@ -141,6 +147,25 @@ STYLE = """
   ol.footnotes li:target { background: #f4f4f2; }
 
   .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+"""
+
+ONE_PAGE_PRINT = """
+  @media print {
+    @page { size: letter; margin: 0.4in 0.6in; }
+    body { font-size: 9.3pt; line-height: 1.24; }
+    .page { max-width: none; padding: 0; }
+    .bar { display: none; }
+    h1 { font-size: 17pt; }
+    h2 { font-size: 11.5pt; margin-top: 0.5rem; padding-top: 0.22rem; border-top-width: 1px; }
+    p, ul, ol { margin-top: 0.3rem; }
+    li { margin-bottom: 0.1rem; }
+    .tablewrap { margin-top: 0.4rem; }
+    table { font-size: 8.8pt; }
+    th, td { padding: 0.14rem 0.5rem; }
+    ol.footnotes { font-size: 7.6pt; line-height: 1.2; margin-top: 0.3rem; }
+    ol.footnotes li { margin-bottom: 0.1rem; }
+    .foot { margin-top: 0.5rem; padding-top: 0.3rem; font-size: 7.6pt; }
+  }
 """
 
 SCRIPT = r"""
@@ -447,7 +472,7 @@ def page(title, slug, body_html, raw_md, home_label, home_href):
 <script>%s</script>%s
 </body>
 </html>
-""" % (html.escape(title), STYLE, slug, home, body_html, payload, SCRIPT, mermaid)
+""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else ''), slug, home, body_html, payload, SCRIPT, mermaid)
 
 
 def main():

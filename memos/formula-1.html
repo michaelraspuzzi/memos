@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Formula 1 | Memos</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #cccccc;
+  }
+  .bar .home {
+    font-size: 0.85rem;
+    margin-right: auto;
+    color: #555555;
+  }
+  button.act {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.85rem;
+    background: #f4f4f2;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  button.act:hover { background: #e8e8e4; }
+  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
+
+  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; }
+  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
+  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p { margin: 0.75rem 0 0; }
+  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: #111111; }
+  a:hover { color: #7a1c14; }
+  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f4f4f2;
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+  }
+  pre {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f4f4f2;
+    border: 1px solid #cccccc;
+    line-height: 1.45;
+  }
+  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
+  blockquote {
+    margin: 1rem 0 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid #999999;
+  }
+  blockquote p { margin-top: 0.4rem; }
+  blockquote p:first-child { margin-top: 0; }
+  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
+
+  figure { margin: 1.35rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
+  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
+  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
+  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
+  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
+  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
+  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
+  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
+  ol.footnotes li:target { background: #f4f4f2; }
+
+  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+
+  @media print {
+    @page { size: letter; margin: 0.4in 0.6in; }
+    body { font-size: 9.3pt; line-height: 1.24; }
+    .page { max-width: none; padding: 0; }
+    .bar { display: none; }
+    h1 { font-size: 17pt; }
+    h2 { font-size: 11.5pt; margin-top: 0.5rem; padding-top: 0.22rem; border-top-width: 1px; }
+    p, ul, ol { margin-top: 0.3rem; }
+    li { margin-bottom: 0.1rem; }
+    .tablewrap { margin-top: 0.4rem; }
+    table { font-size: 8.8pt; }
+    th, td { padding: 0.14rem 0.5rem; }
+    ol.footnotes { font-size: 7.6pt; line-height: 1.2; margin-top: 0.3rem; }
+    ol.footnotes li { margin-bottom: 0.1rem; }
+    .foot { margin-top: 0.5rem; padding-top: 0.3rem; font-size: 7.6pt; }
+  }
+</style>
+</head>
+<body data-slug="formula-1">
+<div class="page">
+  <div class="bar">
+    <span class="home"><a href="../index.html">Memos</a></span>
+    <button class="act" id="btn-copy" type="button">Copy for agents</button>
+    <button class="act" id="btn-download" type="button">Download .md</button>
+  </div>
+<h1>Formula 1 Lets Someone Else Sell the Tickets</h1>
+<p><em>Case study: how a racing series makes money</em></p>
+<p><strong>Formula 1 sells a show wholesale. Broadcasters, race promoters and sponsors pay for it under multi-year contracts, and the local promoter usually keeps the ticket money and the risk of empty seats. F1 made $3.87 billion this way in 2025, then paid $1.4 billion of it to the teams.</strong></p>
+<h2>Where the money comes from</h2>
+<p>F1 belongs to Liberty Media, which is publicly traded, so the numbers are current.<sup class="fnref"><a href="#fn-1">1</a></sup> The shares come from its annual report.<sup class="fnref"><a href="#fn-2">2</a></sup></p>
+<div class="tablewrap"><table><thead><tr><th>Source</th><th>2025 revenue</th><th>Share</th><th>Who pays</th></tr></thead><tbody>
+<tr><td>Media rights</td><td>about $1.21B</td><td>31.3%</td><td>Broadcasters, F1 TV subscribers</td></tr>
+<tr><td>Race promotion</td><td>about $1.03B</td><td>26.7%</td><td>Local promoters, often backed by governments</td></tr>
+<tr><td>Sponsorship</td><td>about $0.84B</td><td>21.7%</td><td>Global brands</td></tr>
+<tr><td>Other</td><td>$0.79B</td><td>20.3%</td><td>Hospitality, licensing, freight, Las Vegas site</td></tr>
+</tbody></table></div>
+<p>After team payments and other costs, adjusted operating profit (OIBDA) was $946 million, or 24% of revenue.<sup class="fnref"><a href="#fn-1">1</a></sup></p>
+<h2>Why it works</h2>
+<ol><li><strong>Contracts come first.</strong> Promoter deals run 3 to 7 years, and media and sponsor deals 3 to 5. Most include advance payment and annual increases.<sup class="fnref"><a href="#fn-2">2</a></sup></li><li><strong>Cities compete to host.</strong> Fees are rarely published. Press estimates run from about $25 million a year for Monaco<sup class="fnref"><a href="#fn-3">3</a></sup> to between $55 million and $65 million for Saudi Arabia.<sup class="fnref"><a href="#fn-4">4</a></sup></li><li><strong>Teams carry the cost of racing.</strong> They build the cars. F1 pays them $1.4 billion, about 36% of revenue.<sup class="fnref"><a href="#fn-1">1</a></sup></li></ol>
+<h2>The exception is Las Vegas</h2>
+<p>F1 promotes this race itself. It keeps the ticket and hospitality income, pays all the costs, and has spent an estimated $640 million on the site and track.<sup class="fnref"><a href="#fn-3">3</a></sup></p>
+<h2>What the rights are worth</h2>
+<p>F1 does not own the championship. The FIA does, and it has granted F1 the commercial rights until the end of 2110.<sup class="fnref"><a href="#fn-5">5</a></sup> Liberty bought the business in January 2017 at an enterprise value of $8.0 billion.<sup class="fnref"><a href="#fn-6">6</a></sup></p>
+<h2>Where it is fragile</h2>
+<p>Revenue follows the calendar. Saudi Arabia could not be held in 2026 and Bahrain moved to Malaysia. With 15 races by September instead of 17, nine-month revenue was flat at $2.50 billion and adjusted OIBDA fell 5%.<sup class="fnref"><a href="#fn-7">7</a></sup></p>
+<h2>The lesson, next to IRONMAN</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>IRONMAN</th><th>Formula 1</th></tr></thead><tbody>
+<tr><td>Main customer</td><td>The athlete</td><td>Broadcasters and promoters</td></tr>
+<tr><td>Host city money</td><td>8% of segment revenue (2018)</td><td>26.7%, through promoters (2025)</td></tr>
+<tr><td>Competitors</td><td>Pay to race</td><td>Teams are paid to race</td></tr>
+<tr><td>Tickets</td><td>Mostly free to watch</td><td>Promoter usually keeps the income</td></tr>
+</tbody></table></div>
+<p><a href="ironman.html">IRONMAN</a> sells participation. F1 sells attention. The number to watch is team payments as a share of revenue, because the teams are the one supplier F1 cannot replace.</p>
+<h2>Sources</h2>
+<ol class="footnotes">
+<li id="fn-1"><span class="fnnum">1.</span> Pit Debrief, <a href="https://www.pitdebrief.com/post/f1-shares-positive-2025-financial-numbers-of-q4-and-12-months/"><em>F1 2025 financial numbers</em></a>, February 2026. Revenue and profit match <a href="https://www.sportspro.com/news/finance-investment/f1-financial-results-liberty-media-revenue-2025-february-2026/">SportsPro</a>.</li>
+<li id="fn-2"><span class="fnnum">2.</span> The Daily Scout, <a href="https://thedailyscout.com/s/vr6N85DPtPM"><em>Media rights accounted for 31.3% of F1's 2025 revenue</em></a>, citing Liberty's 10-K. Dollar amounts for the first three lines are our arithmetic from its percentages. Some outlets describe these as shares of primary revenue, but they only add up as shares of the total.</li>
+<li id="fn-3"><span class="fnnum">3.</span> F1 Salaries, <a href="https://f1salaries.com/articles/us-f1-race-hosting-fees/"><em>How Much Do US Races Pay to Host F1?</em></a>, October 2026. Mostly media reports and estimates.</li>
+<li id="fn-4"><span class="fnnum">4.</span> Business of Speed, <a href="https://www.bizofspeed.com/p/what-the-bahrain-and-saudi-arabia"><em>What the Bahrain and Saudi Arabia Cancellations Reveal</em></a>, March 2026, citing Guggenheim, for the $55 million. The $65 million is from F1 Salaries.</li>
+<li id="fn-5"><span class="fnnum">5.</span> Liberty Media, <a href="https://www.sec.gov/Archives/edgar/data/1560385/000110465926020653/lmca-20251231x10k.htm"><em>Form 10-K for 2025</em></a>.</li>
+<li id="fn-6"><span class="fnnum">6.</span> Formula 1, <a href="https://www.formula1.com/en/latest/article/liberty-completes-f1-acquisition.3zzGTfOwC4OkEc8EAKMKKw"><em>Liberty completes F1 acquisition</em></a>, January 2017.</li>
+<li id="fn-7"><span class="fnnum">7.</span> Liberty Media, <a href="https://www.sec.gov/Archives/edgar/data/0001560385/000156038526000028/lmca-ex99d1.htm"><em>Third quarter 2026 results</em></a>, November 2026.</li>
+</ol>
+<div class="foot">Compiled December 23, 2026. Full-year 2026 results are not out yet. Companion case study: <a href="ironman.html">IRONMAN</a>.</div>
+</div>
+<script type="text/plain" id="memo-src">IyBGb3JtdWxhIDEgTGV0cyBTb21lb25lIEVsc2UgU2VsbCB0aGUgVGlja2V0cwoKKkNhc2Ugc3R1ZHk6IGhvdyBhIHJhY2luZyBzZXJpZXMgbWFrZXMgbW9uZXkqCgoqKkZvcm11bGEgMSBzZWxscyBhIHNob3cgd2hvbGVzYWxlLiBCcm9hZGNhc3RlcnMsIHJhY2UgcHJvbW90ZXJzIGFuZCBzcG9uc29ycyBwYXkgZm9yIGl0IHVuZGVyIG11bHRpLXllYXIgY29udHJhY3RzLCBhbmQgdGhlIGxvY2FsIHByb21vdGVyIHVzdWFsbHkga2VlcHMgdGhlIHRpY2tldCBtb25leSBhbmQgdGhlIHJpc2sgb2YgZW1wdHkgc2VhdHMuIEYxIG1hZGUgJDMuODcgYmlsbGlvbiB0aGlzIHdheSBpbiAyMDI1LCB0aGVuIHBhaWQgJDEuNCBiaWxsaW9uIG9mIGl0IHRvIHRoZSB0ZWFtcy4qKgoKIyMgV2hlcmUgdGhlIG1vbmV5IGNvbWVzIGZyb20KCkYxIGJlbG9uZ3MgdG8gTGliZXJ0eSBNZWRpYSwgd2hpY2ggaXMgcHVibGljbHkgdHJhZGVkLCBzbyB0aGUgbnVtYmVycyBhcmUgY3VycmVudC5bXjFdIFRoZSBzaGFyZXMgY29tZSBmcm9tIGl0cyBhbm51YWwgcmVwb3J0LlteMl0KCnwgU291cmNlIHwgMjAyNSByZXZlbnVlIHwgU2hhcmUgfCBXaG8gcGF5cyB8CnwgLS0tIHwgLS0tIHwgLS0tIHwgLS0tIHwKfCBNZWRpYSByaWdodHMgfCBhYm91dCAkMS4yMUIgfCAzMS4zJSB8IEJyb2FkY2FzdGVycywgRjEgVFYgc3Vic2NyaWJlcnMgfAp8IFJhY2UgcHJvbW90aW9uIHwgYWJvdXQgJDEuMDNCIHwgMjYuNyUgfCBMb2NhbCBwcm9tb3RlcnMsIG9mdGVuIGJhY2tlZCBieSBnb3Zlcm5tZW50cyB8CnwgU3BvbnNvcnNoaXAgfCBhYm91dCAkMC44NEIgfCAyMS43JSB8IEdsb2JhbCBicmFuZHMgfAp8IE90aGVyIHwgJDAuNzlCIHwgMjAuMyUgfCBIb3NwaXRhbGl0eSwgbGljZW5zaW5nLCBmcmVpZ2h0LCBMYXMgVmVnYXMgc2l0ZSB8CgpBZnRlciB0ZWFtIHBheW1lbnRzIGFuZCBvdGhlciBjb3N0cywgYWRqdXN0ZWQgb3BlcmF0aW5nIHByb2ZpdCAoT0lCREEpIHdhcyAkOTQ2IG1pbGxpb24sIG9yIDI0JSBvZiByZXZlbnVlLlteMV0KCiMjIFdoeSBpdCB3b3JrcwoKMS4gKipDb250cmFjdHMgY29tZSBmaXJzdC4qKiBQcm9tb3RlciBkZWFscyBydW4gMyB0byA3IHllYXJzLCBhbmQgbWVkaWEgYW5kIHNwb25zb3IgZGVhbHMgMyB0byA1LiBNb3N0IGluY2x1ZGUgYWR2YW5jZSBwYXltZW50IGFuZCBhbm51YWwgaW5jcmVhc2VzLlteMl0KMi4gKipDaXRpZXMgY29tcGV0ZSB0byBob3N0LioqIEZlZXMgYXJlIHJhcmVseSBwdWJsaXNoZWQuIFByZXNzIGVzdGltYXRlcyBydW4gZnJvbSBhYm91dCAkMjUgbWlsbGlvbiBhIHllYXIgZm9yIE1vbmFjb1teM10gdG8gYmV0d2VlbiAkNTUgbWlsbGlvbiBhbmQgJDY1IG1pbGxpb24gZm9yIFNhdWRpIEFyYWJpYS5bXjRdCjMuICoqVGVhbXMgY2FycnkgdGhlIGNvc3Qgb2YgcmFjaW5nLioqIFRoZXkgYnVpbGQgdGhlIGNhcnMuIEYxIHBheXMgdGhlbSAkMS40IGJpbGxpb24sIGFib3V0IDM2JSBvZiByZXZlbnVlLlteMV0KCiMjIFRoZSBleGNlcHRpb24gaXMgTGFzIFZlZ2FzCgpGMSBwcm9tb3RlcyB0aGlzIHJhY2UgaXRzZWxmLiBJdCBrZWVwcyB0aGUgdGlja2V0IGFuZCBob3NwaXRhbGl0eSBpbmNvbWUsIHBheXMgYWxsIHRoZSBjb3N0cywgYW5kIGhhcyBzcGVudCBhbiBlc3RpbWF0ZWQgJDY0MCBtaWxsaW9uIG9uIHRoZSBzaXRlIGFuZCB0cmFjay5bXjNdCgojIyBXaGF0IHRoZSByaWdodHMgYXJlIHdvcnRoCgpGMSBkb2VzIG5vdCBvd24gdGhlIGNoYW1waW9uc2hpcC4gVGhlIEZJQSBkb2VzLCBhbmQgaXQgaGFzIGdyYW50ZWQgRjEgdGhlIGNvbW1lcmNpYWwgcmlnaHRzIHVudGlsIHRoZSBlbmQgb2YgMjExMC5bXjVdIExpYmVydHkgYm91Z2h0IHRoZSBidXNpbmVzcyBpbiBKYW51YXJ5IDIwMTcgYXQgYW4gZW50ZXJwcmlzZSB2YWx1ZSBvZiAkOC4wIGJpbGxpb24uW142XQoKIyMgV2hlcmUgaXQgaXMgZnJhZ2lsZQoKUmV2ZW51ZSBmb2xsb3dzIHRoZSBjYWxlbmRhci4gU2F1ZGkgQXJhYmlhIGNvdWxkIG5vdCBiZSBoZWxkIGluIDIwMjYgYW5kIEJhaHJhaW4gbW92ZWQgdG8gTWFsYXlzaWEuIFdpdGggMTUgcmFjZXMgYnkgU2VwdGVtYmVyIGluc3RlYWQgb2YgMTcsIG5pbmUtbW9udGggcmV2ZW51ZSB3YXMgZmxhdCBhdCAkMi41MCBiaWxsaW9uIGFuZCBhZGp1c3RlZCBPSUJEQSBmZWxsIDUlLlteN10KCiMjIFRoZSBsZXNzb24sIG5leHQgdG8gSVJPTk1BTgoKfCB8IElST05NQU4gfCBGb3JtdWxhIDEgfAp8IC0tLSB8IC0tLSB8IC0tLSB8CnwgTWFpbiBjdXN0b21lciB8IFRoZSBhdGhsZXRlIHwgQnJvYWRjYXN0ZXJzIGFuZCBwcm9tb3RlcnMgfAp8IEhvc3QgY2l0eSBtb25leSB8IDglIG9mIHNlZ21lbnQgcmV2ZW51ZSAoMjAxOCkgfCAyNi43JSwgdGhyb3VnaCBwcm9tb3RlcnMgKDIwMjUpIHwKfCBDb21wZXRpdG9ycyB8IFBheSB0byByYWNlIHwgVGVhbXMgYXJlIHBhaWQgdG8gcmFjZSB8CnwgVGlja2V0cyB8IE1vc3RseSBmcmVlIHRvIHdhdGNoIHwgUHJvbW90ZXIgdXN1YWxseSBrZWVwcyB0aGUgaW5jb21lIHwKCltJUk9OTUFOXShpcm9ubWFuLm1kKSBzZWxscyBwYXJ0aWNpcGF0aW9uLiBGMSBzZWxscyBhdHRlbnRpb24uIFRoZSBudW1iZXIgdG8gd2F0Y2ggaXMgdGVhbSBwYXltZW50cyBhcyBhIHNoYXJlIG9mIHJldmVudWUsIGJlY2F1c2UgdGhlIHRlYW1zIGFyZSB0aGUgb25lIHN1cHBsaWVyIEYxIGNhbm5vdCByZXBsYWNlLgoKIyMgU291cmNlcwoKW14xXTogUGl0IERlYnJpZWYsIFsqRjEgMjAyNSBmaW5hbmNpYWwgbnVtYmVycypdKGh0dHBzOi8vd3d3LnBpdGRlYnJpZWYuY29tL3Bvc3QvZjEtc2hhcmVzLXBvc2l0aXZlLTIwMjUtZmluYW5jaWFsLW51bWJlcnMtb2YtcTQtYW5kLTEyLW1vbnRocy8pLCBGZWJydWFyeSAyMDI2LiBSZXZlbnVlIGFuZCBwcm9maXQgbWF0Y2ggW1Nwb3J0c1Byb10oaHR0cHM6Ly93d3cuc3BvcnRzcHJvLmNvbS9uZXdzL2ZpbmFuY2UtaW52ZXN0bWVudC9mMS1maW5hbmNpYWwtcmVzdWx0cy1saWJlcnR5LW1lZGlhLXJldmVudWUtMjAyNS1mZWJydWFyeS0yMDI2LykuClteMl06IFRoZSBEYWlseSBTY291dCwgWypNZWRpYSByaWdodHMgYWNjb3VudGVkIGZvciAzMS4zJSBvZiBGMSdzIDIwMjUgcmV2ZW51ZSpdKGh0dHBzOi8vdGhlZGFpbHlzY291dC5jb20vcy92cjZOODVEUHRQTSksIGNpdGluZyBMaWJlcnR5J3MgMTAtSy4gRG9sbGFyIGFtb3VudHMgZm9yIHRoZSBmaXJzdCB0aHJlZSBsaW5lcyBhcmUgb3VyIGFyaXRobWV0aWMgZnJvbSBpdHMgcGVyY2VudGFnZXMuIFNvbWUgb3V0bGV0cyBkZXNjcmliZSB0aGVzZSBhcyBzaGFyZXMgb2YgcHJpbWFyeSByZXZlbnVlLCBidXQgdGhleSBvbmx5IGFkZCB1cCBhcyBzaGFyZXMgb2YgdGhlIHRvdGFsLgpbXjNdOiBGMSBTYWxhcmllcywgWypIb3cgTXVjaCBEbyBVUyBSYWNlcyBQYXkgdG8gSG9zdCBGMT8qXShodHRwczovL2Yxc2FsYXJpZXMuY29tL2FydGljbGVzL3VzLWYxLXJhY2UtaG9zdGluZy1mZWVzLyksIE9jdG9iZXIgMjAyNi4gTW9zdGx5IG1lZGlhIHJlcG9ydHMgYW5kIGVzdGltYXRlcy4KW140XTogQnVzaW5lc3Mgb2YgU3BlZWQsIFsqV2hhdCB0aGUgQmFocmFpbiBhbmQgU2F1ZGkgQXJhYmlhIENhbmNlbGxhdGlvbnMgUmV2ZWFsKl0oaHR0cHM6Ly93d3cuYml6b2ZzcGVlZC5jb20vcC93aGF0LXRoZS1iYWhyYWluLWFuZC1zYXVkaS1hcmFiaWEpLCBNYXJjaCAyMDI2LCBjaXRpbmcgR3VnZ2VuaGVpbSwgZm9yIHRoZSAkNTUgbWlsbGlvbi4gVGhlICQ2NSBtaWxsaW9uIGlzIGZyb20gRjEgU2FsYXJpZXMuClteNV06IExpYmVydHkgTWVkaWEsIFsqRm9ybSAxMC1LIGZvciAyMDI1Kl0oaHR0cHM6Ly93d3cuc2VjLmdvdi9BcmNoaXZlcy9lZGdhci9kYXRhLzE1NjAzODUvMDAwMTEwNDY1OTI2MDIwNjUzL2xtY2EtMjAyNTEyMzF4MTBrLmh0bSkuClteNl06IEZvcm11bGEgMSwgWypMaWJlcnR5IGNvbXBsZXRlcyBGMSBhY3F1aXNpdGlvbipdKGh0dHBzOi8vd3d3LmZvcm11bGExLmNvbS9lbi9sYXRlc3QvYXJ0aWNsZS9saWJlcnR5LWNvbXBsZXRlcy1mMS1hY3F1aXNpdGlvbi4zenpHVGZPd0M0T2tFYzhFQUtNS0t3KSwgSmFudWFyeSAyMDE3LgpbXjddOiBMaWJlcnR5IE1lZGlhLCBbKlRoaXJkIHF1YXJ0ZXIgMjAyNiByZXN1bHRzKl0oaHR0cHM6Ly93d3cuc2VjLmdvdi9BcmNoaXZlcy9lZGdhci9kYXRhLzAwMDE1NjAzODUvMDAwMTU2MDM4NTI2MDAwMDI4L2xtY2EtZXg5OWQxLmh0bSksIE5vdmVtYmVyIDIwMjYuCgo8Zm9vdGVyPkNvbXBpbGVkIERlY2VtYmVyIDIzLCAyMDI2LiBGdWxsLXllYXIgMjAyNiByZXN1bHRzIGFyZSBub3Qgb3V0IHlldC4gQ29tcGFuaW9uIGNhc2Ugc3R1ZHk6IFtJUk9OTUFOXShpcm9ubWFuLm1kKS48L2Zvb3Rlcj4K</script>
+<script>
+  (function () {
+    var src = document.getElementById('memo-src');
+    var raw = '';
+    try {
+      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+      raw = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { raw = ''; }
+    var name = document.body.getAttribute('data-slug') + '.md';
+
+    var copy = document.getElementById('btn-copy');
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.textContent = 'Copied';
+        copy.classList.add('done');
+        setTimeout(function () {
+          copy.textContent = 'Copy for agents';
+          copy.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        document.body.removeChild(ta);
+      }
+    });
+
+    var dl = document.getElementById('btn-download');
+
+    function flash(label) {
+      var was = dl.textContent;
+      dl.textContent = label;
+      dl.classList.add('done');
+      setTimeout(function () {
+        dl.textContent = was;
+        dl.classList.remove('done');
+      }, 1600);
+    }
+
+    function blobSave() {
+      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    dl.addEventListener('click', function () {
+      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
+      if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then(function (d) {
+          if (!d) { blobSave(); return; }
+          d.save({ filename: name, data: raw }).then(
+            function () { flash('Saved'); },
+            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
+          );
+        }, blobSave);
+        return;
+      }
+      blobSave();
+    });
+  })();
+</script>
+</body>
+</html>
