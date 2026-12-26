@@ -41,6 +41,8 @@ MEMOS = [
     ("trainloop", "TrainLoop"),
     ("supercell-explorer", "Supercell Explorer"),
     ("so-arm102", "SO-ARM102 robot arm"),
+    # Launch roundups
+    ("waveshare-ai-projects", "100 AI projects on Waveshare ESP32 touch screens"),
     # Visual essays
     ("3d-lab-views", "3D Lab Views"),
     ("grok-bot-ccsf-hack", "Grok Bot at the CCSF robotics hack"),

@@ -44,6 +44,7 @@ One subject, how language models work, [taught three ways](https://michaelraspuz
 
 ## Launch roundups
 
+- [100 AI projects on Waveshare ESP32 touch screens](memos/waveshare-ai-projects.md): what people make with AI on these small boards, from coding-agent pagers and voice companions to radars, watches and emulators. Each entry has its board, a link and the evidence that AI was involved. December 2026.
 - [Opus 5.6 and Sonnet 5.6 on X](https://michaelraspuzzi.github.io/memos/opus-5-6-on-x.html): what people built on launch day. The most-liked posts, the best demos (racing sims, nested snow-globe cities, body-controlled games), fringe cases (a robot arm playing dots and boxes, PCB motors, a real-arm benchmark near zero) and safeguard refusals, with 34 X posts embedded. December 2026.
 
 ## Open source
