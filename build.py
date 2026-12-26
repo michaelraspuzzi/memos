@@ -48,6 +48,21 @@ MEMOS = [
     ("grok-bot-ccsf-hack", "Grok Bot at the CCSF robotics hack"),
 ]
 
+# Tables with a picture in each row; on phones each row stacks into a card.
+PICS = """
+  table.pics td:first-child { width: 15rem; }
+  table.pics td:nth-child(2) { width: 11.5rem; }
+  table.pics img { display: block; width: 100%; max-height: 14rem; object-fit: contain; }
+  table.pics a:has(img) { display: block; }
+  table.pics a:has(img) + br { display: none; }
+  @media (max-width: 640px) {
+    table.pics { min-width: 0; }
+    table.pics thead { display: none; }
+    table.pics tr { display: block; padding: 0.8rem 0; border-bottom: 1px solid #cccccc; }
+    table.pics td, table.pics td:first-child, table.pics td:nth-child(2) { display: block; width: auto; border: 0; padding: 0.25rem 0.8rem; }
+  }
+"""
+
 # Case studies that should print on a single sheet.
 ONE_PAGERS = {"ironman", "formula-1"}
 
@@ -272,6 +287,8 @@ def inline(text):
     text = re.sub(r'`([^`]+)`', r'<code>\1</code>', text)
     text = re.sub(r'\[\^([0-9A-Za-z-]+)\]',
                   r'<sup class="fnref"><a href="#fn-\1">\1</a></sup>', text)
+    text = text.replace('&lt;br&gt;', '<br>')
+    text = re.sub(r'!\[([^\]"]*)\]\(([^)]+)\)', r'<img src="\2" alt="\1" loading="lazy">', text)
     text = re.sub(r'\[([^\]]+)\]\(([^)]+)\)', link, text)
     text = re.sub(r'\*\*([^*]+)\*\*', r'<strong>\1</strong>', text)
     text = re.sub(r'(?<!\*)\*([^*]+)\*(?!\*)', r'<em>\1</em>', text)
@@ -368,7 +385,8 @@ def convert(md):
             while i < n and lines[i].strip().startswith('|'):
                 body.append(cells(lines[i].strip()))
                 i += 1
-            out.append('<div class="tablewrap"><table><thead><tr>' +
+            pics = ' class="pics"' if any('![' in c for row in body for c in row) else ''
+            out.append('<div class="tablewrap"><table%s><thead><tr>' % pics +
                        ''.join('<th>%s</th>' % inline(c) for c in head) +
                        '</tr></thead><tbody>')
             for row in body:
@@ -474,7 +492,7 @@ def page(title, slug, body_html, raw_md, home_label, home_href):
 <script>%s</script>%s
 </body>
 </html>
-""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else ''), slug, home, body_html, payload, SCRIPT, mermaid)
+""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else '') + (PICS if 'class="pics"' in body_html else ''), slug, home, body_html, payload, SCRIPT, mermaid)
 
 
 def main():
