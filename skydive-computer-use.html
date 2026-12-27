@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skydive is fast because it stopped waiting for screenshots</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 26px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: -14px 0 28px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figure img { display: block; max-width: 100%; height: auto; filter: grayscale(1); border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula div + div { color: var(--muted); margin-top: 6px; }
+  pre { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .demo { border: 1px solid var(--ink); padding: 18px 20px; margin: 8px 0 24px; }
+  .demo label { display: flex; justify-content: space-between; gap: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; margin: 0 0 6px; }
+  .demo input[type=range] { width: 100%; accent-color: var(--ink); margin: 0 0 14px; }
+  .demo output { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+  .demo .row { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 16px; }
+  .demo button { font: 13px ui-monospace, "SF Mono", Menlo, monospace; background: none; color: inherit; border: 1px solid var(--ink); padding: 8px 10px; cursor: pointer; }
+  .demo .bar { display: flex; height: 18px; border: 1px solid var(--ink); margin: 4px 0 12px; }
+  .demo .bar i { display: block; height: 100%; background: var(--ink); }
+  .demo .bar b { display: block; height: 100%; background: var(--line); }
+  .demo .cap { font: 12px ui-monospace, "SF Mono", Menlo, monospace; color: var(--muted); }
+  figure svg { display: block; width: 100%; height: auto; }
+  .scroll { overflow-x: auto; }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · COMPUTER USE</p>
+  <h1>Skydive is fast because it stopped waiting for screenshots</h1>
+  <p class="subtitle">Same model as OpenAI's older computer use, rebuilt plumbing. It is much quicker, and only sometimes better.</p>
+
+  <div class="point">
+    <h2>TL;DR</h2>
+    <p>Skydive runs GPT-6.1 Terra, the model OpenAI's computer use already had.<sup><a href="#fn2" id="r2">2</a></sup> OpenAI changed what surrounds it: live video replaces requested screenshots, so the model can look, think and click at the same time.<sup><a href="#fn1" id="r1">1</a></sup> Think of helping a parent fix their laptop over texted photos, then switching to a video call.</p>
+    <p>The number to keep is seconds per step. On one outside benchmark it falls from about 9 to about 1. Skydive takes three times as many steps and still finishes 2.6× sooner, with a slightly lower success rate.<sup><a href="#fn3" id="r3">3</a></sup></p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Texted photos, then a video call</h2>
+    <p>Your parent texts a photo of the screen. You study it, reply "click the blue button," and wait for the next photo. However smart you are, every click costs a full exchange. That is the old agent loop: screenshot, model call, action, new screenshot.</p>
+    <p>On a video call you see the menu open as it opens. You say "left a bit, there, click." Your advice is no smarter. You take more, smaller steps, and each costs almost nothing. That is Skydive.</p>
+    <p>Where the analogy lies: a call feels continuous, and the model's view probably isn't. One tester estimated that only 3 to 5 distinct frames a second register.<sup><a href="#fn5" id="r5">5</a></sup> OpenAI has not published a frame rate.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>What changed between the screen and the click</h2>
+    <figure>
+      <svg viewBox="0 0 680 236" role="img" aria-label="Two timelines. The old loop runs screenshot, think and act one after another. Skydive runs video, thinking and clicks at the same time." fill="none" stroke="currentColor" font-family="ui-monospace, Menlo, monospace" font-size="13">
+        <g stroke="none" fill="currentColor"><text x="0" y="16">Old loop: one thing at a time</text><text x="0" y="122">Skydive: all three at once</text></g>
+        <g><rect x="0" y="30" width="90" height="34"/><rect x="90" y="30" width="180" height="34"/><rect x="270" y="30" width="60" height="34" fill="currentColor"/><rect x="340" y="30" width="90" height="34"/><rect x="430" y="30" width="180" height="34"/><rect x="610" y="30" width="60" height="34" fill="currentColor"/></g>
+        <g stroke="none" fill="currentColor" text-anchor="middle"><text x="45" y="52">photo</text><text x="180" y="52">think</text><text x="385" y="52">photo</text><text x="520" y="52">think</text><text x="300" y="82">click</text><text x="640" y="82">click</text></g>
+        <g stroke="none" fill="currentColor"><text x="0" y="152">video</text><text x="0" y="186">think</text><text x="0" y="220">click</text></g>
+        <g><rect x="60" y="138" width="610" height="20"/><rect x="60" y="172" width="610" height="20"/></g>
+        <g fill="currentColor" stroke="none"><rect x="100" y="206" width="10" height="20"/><rect x="148" y="206" width="10" height="20"/><rect x="196" y="206" width="10" height="20"/><rect x="244" y="206" width="10" height="20"/><rect x="292" y="206" width="10" height="20"/><rect x="340" y="206" width="10" height="20"/><rect x="388" y="206" width="10" height="20"/><rect x="436" y="206" width="10" height="20"/><rect x="484" y="206" width="10" height="20"/><rect x="532" y="206" width="10" height="20"/><rect x="580" y="206" width="10" height="20"/><rect x="628" y="206" width="10" height="20"/></g>
+      </svg>
+      <figcaption>The shape of the two loops. Not to scale; OpenAI has not published a timing trace.</figcaption>
+    </figure>
+    <p><b>Confirmed by OpenAI.</b> The desktop arrives as a live video feed, "including while actions are running," and speech goes in as audio tokens. The inference stack and the desktop client were both rebuilt for speed.<sup><a href="#fn1">1</a></sup> In the launch livestream, Ryan Hileman said the video is interleaved with the model's thinking.<sup><a href="#fn5">5</a></sup></p>
+    <p><b>Read from the app by outsiders.</b> One teardown found a native Mac program that holds a WebRTC connection open (the technology behind browser video calls), compresses the screen with the Mac's video hardware, and receives short text commands such as <code>move X,Y</code>, each run as its line arrives.<sup><a href="#fn6" id="r6">6</a></sup> I checked a December build: it does link WebRTC, ScreenCaptureKit and VideoToolbox. I did not verify the command format.</p>
+    <p><b>Still unknown.</b> Milliseconds, frame rate, reasoning effort and chips. Hacker News commenters guessed at Cerebras hardware; I found no evidence for it.<sup><a href="#fn11" id="r11">11</a></sup></p>
+    <p>Short commands help too. Carnegie Mellon's FlashCUA, an open rebuild of the idea, puts a standard XML click at about 50 tokens and its own compact version under 10. At 1,000 tokens a second, that is 50 milliseconds against fewer than 10.<sup><a href="#fn7" id="r7">7</a></sup></p>
+    <p class="implication">No single trick explains the speed. Every stage had to stop waiting for the one before it.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>More steps, far cheaper steps</h2>
+    <div class="scroll"><table class="data">
+      <tr><th>OSWorld, 50 tasks</th><th class="num">Steps</th><th class="num">Sec / step</th><th class="num">Sec / task</th><th class="num">Success</th></tr>
+      <tr><td>GPT-6.1 Terra in Codex, medium</td><td class="num">5.9</td><td class="num">9.1</td><td class="num">53.3</td><td class="num">91.6%</td></tr>
+      <tr><td>Skydive, Default</td><td class="num">17.4</td><td class="num">1.2</td><td class="num">20.7</td><td class="num">87.6%</td></tr>
+      <tr><td>Skydive, Fastest</td><td class="num">19.8</td><td class="num">0.66</td><td class="num">13.0</td><td class="num">88.3%</td></tr>
+    </table></div>
+    <p>These are means from cua-speedrun.<sup><a href="#fn3">3</a></sup> Read the step columns loosely: a Codex step can bundle several actions, and the site does not say how it counted Skydive's.</p>
+    <p>OpenAI's own test, on the longer OSWorld 2.1, went from 11 minutes a task to 2 at "similar" accuracy, with no percentage given. Yet it reports reactions 17× faster.<sup><a href="#fn1">1</a></sup> Why does 17× become 5.5×? Apps still take their own time to load. If only the model loop sped up, you can solve for its share of the old 11 minutes:</p>
+    <div class="formula">
+      <div>new time = old time × ((1 − p) + p / s)</div>
+      <div>11 × ((1 − 0.87) + 0.87 / 17) = 1.43 + 0.56 = 2.0 minutes</div>
+    </div>
+    <p>So p, the share spent on the model loop, comes out near 87%. That is my estimate, and it assumes OpenAI ran the Default tier. It sits inside an independent range: one study found planning and reflection calls took 76% to 96% of task time.<sup><a href="#fn4" id="r4">4</a></sup></p>
+<pre><code>function newTime(oldMin, p, s) {
+  return oldMin * ((1 - p) + p / s);
+}
+newTime(11, 0.87, 17);   // 2.0 minutes</code></pre>
+    <figcaption>JavaScript, and the function the demo below runs. Only the p / s term shrinks as the model gets faster.</figcaption>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>Try it: where extra speed stops paying</h2>
+    <div class="demo">
+      <div class="row"><button data-s="17">Default, 17×</button><button data-s="26">Fastest, 26×</button><button data-s="100">Imaginary, 100×</button></div>
+      <label for="s"><span>Model loop speedup</span><span id="sv"></span></label>
+      <input id="s" type="range" min="1" max="100" value="17">
+      <label for="p"><span>Share of old time in the model loop</span><span id="pv"></span></label>
+      <input id="p" type="range" min="10" max="99" value="87">
+      <div class="cap">Before: 11 minutes</div><div class="bar"><i id="b1"></i><b id="b2"></b></div>
+      <div class="cap">After (black = model, grey = apps)</div><div class="bar" style="border-color:transparent"><i id="a1"></i><b id="a2"></b></div>
+      <output id="out"></output>
+    </div>
+    <p>Going from 17× to 26× saves about 12 seconds here. Fastest burns the weekly allowance about nine times quicker: 2.7 hours against 25 on the $500 plan.<sup><a href="#fn1">1</a></sup> On the short benchmark tasks above it finished 1.6× sooner.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>"Better" depends on whether the screen moves</h2>
+    <p>On ordinary office tasks, the evidence says faster and no more accurate. The gap to Terra in Codex is about four points, or two tasks out of 50, which is too small to call.</p>
+    <p>Moving targets are different. Given 30 seconds to click 12 of them, Skydive hit 7 and turn-based computer use hit none. On a puzzle that waits for each move, both took about 4 minutes 50 seconds.<sup><a href="#fn8" id="r8">8</a></sup> Treat that as a lead, since it comes secondhand from a company building a rival.</p>
+    <p class="implication">Live video buys a new ability when the world won't hold still. When it will, the most you gain is time.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Where it breaks</h2>
+    <p><b>Speed without patience backfires.</b> When Carnegie Mellon cut screenshot delay to milliseconds, GPT-6 Astra got slower, 99.0 seconds a task against 89.5, because it looked before apps had finished updating.<sup><a href="#fn9" id="r9">9</a></sup> OpenAI says video gives Skydive a sense of time passing.<sup><a href="#fn1">1</a></sup> FlashCUA has to tell its models how long they have waited.<sup><a href="#fn7">7</a></sup></p>
+    <p><b>Safety has to keep pace.</b> Turns used to be a natural place to check an action.<sup><a href="#fn5">5</a></sup> Skydive runs a fast probe on everything and sends only flagged items to a slower reasoning check.<sup><a href="#fn2">2</a></sup></p>
+    <p><b>The lead may be short.</b> FlashCUA reports about 100 milliseconds a turn from an untrained open model on one GPU, and 219 milliseconds per target in a reaction game where Skydive took 504. That model scored 75.8% on the 50 tasks; a larger one on four GPUs matched Skydive Default's 87.6%. The authors advise against production use.<sup><a href="#fn7">7</a></sup></p>
+    <p><b>The strongest objection is that clicking is the wrong job to speed up.</b> Microsoft's Hybrid Computer Use reads the accessibility tree, the labelled list of buttons and fields that apps expose, and sends up to 64 actions at once. Its example files 14 expense claims in about 1 model turn instead of 50.<sup><a href="#fn10" id="r10">10</a></sup> For forms, I think that wins. Games and drawing canvases often expose no buttons to read,<sup><a href="#fn8">8</a></sup> and there live video wins.</p>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Judge a computer-use agent by seconds per step, then by how many steps it can skip. The next jump probably comes from joining both: batch the form, stream the canvas. Watch for an independent accuracy score on OSWorld 2.1, the figure OpenAI left out.</p>
+  </div>
+
+  <div class="footnotes">
+    <ol>
+      <li id="fn1"><a href="https://openai.com/index/meet-skydive/">Meet Skydive</a>. OpenAI, December 14, 2026 (updated December 18). Source for the live video design, 17×, 26×, 11 to 2 minutes, plan hours and the app-wait limit. <a href="#r1">↩</a></li>
+      <li id="fn2"><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">GPT-6.1 Terra system card, Skydive appendix</a>. OpenAI, December 14, 2026. Names the model and describes the two-tier safety checks. <a href="#r2">↩</a></li>
+      <li id="fn3"><a href="https://cuaspeedrun.com/dataset-osworld-energy50-representative.html">cua-speedrun, OSWorld 50-task leaderboard</a>. Carnegie Mellon, read December 27, 2026. Seconds per step is my division of mean task time by mean steps. <a href="#r3">↩</a></li>
+      <li id="fn4"><a href="https://arxiv.org/abs/2506.16042">OSWorld-Human: Benchmarking the Efficiency of Computer-Use Agents</a>. Abhyankar, Qi and Zhang, arXiv 2506.16042, v2 May 2026. <a href="#r4">↩</a></li>
+      <li id="fn5"><a href="https://dev.to/its-tahir/openai-hasnt-published-a-paper-on-skydive-so-i-pieced-together-how-it-works-from-the-livestream-19j2">How Skydive works, from the livestream and system card</a>. Tahir Nazir, DEV, December 26, 2026. Quotes Ryan Hileman from the livestream's auto-captions and relays Christian Sparks's perception test, which I could not open directly. <a href="#r5">↩</a></li>
+      <li id="fn6"><a href="https://github.com/ramitbuilds/OpenSkydive/blob/main/docs/REVERSE_ENGINEERING.md">Reverse engineering OpenAI Skydive</a>. OpenSkydive project, December 15, 2026. Static reading of the Mac app; it cannot see OpenAI's servers. <a href="#r6">↩</a></li>
+      <li id="fn7"><a href="https://cmu-l3.github.io/blog/2026/flashcua/">FlashCUA: Turning Open-Source VLMs into Real-Time Computer-Use</a>. Aggarwal and Welleck, Carnegie Mellon, December 22, 2026. The authors also co-run cua-speedrun. <a href="#r7">↩</a></li>
+      <li id="fn8"><a href="https://openskydive.ai/how-it-works/">How live computer use works</a>. Approximate Labs, December 2026. They build a competing model and are summarizing other people's tests. <a href="#r8">↩</a></li>
+      <li id="fn9"><a href="https://arxiv.org/abs/2609.40284">cua-speedrun paper</a>. Aggarwal, Jang, Welleck, Fried, Salakhutdinov and Koh, arXiv 2609.40284. <a href="#r9">↩</a></li>
+      <li id="fn10"><a href="https://microsoft.github.io/Hybrid-Computer-Use/">Hybrid Computer Use</a>. Microsoft Research project page; paper at arXiv 2610.41432. The 14-claim example is an illustrative replay that counts model time only. <a href="#r10">↩</a></li>
+      <li id="fn11"><a href="https://news.ycombinator.com/item?id=50895017">Meet Skydive, discussion</a>. Hacker News, December 14, 2026. <a href="#r11">↩</a></li>
+    </ol>
+  </div>
+</main>
+<script>
+  function newTime(oldMin, p, s) { return oldMin * ((1 - p) + p / s); }
+  const $ = id => document.getElementById(id);
+  function draw() {
+    const s = +$('s').value, p = +$('p').value / 100, old = 11, t = newTime(old, p, s);
+    $('sv').textContent = s + '×'; $('pv').textContent = Math.round(p * 100) + '%';
+    $('b1').style.width = p * 100 + '%'; $('b2').style.width = (1 - p) * 100 + '%';
+    $('a1').style.width = p / s * 100 + '%'; $('a2').style.width = (1 - p) * 100 + '%';
+    $('out').textContent = t.toFixed(1) + ' min per task, ' + (old / t).toFixed(1) + '× faster. Ceiling with an instant model: ' + (1 / (1 - p)).toFixed(1) + '×.';
+  }
+  $('s').oninput = $('p').oninput = draw;
+  document.querySelectorAll('.demo button').forEach(b => b.onclick = () => { $('s').value = b.dataset.s; draw(); });
+  draw();
+</script>
+</body>
+</html>

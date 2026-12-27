@@ -41,6 +41,7 @@ One subject, how language models work, [taught three ways](https://michaelraspuz
 ## Agent interfaces
 
 - [Your AI agents are all standing in line for you](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): everyone is designing a nicer inbox for agent questions. A stopwatch study, a heart ward and a 1959 chemical plant show three ways to make the line shorter: group by project, get rid of "maybe", and show who is stuck behind each question. With working prototypes on simulated data: [grouped by project](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html), [inbox](https://michaelraspuzzi.github.io/memos/agent-ux/decision-inbox.html), [board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html), [3D map](https://michaelraspuzzi.github.io/memos/agent-ux/studio-world.html) and [one question in eight forms](https://michaelraspuzzi.github.io/memos/agent-ux/one-task.html). December 2026.
+- [Skydive is fast because it stopped waiting for screenshots](https://michaelraspuzzi.github.io/memos/skydive-computer-use.html): a technical memo on why OpenAI's Skydive is quicker than its older computer use on the same model. Live video instead of a screenshot loop, more but cheaper steps (about 1 second each instead of 9), an outside benchmark, an in-page speedup demo, and where it is no better. December 2026.
 
 ## Launch roundups
 
