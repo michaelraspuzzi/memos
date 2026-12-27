@@ -38,6 +38,15 @@ One subject, how language models work, [taught three ways](https://michaelraspuz
 - [2.0 - Internet Playlist](https://michaelraspuzzi.github.io/memos/syllabi/2.0/): about twenty minutes, with one clip or working demo per section and a check after each part that tells you where to go next. December 2026.
 - [3.0 - Generated Visuals](https://michaelraspuzzi.github.io/memos/syllabi/3.0/): follow one question through a language model in six interactive 3D scenes: guess the next word, watch words find their meaning, roll down the error landscape, work a shift as the model, and pay the bill. December 2026.
 
+## World models
+
+Start with the full memo. The three shorter ones under it are the earlier series, following the same golf swing and house walkthrough.
+
+- [World models are five machines wearing one name tag](https://michaelraspuzzi.github.io/memos/world-models.html): Genie, Atlas, Cosmos 3, JEPA and AXIOM for CEOs, investors and builders. How each works (drawings, math and code), what each costs to train and run, how they compare with GPT-6.3 Astra and robot models on three benchmarks, and when to turn a video into code instead. December 2026.
+- [1. Genie, Marble and Cosmos are three different machines](https://michaelraspuzzi.github.io/memos/world-models-1-how-they-work.html): how DeepMind's Genie, World Labs' Marble (closing January 8) and NVIDIA's open Cosmos 3 work inside, and what each gives back. With a demo of how much of a house Genie still remembers. December 2026.
+- [2. Turn the video into code, then check the code](https://michaelraspuzzi.github.io/memos/world-models-2-video-to-code.html): the cheapest workflow today with GPT-6.3 Astra. A golf swing explained as two levers, what a camera misses between frames, and what one video read costs. December 2026.
+- [3. Build your own digital twin only when the error has a price](https://michaelraspuzzi.github.io/memos/world-models-3-digital-twins.html): what custom infrastructure contains, what people use appraisals for, and two calculators that turn measurement error into dollars and yards. December 2026.
+
 ## Agent interfaces
 
 - [Your AI agents are all standing in line for you](https://michaelraspuzzi.github.io/memos/beyond-the-decision-inbox.html): everyone is designing a nicer inbox for agent questions. A stopwatch study, a heart ward and a 1959 chemical plant show three ways to make the line shorter: group by project, get rid of "maybe", and show who is stuck behind each question. With working prototypes on simulated data: [grouped by project](https://michaelraspuzzi.github.io/memos/agent-ux/briefing-room.html), [inbox](https://michaelraspuzzi.github.io/memos/agent-ux/decision-inbox.html), [board](https://michaelraspuzzi.github.io/memos/agent-ux/loop-board.html), [3D map](https://michaelraspuzzi.github.io/memos/agent-ux/studio-world.html) and [one question in eight forms](https://michaelraspuzzi.github.io/memos/agent-ux/one-task.html). December 2026.

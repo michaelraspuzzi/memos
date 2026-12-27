@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your own digital twin only when the error has a price</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 26px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: -14px 0 28px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figure img { display: block; max-width: 100%; height: auto; filter: grayscale(1); border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula div + div { color: var(--muted); margin-top: 6px; }
+  pre { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .demo { border: 1px solid var(--ink); padding: 18px 20px; margin: 8px 0 24px; }
+  .demo label { display: flex; justify-content: space-between; gap: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; margin: 0 0 6px; }
+  .demo input[type=range] { width: 100%; accent-color: var(--ink); margin: 0 0 14px; }
+  .demo output { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+  /* series additions: scrollable tables, one-blue diagrams, demo pieces */
+  .scroll { overflow-x: auto; }
+  .series { font-size: 13px; color: var(--muted); margin: 0 0 28px; font-family: ui-monospace, "SF Mono", Menlo, monospace; line-height: 1.7; }
+  .series b { color: var(--ink); font-weight: 600; }
+  :root { --blue: #0060ff; }
+  @media (prefers-color-scheme: dark) { :root { --blue: #5b98ff; } }
+  figure svg { display: block; width: 100%; height: auto; }
+  svg text { fill: currentColor; stroke: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .b { stroke: var(--blue); } .bf { fill: var(--blue); stroke: none; } svg text.bt { fill: var(--blue); }
+  .demo canvas { display: block; width: 100%; height: auto; margin: 0 0 14px; }
+  .demo .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .demo button { font: 13px ui-monospace, "SF Mono", Menlo, monospace; padding: 6px 10px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+  .demo button:hover, .demo button:focus-visible { background: var(--ink); color: var(--bg); }
+  .demo h3 { font-size: 15px; margin: 0 0 12px; }
+  table.data td:first-child { min-width: 110px; }
+  pre + figcaption { margin-bottom: 20px; }
+  /* super memo additions */
+  section h3 { font-size: 17px; margin: 26px 0 8px; }
+  .demo h3 { margin-top: 0; }
+  .toc { columns: 2; column-gap: 28px; font-size: 15px; margin: 0 0 14px; } .toc a { display: block; padding: 3px 0; break-inside: avoid; }
+  .small { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+  .steps { padding-left: 22px; margin: 0 0 16px; } .steps li { margin: 0 0 8px; }
+  .chart { overflow-x: auto; } .chart svg { min-width: 540px; } .fit svg { max-width: 560px; }
+  figcaption { margin-bottom: 18px; } .after { margin-top: 0; }
+  table.wide { min-width: 620px; }
+  @media (max-width: 520px) { .toc { columns: 1; } .chart::before { content: 'swipe sideways to see it all'; display: block; position: sticky; left: 0; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · WORLD MODELS · 3 OF 3</p>
+  <h1>Build your own digital twin only when the error has a price</h1>
+  <p class="subtitle">Own the measurements and the test set. Rent the models. A launch monitor and a home appraisal show where the line sits.</p>
+  <p class="series"><a href="world-models-1-how-they-work.html">1. How they work</a> &nbsp;·&nbsp; <a href="world-models-2-video-to-code.html">2. Video to code</a> &nbsp;·&nbsp; <b>3. Custom digital twins</b></p>
+
+  <div class="point">
+    <h2>TL;DR</h2>
+    <p>A digital twin is a model of one real thing, measured, and updated when that thing changes. Building your own setup for it makes sense once somebody will pay, lend or be judged on a number, because then you have to know how wrong the number could be.</p>
+    <p>The figure to keep: measure a house's walls 3% too long and its floor area comes out 6.1% too big. On a 2,000 square foot home that is 122 square feet that don't exist, or $18,270 at an example rate of $150 a foot.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>A tourist map and a land survey</h2>
+    <p>A tourist map gets you to the museum. Nobody would settle a fence dispute with one. For that you hire a surveyor, who starts from a marker of known position, measures from it, and states the error.</p>
+    <p>The models in <a href="world-models-1-how-they-work.html">Memo 1</a> draw tourist maps, often beautiful ones. The workflow in <a href="world-models-2-video-to-code.html">Memo 2</a> is a careful sketch map. A custom twin is the survey. The marker is your <b>calibration</b>, a length you already know. The stated error is your <b>tolerance</b>. Where the analogy lies: a survey is finished when it is filed, and a twin has to be measured again whenever the real thing changes.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>What "custom infrastructure" actually contains</h2>
+    <div class="scroll"><table class="data">
+      <tr><th>Layer</th><th>Golf swing</th><th>House</th><th>Own or rent</th></tr>
+      <tr><td><b>Capture</b></td><td>Two or more synced cameras, plus a launch monitor</td><td>LiDAR phone or tripod scanner</td><td>Rent the gear, own the raw files</td></tr>
+      <tr><td><b>Fix the scale</b></td><td>Known club length, checkerboard</td><td>Two taped walls per floor</td><td><b>Own</b></td></tr>
+      <tr><td><b>Solve the shape</b></td><td>Pose model, then triangulate</td><td>Camera positions, then flat walls for size and splats for looks</td><td>Rent</td></tr>
+      <tr><td><b>Add behavior</b></td><td>Club, impact and ball flight physics</td><td>Usually none. A collision mesh if a robot will use it</td><td>Rent an engine</td></tr>
+      <tr><td><b>Keep in step</b></td><td>Every new swing, per player</td><td>A dated rescan after each renovation</td><td><b>Own</b></td></tr>
+      <tr><td><b>Report the error</b></td><td>Against the launch monitor</td><td>Against the tape, room by room</td><td><b>Own</b></td></tr>
+    </table></div>
+    <p>Pretty and measurable are separate layers. NVIDIA's Isaac Sim documentation says splats supply the look of a scene but have no collision surface, and tells you to pair them with a mesh.<sup><a href="#fn1" id="r1">1</a></sup> Rebuilding a scene from ordinary photos also gives no real-world size until you supply one.<sup><a href="#fn2" id="r2">2</a></sup></p>
+    <p>The building part has become quick. In a November study, one author working with AI coding assistants built a working twin of a food bank warehouse in seven days, starting from a news video. Depth for three areas cost 20 cents. The same paper says its scale was never checked against a survey, and warns that a generated aisle is unsafe if someone reads it as the real one.<sup><a href="#fn2">2</a></sup></p>
+    <p class="implication">A twin now takes a week to build. Proving it is right is the part you are paying for.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>What people use an appraisal for</h2>
+    <p>An appraisal is a licensed person's opinion of what a property is worth on a particular date. The usual method has four steps: record the facts of the house, find similar homes that sold nearby, adjust for the differences, and settle on a value. The federal consumer bureau describes the middle steps as adjusting between your home's features and comparable sales, or "comps."<sup><a href="#fn3" id="r3">3</a></sup></p>
+    <div class="scroll"><table class="data">
+      <tr><th>Why someone orders one</th><th>The question</th><th>Value as of</th></tr>
+      <tr><td><b>Buying or refinancing</b></td><td>Does the house cover the loan? It can affect the rate, the down payment and approval.<sup><a href="#fn4" id="r4">4</a></sup></td><td>Now</td></tr>
+      <tr><td><b>Dropping mortgage insurance</b></td><td>Has the owner built up enough equity? Fannie Mae asks for a valuation based on an inside and outside inspection.<sup><a href="#fn5" id="r5">5</a></sup></td><td>Now</td></tr>
+      <tr><td><b>Settling an estate</b></td><td>What does the family report for tax?<sup><a href="#fn6" id="r6">6</a></sup></td><td>Date of death</td></tr>
+      <tr><td><b>Divorce</b></td><td>How is the house split fairly?</td><td>Depends on the state and court</td></tr>
+      <tr><td><b>Property tax appeal</b></td><td>Is the assessment too high?</td><td>The assessor's date</td></tr>
+      <tr><td><b>Insurance</b></td><td>What would rebuilding cost? A different number from market value.</td><td>Now</td></tr>
+    </table></div>
+    <p>A walkthrough helps with step one only: size, layout, condition and quality. It can't choose the comps. The date column hides the best use, though. An estate may need the house as it stood months ago, and no camera can go back. A dated scan made beforehand is evidence that can't be recreated.</p>
+    <p class="implication">Sell the walkthrough as evidence for the appraiser. The value stays theirs to sign.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>The rules a walkthrough has to meet</h2>
+    <p>Fannie Mae requires a floor plan for desktop and hybrid appraisals and for all property data collections, and exterior dimensions on footprint sketches go to the nearest tenth of a foot.<sup><a href="#fn7" id="r7">7</a></sup> Under its data-collection option, a trained and vetted person has to visit in person, using an app that follows Fannie Mae's data standard.<sup><a href="#fn8" id="r8">8</a></sup> A redesigned appraisal report became mandatory on November 2, 2026, with a temporary exception for some lenders.<sup><a href="#fn9" id="r9">9</a></sup></p>
+    <p>AI is allowed. In April the Appraisal Standards Board adopted Advisory Opinion 41, and one course provider's summary puts it plainly: a tool can't comply with the standards, only the appraiser can.<sup><a href="#fn10" id="r10">10</a></sup></p>
+    <p>That makes one failure worse than all the others. If a world model fills in a room the camera skipped, the file now holds an invented room, and somebody signs under it. Keep generated areas in a separate, clearly marked layer, or leave the hole.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>Put a price on the error</h2>
+    <p>Area multiplies length by width, so a length error counts twice.</p>
+    <div class="formula">
+      <div>extra area = area × ((1 + e)² − 1)</div>
+      <div>2,000 × (1.03² − 1) = 2,000 × 0.0609 = 122 sq ft. At $150 each: $18,270</div>
+    </div>
+<pre><code>function areaError(sqft, e, perFt) {
+  const extra = sqft * ((1 + e) ** 2 - 1);
+  return { extra, dollars: extra * perFt };
+}
+areaError(2000, 0.03, 150);   // 121.8 sq ft, $18,270</code></pre>
+    <figcaption>JavaScript, and the function behind the demo. It assumes every wall is off in the same direction, which is what a bad scale does. Random errors partly cancel.</figcaption>
+    <div class="demo">
+      <h3>Try it: the house</h3>
+      <div class="row"><button data-e="0.2">Tripod scanner, 0.2%</button><button data-e="1">Phone LiDAR, vendor claim, 1%</button><button data-e="3">Loose scale, 3%</button></div>
+      <canvas id="c" width="680" height="230" role="img" aria-label="The true floor plan in black with the measured outline in blue."></canvas>
+      <label for="s"><span>True floor area</span><span id="sv"></span></label>
+      <input id="s" type="range" min="600" max="5000" step="50" value="2000">
+      <label for="e"><span>Length error</span><span id="ev"></span></label>
+      <input id="e" type="range" min="0" max="10" step="0.1" value="3">
+      <label for="p"><span>Value of one more square foot</span><span id="pv"></span></label>
+      <input id="p" type="range" min="25" max="600" step="25" value="150">
+      <output id="out"></output>
+    </div>
+    <p>The presets: Matterport rates its Pro3 at ±20 mm at 10 meters, which is 0.2%.<sup><a href="#fn11" id="r11">11</a></sup> One scanning vendor claims about 1% for iPhone LiDAR plans.<sup><a href="#fn12" id="r12">12</a></sup> Another app maker looked for a peer-reviewed tolerance on Apple's room scans and found none.<sup><a href="#fn13" id="r13">13</a></sup> So test your own.</p>
+    <p>Golf has the same arithmetic with an angle in it:</p>
+    <div class="formula">
+      <div>yards offline = carry × tan(start angle error)</div>
+      <div>250 × tan(1°) = 4.4 yards. At 4°: 17.5 yards</div>
+    </div>
+    <div class="demo">
+      <h3>Try it: the golf shot</h3>
+      <label for="d"><span>Start angle error</span><span id="dv"></span></label>
+      <input id="d" type="range" min="0.1" max="8" step="0.1" value="1">
+      <label for="k"><span>Carry</span><span id="kv"></span></label>
+      <input id="k" type="range" min="100" max="320" step="5" value="250">
+      <output id="gout"></output>
+    </div>
+    <p>One swing, two tolerances. Being 4° off on hip turn still tells a coach whether the hips led. Being 4° off on where the ball started puts it in the trees. The first job needs a phone. The second needs a launch monitor or your own calibrated cameras.</p>
+    <p class="implication">The decision sets the tolerance, and the tolerance sets the budget.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Which memo are you in?</h2>
+    <div class="scroll"><table class="data">
+      <tr><th>What you are saying</th><th>Golf</th><th>House</th><th>Use</th></tr>
+      <tr><td><b>"Show me"</b></td><td>A practice game</td><td>A listing tour</td><td>World model, <a href="world-models-1-how-they-work.html">Memo 1</a></td></tr>
+      <tr><td><b>"Explain it, let me edit"</b></td><td>Swing lesson</td><td>Repair list, insurance inventory, prep for an appraisal</td><td>Video to code, <a href="world-models-2-video-to-code.html">Memo 2</a></td></tr>
+      <tr><td><b>"I'll act on the number"</b></td><td>Club fitting, tour coaching</td><td>Lending, tax appeal, estate, court</td><td>Twin with an error report</td></tr>
+    </table></div>
+    <p>The strongest case against building is that rented models improve faster than you can. I agree, and it is why I would keep the owned part small. Marble customers were given a shutdown date and a deadline to save their files.<sup><a href="#fn14" id="r14">14</a></sup> Anyone who kept the original video, the taped lengths and a set of known answers can run it all through the next model in an afternoon.</p>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Before building anything, write one sentence: "This is good enough if it is within ___." Then collect 20 swings beside a launch monitor, or 10 houses measured by tape, and run the Memo 2 workflow on them. If it lands inside the blank, stop. If it misses, you know which layer to build, and you already own the test.</p>
+  </div>
+
+  <div class="footnotes"><ol>
+    <li id="fn1"><a href="https://docs.isaacsim.omniverse.nvidia.com/latest/assets/usd_assets_nurec.html">Isaac Sim, neural reconstruction assets</a>. NVIDIA, read December 27, 2026. <a href="#r1">↩</a></li>
+    <li id="fn2"><a href="https://arxiv.org/abs/2611.10013">From Video to Digital Twin</a>. Somesh Mohapatra, arXiv 2611.10013, November 2026. Live data in that twin was simulated. <a href="#r2">↩</a></li>
+    <li id="fn3"><a href="https://www.consumerfinance.gov/ask-cfpb/why-did-i-receive-different-valuations-during-the-mortgage-loan-application-process-en-1875/">Why did I receive different valuations?</a> Consumer Financial Protection Bureau. <a href="#r3">↩</a></li>
+    <li id="fn4"><a href="https://www.fdic.gov/consumer-resource-center/2023-06/understanding-appraisals-and-why-they-matter">Understanding appraisals and why they matter</a>. FDIC, June 2023. <a href="#r4">↩</a></li>
+    <li id="fn5"><a href="https://servicing-guide.fanniemae.com/svc/b-8.1-04/termination-conventional-mortgage-insurance">Termination of conventional mortgage insurance</a>. Fannie Mae Servicing Guide. Applies when the request rests on current value; it need not be a full appraisal. <a href="#r5">↩</a></li>
+    <li id="fn6"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-estate-taxes">Frequently asked questions on estate taxes</a>. IRS. Most estates fall below the federal filing threshold. The divorce, tax appeal and insurance rows are general practice; rules vary by state. <a href="#r6">↩</a></li>
+    <li id="fn7"><a href="https://selling-guide.fanniemae.com/sel/b4-1.2-01/appraisal-report-forms-and-exhibits">Appraisal report forms and exhibits, B4-1.2-01</a>. Fannie Mae Selling Guide, read December 27, 2026. <a href="#r7">↩</a></li>
+    <li id="fn8"><a href="https://selling-guide.fanniemae.com/sel/b4-1.4-11/value-acceptance-property-data">Value acceptance + property data, B4-1.4-11</a>. Fannie Mae Selling Guide. <a href="#r8">↩</a></li>
+    <li id="fn9"><a href="https://www.jjnre.com/blog/new-appraisal-report-uad-3-6-2026.html">The new appraisal report, UAD 3.6</a>. A brokerage blog (jjnre.com), 2026. Fannie Mae's own page blocked my reader, so confirm dates there. <a href="#r9">↩</a></li>
+    <li id="fn10"><a href="https://www.dennisbadger.com/ao-41">Advisory Opinion 41 summary</a>. Dennis Badger, 2026. A secondary summary, not the Appraisal Foundation's text. <a href="#r10">↩</a></li>
+    <li id="fn11"><a href="https://matterport.com/learn/lidar/accuracy">Understanding accuracy in 3D scanning</a>. Matterport. Vendor figure. <a href="#r11">↩</a></li>
+    <li id="fn12"><a href="https://amrax.ai/blog/smartphone-floor-plan-accuracy/">How accurate are smartphone floor plans?</a> Metaroom by Amrax. Vendor figure. <a href="#r12">↩</a></li>
+    <li id="fn13"><a href="https://camplan.ai/blog/how-accurate-are-iphone-room-scans">How accurate are iPhone room scans?</a> CamPlan, November 2026. <a href="#r13">↩</a></li>
+    <li id="fn14"><a href="https://docs.worldlabs.ai/discontinuation">Marble discontinuation</a>. World Labs, read December 27, 2026. <a href="#r14">↩</a></li>
+  </ol></div>
+</main>
+<script>
+
+  function areaError(sqft, e, perFt) { const extra = sqft * ((1 + e) ** 2 - 1); return { extra, dollars: extra * perFt }; }
+  function offline(carry, deg) { return carry * Math.tan(deg * Math.PI / 180); }
+  const $ = id => document.getElementById(id), cv = $('c'), x = cv.getContext('2d');
+  cv.width *= 2; cv.height *= 2; x.scale(2, 2);
+  function plan(k) {   // an L-shaped house with inner walls, scaled from its bottom-left corner
+    const X = v => 150 + v * k, Y = v => 212 - v * k;
+    x.beginPath(); [[0,0],[340,0],[340,120],[210,120],[210,175],[0,175]].forEach(([a,b],i) => i ? x.lineTo(X(a),Y(b)) : x.moveTo(X(a),Y(b))); x.closePath();
+    [[[120,0],[120,175]],[[120,80],[340,80]],[[230,0],[230,80]]].forEach(([p,q]) => { x.moveTo(X(p[0]),Y(p[1])); x.lineTo(X(q[0]),Y(q[1])); });
+  }
+  function draw() {
+    const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--ink').trim(), blue = css.getPropertyValue('--blue').trim();
+    const s = +$('s').value, e = +$('e').value, p = +$('p').value, r = areaError(s, e / 100, p);
+    x.clearRect(0, 0, 680, 230);
+    x.lineWidth = 1.5; x.strokeStyle = ink; plan(1); x.stroke();
+    x.lineWidth = 1.5; x.strokeStyle = blue; plan(1 + e / 100); x.stroke();
+    x.font = '13px ui-monospace, Menlo, monospace'; x.fillStyle = ink; x.fillText('black: true', 8, 24); x.fillStyle = blue; x.fillText('blue: measured', 8, 44);
+    $('sv').textContent = s.toLocaleString('en-US') + ' sq ft'; $('ev').textContent = e.toFixed(1) + '%'; $('pv').textContent = '$' + p;
+    $('out').textContent = Math.round(r.extra).toLocaleString('en-US') + ' extra sq ft (' + (((1 + e / 100) ** 2 - 1) * 100).toFixed(1) + '%), or $' + (Math.round(r.dollars / 10) * 10).toLocaleString('en-US');
+  }
+  function golf() {
+    const d = +$('d').value, k = +$('k').value, y = offline(k, d);
+    $('dv').textContent = d.toFixed(1) + '°'; $('kv').textContent = k + ' yards';
+    $('gout').textContent = y.toFixed(1) + ' yards offline, before any curve';
+  }
+  ['s','e','p'].forEach(i => $(i).oninput = draw); ['d','k'].forEach(i => $(i).oninput = golf);
+  document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { $('e').value = b.dataset.e; draw(); });
+  matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); draw(); golf();
+</script>
+</body>
+</html>

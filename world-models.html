@@ -1,0 +1,1010 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>World models are five machines wearing one name tag</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 26px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: -14px 0 28px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figure img { display: block; max-width: 100%; height: auto; filter: grayscale(1); border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula div + div { color: var(--muted); margin-top: 6px; }
+  pre { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .demo { border: 1px solid var(--ink); padding: 18px 20px; margin: 8px 0 24px; }
+  .demo label { display: flex; justify-content: space-between; gap: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; margin: 0 0 6px; }
+  .demo input[type=range] { width: 100%; accent-color: var(--ink); margin: 0 0 14px; }
+  .demo output { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+  /* series additions: scrollable tables, one-blue diagrams, demo pieces */
+  .scroll { overflow-x: auto; }
+  .series { font-size: 13px; color: var(--muted); margin: 0 0 28px; font-family: ui-monospace, "SF Mono", Menlo, monospace; line-height: 1.7; }
+  .series b { color: var(--ink); font-weight: 600; }
+  :root { --blue: #0060ff; }
+  @media (prefers-color-scheme: dark) { :root { --blue: #5b98ff; } }
+  figure svg { display: block; width: 100%; height: auto; }
+  svg text { fill: currentColor; stroke: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .b { stroke: var(--blue); } .bf { fill: var(--blue); stroke: none; } svg text.bt { fill: var(--blue); }
+  .demo canvas { display: block; width: 100%; height: auto; margin: 0 0 14px; }
+  .demo .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .demo button { font: 13px ui-monospace, "SF Mono", Menlo, monospace; padding: 6px 10px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+  .demo button:hover, .demo button:focus-visible { background: var(--ink); color: var(--bg); }
+  .demo h3 { font-size: 15px; margin: 0 0 12px; }
+  table.data td:first-child { min-width: 110px; }
+  pre + figcaption { margin-bottom: 20px; }
+  /* super memo additions */
+  section h3 { font-size: 17px; margin: 26px 0 8px; }
+  .demo h3 { margin-top: 0; }
+  .toc { columns: 2; column-gap: 28px; font-size: 15px; margin: 0 0 14px; } .toc a { display: block; padding: 3px 0; break-inside: avoid; }
+  .small { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+  .steps { padding-left: 22px; margin: 0 0 16px; } .steps li { margin: 0 0 8px; }
+  .chart { overflow-x: auto; } .chart svg { min-width: 540px; } .fit svg { max-width: 560px; }
+  figcaption { margin-bottom: 18px; } .after { margin-top: 0; }
+  table.wide { min-width: 620px; }
+  @media (max-width: 520px) { .toc { columns: 1; } .chart::before { content: 'swipe sideways to see it all'; display: block; position: sticky; left: 0; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); } }
+  /* clean ink style */
+  :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --line: #e6e6ea; --rule: #dcdce1; --inset: #f3f3f5; --panel: #f3f3f5; --card: #fff; --blue: #2f7de1; --genie: #e84e94; --atlas: #2f7de1; --cosmos: #3f9d4b; --jepa: #8b3ff0; --axiom: #e08a00; --world: #00939c; --vla: #a3a3ab;
+    --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --line: #313236; --rule: #3c3d42; --inset: #222326; --panel: #222326; --card: #18191a; --blue: #3f87e5; --atlas: #3f87e5; --jepa: #a066f5; --axiom: #d08410; --world: #12a0a8; --vla: #77777f; } }
+  body { font-family: var(--sans); } main { max-width: 760px; }
+  .mono, .kicker, figcaption, .footnotes, h2 .n, table.data th, table.data .num, sup a, .point h2, .bottom h2, .formula, .demo label, .demo output, svg text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  h1 { font-size: 50px; line-height: 1.04; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; } h2 { font-size: 31px; line-height: 1.12; font-weight: 500; letter-spacing: -.028em; margin: 0 0 18px; text-wrap: balance; display: flex; align-items: center; gap: 12px; }
+  h2 .n { font-size: 14px; letter-spacing: 0; margin: 0; align-self: flex-start; padding-top: 11px; flex: none; min-width: 18px; } h2 .mk { width: 44px; flex: none; } section { margin: 0 0 76px; } section h3 { font-size: 19px; font-weight: 600; letter-spacing: -.012em; margin: 32px 0 8px; } .point h2, .bottom h2 { display: block; font-size: 12px; letter-spacing: .06em; font-weight: 600; } b, .implication { font-weight: 600; }
+  .subtitle { line-height: 1.45; } figcaption { font-size: 13.5px; line-height: 1.5; margin-top: 10px; } .implication { font-size: 21px; line-height: 1.35; letter-spacing: -.015em; font-weight: 500; margin-top: 22px; }
+  .point, .bottom, .formula, pre { border: 0; border-radius: 12px; background: var(--panel); } .formula { font-size: 16.5px; font-weight: 500; padding: 18px 20px; } .formula div + div { font-weight: 400; font-size: 15.5px; } pre { font-size: 13px; padding: 18px 20px; }
+  .toc { margin-bottom: 16px; } .toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; }
+  .ill { margin: 26px 0 28px; } .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } .motion { font: 500 13px var(--sans); color: var(--muted); background: none; border: 0; padding: 0; margin: -14px 0 26px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .demo { background: var(--panel); border: 0; border-radius: 12px; padding: 22px 24px; } .demo h3 { font-size: 19px; margin-bottom: 14px; } .demo .stage { margin: 0 -24px 16px; border-radius: 0; } .demo label { font-size: 14px; font-weight: 500; } .demo output { font-size: 16px; font-weight: 500; line-height: 1.45; border-top-color: var(--rule); padding-top: 14px; } #j, #doors { margin: 0 0 16px; }
+  .demo button { font: 500 14px var(--sans); background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px 13px; } .demo button.on, .demo button:hover, .demo button.go { background: var(--ink); color: var(--bg); } .demo button:focus-visible, .motion:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .demo input[type=range] { appearance: none; -webkit-appearance: none; height: 26px; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat; margin-bottom: 12px; cursor: pointer; } .demo input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent, var(--card)); border: 1.5px solid var(--ink); box-shadow: -2.5px 3px 0 var(--ink); } .demo input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--accent, var(--card)); border: 1.5px solid var(--ink); box-shadow: -2.5px 3px 0 var(--ink); }
+  .brains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; } .brain { background: var(--card); border-radius: 10px; padding: 14px 14px 8px; min-width: 0; } .brain b { display: block; font-size: 15px; line-height: 1.25; } .brain small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 2px; } .brain svg { display: block; width: 100%; margin-top: 8px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 14px; } .key u, .chip u { text-decoration: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin-right: 7px; vertical-align: -1px; }
+  table.data { font-size: 15px; line-height: 1.5; } table.data th { font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; } table.data th, table.data td { padding: 11px 14px 11px 0; }
+  .todo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 20px; } .todo > div { background: var(--panel); border-radius: 12px; padding: 18px 20px; font-size: 15px; line-height: 1.5; } .todo b { display: block; margin-bottom: 6px; font-size: 17px; }
+  /* part 12 */
+  .lane { margin: 0 0 12px; } .lane .stage { border-radius: 12px 12px 0 0; } .lane p { background: var(--panel); border-radius: 0 0 12px 12px; margin: 0; padding: 0 24px 18px; font-size: 15.5px; line-height: 1.5; }
+  .chip { display: inline-block; font-weight: 600; white-space: nowrap; } .fam-l { --f: var(--ink); } .fam-v { --f: var(--vla); } .fam-w { --f: var(--world); } .fam-h { --f: var(--card); } .chip u { background: var(--f); }
+  .bench { background: var(--panel); border-radius: 12px; padding: 24px; margin: 0 0 14px; } .bench-top { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: center; } .bench .stage { background: none; } .bench h4 { font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 6px; } .bench p { font-size: 15.5px; line-height: 1.5; margin: 0 0 8px; } .bench p:last-child { margin: 0; } .bench .src { color: var(--muted); font-size: 13.5px; }
+  .bars { list-style: none; margin: 18px 0 16px; padding: 0; } .bars li { display: grid; grid-template-columns: 196px 1fr 58px; gap: 14px; align-items: center; padding: 7px 0; font-size: 15px; line-height: 1.25; } .bars small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; } .bars .bar { height: 18px; background: var(--rule); border-radius: 9px; position: relative; } .bars .bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: var(--f); border: 1.5px solid var(--ink); border-radius: 9px; transition: width 1.1s cubic-bezier(.2,.7,.2,1); box-sizing: border-box; } .bars:not(.in) .bar i { width: 18px; } .bars strong { font-weight: 600; font-size: 17px; text-align: right; font-variant-numeric: tabular-nums; } .bars .fam-h .bar i { border-style: dashed; }
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 14px; line-height: 1.45; } .who b { display: block; }
+  .plain { transition: none; } @media (prefers-reduced-motion: reduce) { .bars .bar i { transition: none; } .bars:not(.in) .bar i { width: calc(var(--v) * 1%); } }
+  table.vs { table-layout: fixed; min-width: 0; border-collapse: separate; border-spacing: 0; } table.vs th, table.vs td { padding: 13px 14px; } table.vs th { font-size: 16px; color: var(--ink); vertical-align: bottom; } table.vs th small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; } table.vs th:first-child, table.vs td:first-child { width: 20%; padding-left: 0; min-width: 0; } table.vs td big { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; } table.vs td big.no { color: var(--muted); font-size: 17px; letter-spacing: -.01em; line-height: 1.55; } table.vs .win { background: var(--panel); border-radius: 10px; } table.vs td small { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; } table.vs .chip u { width: 14px; height: 14px; }
+  @media (max-width: 620px) { .todo { grid-template-columns: 1fr; } .brains { grid-template-columns: 1fr 1fr; } .bench-top { grid-template-columns: 1fr; gap: 8px; } .who { grid-template-columns: 1fr; gap: 10px; }
+    .bars li { grid-template-columns: 1fr 58px; gap: 4px 12px; } .bars li > span { grid-column: 1; } .bars li strong { grid-column: 2; grid-row: 1; } .bars .bar { grid-column: 1 / -1; }
+    table.vs, table.vs tbody, table.vs tr, table.vs td { display: block; width: auto; } table.vs tr:first-child { display: none; } table.vs tr { border-bottom: 1px solid var(--line); padding: 14px 0; } table.vs td, table.vs td:first-child { border: 0; padding: 6px 0; width: auto; } table.vs td:not(:first-child) { display: grid; grid-template-columns: 104px 1fr; } table.vs .win { margin: 0 -10px; padding: 8px 10px; } table.vs td > div { grid-column: 2; }
+    table.vs td:not(:first-child)::before { font-size: 13.5px; font-weight: 600; padding-top: 3px; } table.vs td:nth-child(2)::before { content: "Top LLM"; } table.vs td:nth-child(3)::before { content: "VLM / VLA"; } table.vs td:nth-child(4)::before { content: "World model"; } }
+  @media (max-width: 520px) { h1 { font-size: 36px; } h2 { font-size: 26px; } h2 .n { padding-top: 8px; } .demo, .bench { padding: 18px 16px; } .demo .stage { margin: 0 -16px 14px; } .lane p { padding: 0 14px 16px; } .brain { padding: 11px 11px 6px; } section { margin-bottom: 60px; } .implication { font-size: 19px; } }
+</style>
+</head>
+<body>
+<main>
+
+  <p class="kicker">MEMO · WORLD MODELS</p>
+  <h1>World models are five machines wearing one name tag</h1>
+  <p class="subtitle">What each one does, what it costs, how it compares with GPT-6.3 Astra, and when to ignore all five. Told with one ball, one golf swing and one house.</p>
+
+  <div class="point">
+    <h2>The 60-second version</h2>
+    <p>A world model is an AI that predicts what happens next if you move or do something. Five kinds share the name. Google's Genie <b>dreams</b> a place while you walk through it. World Labs' Atlas <b>builds</b> a place you can keep. NVIDIA's Cosmos <b>rehearses</b> an action. Meta's JEPA <b>anticipates</b> without drawing anything. VERSES' AXIOM <b>investigates</b> whatever it's least sure about.</p>
+    <p>The big ones cost millions to train. My estimate for Cosmos 3 is $13 million to $36 million. Teaching it your own problem can cost about $100. That gap is the business story.</p>
+    <p>None of the five will tell you how fast you swung a club or how big your house is. For that there is a cheaper trick, and it's in part 9.</p>
+  </div>
+
+  <figure class="ill"><div class="stage" id="sc-hero" role="img" aria-label="One photo of a ball on a table feeds five tracks. Genie dreams it, Atlas builds it, Cosmos rehearses it, JEPA anticipates it, AXIOM investigates it."></div></figure>
+  <button class="motion" id="motion">Pause the drawings</button>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1">1. The kitchen in your head</a><a href="#s2">2. Genie, the dreamer</a><a href="#s3">3. Atlas, the set builder</a><a href="#s4">4. Cosmos, the rehearsal partner</a><a href="#s5">5. JEPA, the outfielder</a><a href="#s6">6. AXIOM, the detective</a><a href="#s7">7. What it costs to train one</a><a href="#s8">8. The report card</a><a href="#s9">9. The golf swing, and the trick</a><a href="#s10">10. The house, and the appraiser</a><a href="#s11">11. When to build your own</a><a href="#s12">12. Astra vs robot brains vs world models</a><a href="#s13">13. What to do on Monday</a>
+  </nav>
+  <p class="small">In a hurry? Read 1, 8, 12 and 13. Here for the math? Parts 2 to 6 each have a formula and a short piece of code.</p>
+
+  <section id="s1">
+    <h2><span class="n">01</span>Close your eyes and walk to your fridge</h2>
+    <p>You can do it. You know where the counter is. You know the door swings toward you. You know that if you let go of a glass, you'll be sweeping.</p>
+    <p>Nobody gave you a floor plan or a physics lecture. You watched the world for years, and your brain got good at one question: <i>if I do this, what happens next?</i></p>
+    <p>That's a world model. You've been running one since before you could talk.</p>
+    <p>A chatbot learned to guess the next word. A world model learned to guess the next moment. Same idea, much harder homework, because a moment has light, depth, weight and a dog running through it.</p>
+    <p>So far, so simple. The confusing part is that five very different machines all go by that name.<sup><a href="#fn1" id="r1">1</a></sup> So picture five people who have each seen one photo of a house.</p>
+    <p><b>The dreamer</b> describes the house as you walk through it. It's vivid. But turn around, and the kitchen may have moved.</p>
+    <p><b>The set builder</b> goes away and makes the rooms out of plywood. Now they stay put. Any wall that wasn't in the photo is a guess, and it will look exactly as solid as the real ones.</p>
+    <p><b>The rehearsal partner</b> asks what you plan to do, then acts out what would happen. Push this, and that falls over.</p>
+    <p><b>The outfielder</b> never draws you anything. Say "a glass is rolling toward the edge" and they're already moving to where it will land.</p>
+    <p><b>The detective</b> keeps a list. Door, lamp, dog, and one question mark. Then they get up and go check on the question mark.</p>
+    <p>Now give all five the same tiny event. A ball rolls off a table. Drag the slider and watch what each one hands you.</p>
+    <div class="demo">
+      <h3>One ball, five brains</h3>
+      <div class="brains" id="brains"></div>
+      <label for="t"><span>Time</span><span id="tv"></span></label>
+      <input id="t" style="--accent:var(--card)" type="range" min="0" max="100" value="30">
+      <div class="row" style="margin:0"><button class="go" id="roll">Roll the ball</button></div>
+    </div>
+    <figcaption>A cartoon I drew to show what each kind returns. None of it is model output.</figcaption>
+    <p class="after">Watch Atlas. The ball never moves, because Atlas gives you a place and you're the one who moves. Watch JEPA. There's no ball at all, just a dot on a map that means "it's falling now."</p>
+    <p>The jobs overlap at the edges. Atlas also makes video, and Cosmos also makes ordinary clips. But if you remember only these five people, you'll be ahead of most pitch decks.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">02</span><span class="mk" data-mark="genie"></span>Genie, the dreamer</h2>
+    <p>You type "a foggy harbor at dawn." You press W. You're walking through it, at 24 frames a second, with sound.<sup><a href="#fn2" id="r2">2</a></sup> Nobody built the harbor. Each frame is invented a moment before you see it.</p>
+
+    <h3>How it works</h3>
+    <p>Google has published the full recipe only once, for the first Genie in February 2024.<sup><a href="#fn3" id="r3">3</a></sup> It has three parts, and the middle one is lovely.</p>
+    <ol class="steps">
+      <li><b>The alphabet (200M parameters).</b> Chop every video frame into patches and give each patch one of 1,024 codes. Video becomes something like text.</li>
+      <li><b>The invisible controller (300M).</b> Look at two frames in a row and explain what changed, using one of only 8 codes.</li>
+      <li><b>The dreamer (10.1B).</b> Take the story so far plus one code, and draw the next frame.</li>
+    </ol>
+    <p>Why is step 2 lovely? Genie learned from 30,000 hours of gameplay videos, and a video never shows which button got pressed.<sup><a href="#fn3">3</a></sup> So Google squeezed every change through a tiny 8-way gap. The model had to work out "left," "right" and "jump" by itself. It discovered the controller by watching other people play.</p>
+    <figure class="ill"><div class="stage" id="sc-genie" role="img" aria-label="Picture frames in a row, moving left. A new frame is painted at the right, patch by patch, then fed back into memory. The oldest frames fade out."></div><figcaption>The first Genie. Four frames stand in for the sixteen it keeps. The pink loop is the whole trick and the whole problem: the model feeds on its own drawings.</figcaption></figure>
+
+    <h3>The math, and the code</h3>
+    <div class="formula">
+      <div>next frame ~ P( frame<sub>t+1</sub> | last 16 frames, action<sub>t</sub> )</div>
+      <div>16 frames ÷ 10 per second = 1.6 seconds of memory</div>
+    </div>
+    <p>In words: given what just happened and what you pressed, which picture is most likely? It fills in the picture the way you'd fill in a crossword. Do the patches you're sure about, then use them to get the rest.</p>
+<pre><code>def next_frame(history, action, rounds=25):
+    frame = np.full(N, MASK)                  # start with a blank grid
+    for r in range(1, rounds + 1):
+        scores = model(history[-16:], action, frame)
+        guess, sure = scores.argmax(1), scores.max(1)
+        sure[frame != MASK] = np.inf          # keep what is already filled in
+        keep = np.argsort(-sure)[: int(np.ceil(N * r / rounds))]
+        new = keep[frame[keep] == MASK]
+        frame[new] = guess[new]               # commit to the surest patches
+    return frame</code></pre>
+    <figcaption>Python with NumPy, simplified by me from the paper. The real model samples with some randomness. I ran all the code in parts 2 to 6 on toy inputs.</figcaption>
+
+    <h3>What it's great at</h3>
+    <p>Speed and surprise. Genie 4 answers a key press in about 0.2 to 0.5 seconds, and you can type "it starts snowing" in the middle of a session.<sup><a href="#fn4" id="r4">4</a></sup> Waymo built a driving simulator on Genie 3 so its cars can practice events that almost never happen.<sup><a href="#fn5" id="r5">5</a></sup></p>
+
+    <h3>What it's bad at</h3>
+    <p>Remembering. Google's own developer guide says that if you look away from something for more than about 8 seconds, doors and landmarks can shift or reset. The picture may start to degrade after 60 to 90 seconds, and every session ends at 120.<sup><a href="#fn4">4</a></sup> There is no floor plan inside Genie. The model only knows what it drew recently.</p>
+    <p>A tour of a house takes about eight minutes. Try it:</p>
+    <div class="demo">
+      <h3>Walk the house, then look back</h3>
+      <div class="row"><button data-m="1.6">First Genie: 1.6 s</button><button data-m="8">Genie 4, look-away warning: 8 s</button><button data-m="60">Genie 3, Google's claim: 60 s</button><button data-m="99999">Saved 3D file: no limit</button></div>
+      <div class="stage" id="c" role="img" aria-label="Floor plan of eight rooms. A dot walks through them. Pink marks what the model still remembers."></div>
+      <label for="w"><span>Length of the walkthrough</span><span id="wv"></span></label>
+      <input id="w" style="--accent:var(--genie)" type="range" min="1" max="15" step="0.5" value="8">
+      <output id="out"></output>
+    </div>
+    <figcaption>A cartoon of the problem: equal time in eight rooms and a hard memory cutoff. A real model fades less neatly, and Genie 4 would stop at two minutes.</figcaption>
+
+    <h3>What it costs to run</h3>
+    <p>About $6.05 a minute through Google's API, which is $363 an hour.<sup><a href="#fn2">2</a></sup> A chatbot can serve many people from one chip because most of them are reading. A dream needs a new picture 24 times a second for as long as you're in it.</p>
+    <p class="implication">Genie is a place to visit. You can't take the building home.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="n">03</span><span class="mk" data-mark="atlas"></span>Atlas, the set builder</h2>
+    <p>World Labs was co-founded by Fei-Fei Li, and AMD bought it in November.<sup><a href="#fn6" id="r6">6</a></sup> You may know its first product, Marble. <b>Marble shuts down on January 8, 2027, and saved files are deleted after February 28.</b><sup><a href="#fn7" id="r7">7</a></sup> If you have worlds in there, export them this week. Atlas is the replacement.</p>
+    <p>You give Atlas some photos and tell it where each camera stood. It shows you the scene from places no camera ever stood, and it can turn the result into a 3D file.</p>
+
+    <h3>How it works</h3>
+    <p>Imagine a photo buried under TV static. A model that can clean off the static has to know what the world looks like. Now let it peek at other photos of the same room, and tell it exactly where each was taken. To clean up <i>this</i> view properly, it has to work out the shape of the room.</p>
+    <p>That's Atlas. It has 14 billion parameters in 32 layers. It can hold 128 views at once, which comes to about 460,000 tokens, and it makes new views one at a time, each checked against the ones before. It was trained down from about 50 cleaning steps to 8.<sup><a href="#fn8" id="r8">8</a></sup></p>
+    <p>It also has one clever rule. Most models are told where a camera sits in the room. Atlas only sees where cameras sit <i>relative to each other</i>. Slide the entire house ten feet to the left and nothing changes, which is how houses work.</p>
+    <figure class="ill"><div class="stage" id="sc-atlas" role="img" aria-label="A room turning slowly in 3D. Three cameras take turns looking at a table made of blue dots. One wall fills with solid dots because it was filmed. The other stays hollow because it was guessed."></div><figcaption>You keep the room and walk around it. The hollow wall is the risk: in the real output it looks just as solid as the filmed one.</figcaption></figure>
+
+    <h3>The math, and the code</h3>
+    <p>First, the training game. Mix a real view with static, ask the model to undo it, and score the miss.</p>
+    <div class="formula">
+      <div>noisy = (1 − t) × real + t × static &nbsp;&nbsp; loss = ( velocity guessed − velocity true )²</div>
+      <div>t = 0 is the clean photo, t = 1 is pure static, and velocity = static − real</div>
+    </div>
+<pre><code>def atlas_loss(net, clean, earlier, camera):
+    t = rng.uniform(0.05, 1)                  # how much static
+    static = rng.normal(size=clean.shape)
+    noisy = (1 - t) * clean + t * static
+    guess = net(noisy, t, earlier, camera)    # peeks at the other views
+    return np.mean(((noisy - guess) / t - (static - clean)) ** 2)</code></pre>
+    <figcaption>Python with NumPy, simplified. The paper draws t in a more careful way. A perfect guess scores zero.</figcaption>
+    <p>Second, the 3D file. It's called a <i>Gaussian splat</i>, and it is a cloud of millions of soft colored blobs. To color one pixel, look along a straight line and blend the blobs from front to back.<sup><a href="#fn9" id="r9">9</a></sup></p>
+    <div class="formula">
+      <div>pixel = Σ color<sub>i</sub> × opacity<sub>i</sub> × (light left after the blobs in front)</div>
+      <div>front blob 1.0 at 60%, back blob 0.2 at 50%: 1.0×0.6 + 0.2×0.5×0.4 = 0.64</div>
+    </div>
+
+    <h3>What it's great at</h3>
+    <p>Staying put. The kitchen is in a file, so it's where you left it. And Atlas gets better the more you show it. This is World Labs' own test on a standard set of scenes:</p>
+    <figure class="ill"><div class="stage" id="sc-error" role="img" aria-label="Line chart. Image error falls from 0.420 with 2 input photos to 0.147 with 128."></div><figcaption>Image error (LPIPS, lower is better) on the Mip-NeRF 360 scenes, final pretraining checkpoint, Table K1 of the Atlas paper.<sup><a href="#fn8">8</a></sup> Hover or tap a dot for its value.</figcaption></figure>
+    <p>World Labs says it best: "the more it sees, the less it imagines."<sup><a href="#fn10" id="r10">10</a></sup> Film every corner.</p>
+
+    <h3>What it's bad at</h3>
+    <p>Atlas drifts on long runs, and its high-frame-rate video flickers. It also can't work out where your cameras stood, so something else has to tell it.<sup><a href="#fn8">8</a></sup> The dangerous one is quieter: an invented wall looks just like a filmed wall.</p>
+
+    <h3>What it costs to run</h3>
+    <p>At 720p, 4 cents for the first frame and 0.8 cents for each one after, plus $5 for a polished splat, as reported by The Batch.<sup><a href="#fn11" id="r11">11</a></sup> So 100 new views and one splat come to about $5.83.</p>
+    <p class="implication">Atlas gives you a building. Check which walls are real before you lean on one.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="n">04</span><span class="mk" data-mark="cosmos"></span>Cosmos, the rehearsal partner</h2>
+    <p>Suppose you're teaching a robot to load a dishwasher. The honest way is to let it try 10,000 times. That's slow, and you will run out of plates.</p>
+    <p>Cosmos 3 lets the robot practice in its head. It's also the one you can download, look inside and retrain, which is why robotics people are excited. It comes in 4, 16 and 64 billion parameters.<sup><a href="#fn12" id="r12">12</a></sup></p>
+
+    <h3>How it works</h3>
+    <p>There are two brains in one skull. <b>The thinker</b> reads your words and video and reasons one token at a time, like a chatbot. <b>The painter</b> starts with static and cleans it into video, sound or robot movements, like Atlas. NVIDIA calls this a mixture of transformers.<sup><a href="#fn13" id="r13">13</a></sup></p>
+    <p>They share one line of sight, and it runs one way. The painter can see the thinker's notes. The thinker never sees the painting. So the plan shapes the picture, and a messy half-finished picture can't confuse the plan.</p>
+    <figure class="ill"><div class="stage" id="sc-cosmos" role="img" aria-label="Two tracks. Green dots drop from the thinker to the painter through one-way glass. Grey dots coming back up bounce off it. The picture at the end starts as static and clears."></div><figcaption>Green dots get through the glass. Grey ones bounce. The picture on the bottom right starts as static and clears up.</figcaption></figure>
+
+    <h3>The math, and the code</h3>
+    <div class="formula">
+      <div>thinker = attend( Q<sub>T</sub>, K<sub>T</sub>, V<sub>T</sub> ) &nbsp;&nbsp; painter = attend( Q<sub>P</sub>, [K<sub>T</sub>; K<sub>P</sub>], [V<sub>T</sub>; V<sub>P</sub>] )</div>
+      <div>Q is the question each token asks. K and V are what it is allowed to look at.</div>
+    </div>
+<pre><code>def cosmos_layer(think, paint):
+    qT, kT, vT = think @ W['think']           # two sets of weights
+    qP, kP, vP = paint @ W['paint']
+    plan    = attend(qT, kT, vT, causal=True)
+    picture = attend(qP, np.vstack([kT, kP]), np.vstack([vT, vP]))
+    return plan, picture</code></pre>
+    <figcaption>Python with NumPy, simplified. I checked the glass: changing the painting left the plan identical, and changing the plan changed the painting.</figcaption>
+    <p>That one layout answers three questions a robot cares about:</p>
+    <div class="scroll"><table class="data">
+      <tr><th>Question</th><th>Goes in</th><th>Comes out</th></tr>
+      <tr><td><b>What happens if I do this?</b></td><td>Video and an action</td><td>Video</td></tr>
+      <tr><td><b>What did they just do?</b></td><td>Video</td><td>The action</td></tr>
+      <tr><td><b>What should I do?</b></td><td>Video and a goal</td><td>An action, and a preview</td></tr>
+    </table></div>
+
+    <h3>What it's great at</h3>
+    <p>Becoming yours. In one NVIDIA example, a short retraining run took the 16B model from 54% to 87% on a traffic safety quiz in about 30 minutes, on eight older A100 chips.<sup><a href="#fn14" id="r14">14</a></sup></p>
+
+    <h3>What it's bad at</h3>
+    <p>Physics, still. There's a test called Physics-IQ where a model watches 3 seconds of a real event and predicts the next 5. A score of 100 means you're as close as a second take of the same real event would be. The biggest Cosmos scored 59.7.<sup><a href="#fn13">13</a></sup> That beat the rivals NVIDIA tested on equal terms. In school it would still be an F.</p>
+    <p>NVIDIA is blunt about this. Its model card says the outputs "should not be treated as physically accurate simulation."<sup><a href="#fn12">12</a></sup></p>
+
+    <h3>What it costs to run</h3>
+    <p>The weights are free. You pay for the chips, starting with one good GPU for the 16B version.</p>
+    <p class="implication">Genie and Atlas are products. Cosmos is an ingredient.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="n">05</span><span class="mk" data-mark="jepa"></span>JEPA, the outfielder</h2>
+    <p>Watch an outfielder chase a fly ball. They have about four seconds. They don't stop to paint the ball, the crowd and the clouds. They run to where it's coming down.</p>
+    <p>That's JEPA. The letters stand for Joint Embedding Predictive Architecture, and you may now forget them. Yann LeCun proposed it in 2022.<sup><a href="#fn15" id="r15">15</a></sup> Meta built the best-known version, V-JEPA 2. LeCun has since started his own company around the idea, AMI Labs, which raised $1.03 billion in March.<sup><a href="#fn16" id="r16">16</a></sup></p>
+
+    <h3>How it works</h3>
+    <p>It's a fill-in-the-blank game. Hide part of a video, then guess what was hidden. The clever bit is what counts as an answer.</p>
+    <p>Say a ball rolls toward a fork in a track. Half the time it goes left, half the time right. Now grade a model on pixels. Its safest bet is to draw half a ghostly ball in both places, which is a thing no ball has ever done.</p>
+    <div class="formula">
+      <div>pick a side: ½ × 0² + ½ × 1² = 0.50<br>draw half a ball: ½ × 0.5² + ½ × 0.5² = 0.25</div>
+      <div>Average miss on one pixel, lower is better. The ghost wins.</div>
+    </div>
+    <p>So JEPA answers with a description: <i>ball, moving, about to reach the fork</i>. The description is a list of numbers, which you can picture as a spot on a map. Similar moments sit close together. Leaves can flutter however they like, because nobody is grading the leaves.</p>
+    <figure class="ill"><div class="stage" id="sc-jepa" role="img" aria-label="Left: a ball crosses a picture with some squares blacked out. Right: a purple guess chases a white truth across a map, and the gap between them shrinks."></div><figcaption>JEPA scores itself on the gap between the purple dot and the white one. It never draws the hidden squares.</figcaption></figure>
+
+    <h3>The math, and the code</h3>
+    <div class="formula">
+      <div>training miss = | guess(what you can see) − description(what was hidden) |</div>
+      <div>robot plan = the moves whose imagined ending lands closest to the goal</div>
+    </div>
+    <p>The second line is how it runs a robot. Show it a photo of the goal. It imagines 800 sets of moves, keeps the 10 that end up closest, and imagines 800 more like those. Ten rounds, then it moves.<sup><a href="#fn17" id="r17">17</a></sup></p>
+<pre><code>def plan(predict, now, goal, tries=800, rounds=10):
+    mean, spread = np.zeros(4), np.ones(4)
+    for r in range(rounds):
+        moves = mean + spread * rng.normal(size=(tries, 4))
+        miss = np.abs(predict(now, moves) - goal).mean(1)
+        best = moves[np.argsort(miss)[:10]]       # keep the ten closest
+        mean, spread = best.mean(0), best.std(0)  # imagine more like those
+    return mean</code></pre>
+    <figcaption>Python with NumPy, simplified. The 800, 10 and 10 are the settings from Meta's robot test.</figcaption>
+    <div class="demo after">
+      <h3>Imagine 800 futures, keep ten</h3>
+      <div id="j" role="img" aria-label="A room with a wall and a doorway. Faint purple dots are imagined endings. Ten purple paths are the best ones. The ink path is the plan."></div>
+      <label for="k"><span>Rounds of imagining</span><span id="kv"></span></label>
+      <input id="k" style="--accent:var(--jepa)" type="range" min="1" max="10" value="1">
+      <div class="row"><button class="go" id="more">Imagine again</button><button id="goal">New room</button></div>
+      <output id="jout"></output>
+    </div>
+    <figcaption>A toy that runs the same search in your browser. Nobody tells it about the doorway. Now and then it gets stuck on the wall, which is a fair picture of the method.</figcaption>
+
+    <h3>What it's great at</h3>
+    <p>Learning from very little. V-JEPA 2 watched over a million hours of internet video, then just 62 hours of robot video. After that it picked up and placed objects in two labs it had never seen, 65% to 80% of the time. Each move took 16 seconds to plan. The older Cosmos needed 4 minutes, because it had to paint every future it considered.<sup><a href="#fn17">17</a></sup> A newer version, V-JEPA 2.1, grasps objects 20% better.<sup><a href="#fn18" id="r18">18</a></sup></p>
+
+    <h3>What it's bad at</h3>
+    <p>Showing its work. There's no picture to look at, so when it's wrong, you can't see why. Meta also reports that it's touchy about where the camera sits and that it struggles with long jobs.<sup><a href="#fn17">17</a></sup></p>
+
+    <h3>What it costs to run</h3>
+    <p>The weights are free, and most of the code is under the permissive MIT license.<sup><a href="#fn19" id="r19">19</a></sup> My <a href="jepa.html">JEPA memo</a> has the ten lines to get started.</p>
+    <p class="implication">If a glass is falling, you want JEPA. If you need to show the board a glass falling, call Genie.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="n">06</span><span class="mk" data-mark="axiom"></span>AXIOM, the detective</h2>
+    <p>The fifth kind is the odd one out. It didn't come from the deep learning crowd. It came from a neuroscientist.</p>
+    <p>Karl Friston's idea is that a brain hates surprise. When the world doesn't match your guess, you have two options. Change your mind, or go and look. He calls this <i>active inference</i>. AXIOM is the version to know, built by his colleagues at VERSES AI in 2025.<sup><a href="#fn20" id="r20">20</a></sup></p>
+
+    <h3>How it works</h3>
+    <p>A good detective keeps a list of what they know, and knocks on the door they know least about. AXIOM does that. It turns the screen into a short list of objects. Each has a position, a speed, a simple rule for how it moves, and a level of doubt. When something surprises it, it adds a new line to the list.</p>
+    <figure class="ill"><div class="stage" id="sc-axiom" role="img" aria-label="Three objects with bars showing how sure the model is. A magnifying glass travels to the closed box, the least certain one. The box opens and its bar fills."></div><figcaption>A cartoon with made-up percentages. The model keeps a list of things, not pixels, and goes where it is least sure.</figcaption></figure>
+
+    <h3>The math, and the code</h3>
+    <div class="formula">
+      <div>score of a move = reward you expect + what you would learn</div>
+      <div>a door that won 60% of 20 tries: 0.60 + 0.02 = 0.62. A door never opened: 0.50 + 0.19 = 0.69</div>
+    </div>
+    <p>So it opens the new door. Curiosity isn't bolted on. It falls out of the sum.</p>
+<pre><code>def entropy(p): return -p * np.log(p) - (1 - p) * np.log(1 - p)
+
+def best_move(wins, losses):
+    p = rng.beta(wins, losses, size=(5000, len(wins)))  # guesses
+    reward = p.mean(0)
+    learn = entropy(p.mean(0)) - entropy(p).mean(0)     # doubt removed
+    return np.argmax(reward + learn)</code></pre>
+    <figcaption>Python with NumPy. This is the core idea on three doors. The real AXIOM also learns the objects and their rules.</figcaption>
+    <div class="demo after">
+      <h3>Three doors, one detective</h3>
+      <div id="doors" role="img" aria-label="Three doors with bars. Ink is the reward it expects. Orange is what it would learn."></div>
+      <div class="row"><button class="go" id="one">Let it pick</button><button id="twenty">Pick 20 times</button><button id="again">Start over</button></div>
+      <output id="dout"></output>
+    </div>
+    <figcaption>Door 3 secretly wins 80% of the time. Ink is the reward it expects, orange is what it would learn. Watch the orange shrink. With bad luck it settles on the wrong door, so start over a few times.</figcaption>
+
+    <h3>What it's great at</h3>
+    <p>Learning fast with almost no brain. The paper gave it ten simple video games and only 10,000 steps of practice in each. AXIOM used under 2 million parameters. DreamerV3, a well-known world model, used 420 million. By the paper's own table, AXIOM had the highest average score in six games, tied in two and trailed in two.<sup><a href="#fn20">20</a></sup> You can also open it up and read what it believes, which is much harder with the other four.</p>
+
+    <h3>What it's bad at</h3>
+    <p>Anything big. Those games look like early Atari. The authors wrote the basic rules about objects in by hand, and they list real Atari and Minecraft as future work.<sup><a href="#fn20">20</a></sup> It's the front runner at learning from very little. I found no sign yet that it scales to a kitchen.</p>
+
+    <h3>What it costs to run</h3>
+    <p>Less than lunch. By the paper's timings, learning one game takes 45 to 92 minutes on one A100 chip. That's under $6.</p>
+    <p class="implication">If data is cheap, skip AXIOM. If every mistake is expensive, keep an eye on it.</p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="n">07</span>What it costs to train one</h2>
+    <p>Here's an annoying fact. None of these labs has published what its current model cost. But the papers leave clues, and you can do arithmetic on clues.</p>
+    <div class="formula">
+      <div>cost = tokens trained ÷ tokens per chip-hour × price per chip-hour</div>
+      <div>Cosmos 3, 16B: 33.45 trillion ÷ 20.79 million = 1.6 million hours. At $8 to $13.77: $13M to $22M</div>
+    </div>
+    <figure class="ill"><div class="stage" id="sc-cost" role="img" aria-label="Training cost ranges on a log scale. V-JEPA 2 0.13 to 0.23 million dollars. First Genie 0.19 to 0.42 million. Cosmos 3 16B 13 to 22 million. Cosmos 3 64B 21 to 36 million. Cosmos 1 family at most 44 to 80 million. Atlas, Genie 3 and Genie 4 not published."></div><figcaption>Each dotted line is 10 times the one before. These are my estimates of the final training run at rental prices. They leave out salaries, data, failed experiments, and the pretrained thinker inside Cosmos 3. NVIDIA makes the chips, so its true cost is lower. AXIOM is off the chart at under $6 a game.</figcaption></figure>
+    <div class="scroll"><table class="data">
+      <tr><th>Model</th><th>The clue in the paper</th><th class="num">Chip-hours</th><th class="num">Estimate</th></tr>
+      <tr><td>First Genie</td><td>6.6 × 10<sup>22</sup> operations on 256 Google TPUs.<sup><a href="#fn3">3</a></sup> I assume 40% efficiency.</td><td class="num">100,000</td><td class="num">$0.19M to $0.42M</td></tr>
+      <tr><td>Cosmos 1 family</td><td>10,000 H100 chips for three months, all models together.<sup><a href="#fn21" id="r21">21</a></sup> A ceiling, since it assumes no idle time.</td><td class="num">21.9M</td><td class="num">$44M to $80M</td></tr>
+      <tr><td>Cosmos 3, 16B</td><td>33.45T tokens at 20.79M per chip-hour<sup><a href="#fn13">13</a></sup></td><td class="num">1.6M</td><td class="num">$13M to $22M</td></tr>
+      <tr><td>Cosmos 3, 64B</td><td>19.76T tokens at 7.57M per chip-hour<sup><a href="#fn13">13</a></sup></td><td class="num">2.6M</td><td class="num">$21M to $36M</td></tr>
+      <tr><td>V-JEPA 2, 1B</td><td>60 GPU-years the slow way, cut 8.4 times.<sup><a href="#fn17">17</a></sup> Older A100 chips, priced here as H100s, so this is on the high side.</td><td class="num">63,000</td><td class="num">$0.13M to $0.23M</td></tr>
+      <tr><td>AXIOM</td><td>10,000 steps at 0.27 to 0.55 seconds each<sup><a href="#fn20">20</a></sup></td><td class="num">0.75 to 1.5</td><td class="num">under $6 a game</td></tr>
+      <tr><td>Atlas, 14B</td><td>B200 chips, with test runs on 1,024 of them. Budget shown only as percentages.<sup><a href="#fn8">8</a></sup></td><td class="num">not given</td><td class="num">not published</td></tr>
+      <tr><td>Genie 3 and 4</td><td>Genie 4 is adapted from Gemini Omni Flash.<sup><a href="#fn22" id="r22">22</a></sup></td><td class="num">not given</td><td class="num">not published</td></tr>
+    </table></div>
+    <figcaption>Prices per chip-hour: TPU v5p $1.89 to $4.20, H100 $2.02 to $3.67, GB200 $8.00 to $13.77.<sup><a href="#fn23" id="r23">23</a></sup></figcaption>
+    <p class="after">For scale, renting 1,024 of the chips Atlas used costs about $6.4 million a month at December's median price.<sup><a href="#fn23">23</a></sup> You will find a "$100 million" figure for Genie 3 online. It cites a leaked document it never names, so I left it out.</p>
+    <p>Now the number I'd put in front of a board. NVIDIA also fully retrained the 16B Cosmos on that traffic quiz. It took eight H100s for 3 hours and 34 minutes.<sup><a href="#fn14">14</a></sup> At December's median price, that's about <b>$105</b>.</p>
+    <p>By my estimate, NVIDIA spent at least $13 million of chip time so you could spend $105.</p>
+    <p class="implication">The scarce thing is no longer the model. It's footage nobody else has, and a way to know when the answer is wrong.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="n">08</span>The report card</h2>
+    <div class="scroll"><table class="data wide">
+      <tr><th></th><th>You get back</th><th>Best thing</th><th>Worst thing</th><th>To use it</th></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--genie);margin-right:7px"></span>Genie 4</b></td><td>Live video, 720p, with sound</td><td>Instant and steerable</td><td>Forgets after seconds</td><td>$6.05 a minute. Closed.</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--atlas);margin-right:7px"></span>Atlas</b></td><td>New views, depth, a 3D file</td><td>Stays put</td><td>Guesses look like facts</td><td>About $6 a scene. Open release promised for early 2027.<sup><a href="#fn24" id="r24">24</a></sup></td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--cosmos);margin-right:7px"></span>Cosmos 3</b></td><td>Video, sound, robot moves</td><td>You can own and retrain it</td><td>Shaky physics</td><td>Free weights, your chips</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--jepa);margin-right:7px"></span>V-JEPA 2</b></td><td>A prediction in numbers, or a plan</td><td>Learns a robot from 62 hours</td><td>You can't see what it thinks</td><td>Free weights, your chips</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--axiom);margin-right:7px"></span>AXIOM</b></td><td>A list of objects and doubts</td><td>Tiny, fast, readable</td><td>Only proven on small games</td><td>Free paper, early days</td></tr>
+    </table></div>
+    <p>Now hand each one our two videos.</p>
+    <div class="scroll"><table class="data">
+      <tr><th></th><th>A golf swing</th><th>A house tour</th></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--genie);margin-right:7px"></span>Genie 4</b></td><td>A lovely swing that never happened</td><td>A lovely house that isn't yours</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--atlas);margin-right:7px"></span>Atlas</b></td><td>The tee box, without the swing</td><td>The best fit of the five</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--cosmos);margin-right:7px"></span>Cosmos 3</b></td><td>Could learn from thousands of swings</td><td>Helps a robot cross the living room</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--jepa);margin-right:7px"></span>V-JEPA 2</b></td><td>Could spot which swings look alike</td><td>Could tell a robot what comes next</td></tr>
+      <tr><td><b><span style="display:inline-block;width:11px;height:11px;border-radius:50%;border:1.5px solid var(--ink);background:var(--axiom);margin-right:7px"></span>AXIOM</b></td><td>Two sticks and a hinge is its kind of problem, untested</td><td>Too messy for now</td></tr>
+    </table></div>
+    <figcaption>The second table is my reading of the published inputs and outputs. I did not run the models on either video.</figcaption>
+
+    <h3 id="demos">See them move</h3>
+    <p>Demos on X, from the labs and people close to them. A lab picks its own best clips, so watch for what the camera <i>avoids</i>: turning around, touching things, reading signs.</p>
+    <div class="scroll"><table class="data">
+      <tr><th>Model</th><th>Post</th><th>What the post says it shows</th></tr>
+      <tr><td><b>Genie</b></td><td><a href="https://x.com/GoogleDeepMind/status/2123117733709586849">Google DeepMind, Nov 18, 2026</a></td><td>Genie 4 arriving in Project Genie, with sound and live editing</td></tr>
+      <tr><td></td><td><a href="https://x.com/GoogleDeepMind/status/1952732150928724043">Google DeepMind, Aug 5, 2025</a></td><td>The Genie 3 launch: one text prompt, a world you can explore</td></tr>
+      <tr><td></td><td><a href="https://x.com/GoogleDeepMind/status/2019808426675843105">Google DeepMind, Feb 6, 2026</a></td><td>Waymo's version, for rare events on the road</td></tr>
+      <tr><td><b>Atlas</b></td><td><a href="https://x.com/theworldlabs/status/2120942033401717108">World Labs, Nov 12, 2026</a></td><td>Atlas opening to everyone, with frames, clips and splats</td></tr>
+      <tr><td></td><td><a href="https://x.com/drfeifei/status/2118463665733251357">Justin Johnson, Nov 5, 2026</a></td><td>Frames streamed live from Atlas as you move</td></tr>
+      <tr><td><b>Cosmos</b></td><td><a href="https://x.com/NVIDIAAI/status/2117332458450702458">NVIDIA AI, Nov 2, 2026</a></td><td>One robot motion, redrawn in different surroundings</td></tr>
+      <tr><td></td><td><a href="https://x.com/lukas_m_ziegler/status/2061782380784832819">Lukas Ziegler, June 2, 2026</a></td><td>The view from inside a Unitree robot</td></tr>
+      <tr><td></td><td><a href="https://x.com/NVIDIAAI/status/2079236204743053592">NVIDIA AI, July 20, 2026</a></td><td>The 4B version that runs on the robot itself</td></tr>
+      <tr><td><b>JEPA</b></td><td><a href="https://x.com/AIatMeta/status/1932923002276229390">AI at Meta, June 11, 2025</a></td><td>The V-JEPA 2 launch: robots planning in unfamiliar rooms</td></tr>
+      <tr><td></td><td><a href="https://x.com/LeRobotHF/status/2063171227288510532">LeRobot, June 2026</a></td><td>A robot policy trained with JEPA's help, tuned on 13 examples</td></tr>
+    </table></div>
+  </section>
+
+  <section id="s9">
+    <h2><span class="n">09</span>The golf swing, and the trick</h2>
+    <p>Say you film your golf swing. You want to know three things. How fast was the club? When did your wrists let go? What should you change?</p>
+    <p>You could ask a world model. It would hand you a gorgeous video of a golf swing. It wouldn't be <i>your</i> golf swing.</p>
+    <p>So here's the trick. <b>Turn the video into a small program, then check the program.</b></p>
+    <p>Think about hearing a song and having its sheet music. With the sheet music, you can slow it down, change one note, or hand it to a friend. And if a note is wrong, you'll hear it when you play it back.</p>
+    <figure class="ill"><div class="stage" id="sc-trick" role="img" aria-label="Five stops on a loop: film, measure, write code, replay, check. A blue ball visits each one, then goes around again."></div></figure>
+    <ol class="steps">
+      <li><b>Film</b> from the side, on a tripod, in 240 fps slow motion. Write down the club's length.</li>
+      <li><b>Measure</b> with specialist tools: a pose model for the body, a tracker for the club head.</li>
+      <li><b>Write code.</b> GPT-6.3 Astra reads the clip and the measurements, then writes a short program with named numbers.</li>
+      <li><b>Replay</b> the program on top of the video.</li>
+      <li><b>Check</b> it against one number you trust, such as a launch monitor's.</li>
+    </ol>
+    <p>Why not let Astra do all of it? OpenAI's own guide says its models struggle with exact positions in images.<sup><a href="#fn25" id="r25">25</a></sup> It's a superb writer with an unreliable ruler, so give it a ruler.</p>
+    <p>This trick is having a moment in research, too. A system called Tycho drops coding agents into strange little video games with no instructions. The agent writes its own simulator of the game as code, tests it, and plans inside it. Running Claude Opus 5, it finished all 183 public levels in 61% fewer moves than the human baseline.<sup><a href="#fn26" id="r26">26</a></sup> So a world model can also be a page of code.</p>
+
+    <h3>What the program says about your swing</h3>
+    <p>A golf swing is two sticks and a hinge. Your arms are one stick. The club is the other. Your wrists are the hinge. On the way down the hinge stays bent, so the club trails behind. Golfers call that <i>lag</i>. Just before impact the hinge lets go, and the club whips through.</p>
+    <div class="formula">
+      <div>club speed = armRate × (arm + club) + wristRate × club</div>
+      <div>15 × (0.65 + 1.14) + 22.3 × 1.14 = 52.3 m/s = 117 mph, about the PGA Tour average<sup><a href="#fn27" id="r27">27</a></sup></div>
+    </div>
+    <p>Look at the second half of that formula. Nearly half the speed comes from the wrists letting go. This is why "swing harder" is such bad advice. Play with it:</p>
+    <div class="demo">
+      <h3>What your camera actually sees</h3>
+      <div class="stage" id="g" role="img" aria-label="A golf downswing as two levers. Blue discs mark where the camera caught the club head. The blue arc is the part it missed."></div>
+      <div class="row"><button data-f="30">30 fps video</button><button data-f="60">60 fps</button><button data-f="240">240 fps slow motion</button><button class="go" id="play">Replay</button></div>
+      <label for="f"><span>Camera frames per second</span><span id="fv"></span></label>
+      <input id="f" style="--accent:var(--atlas)" type="range" min="24" max="480" value="30">
+      <label for="a"><span>Arm turning rate at impact (rad/s)</span><span id="av"></span></label>
+      <input id="a" style="--accent:var(--atlas)" type="range" min="10" max="19" step="0.1" value="15">
+      <label for="r"><span>Wrist release rate at impact (rad/s)</span><span id="rv"></span></label>
+      <input id="r" style="--accent:var(--atlas)" type="range" min="8" max="29" step="0.1" value="22.3">
+      <output id="gout"></output>
+    </div>
+    <figcaption>I chose the two turning rates to land on the tour average, so the split is an illustration. A real swing also tilts in 3D, and the shaft bends. The 258 ms downswing is one professional's average in a Yale study.<sup><a href="#fn28" id="r28">28</a></sup></figcaption>
+    <p class="after">At 30 frames a second, the club head moves 1.74 meters between pictures. That's about the height of a golfer. The moment you care about happened while the camera was blinking, and no AI can read a frame that doesn't exist. Slow motion costs nothing. Use it.</p>
+    <p>Phones have limits here too. One golf app reports being within 3 to 7 degrees on hip and torso angles from a single camera.<sup><a href="#fn29" id="r29">29</a></sup> That's plenty for a lesson. It won't fit you for clubs.</p>
+    <p class="implication">A video is something you watch. A program is something you can argue with.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="n">10</span>The house, and the appraiser</h2>
+    <p>Now walk through your house with your phone. Eight minutes, every corner, lights on. Tape-measure two walls first.</p>
+    <p>The same trick works. A depth tool recovers the shape, one taped wall sets the scale, and Astra writes a file for each room:</p>
+<pre><code>{ "room": "Bedroom 2",
+  "length_ft": 12.0, "width_ft": 11.5,
+  "measured_by": "depth model, scaled to taped hallway wall",
+  "seen_at": "03:12",
+  "note": "stain on ceiling, north corner",
+  "status": "needs a person to check" }</code></pre>
+    <figcaption>Made-up values. The line that matters is "seen_at". Every claim points to the second of video it came from.</figcaption>
+    <p class="after">Having Astra watch the whole tour once, at one frame a second, costs about $1.63 before its written answer.<sup><a href="#fn30" id="r30">30</a></sup></p>
+
+    <h3>What people actually use an appraisal for</h3>
+    <p>An appraisal is a licensed person's opinion of what a property was worth on a particular day. People order one when money is about to move:</p>
+    <div class="scroll"><table class="data">
+      <tr><th>Why</th><th>The question</th><th>Worth as of</th></tr>
+      <tr><td><b>Buying or refinancing</b></td><td>Does the house cover the loan?<sup><a href="#fn31" id="r31">31</a></sup></td><td>Now</td></tr>
+      <tr><td><b>Dropping mortgage insurance</b></td><td>Do I own enough of it yet?<sup><a href="#fn32" id="r32">32</a></sup></td><td>Now</td></tr>
+      <tr><td><b>Settling an estate</b></td><td>What do we report for tax?<sup><a href="#fn33" id="r33">33</a></sup></td><td>The date of death</td></tr>
+      <tr><td><b>Divorce</b></td><td>How do we split this fairly?</td><td>Depends on the court</td></tr>
+      <tr><td><b>Fighting a tax bill</b></td><td>Is the county's number too high?</td><td>The assessor's date</td></tr>
+      <tr><td><b>Insurance</b></td><td>What would it cost to rebuild?</td><td>Now</td></tr>
+    </table></div>
+    <p>An appraiser records the facts of the house, finds similar homes that sold nearby, adjusts for the differences, and signs a number. Your walkthrough helps with the first step: size, layout, condition. It can't pick the comparable sales, and it can't sign.</p>
+    <p>Look at the last column, though. An estate needs the house as it was on a day that has already gone by. No camera can go back. A dated scan made beforehand might be the only evidence there is.</p>
+
+    <h3>The scary part</h3>
+    <p>Suppose you skip the laundry room, and a world model helpfully fills it in. Now there's an invented room in the file, it looks perfect, and a person is about to sign their name under it. So keep anything generated in its own clearly marked layer, or leave the hole. Holes are honest.</p>
+    <figure class="ill"><div class="stage" id="sc-tour" role="img" aria-label="A dot walks through a floor plan while a film strip plays below. Each filmed room fills with blue dots. The laundry room was never filmed, so it stays hatched and blank."></div><figcaption>Every blue room points back to a moment in the video. The laundry room has no footage, so it stays blank.</figcaption></figure>
+    <p class="implication">Sell the walkthrough as evidence for the appraiser. The opinion stays theirs.</p>
+  </section>
+
+  <section id="s11">
+    <h2><span class="n">11</span>When to build your own</h2>
+    <p>A digital twin is a model of one real thing, measured, and kept up to date. "Custom infrastructure" means you own that measuring system yourself.</p>
+    <figure class="ill"><div class="stage" id="sc-twin" role="img" aria-label="A real house on the left and its twin on the right. The real house gains a room. Measurements travel across, and the twin gains the same room."></div><figcaption>Someone builds an addition. Until the new measurements arrive, the twin is wrong. After that it's a twin again.</figcaption></figure>
+    <p>Most people shouldn't start there. The test is one question: <b>does being wrong cost money?</b></p>
+    <p>Watch what a small error does to a house. Say every wall comes out 3% too long. Area is length times width, so the mistake counts twice.</p>
+    <div class="formula">
+      <div>extra area = area × ((1 + error)² − 1)</div>
+      <div>2,000 × (1.03² − 1) = 122 square feet. At an example $150 each: $18,270</div>
+    </div>
+    <div class="demo">
+      <h3>Put a price on the error</h3>
+      <div class="row"><button data-e="0.2">Tripod scanner, 0.2%</button><button data-e="1">Phone LiDAR, vendor claim, 1%</button><button data-e="3">Loose scale, 3%</button></div>
+      <div class="stage" id="h" role="img" aria-label="A floor plan in ink with the measured outline drawn around it in blue, and both lengths marked underneath."></div>
+      <label for="s"><span>True floor area</span><span id="sv"></span></label>
+      <input id="s" style="--accent:var(--atlas)" type="range" min="600" max="5000" step="50" value="2000">
+      <label for="e"><span>Length error</span><span id="ev"></span></label>
+      <input id="e" style="--accent:var(--atlas)" type="range" min="0" max="10" step="0.1" value="3">
+      <label for="p"><span>Value of one more square foot</span><span id="pv"></span></label>
+      <input id="p" style="--accent:var(--atlas)" type="range" min="25" max="600" step="25" value="150">
+      <output id="hout"></output>
+    </div>
+    <figcaption>The first two presets are vendor figures.<sup><a href="#fn34" id="r34">34</a></sup> The third is mine. This assumes every wall is off the same way, which is what a bad scale does.</figcaption>
+    <p class="after">Golf works the same way. Be 4 degrees off on a hip turn, and a coach can still help you. Be 4 degrees off on where the ball starts, and a 250-yard drive lands 17 yards away, in somebody's pool.</p>
+    <p>So the ladder looks like this:</p>
+    <div class="scroll"><table class="data">
+      <tr><th>What you're saying</th><th>Golf</th><th>House</th><th>Use</th></tr>
+      <tr><td><b>"Show me"</b></td><td>A practice game</td><td>A listing tour</td><td>A world model</td></tr>
+      <tr><td><b>"Explain it"</b></td><td>A swing lesson</td><td>Repair list, insurance inventory, prep for an appraisal</td><td>Video to code</td></tr>
+      <tr><td><b>"I'll bet money on it"</b></td><td>Club fitting, tour coaching</td><td>A loan, a tax appeal, a court case</td><td>Your own twin, with a stated error</td></tr>
+    </table></div>
+    <p>If you do build, build less than you think. Rent the models, because they'll be better by summer. Own three things: the raw footage, the known lengths that set the scale, and a set of answers you've already checked by hand.</p>
+    <p>Marble's customers just learned why. Their tool is closing with a deadline attached. Anyone who kept the original video can run it through the next model.</p>
+    <p class="implication">Rent the brain. Own the ruler.</p>
+  </section>
+
+  <section id="s12">
+    <h2><span class="n">12</span>Astra vs robot brains vs world models</h2>
+    <p>Fair question by now: if GPT-6.3 Astra is so smart, why does anyone need a world model?</p>
+    <p>Because they do different jobs. Put a glass too close to the edge of a table and hand the same scene to all three.</p>
+
+    <h3>What goes in, what comes out</h3>
+    <div class="lane"><div class="stage" id="sc-l1" role="img" aria-label="A picture of a glass near a table edge and the question, will it fall, go into GPT-6.3 Astra. Words come out."></div><p><span class="chip fam-l"><u></u>A top LLM</span> gives you <b>words</b>. It learned by guessing the next word. Now it reads pictures and video too, and it can write code.</p></div>
+    <div class="lane"><div class="stage" id="sc-l2" role="img" aria-label="The same picture and the order, save the glass, go into a VLA. Motor commands come out and a gripper moves the glass."></div><p><span class="chip fam-v"><u></u>A VLA</span> gives you <b>robot moves</b>. The letters mean vision, language, action. Take away the action and you have a VLM, which looks and then answers in words.</p></div>
+    <div class="lane"><div class="stage" id="sc-l3" role="img" aria-label="The same picture and a nudge go into a world model. Three pictures come out, showing the glass tip and fall."></div><p><span class="chip fam-w"><u></u>A world model</span> gives you <b>what happens next</b>. Some draw it. Some, like JEPA, only describe it. Some also output the robot move that gets there.</p></div>
+    <figcaption>Cartoons, not real outputs.</figcaption>
+
+    <h3>Three tests, because one isn't fair</h3>
+    <p>No single test suits all three. An exam flatters the talker. A robot job flatters the mover. So here are three, and who was able to take each one.</p>
+    <div class="bench">
+      <div class="bench-top"><div class="stage" id="sc-t1" role="img" aria-label="An exam sheet with four choices. One gets picked."></div><div><h4>Test 1. Does it know things?</h4><p>The model reads a hard science question and picks one of four answers.</p><p>It matters if you want advice, analysis or code.</p><p class="src">GPQA Diamond, 198 questions written by experts</p></div></div>
+      <ol class="bars">
+        <li class="fam-l"><span>GPT-6.3 Astra<small>Top LLM<sup><a href="#fn35" id="r35">35</a></sup></small></span><div class="bar"><i style="--v:96.6"></i></div><strong>96.6%</strong></li>
+        <li class="fam-h"><span>People with PhDs<small>In their own field, on the full question set<sup><a href="#fn36" id="r36">36</a></sup></small></span><div class="bar"><i style="--v:65"></i></div><strong>65%</strong></li>
+        <li class="fam-h"><span>Blind guessing<small>One in four</small></span><div class="bar"><i style="--v:25"></i></div><strong>25%</strong></li>
+      </ol>
+      <div class="who"><div class="fam-l"><b class="chip"><u></u>Top LLM</b>Built for this.</div><div class="fam-v"><b class="chip"><u></u>VLM / VLA</b>A VLM can take it. A VLA answers in robot moves. I found no VLA score.</div><div class="fam-w"><b class="chip"><u></u>World model</b>Can't take it. Most answer in pictures or numbers, not words.</div></div>
+    </div>
+    <div class="bench">
+      <div class="bench-top"><div class="stage" id="sc-t2" role="img" aria-label="A robot gripper picks up a ball and drops it in a tray."></div><div><h4>Test 2. Can it do things?</h4><p>The model runs a simulated robot arm through 120 tabletop jobs, such as putting things away.</p><p>It matters if you want machines that work.</p><p class="src">RoboLab-120, share of jobs finished<sup><a href="#fn37" id="r37">37</a></sup></p></div></div>
+      <ol class="bars">
+        <li class="fam-l"><span>GPT-6 Astra<small>Top LLM. The clock stops while it thinks</small></span><div class="bar"><i style="--v:57.1"></i></div><strong>57.1%</strong></li>
+        <li class="fam-w"><span>FLUX 3 Action<small>World model that also outputs moves</small></span><div class="bar"><i style="--v:42.9"></i></div><strong>42.9%</strong></li>
+        <li class="fam-w"><span>Cosmos 3 Nano Policy<small>World model that also outputs moves</small></span><div class="bar"><i style="--v:36.8"></i></div><strong>36.8%</strong></li>
+        <li class="fam-v"><span>π0.5<small>VLA, the best one listed</small></span><div class="bar"><i style="--v:28"></i></div><strong>28%</strong></li>
+        <li class="fam-v"><span>GR00T N1.6<small>VLA</small></span><div class="bar"><i style="--v:7.2"></i></div><strong>7.2%</strong></li>
+      </ol>
+      <div class="who"><div class="fam-l"><b class="chip"><u></u>Top LLM</b>Took it as GPT-6. I found no 6.3 score. With ten times the steps it got 69%.</div><div class="fam-v"><b class="chip"><u></u>VLM / VLA</b>Built for this, and fast enough for a real robot.</div><div class="fam-w"><b class="chip"><u></u>World model</b>Can take it once it's trained to output moves.</div></div>
+    </div>
+    <div class="bench">
+      <div class="bench-top"><div class="stage" id="sc-t3" role="img" aria-label="A ball rolls behind a card. The card lifts and the ball is gone."></div><div><h4>Test 3. Does it notice the impossible?</h4><p>The model watches a clip where, say, a ball rolls behind a card and never comes out. Could that happen?</p><p>It matters if you need to trust its picture of the world.</p><p class="src">IntPhys 2, held-out videos, June 2025<sup><a href="#fn38" id="r38">38</a></sup></p></div></div>
+      <ol class="bars">
+        <li class="fam-h"><span>People<small>Human viewers</small></span><div class="bar"><i style="--v:92.4"></i></div><strong>92.4%</strong></li>
+        <li class="fam-w"><span>V-JEPA 2<small>World model</small></span><div class="bar"><i style="--v:56.4"></i></div><strong>56.4%</strong></li>
+        <li class="fam-v"><span>Gemini 2.5 Flash<small>VLM</small></span><div class="bar"><i style="--v:56.1"></i></div><strong>56.1%</strong></li>
+        <li class="fam-h"><span>A coin flip<small>Pure luck</small></span><div class="bar"><i style="--v:50"></i></div><strong>50%</strong></li>
+      </ol>
+      <div class="who"><div class="fam-l"><b class="chip"><u></u>Top LLM</b>Astra hasn't been tested yet, as far as I can find.</div><div class="fam-v"><b class="chip"><u></u>VLM / VLA</b>A VLM can take it, because it can watch and answer.</div><div class="fam-w"><b class="chip"><u></u>World model</b>Predicting video is its whole job, and it still barely beats a coin.</div></div>
+    </div>
+
+    <h3>All of it on one page</h3>
+    <table class="data vs">
+      <tr><th></th><th><span class="chip fam-l"><u></u>Top LLM</span><small>GPT-6.3 Astra</small></th><th><span class="chip fam-v"><u></u>VLM / VLA</span><small>Gemini, π0.5</small></th><th><span class="chip fam-w"><u></u>World model</span><small>Cosmos 3, V-JEPA 2</small></th></tr>
+      <tr><td><b>Goes in</b></td><td><div>A question, plus pictures or video</div></td><td><div>A camera view and an order</div></td><td><div>The scene now, and often a move</div></td></tr>
+      <tr><td><b>Comes out</b></td><td><div>Words or code</div></td><td><div>VLM: words<br>VLA: robot moves</div></td><td><div>What happens next</div></td></tr>
+      <tr><td><b>1. Knows things</b></td><td class="win"><div><big>97%</big></div></td><td><div><big class="no">No score found</big></div></td><td><div><big class="no">Can't take it</big></div></td></tr>
+      <tr><td><b>2. Does things</b></td><td class="win"><div><big>57%</big><small>GPT-6 Astra, clock stopped</small></div></td><td><div><big>28%</big><small>π0.5</small></div></td><td><div><big>43%</big><small>FLUX 3 Action</small></div></td></tr>
+      <tr><td><b>3. Notices the impossible</b></td><td><div><big class="no">Not tested</big></div></td><td><div><big>56%</big><small>Gemini 2.5 Flash</small></div></td><td><div><big>56%</big><small>V-JEPA 2. A tie, and people get 92%</small></div></td></tr>
+      <tr><td><b>Speed on a robot</b></td><td><div>About 25 seconds a request<sup><a href="#fn37">37</a></sup></div></td><td class="win"><div>50 commands a second, sent in batches<sup><a href="#fn39" id="r39">39</a></sup></div></td><td><div>From 7 decisions a second (DreamZero)<sup><a href="#fn40" id="r40">40</a></sup> to 16 seconds a move (V-JEPA 2)<sup><a href="#fn17">17</a></sup></div></td></tr>
+      <tr><td><b>Use it when</b></td><td><div>The job is thinking, writing or code</div></td><td><div>A robot repeats jobs you can show it</div></td><td><div>You need to see the result before you act</div></td></tr>
+    </table>
+    <figcaption>Shaded means best in the row. Test 3 is a tie, so nothing is shaded.</figcaption>
+
+    <h3>What the scores are telling you</h3>
+    <p><b>Astra won the robot test, and there's a catch.</b> A general chatbot beat the robot specialists. But in the simulator, the world politely freezes while Astra thinks. A real glass does not wait 25 seconds.</p>
+    <p><b>Change the test and the order changes.</b> A November study put 44 robot policies on one scale across four benchmarks. Six of its top eight were world models that also output moves. GPT-6 Astra came sixth.<sup><a href="#fn41" id="r41">41</a></sup></p>
+    <p><b>Nobody passed test 3.</b> Show a person a ball that vanishes behind a wall, and they frown. The best models did barely better than a coin. Those scores are from mid-2025, and I found no newer ones, so treat them as a floor.</p>
+    <p><b>The families work better together.</b> On a test called RoboDojo, a small robot model working alone finished about 7% of the jobs. With GPT-6 Astra checking its moves first, 26%. When Astra had also studied practice runs, 54%.<sup><a href="#fn37">37</a></sup> One thinks, one has fast hands. A world model adds the part where you look before you leap.</p>
+    <p class="implication">Astra knows. VLAs move. World models look ahead.</p>
+  </section>
+
+  <section id="s13">
+    <h2><span class="n">13</span>What to do on Monday</h2>
+    <div class="todo">
+      <div><b>You run a company</b>Finish this sentence before anyone buys anything: "This is good enough if it's within ___." Then run ten real cases through the trick in part 9 and write down the misses. If they fit in the blank, you're done.</div>
+      <div><b>You invest</b>Ask three things. What comes back: pixels, geometry, numbers or moves? What happens when I turn around? What footage do you have that Google doesn't? Be wary if the moat is the model. NVIDIA and Meta give theirs away.</div>
+      <div><b>You build</b>Download the 16B Cosmos or V-JEPA 2 and retrain it on something small this week. Then try to break it. The failures will teach you more than this memo.</div>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Ask what comes back. Genie gives you an experience. Atlas gives you a place. Cosmos gives you practice. JEPA gives you a head start. AXIOM gives you a list of doubts. If you need a number, turn the video into code and check it against something real.</p>
+    <p>You already have a world model. It's the one that just walked to the fridge. The new ones are impressive, and they still can't tell you how far away it is.</p>
+  </div>
+
+  <div class="footnotes"><p>All pages read December 27, 2026, unless noted. I did not run Genie, Atlas, Cosmos, V-JEPA 2, AXIOM, Astra or the full video-to-code workflow for this memo. I collected the text of the X posts but did not watch the clips.</p><ol>
+    <li id="fn1">There is no official list. This one follows <a href="https://gist.github.com/edburns/42cafcf560cdc389476a1dc0cbb17c71">five categories of world models</a>, a saved copy of an X post by @zhuokaiz, 2026. Another guide, <a href="https://hackmd.io/@AbdelStark/world-model-from-zero-to-hero">World Models, From Zero to Hero</a>, splits them differently and treats AXIOM as an outsider. <a href="#r1">↩</a></li>
+    <li id="fn2"><a href="https://ai.google.dev/gemini-api/docs/pricing">Gemini API pricing, Genie 4</a>. Google. $17.50 per million video tokens, 5,760 tokens a second, about $6.05 a minute with sound. <a href="#r2">↩</a></li>
+    <li id="fn3"><a href="https://arxiv.org/html/2402.15391v1">Genie: Generative Interactive Environments</a>. Bruce et al., Google DeepMind, February 2024. Tables 10 to 12 for size and compute. <a href="#r3">↩</a></li>
+    <li id="fn4"><a href="https://ai.google.dev/gemini-api/docs/genie">Interactive world generation with Genie 4</a>. Google, "Limitations" section. <a href="#r4">↩</a></li>
+    <li id="fn5"><a href="https://x.com/GoogleDeepMind/status/2019808426675843105">Genie 3 and the Waymo World Model</a>. Google DeepMind on X, February 6, 2026. <a href="#r5">↩</a></li>
+    <li id="fn6"><a href="https://www.hpcwire.com/aiwire/2026/11/16/amd-completes-acquisition-of-world-labs/">AMD completes acquisition of World Labs</a>. AIwire, November 16, 2026. Seen in search results; the page blocks automated reading. <a href="#r6">↩</a></li>
+    <li id="fn7"><a href="https://docs.worldlabs.ai/discontinuation">Marble discontinuation</a>. World Labs. <a href="#r7">↩</a></li>
+    <li id="fn8"><a href="https://worldlabs.ai/papers/atlas.pdf">Atlas: Autoregressive View Synthesis from Reconstruction to Generation</a>. World Labs, December 2026. Tables A1, C1 and K1, Appendix B, and "Limitations". <a href="#r8">↩</a></li>
+    <li id="fn9"><a href="https://arxiv.org/abs/2308.04079">3D Gaussian Splatting for Real-Time Radiance Field Rendering</a>. Kerbl et al., 2023. The worked numbers are mine. <a href="#r9">↩</a></li>
+    <li id="fn10"><a href="https://www.worldlabs.ai/blog/atlas">Atlas</a>. World Labs, September 1, 2026, updated December 2026. <a href="#r10">↩</a></li>
+    <li id="fn11"><a href="https://charonhub.deeplearning.ai/amds-world-model-arrives/">AMD's world model arrives</a>. The Batch, DeepLearning.AI, 2026. I found no public price list from World Labs. <a href="#r11">↩</a></li>
+    <li id="fn12"><a href="https://huggingface.co/nvidia/Cosmos3-Nano">Cosmos3-Nano model card</a>. NVIDIA, Hugging Face. "Limitations" and training data. Sizes also in the <a href="https://github.com/NVIDIA/cosmos">Cosmos repository</a>. <a href="#r12">↩</a></li>
+    <li id="fn13"><a href="https://arxiv.org/html/2606.02800v4">Cosmos 3: Omnimodal World Models for Physical AI</a>. NVIDIA, 2026. Sections 2.3, 4.2 and 5.2.8, Tables 8 and 13. With a second model picking the best of several tries, the score is 63.4. <a href="#r13">↩</a></li>
+    <li id="fn14"><a href="https://developer.nvidia.com/blog/post-train-nvidia-cosmos-3-in-one-day-using-agent-skills/">Post-train NVIDIA Cosmos 3 in one day</a>. NVIDIA, 2026. Vendor results on multiple-choice questions. 28.5 H100-hours at $3.67 is $105. <a href="#r14">↩</a></li>
+    <li id="fn15"><a href="https://openreview.net/forum?id=BZ5a1r-kVsf">A Path Towards Autonomous Machine Intelligence</a>. Yann LeCun, 2022. <a href="#r15">↩</a></li>
+    <li id="fn16"><a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/">Yann LeCun's AMI Labs raises $1.03 billion</a>. TechCrunch, March 9, 2026. Seen in search results. <a href="#r16">↩</a></li>
+    <li id="fn17"><a href="https://arxiv.org/html/2506.09985v1">V-JEPA 2</a>. Assran et al., Meta, June 2025. Tables 2 and 3, Figure 5, section 4.3. Ten trials per task in each lab. The older Cosmos is the 2025 version. <a href="#r17">↩</a></li>
+    <li id="fn18"><a href="https://arxiv.org/html/2603.14482v1">V-JEPA 2.1</a>. Meta, March 2026. The authors' own robot test. <a href="#r18">↩</a></li>
+    <li id="fn19"><a href="https://github.com/facebookresearch/vjepa2">V-JEPA 2 repository</a>. Meta. Some files are under Apache 2.0. <a href="#r19">↩</a></li>
+    <li id="fn20"><a href="https://arxiv.org/abs/2505.24784">AXIOM: Learning to Play Games in Minutes with Expanding Object-Centric Models</a>. Heins et al., VERSES AI, May 2025. Tables 1 and 2. Time is 18 ms of learning plus 252 to 534 ms of planning per step. Priced at $3.67 an hour, the December median for the newer H100. <a href="#r20">↩</a></li>
+    <li id="fn21"><a href="https://arxiv.org/abs/2501.03575">Cosmos World Foundation Model Platform for Physical AI</a>. NVIDIA, January 2025. <a href="#r21">↩</a></li>
+    <li id="fn22"><a href="https://deepmind.google/models/model-cards/genie-4/">Genie 4 model card</a>. Google DeepMind, November 2026. <a href="#r22">↩</a></li>
+    <li id="fn23"><a href="https://cloud.google.com/tpu/pricing">Cloud TPU pricing</a>, Google; <a href="https://www.thundercompute.com/blog/nvidia-h100-pricing">H100 low</a>, Thunder Compute; <a href="https://gomining.com/blog/gpu-rental-prices">H100 and B200 medians</a> ($3.67 and $8.50), GoMining; <a href="https://getdeploying.com/gpus/nvidia-gb200">GB200 low and median</a>, GetDeploying. December 2026. <a href="#r23">↩</a></li>
+    <li id="fn24"><a href="https://www.unite.ai/world-labs-details-atlas-architecture-and-plans-open-model-release/">World Labs details Atlas and plans open release</a>. Unite.AI, 2026. A secondary source. <a href="#r24">↩</a></li>
+    <li id="fn25"><a href="https://developers.openai.com/api/docs/guides/images-vision">Images and vision guide</a>. OpenAI. General to its models, with no Astra-specific figure. <a href="#r25">↩</a></li>
+    <li id="fn26"><a href="https://arxiv.org/abs/2607.28287">Tycho: Active Abstraction with Programmatic World Models for ARC-AGI-3</a>. Lehmann et al., July 2026. One run on the 25 public games. <a href="#r26">↩</a></li>
+    <li id="fn27"><a href="https://www.golfmonthly.com/features/what-is-the-average-swing-speed-on-the-pga-tour">What is the average swing speed on the PGA Tour?</a> Golf Monthly, 2026. 116.9 mph. <a href="#r27">↩</a></li>
+    <li id="fn28"><a href="https://arxiv.org/abs/1001.0761">An Accelerometer Based Instrumentation of the Golf Club</a>. Robert Grober, Yale, 2009. Seven swings. <a href="#r28">↩</a></li>
+    <li id="fn29"><a href="https://onform.com/wp-content/uploads/2026/04/Onform-3D-Golf-Swing-Pose-Estimation-Model_Apr-13-2026-v2.pdf">3D Golf Swing Pose Estimation model card</a>. Onform, April 2026. The company's own test, 4 athletes. <a href="#r29">↩</a></li>
+    <li id="fn30"><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding">Video understanding tool</a> and <a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra pricing</a>. OpenAI. 480 seconds × 424 tokens × $8 per million. <a href="#r30">↩</a></li>
+    <li id="fn31"><a href="https://www.fdic.gov/consumer-resource-center/2023-06/understanding-appraisals-and-why-they-matter">Understanding appraisals and why they matter</a>. FDIC, June 2023. <a href="#r31">↩</a></li>
+    <li id="fn32"><a href="https://servicing-guide.fanniemae.com/svc/b-8.1-04/termination-conventional-mortgage-insurance">Termination of conventional mortgage insurance</a>. Fannie Mae. It may accept other valuations that include an inspection. <a href="#r32">↩</a></li>
+    <li id="fn33"><a href="https://www.irs.gov/businesses/small-businesses-self-employed/frequently-asked-questions-on-estate-taxes">Estate tax FAQ</a>. IRS. The divorce, tax bill and insurance rows are general practice, and rules vary by state. <a href="#r33">↩</a></li>
+    <li id="fn34"><a href="https://matterport.com/learn/lidar/accuracy">Matterport Pro3 accuracy</a> (20 mm at 10 m) and <a href="https://amrax.ai/blog/smartphone-floor-plan-accuracy/">smartphone floor plans</a>, Amrax. <a href="#r34">↩</a></li>
+    <li id="fn35"><a href="https://deploymentsafety.openai.com/gpt-6-3-astra">GPT-6.3 Astra system card</a>. OpenAI, December 2026. Four choices per question, no tools. <a href="#r35">↩</a></li>
+    <li id="fn36"><a href="https://arxiv.org/abs/2311.12022">GPQA</a>. Rein et al., 2023. The 65% is on all 448 questions. Diamond is a 198-question subset, so the two scores are close cousins, not twins. <a href="#r36">↩</a></li>
+    <li id="fn37"><a href="https://arxiv.org/abs/2610.22471">Has GPT-6-Astra Achieved Embodied Intelligence?</a> Joint research team, v3, November 2026. Table 6 and section 3. The 25 seconds is the median of 108 requests on one real robot. Rival scores come from the RoboLab leaderboard in October, and compute was not matched. <a href="#r37">↩</a></li>
+    <li id="fn38"><a href="https://arxiv.org/html/2506.09849v1">IntPhys 2</a>. Bordes et al., Meta, June 2025. Table 2, held-out set: 56.10, 56.40 and 92.44. <a href="#r38">↩</a></li>
+    <li id="fn39"><a href="https://arxiv.org/abs/2504.16054">π0.5</a>. Physical Intelligence, April 2025. <a href="#r39">↩</a></li>
+    <li id="fn40"><a href="https://arxiv.org/abs/2602.15922">World Action Models are Zero-shot Policies</a>. Ye et al., February 2026. <a href="#r40">↩</a></li>
+    <li id="fn41"><a href="https://arxiv.org/abs/2611.37509">How Much Has Embodied AI Progressed?</a> Yang et al., November 2026. Table 2. It also notes that Claude Fable 5.2 reports 65% on RoboDojo, above the 42% of the best fitted robot policy. <a href="#r41">↩</a></li>
+  </ol></div>
+</main>
+<script>
+
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
+  const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
+  const G = 'var(--genie)', A = 'var(--atlas)', C = 'var(--cosmos)', J = 'var(--jepa)', X = 'var(--axiom)', WM = 'var(--world)';
+
+  // Drawing kit
+  const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
+  const ln = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w || 1.5}" stroke-linecap="${o.cap || 'round'}" stroke-linejoin="round"${at_(o)}/>`;
+  const box = (x, y, w, h, o = {}) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${o.r ?? 6}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w ?? 1.5}"${at_(o)}/>`;
+  const dot = (x, y, r, f = INK, o = {}) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0, r))}" fill="${f}" stroke="${o.s || 'none'}" stroke-width="${o.w || 0}"${at_(o)}/>`;
+  const disc = (x, y, r, f) => { const s = Math.max(1.6, r * .2); return `<circle cx="${n1(x - s * .8)}" cy="${n1(y + s)}" r="${n1(r)}" fill="${INK}" stroke="${INK}" stroke-width="1.5"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`; };
+  const tx = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'start'}" font-size="${o.z || 13}" font-weight="${o.b || 500}" style="fill:${o.c || INK}${o.halo ? `;paint-order:stroke;stroke:${o.halo};stroke-width:4px;stroke-linejoin:round` : ''}"${o.sp ? ` letter-spacing="${o.sp}"` : ''}${at_(o)}>${s}</text>`;
+  const cap = (x, y, s, o = {}) => tx(x, y, s.toUpperCase(), { z: 10.5, b: 600, sp: '.05em', ...o });
+  const dim = (x1, y1, x2, y2, s, c = INK, o = {}) => { const a = Math.atan2(y2 - y1, x2 - x1), k = (x, y, d) => `M${n1(x + 6 * Math.cos(a + d))} ${n1(y + 6 * Math.sin(a + d))}L${n1(x)} ${n1(y)}L${n1(x + 6 * Math.cos(a - d))} ${n1(y + 6 * Math.sin(a - d))}`, t = (x, y) => `M${n1(x - 6 * Math.sin(a))} ${n1(y + 6 * Math.cos(a))}L${n1(x + 6 * Math.sin(a))} ${n1(y - 6 * Math.cos(a))}`;
+    return ln(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}` + (Math.hypot(x2 - x1, y2 - y1) > 16 ? k(x1, y1, .6) + k(x2, y2, Math.PI - .6) : '') + t(x1, y1) + t(x2, y2), { s: c }) + (s ? cap((x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 17), s, { a: o.a || 'middle', c }) : ''); };
+  const hud = (x, y, w, rows, pct, c = INK) => { const h = 12 + rows.length * 17 + (pct == null ? 0 : 11); let s = box(x, y, w, h, { f: CARD, r: 4 }); rows.forEach(([k, v], i) => { const Y = y + 19 + i * 17 + (pct != null && i ? 11 : 0); s += cap(x + 10, Y, k, { z: 9.5, c: SOFT }) + cap(x + w - 10, Y, String(v), { z: 9.5, a: 'end' }); }); if (pct != null) s += ln(`M${x + 10} ${y + 30}H${x + w - 10}`, { s: RULE, w: 3, cap: 'butt' }) + (pct > 0 ? ln(`M${x + 10} ${y + 30}H${n1(x + 10 + (w - 20) * clamp(pct))}`, { s: c, w: 3, cap: 'butt' }) : ''); return s; };
+  const bez = (p, u) => { const v = 1 - u; return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]); }, bezd = p => `M${p[0].map(n1)}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`;
+  const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
+
+  // Scenes run only while they are on screen
+  const scenes = []; let paused = calm;
+  const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
+  function scene(id, height, draw, o = {}) {
+    const el = $(id), s = { el, draw, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
+    s.size = () => { s.W = el.clientWidth; s.H = typeof height === 'function' ? height(s.W) : height; el.style.height = s.H + 'px'; s.paint(); };
+    s.paint = () => { if (s.W) el.innerHTML = `<svg viewBox="0 0 ${s.W} ${s.H}" width="${s.W}" height="${s.H}" aria-hidden="true">${draw(s.W, s.H, s.t)}</svg>`; };
+    scenes.push(s); s.size(); eye.observe(el); return s;
+  }
+  let was = 0;
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!paused) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => scenes.forEach(s => s.size()));
+  $('motion').onclick = () => { paused = !paused; $('motion').textContent = paused ? 'Play the drawings' : 'Pause the drawings'; }; if (calm) $('motion').textContent = 'Play the drawings';
+
+  // Five small moving marks, used all over the page
+  const mark = {
+    genie: (x, y, t) => { const u = (t * .8) % 1; return [2, 1, 0].map(i => { const q = i + u; return box(x - 9 - q * 5 + 5, y - 13 + q * 3, 22, 26 - q * 6 + 0, { r: 2, f: i ? CARD : G, o: i === 2 ? 1 - u : 1 }); }).join(''); },
+    atlas: (x, y, t) => { const a = t * .7, p = (X, Y, Z) => [x + (X * Math.cos(a) - Y * Math.sin(a)) * 13, y + (X * Math.sin(a) + Y * Math.cos(a)) * 6 - Z * 10], b = [[-1, -1], [1, -1], [1, 1], [-1, 1]]; return ln(poly([...b, b[0]].map(q => p(...q, 1))) + 'Z', { f: A }) + ln(poly([...b, b[0]].map(q => p(...q, -1))) + b.map(q => poly([p(...q, 1), p(...q, -1)])).join('')); },
+    cosmos: (x, y, t) => { const u = (t * .6) % 1, v = u < .4 ? smooth(u / .4) * 5 : 5 + smooth(clamp((u - .4) / .5)) * 11; return ln(`M${x - 17} ${y + 9}H${x + 18}`) + ln(`M${n1(x - 17 + Math.min(v, 5))} ${y - 9}v17`, { w: 3 }) + disc(x - 7 + v, y + 1, 7, C); },
+    jepa: (x, y, t) => { const u = (t * .5) % 1, k = 1 - smooth(clamp(u / .7)); return dot(x + 5, y - 3, 11, 'none', { s: INK, w: 1.5, dash: '3 4' }) + disc(x + 5 - 20 * k, y - 3 + 13 * k * k, 6, J); },
+    axiom: (x, y, t) => { const u = (t * .45) % 1, v = .15 + .8 * smooth(clamp((u - .2) / .5)); return box(x - 17, y - 12, 34, 24, { r: 3, f: CARD }) + tx(x - 11, y - 1, u < .4 ? '?' : '&#10003;', { z: 10, b: 700 }) + ln(`M${x - 11} ${y + 6}H${x + 11}`, { s: RULE, w: 3, cap: 'butt' }) + ln(`M${x - 11} ${y + 6}H${n1(x - 11 + 22 * v)}`, { s: X, w: 3, cap: 'butt' }); }
+  };
+  document.querySelectorAll('[data-mark]').forEach((e, i) => { e.id = 'mk' + i; scene(e.id, 40, (W, H, t) => mark[e.dataset.mark](W / 2, 20, t)); });
+  const FIVE = [['genie', 'Genie', 'dreams it', G], ['atlas', 'Atlas', 'builds it', A], ['cosmos', 'Cosmos', 'rehearses it', C], ['jepa', 'JEPA', 'anticipates it', J], ['axiom', 'AXIOM', 'investigates it', X]];
+
+  scene('sc-hero', W => W < 520 ? 336 : 372, (W, H, t) => {
+    const m = W < 520, pw = m ? 92 : 168, ph = pw * .72, px = m ? 14 : 32, py = H / 2 - ph / 2 - 8, sx = m ? W - 148 : W - 200, u = (t % 5) / 5; let s = '';
+    FIVE.forEach(([id, n, v, c], i) => {
+      const y = 40 + i * (H - 80) / 4, y0 = H / 2 - 8 + (i - 2) * (m ? 8 : 13), p = [[px + pw, y0], [mix(px + pw, sx, .5), y0], [mix(px + pw, sx, .42), y], [sx - 28, y]], q = clamp((u - i * .05) / .5), e = smooth(q), d = bezd(p);
+      s += ln(d); if (q > 0 && q < 1) { const b = bez(p, e); s += ln(d, { s: c, w: 3, x: ` pathLength="100"`, dash: `${n1(Math.min(18, e * 100))} 200" stroke-dashoffset="${n1(-Math.max(0, e * 100 - 18))}` }) + disc(b[0], b[1], 7, c); }
+      const pop = q >= 1 ? 1 + .12 * Math.exp(-(u * 5 - (i * .05 + .5) * 5) * 4) : 1;
+      s += `<g transform="translate(${sx} ${n1(y)}) scale(${pop.toFixed(3)}) translate(${-sx} ${n1(-y)})">${mark[id](sx, y, t)}</g>` + tx(sx + 30, y - 2, n, { z: m ? 14 : 16, b: 600 }) + tx(sx + 30, y + 15, v, { c: SOFT, z: m ? 12 : 13, b: 400 });
+    });
+    const k = pw / 168; s += box(px, py, pw, ph, { f: CARD, r: 5 }) + ln(`M${px + 24 * k} ${py + 74 * k}H${px + 118 * k}M${px + 36 * k} ${py + 74 * k}V${py + 106 * k}M${px + 106 * k} ${py + 74 * k}V${py + 106 * k}M${px + 12 * k} ${py + 106 * k}H${px + 156 * k}`) + disc(px + 98 * k, py + 61 * k, 12 * k, INK) + ln(`M${px + 122 * k} ${py + 56 * k}q${14 * k} 0 ${22 * k} ${22 * k}`, { dash: '3 4', s: SOFT });
+    return s + cap(px + pw / 2, py + ph + 20, 'One photo', { a: 'middle', c: SOFT });
+  }, { still: 1.4 });
+
+  // One ball, five brains
+  const at = t => { t = clamp(t); if (t < .5) return [30 + 140 * t, 47]; const u = (t - .5) / .5; return [100 + 64 * u, 47 + 72 * u * u]; }, TABLE = 'M16 58H100M26 58V129M90 58V129', still = (t, c) => ln(TABLE) + disc(...at(t), 9, c);
+  const cards = {
+    real: ['What really happens', 'A ball rolls off a table.', t => ln('M8 130H192') + still(t, CARD)],
+    genie: ['Genie', 'The next frame, live.', t => [2, 1, 0].map(i => `<g transform="translate(${50 - i * 21} ${26 - i * 11}) scale(.68)" opacity="${1 - i * .3}">${box(4, 6, 190, 136, { f: CARD, r: 5, s: i ? INK : G, w: i ? 1.8 : 3 })}${ln('M14 130H184', { w: 2 })}${still(t - i * .14, G)}</g>`).join('')],
+    atlas: ['Atlas', 'The place. You do the moving.', t => { const a = .5 + t * 1.1, P = (X, Y, Z) => { const x = X * Math.cos(a) - Y * Math.sin(a), y = X * Math.sin(a) + Y * Math.cos(a); return [100 + x * 58, 84 + y * 24 - Z * 50]; }, l = (...p) => poly(p.map(q => P(...q)));
+      return ln(l([-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0],[-1,-1,0]) + l([-1,-1,0],[-1,-1,1.2]), { s: SOFT, w: 1.2 }) + ln(l([-.5,-.35,.55],[.5,-.35,.55],[.5,.35,.55],[-.5,.35,.55],[-.5,-.35,.55]) + 'Z', { f: CARD }) + ln(l([.5,-.35,0],[.5,-.35,.55]) + l([.5,.35,0],[.5,.35,.55]) + l([-.5,.35,0],[-.5,.35,.55])) + disc(...P(.1, 0, .74), 8, A); }],
+    cosmos: ['Cosmos', 'Your push, then the result.', t => { const [x, y] = at(t), g = Math.min(x, 88) - 14, d = poly([...Array(9)].map((_, i) => at(t + i * .05))); return ln('M8 130H192' + TABLE) + ln(d, { s: C, dash: '4 5' }) + ln(`M${n1(g)} 34v24`, { w: 4 }) + ln(`M${n1(g - 16)} 46h12`) + ln(`M${n1(g + 6)} 20h24m-6 -5l6 5l-6 5`, { s: C, w: 2 }) + tx(g + 37, 24, 'push', { z: 12 }) + disc(x, y, 9, C); }],
+    jepa: ['JEPA', 'A spot on a map of meaning.', t => { const Q = [[44, 36], [150, 58], [70, 112]], k = t < .5 ? smooth(clamp((t - .3) / .2)) * .5 : .5 + smooth(clamp((t - .5) / .4)) * .5, i = k < .5 ? 0 : 1, v = i ? (k - .5) * 2 : k * 2, p = [0, 1].map(d => mix(Q[i][d], Q[i + 1][d], v));
+      return box(6, 6, 188, 130, { f: PANEL, s: 'none', w: 0, r: 8 }) + ln(poly(Q), { dash: '2 6', s: SOFT }) + [[-14,-6],[-6,8],[12,-9],[14,7]].map(([a, b]) => Q.map(q => dot(q[0] + a, q[1] + b, 3.4, CARD, { s: INK, w: 1.2 })).join('')).join('') + tx(66, 30, 'on table', { z: 12, c: SOFT }) + tx(150, 88, 'falling', { z: 12, c: SOFT, a: 'middle' }) + tx(92, 124, 'on floor', { z: 12, c: SOFT }) + disc(...p, 9, J); }],
+    axiom: ['AXIOM', 'A list of things, and doubt.', t => { const [x, y] = at(t), s = Math.exp(-(((t - .56) / .07) ** 2)) + .5 * Math.exp(-(((t - 1) / .04) ** 2)) + .05, b = (l, v, r, c) => tx(8, r + 5, l, { z: 12, c: SOFT }) + ln(`M78 ${r}H192`, { s: RULE, w: 6, cap: 'butt' }) + ln(`M78 ${r}H${n1(78 + 114 * clamp(v, .01))}`, { s: c, w: 6, cap: 'butt' });
+      return tx(8, 24, 'Object 1: ball', { z: 13, b: 600 }) + b('across', (x - 20) / 150, 48, INK) + b('height', (126 - y) / 80, 74, INK) + b('surprise', s, 106, X); }]
+  };
+  $('brains').innerHTML = Object.entries(cards).map(([k, c]) => `<div class="brain"><b>${c[0]}</b><small>${c[1]}</small><div data-b="${k}"></div></div>`).join('');
+  let auto = !calm, tb = 0;
+  function brains() { const t = $('t').value / 100; $('tv').textContent = t < .5 ? 'rolling' : t < 1 ? 'falling' : 'landed'; for (const k in cards) document.querySelector(`[data-b="${k}"]`).innerHTML = `<svg viewBox="0 0 200 142" aria-hidden="true">${cards[k][2](t)}</svg>`; $('roll').textContent = auto ? 'Pause' : 'Roll the ball'; }
+  $('t').oninput = () => { auto = false; brains(); }; $('roll').onclick = () => { auto = !auto; if (auto && $('t').value >= 100) tb = 0; else tb = $('t').value / 25; brains(); }; brains();
+  const drive = { el: $('brains'), t: 0, until: Infinity, on: false, seen: true, size() {}, paint() { if (!auto) return; tb += .0166; if (tb > 5.2) tb = 0; $('t').value = Math.min(100, tb * 25); brains(); } }; scenes.push(drive); eye.observe(drive.el);
+
+  scene('sc-genie', W => W < 520 ? 268 : 346, (W, H, t) => {
+    const m = W < 520, P = 1.7, n = Math.floor(t / P), p = t / P - n, sh = seg(p, .72, 1), k = .8, xr = W - (m ? 84 : 128), a = W * (m ? .175 : .172), fh = m ? 112 : 172, base = H - (m ? 66 : 70); let s = '';
+    const pic = (j, w, h) => { const u = ((j % 8) + 8) % 8 / 7, bx = w * (.2 + .6 * u), by = h * (.72 - .42 * Math.sin(u * Math.PI)); return ln(`M0 ${n1(h * .84)}H${w}`, { w: 1.2 }) + disc(bx, by, w * .13, G); };
+    const X_ = q => xr - a * (1 - Math.pow(k, q)) / (1 - k), S_ = q => Math.pow(k, q);
+    for (let i = 7; i >= 0; i--) {
+      const q = i + sh, z = S_(q), w = 74 * fh / 142, old = clamp((q - 4) / .5), y = base - fh * z; if (q > 7.4) continue;
+      let g = '';
+      if (i) g = box(0, 0, w, fh, { f: CARD, r: 3, o: 1 - .65 * old, dash: old > .5 ? '4 5' : '', w: 1.5 / z }) + (old < 1 ? `<g opacity="${n1(10 * (1 - old)) / 10}">${pic(n - i, w, fh)}</g>` : '');
+      else { const c = 5, r = 7, u = clamp(p / .66) * c * r; g = box(0, 0, w, fh, { f: CARD, r: 3, s: G, w: 2.2 }); for (let e = 0; e < c * r; e++) { const o = (e * 13) % 35; if (o < u) g += `<rect x="${n1(e % c * w / c)}" y="${n1(Math.floor(e / c) * fh / r)}" width="${n1(w / c - .8)}" height="${n1(fh / r - .8)}" fill="${G}" opacity="${n1(100 * clamp(1 - (u - o) / 9, .1, .75)) / 100}"/>`; } g += `<g opacity="${n1(10 * seg(p, .5, .7)) / 10}">${pic(n, w, fh)}</g>`; }
+      s += `<g transform="translate(${n1(X_(q))} ${n1(y)}) scale(${z.toFixed(3)}) skewY(-9)">${g}</g>`;
+    }
+    const x4 = X_(4.4), x1 = X_(1) + 60 * S_(1) * fh / 142, top = m ? 30 : 34, arc = [[xr + 32, base - fh - 12], [xr + 10, top - 14], [X_(2.6) + 30, top - 14], [X_(2.6) + 18, base - fh * S_(2.6) - 16]], u = (t * .55) % 1, b = bez(arc, smooth(u));
+    s += ln(bezd(arc), { s: G }) + ln(`M${n1(arc[3][0] - 5)} ${n1(arc[3][1] - 7)}l5 8l6 -7`, { s: G }) + disc(b[0], b[1], 5.5, G) + dim(x4, base + 24, x1, base + 24, m ? 'Last 16 frames' : 'It remembers 16 frames, 1.6 seconds', G);
+    return s + cap(xr + (m ? 20 : 38), base + 28, m ? 'Next' : 'Next frame', { a: 'middle' }) + (m ? cap(12, 24, 'Drawn, then fed back in', { c: SOFT }) : cap(28, 34, 'Drawn, then fed back in', { c: SOFT }) + cap(28, base + 28, 'Forgotten', { c: SOFT })) + (m ? cap(12, base + 28, 'Lost', { c: SOFT }) : '');
+  }, { still: 1.9 });
+
+  const pts = []; for (let i = 0; i < 9; i++) for (let j = 0; j < 6; j++) pts.push([-.48 + i * .12, -.3 + j * .12, .44]); [[-.46, -.28], [.46, -.28], [.46, .28], [-.46, .28]].forEach(q => { for (let i = 0; i < 6; i++) pts.push([...q, .02 + i * .075]); }); for (let i = 0; i < 40; i++) { const z = 1 - 2 * (i + .5) / 40, r = Math.sqrt(1 - z * z), a = i * 2.4; pts.push([.12 + r * Math.cos(a) * .17, r * Math.sin(a) * .17, .63 + z * .17]); }
+  scene('sc-atlas', W => W < 520 ? 290 : 390, (W, H, t) => {
+    const m = W < 520, a = .62 + .3 * Math.sin(t * .4), S = m ? 104 : 168, cx = W / 2 + (m ? 0 : 30), cy = H * (m ? .62 : .63), P = (X, Y, Z) => [cx + (X * Math.cos(a) - Y * Math.sin(a)) * S, cy + (X * Math.sin(a) + Y * Math.cos(a)) * S * .42 - Z * S * .8], near = q => q[0] * Math.sin(a) + q[1] * Math.cos(a), l = (...q) => poly(q.map(v => P(...v))), cyc = t % 12, grow = seg(cyc, .2, 5.5) * (1 - seg(cyc, 11.4, 12)); let s = '';
+    s += ln(l([-1,-1,0],[1,-1,0],[1,1,0],[-1,1,0]) + 'Z', { f: CARD }) + ln(l([-1,-1,0],[1,-1,0],[1,-1,1],[-1,-1,1]) + 'Z', { f: CARD }) + ln(l([-1,-1,1],[-1,1,1],[-1,1,0]), { dash: '5 6', s: SOFT });
+    for (let i = 0; i < 14; i++) for (let j = 0; j < 7; j++) { const f = P(-.93 + i * .143, -1, .08 + j * .14), g = P(-1, -.93 + i * .143, .08 + j * .14); if (hash(i * 9 + j) < grow * 1.05) s += dot(...f, 1.7, INK); s += dot(...g, 1.7, 'none', { s: SOFT, w: .8 }); }
+    s += ln(l([-.48,-.3,.44],[.48,-.3,.44],[.48,.3,.44],[-.48,.3,.44]) + 'Z' + [[-.46,-.28],[.46,-.28],[.46,.28],[-.46,.28]].map(q => l([...q, 0], [...q, .44])).join(''), { s: A, w: 1, o: .55 });
+    const cam = [[1.32, -.1, .55], [.75, 1.25, .7], [-.45, 1.38, .55]], on = Math.floor(t / 1.3) % 3;
+    pts.map((q, i) => [near(q), q, i]).sort((u, v) => u[0] - v[0]).forEach(([, q, i]) => { if (hash(i + 3) < grow * 1.05) s += dot(...P(...q), m ? 2.6 : 3.6, A, { s: CARD, w: .7 }); });
+    cam.forEach((c, i) => { const o = P(...c), g = P(0, 0, .45), an = Math.atan2(g[1] - o[1], g[0] - o[0]), e = (r, d) => [o[0] + r * Math.cos(an + d), o[1] + r * Math.sin(an + d)], far = Math.hypot(g[0] - o[0], g[1] - o[1]); if (i === on) s += ln(poly([o, e(far, .28), e(far, -.28)]) + 'Z', { f: A, fo: .12, s: 'none', w: 0 }) + ln(poly([e(far, .28), o, e(far, -.28)]), { s: A, dash: '3 5' }); s += ln(poly([o, e(m ? 20 : 26, .45), e(m ? 20 : 26, -.45)]) + 'Z', { f: i === on ? A : CARD }) + dot(...o, m ? 4 : 5, INK); });
+    const f = P(.35, -1, 1), g = P(-1, .35, 1), views = Math.max(1, Math.round(128 * grow));
+    return s + (m ? cap(W - 10, 20, 'Filmed wall', { a: 'end' }) + cap(10, 20, 'Guessed wall', { c: SOFT }) : cap(f[0] + 6, f[1] - 14, 'Filmed wall') + cap(g[0] - 6, g[1] - 14, 'Guessed wall', { a: 'end', c: SOFT })) + hud(m ? 10 : 20, H - (m ? 60 : 66), m ? 122 : 170, [['Views', views], ['Cleaning steps', '8']], views / 128, A);
+  }, { still: 6 });
+
+  scene('sc-cosmos', W => W < 520 ? 290 : 318, (W, H, t) => {
+    const m = W < 520, bw = m ? 76 : 128, L = m ? 10 : 24, y1 = m ? 78 : 84, y2 = H - (m ? 78 : 80), gy = (y1 + y2) / 2, xs = [0, 1, 2].map(i => mix(L + bw + (m ? 30 : 58), W - L - bw - (m ? 30 : 58), i / 2)), cyc = t % 6; let s = '';
+    s += ln(`M${L + bw} ${y1}H${W - L - bw}M${L + bw} ${y2}H${W - L - bw}`) + xs.map(x => ln(`M${n1(x)} ${y1}V${y2}`, { s: C, dash: '2 6' })).join('');
+    s += ln(`M${n1(xs[0] - 34)} ${gy + 9}h${n1(xs[2] - xs[0] + 54)}l16 -18h${n1(-(xs[2] - xs[0] + 54))}Z`, { f: CARD, fo: .82 });
+    xs.forEach((x, i) => { const a = .5 + i * 1.1, d = seg(cyc, a, a + .9); if (d > 0 && d < 1) s += disc(x, mix(y1, y2, d), 6, C); const b = seg(cyc, a + 1, a + 1.45), c = seg(cyc, a + 1.45, a + 1.9); if (b > 0 && c < 1) s += disc(x + 10, mix(y2 - 14, gy + 17, b - c), 5, SOFT) + (b === 1 && c < .4 ? ln(`M${n1(x + 2)} ${gy + 9}h16`, { w: 3 }) : ''); });
+    [0, 1].forEach(k => { const u = ((t + k * 3) % 6) / 6; s += dot(mix(L + bw, W - L - bw, u), y1, 3.5) + dot(mix(L + bw, W - L - bw, u), y2, 3.5); });
+    xs.forEach((x, i) => { const hot = Math.abs(cyc - (.5 + i * 1.1)) < .35; s += disc(x, y1, m ? 11 : 14, C) + disc(x, y2, m ? 11 : 14, hot ? C : CARD); });
+    const bx = (x, y, a, b) => box(x, y - 27, bw, 54, { f: CARD }) + tx(x + bw / 2, y - 2, a, { a: 'middle', z: m ? 11.5 : 13 }) + tx(x + bw / 2, y + 15, b, { a: 'middle', z: m ? 11.5 : 13 });
+    s += bx(L, y1, 'Words', 'and video') + bx(W - L - bw, y1, 'An answer', 'or a plan') + bx(L, y2, 'Static', 'and a move');
+    const vx = W - L - bw, clean = seg(cyc, 1.2, 5), cs = m ? 8 : 10, r = 54 / cs | 0; s += box(vx, y2 - 27, bw, 54, { f: CARD }); s += `<g opacity="${n1(10 * clean) / 10}">${ln(`M${vx + 10} ${y2 + 16}H${vx + bw - 10}`)}${disc(vx + mix(18, bw - 18, (t * .3) % 1), y2 + 5, 8, C)}</g>`;
+    for (let i = 0; (i + 1) * cs < bw - 4; i++) for (let j = 0; j < r; j++) if (hash(i * 31 + j * 7) > clean) s += `<rect x="${n1(vx + 3 + i * cs)}" y="${n1(y2 - 24 + j * cs)}" width="${cs - 2}" height="${cs - 2}" fill="${INK}" opacity="${n1(100 * (.12 + .5 * hash(i * 5 + j * 17 + Math.floor(t * 9)))) / 100}"/>`;
+    return s + tx(L, y1 - 44, 'The thinker', { z: 15, b: 600 }) + (m ? '' : tx(L + 92, y1 - 44, 'reads and plans', { c: SOFT, b: 400 })) + tx(L, y2 + 52, 'The painter', { z: 15, b: 600 }) + (m ? '' : tx(L + 92, y2 + 52, 'turns static into video and robot moves', { c: SOFT, b: 400 })) + (m ? cap(W - L, y2 + 52, 'Glass: one way', { a: 'end', c: SOFT }) : cap(L, gy + 4, 'One-way glass', { c: SOFT }));
+  }, { still: 3.3 });
+
+  scene('sc-jepa', W => W < 520 ? 420 : 316, (W, H, t) => {
+    const m = W < 520, L = m ? 14 : 28, pw = m ? 190 : 232, ph = pw * .74, py = m ? 40 : 54, c = 6, r = 5, cw = pw / c, ch = ph / r, u = (t % 9) / 9, tr = clamp(u / .86); let s = '';
+    const bx = L + pw * (.1 + .72 * tr), by = py + ph * (.66 - .5 * Math.sin(tr * Math.PI)); s += `<clipPath id="jc"><rect x="${L}" y="${py}" width="${pw}" height="${n1(ph)}" rx="6"/></clipPath>` + box(L, py, pw, ph, { f: CARD }) + `<g clip-path="url(#jc)">` + ln(`M${L} ${n1(py + ph * .84)}H${L + pw}`); s += disc(bx, by, m ? 11 : 13, J);
+    for (let i = 1; i < c; i++) s += ln(`M${n1(L + i * cw)} ${py}v${n1(ph)}`, { s: RULE, w: 1 }); for (let j = 1; j < r; j++) s += ln(`M${L} ${n1(py + j * ch)}h${pw}`, { s: RULE, w: 1 });
+    [[2, 0, 2, 2], [4, 2, 1, 3], [0, 3, 1, 1]].forEach(([i, j, w, h]) => s += `<rect x="${n1(L + i * cw)}" y="${n1(py + j * ch)}" width="${n1(w * cw)}" height="${n1(h * ch)}" fill="${INK}"/>`); s += '</g>' + box(L, py, pw, ph);
+    const mx = m ? L : L + pw + 74, my = m ? py + ph + 54 : py, mw = W - L - mx, mh = m ? H - my - 20 : ph, Q = [[.16, .7], [.5, .2], [.84, .66]], k = tr < .5 ? 0 : 1, v = smooth(k ? (tr - .5) * 2 : tr * 2), q = [0, 1].map(d => mix(Q[k][d], Q[k + 1][d], v)), tp = [mx + q[0] * mw, my + q[1] * mh], miss = .05 + .4 * Math.pow(1 - tr, 1.6), gp = [tp[0] - miss * mw * .42, tp[1] + miss * mh * .72 * (m ? .7 : 1)];
+    s += m ? ln(`M${L + pw - 14} ${n1(py + ph + 12)}v28m-6 -7l6 7l6 -7`) : ln(`M${L + pw + 18} ${n1(py + ph / 2)}h38m-7 -6l7 6l-7 6`);
+    s += box(mx, my, mw, mh, { f: CARD }); Q.forEach((p, i) => { for (let e = 0; e < 6; e++) s += dot(mx + p[0] * mw + (hash(e + i * 9) - .5) * 48, my + p[1] * mh + (hash(e * 3 + i * 5) - .5) * 34, 3.4, PANEL, { s: SOFT, w: 1 }); });
+    s += cap(mx + 12, my + mh - 10, 'Ball rising', { c: SOFT, z: 9.5 }) + cap(mx + mw / 2, my + 14, 'Ball at the top', { a: 'middle', c: SOFT, z: 9.5 }) + cap(mx + mw - 12, my + mh - 10, 'Ball falling', { a: 'end', c: SOFT, z: 9.5 });
+    s += ln(poly([gp, tp]), { s: J, w: 2 }) + disc(...tp, 9, CARD) + disc(...gp, 9, J) + tx(gp[0] - 14, gp[1] + 18, 'guess', { a: 'end', z: 12, b: 600, halo: CARD }) + tx(tp[0] + 15, tp[1] - 8, 'truth', { z: 12, b: 600, halo: CARD });
+    s += tx(L, py - 16, 'What it sees', { z: 15, b: 600 }) + tx(mx, my - 16, 'A map of meaning', { z: 15, b: 600 });
+    return s + (m ? '' : cap(L, py + ph + 26, 'Black squares are hidden from it', { c: SOFT }) + hud(W - L - 190, py + ph + 14, 190, [['Miss', miss.toFixed(2)]], 1 - miss / .45, J));
+  }, { still: 3.2 });
+
+  scene('sc-axiom', W => W < 520 ? 270 : 300, (W, H, t) => {
+    const m = W < 520, L = m ? 10 : 24, g = m ? 8 : 16, cw = (W - 2 * L - 2 * g) / 3, cy = H - (m ? 100 : 108), c = t % 9, go = seg(c, 1.2, 3), open = seg(c, 3.2, 4.4), know = seg(c, 4, 5.8) * (1 - seg(c, 8.4, 9)), sure = [95, 88, Math.round(mix(18, 91, know))], X_ = i => L + cw / 2 + i * (cw + g), oy = m ? 88 : 100; let s = '';
+    s += disc(X_(0), oy, m ? 15 : 19, X); const tw = m ? 34 : 50; s += ln(`M${X_(1) - tw} ${oy - 16}h${2 * tw}M${X_(1) - tw + 12} ${oy - 16}v38M${X_(1) + tw - 12} ${oy - 16}v38`);
+    const b = m ? 24 : 30, x = X_(2), lid = open * (1 - seg(c, 8.4, 9)); if (lid > .3) s += disc(x, oy - 4 - 26 * lid, m ? 9 : 11, CARD); s += box(x - b, oy - 14, 2 * b, 38, { f: CARD, r: 3 }) + `<g transform="rotate(${n1(-38 * lid)} ${n1(x - b)} ${oy - 14})">${ln(`M${n1(x - b - 4)} ${oy - 14}h${2 * b + 8}`, { w: 3 })}</g>` + tx(x, oy + 11, know > .5 ? 'a cup' : '?', { a: 'middle', z: 13, b: 600 });
+    [0, 1, 2].forEach(i => { s += ln(`M${n1(X_(i))} ${oy + 30}V${cy}`, { dash: '2 5', s: SOFT }) + box(X_(i) - cw / 2, cy, cw, 78, { f: CARD }) + tx(X_(i) - cw / 2 + 12, cy + 23, ['Ball', 'Table', know > .5 ? 'Cup' : m ? 'In the box' : 'Something in the box'][i], { z: m ? 12.5 : 14, b: 600 }); const x0 = X_(i) - cw / 2 + 12, w = cw - 24; s += ln(`M${n1(x0)} ${cy + 39}h${n1(w)}`, { s: RULE, w: 6, cap: 'butt' }) + ln(`M${n1(x0)} ${cy + 39}h${n1(w * sure[i] / 100)}`, { s: X, w: 6, cap: 'butt' }) + cap(x0, cy + 63, sure[i] + '% sure', { c: SOFT }); });
+    const p = [[X_(0) + 6, oy - 26], [X_(0) + 40, 14], [X_(2) - 60, 6], [X_(2) - 8, oy - 38]], q = bez(p, go).map((v, i) => v + open * (i ? 2 : m ? 34 : 50)), out = 1 - seg(c, 8.4, 9); s += ln(bezd(p), { dash: '2 6', s: X });
+    s += `<g opacity="${n1(10 * out) / 10}">${dot(q[0], q[1] - 4, 12, CARD, { s: INK, w: 2, fo: .7 })}${ln(`M${n1(q[0] + 8.5)} ${n1(q[1] + 4.5)}l9 9`, { w: 4 })}</g>`;
+    return s + (m ? '' : cap(W / 2, 52, go < 1 ? 'Least sure about the box. Go and look.' : know > .9 ? 'Doubt gone. Find the next one.' : 'Looking', { a: 'middle' }));
+  }, { still: 2.4 });
+
+  // Training cost, log scale
+  const costs = [['V-JEPA 2', .126, .23, '$0.13M to $0.23M', J], ['First Genie, 2024', .19, .42, '$0.19M to $0.42M', G], ['Cosmos 3, 16B', 13, 22, '$13M to $22M', C], ['Cosmos 3, 64B', 21, 36, '$21M to $36M', C], ['Cosmos 1 family, at most', 44, 80, '$44M to $80M', C], ['Atlas, Genie 3, Genie 4', 0, 0, 'not published', '']];
+  scene('sc-cost', W => W < 520 ? 372 : 330, (W, H, t) => {
+    const m = W < 520, L = m ? 16 : 210, R_ = W - (m ? 20 : 34), x = v => L + (R_ - L) * Math.log10(v / .1) / 3, rh = m ? 54 : 46, y0 = m ? 26 : 34; let s = '';
+    [[.1, '$0.1M'], [1, '$1M'], [10, '$10M'], [100, '$100M']].forEach(([v, l], i) => s += ln(`M${n1(x(v))} 14V${H - 34}`, { s: RULE, w: 1 }) + tx(x(v), H - 14, l, { a: i ? i > 2 ? 'end' : 'middle' : 'start', z: 12, c: SOFT }));
+    costs.forEach(([n, a, b, l, c], i) => { const y = y0 + i * rh, u = seg(t, .15 * i, .15 * i + .9); s += m ? tx(16, y, n, { b: 600 }) + tx(W - 16, y, l, { a: 'end', c: SOFT, z: 12 }) : tx(24, y + 5, n, { b: 600 }); if (c) { const w = (x(b) - x(a)) * u, Y = m ? y + 10 : y - 8; s += box(x(a) - 2, Y + 3, w, 16, { f: INK, r: 8 }) + box(x(a), Y, w, 16, { f: c, r: 8 }); if (!m) s += x(b) > W * .62 ? tx(x(a) - 12, y + 5, l, { a: 'end', c: SOFT, o: u }) : tx(x(b) + 12, y + 5, l, { c: SOFT, o: u }); } else if (!m) s += tx(L + 8, y + 5, l, { c: SOFT }); });
+    return s;
+  }, { until: 2.6 });
+
+  scene('sc-error', W => W < 520 ? 260 : 300, (W, H, t) => {
+    const V = [[2, .420], [4, .343], [8, .278], [16, .227], [32, .192], [64, .169], [128, .147]], L = 48, R_ = W - 34, b = H - 54, x = i => L + 18 + (R_ - L - 26) * i / 6, y = v => b - (b - 24) * v / .45, u = clamp(t / 1.8) * 6; let s = '';
+    [0, .1, .2, .3, .4].forEach(v => s += ln(`M${L} ${n1(y(v))}H${R_}`, { s: v ? RULE : INK, w: v ? 1 : 1.5 }) + tx(L - 10, y(v) + 4, v || '0', { a: 'end', z: 12, c: SOFT }));
+    const q = V.map(([, v], i) => [x(i), y(v)]), f = Math.floor(u), part = q.slice(0, f + 1); if (f < 6) part.push([mix(q[f][0], q[f + 1][0], u - f), mix(q[f][1], q[f + 1][1], u - f)]);
+    s += ln(poly(part), { s: A, w: 2.5 }); q.forEach((p, i) => { if (i <= u) s += `<g>${disc(...p, 6, A)}<title>${V[i][0]} photos: ${V[i][1].toFixed(3)}</title></g>`; s += tx(p[0], b + 20, V[i][0], { a: 'middle', z: 12, c: SOFT }); });
+    return s + tx(q[0][0] + 14, q[0][1] - 4, '0.420', { b: 600 }) + (u > 5.9 ? tx(q[6][0], q[6][1] - 16, '0.147', { a: 'middle', b: 600 }) : '') + cap((L + R_) / 2, H - 10, 'Photos you give it', { a: 'middle', c: SOFT });
+  }, { until: 2.4 });
+
+  // Walk the house: how much is still remembered
+  function remembered(walkSec, memorySec) { return Math.min(1, memorySec / walkSec); }
+  const names = ['Entry','Living','Dining','Kitchen','Laundry','Bed 1','Bath','Bed 2'], pos = i => i < 4 ? [i, 0] : [7 - i, 1]; let mem = 8;
+  const walkS = scene('c', W => W < 520 ? 210 : 268, (W, H, t) => {
+    const share = remembered(+$('w').value * 60, mem), u = Math.min(1, (t % 11) / 9), cw = (W - 8) / 4, ch = (H - 8) / 2, p = u * 8, tail = p - share * 8, m = W < 520; let s = '';
+    names.forEach((n, i) => { const [c, r] = pos(i), x = 4 + c * cw, y = 4 + r * ch, a = clamp(tail - i), b = clamp(p - i), w = (b - a) * cw, been = p >= i + .02; s += box(x, y, cw, ch, { f: CARD, r: 0, s: 'none', w: 0 }) + (w > 0 ? `<rect x="${n1(r ? x + cw - b * cw : x + a * cw)}" y="${n1(y)}" width="${n1(w)}" height="${n1(ch)}" fill="${G}" opacity=".85"/>` : ''); s += box(x, y, cw, ch, { r: 0 }) + tx(x + 12, y + 24, n, { b: 600, z: m ? 12 : 14, c: INK }) + (been && b - a < .98 ? tx(x + 12, y + 41, b - a > .02 ? 'partly' : 're-imagined', { c: SOFT, z: m ? 10.5 : 12, b: 400 }) : ''); });
+    [0, 1, 2].forEach(c => [0, 1].forEach(r => s += ln(`M${n1(4 + (c + 1) * cw)} ${n1(4 + r * ch + ch * .56)}v${n1(ch * .26)}`, { s: CARD, w: 4, cap: 'butt' }))); s += ln(`M${n1(4 + 3 * cw + cw * .38)} ${n1(4 + ch)}h${n1(cw * .24)}`, { s: CARD, w: 4, cap: 'butt' });
+    const i = Math.min(7, Math.floor(p)), [c, r] = pos(i), f = clamp(p - i), wx = 4 + (r ? c + 1 - f : c + f) * cw, wy = 4 + r * ch + ch * .69; return s + box(3, 3, W - 6, H - 6, { r: 3, w: 2 }) + disc(clamp(wx, 16, W - 16), wy, m ? 8 : 10, INK);
+  }, { still: 9.5 });
+  function walk() { const s = remembered(+$('w').value * 60, mem); $('wv').textContent = $('w').value + ' min'; $('out').textContent = s === 1 ? 'At the end of the walk, 100% of the house is still there.' : 'At the end of the walk, ' + (s * 100).toFixed(1) + '% of the house is still in memory. Turn back and the rest is redrawn from scratch.'; document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', +b.dataset.m === mem)); walkS.paint(); }
+  document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { mem = +b.dataset.m; if (!paused) walkS.t = 0; walk(); }); $('w').oninput = walk; walk();
+
+  // Golf swing: two levers and a hinge
+  const swing = { arm: 0.65, club: 1.14, armRate: 15, wristRate: 22.3 }, T = 0.258, MPH = 2.23694;
+  function clubSpeed(s) { return s.armRate * (s.arm + s.club) + s.wristRate * s.club; }
+  function ease(t, from, rate, dur) { const u = clamp(t / dur); return from * (2*u*u*u - 3*u*u + 1) - rate * dur * (u*u*u - u*u); }
+  function pose(t, hx, hy, S, sw = swing) {
+    const a = ease(t, 2.7, sw.armRate, T), c = a + ease(t - 0.1, 1.6, sw.wristRate, T - 0.1), px = hx - S * sw.arm * Math.sin(a), py = hy + S * sw.arm * Math.cos(a);
+    return { h: [hx, hy], p: [px, py], q: [px - S * sw.club * Math.sin(c), py + S * sw.club * Math.cos(c)] };
+  }
+  const path = (hx, hy, S, a = 0, b = T, sw) => poly([...Array(61)].map((_, i) => pose(a + (b - a) * i / 60, hx, hy, S, sw).q));
+  const body = (p, o = {}) => ln(poly([p.p, p.q]), { w: (o.k || 1) * 2.5, s: o.s, o: o.o }) + ln(poly([p.h, p.p]), { w: (o.k || 1) * 8, s: o.s, o: o.o });
+  let swingAt = 0;
+  const golfS = scene('g', W => W < 520 ? 456 : 448, (W, H, t) => {
+    const m = W < 520, S = m ? 92 : 122, hx = m ? W * .52 : W * .56, hy = m ? 236 : 206, fps = +$('f').value, c = (t - swingAt) % 4.6, now = c < 2.7 ? T * clamp((c - .35) / 2.35) : T, v = clubSpeed(swing), gy = hy + S * 1.79 + 13; let s = '', n = 0; const F = [];
+    for (let q = T; q >= 0; q -= 1 / fps) F.unshift(q); n = F.length;
+    s += ln(`M${m ? 10 : 24} ${n1(gy)}H${W - (m ? 10 : 24)}`) + ln(path(hx, hy, S), { s: SOFT, dash: '2 6' });
+    const seen = F.filter(q => q <= now + 1e-6), gh = Math.max(.06, Math.min(.2, 3 / n)); seen.forEach(q => { const p = pose(q, hx, hy, S); s += ln(poly([p.p, p.q]), { w: 1.5, o: gh * 1.6 }) + ln(poly([p.h, p.p]), { w: 6, o: gh, cap: 'butt' }); });
+    const last = F[n - 2] ?? 0, blind = now >= T; if (blind) s += ln(path(hx, hy, S, last, T), { s: A, w: 4 });
+    const p = pose(now, hx, hy, S), roll = blind ? clamp((c - 2.7) / .5) : 0; s += disc(hx - 8 + roll * W * .6, gy - 7, 6, CARD);
+    s += body(p) + disc(hx, hy, m ? 8 : 10, CARD) + disc(...p.p, m ? 5 : 6, CARD); const rr = fps > 150 ? 3 : fps > 80 ? 4.5 : 7; seen.forEach(q => { const d = pose(q, hx, hy, S).q; s += rr > 4 ? disc(...d, rr, A) : dot(...d, rr, A); });
+    if (!blind) s += ln(`M${n1(p.q[0] - 5)} ${n1(p.q[1] - 5)}h10v10h-10Z`, { f: INK });
+    if (blind) { const g = pose((last + T) / 2, hx, hy, S).q, l = v / fps, q = l >= 1 ? l.toFixed(2) + ' m unseen' : Math.round(l * 100) + ' cm unseen'; if (m) s += cap(hx, gy + 24, q + ' between frames', { a: 'middle', c: A, z: 11.5 }); else s += ln(`M${n1(g[0] - 8)} ${n1(g[1])}L150 ${n1(g[1] - 22)}`, { s: A }) + cap(24, g[1] - 44, q, { c: A, z: 12 }) + cap(24, g[1] - 28, 'between frames', { c: A, z: 10 }); }
+    if (!m) s += ln(`M${hx + 14} ${hy - 2}h46`, { s: SOFT }) + tx(hx + 66, hy + 2, 'shoulders', { c: SOFT, z: 12 });
+    const w = 100 * swing.wristRate * swing.club / v; return s + hud(m ? 10 : 24, 14, m ? 146 : 186, [['Club speed', Math.round(v * MPH * (blind ? 1 : Math.pow(clamp(now / T), 1.6))) + ' mph'], ['From the wrists', w.toFixed(0) + '%'], ['Frames caught', seen.length + ' of ' + n]], w / 100, A);
+  }, { still: 3.4 });
+  function golf() {
+    swing.armRate = +$('a').value; swing.wristRate = +$('r').value; const fps = +$('f').value, v = clubSpeed(swing), gap = v / fps; let n = 0; for (let t = T; t >= 0; t -= 1 / fps) n++;
+    $('fv').textContent = fps; $('av').textContent = swing.armRate.toFixed(1); $('rv').textContent = swing.wristRate.toFixed(1); document.querySelectorAll('[data-f]').forEach(b => b.classList.toggle('on', +b.dataset.f === fps));
+    $('gout').textContent = 'Club speed ' + (v * MPH).toFixed(0) + ' mph. ' + (gap >= 1 ? gap.toFixed(2) + ' m' : (gap * 100).toFixed(0) + ' cm') + ' between frames at impact. ' + n + ' frames in the downswing. Wrists supply ' + (100 * swing.wristRate * swing.club / v).toFixed(0) + '% of the speed.'; golfS.paint();
+  }
+  ['f','a','r'].forEach(i => $(i).oninput = golf);
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { $('f').value = b.dataset.f; swingAt = golfS.t; if (paused) swingAt = golfS.t - 3.4; golf(); });
+  $('play').onclick = () => { if (paused) { const t0 = performance.now(), b = golfS.t; (function step(q) { golfS.t = b + Math.min(3.4, (q - t0) / 1000); golfS.paint(); if (golfS.t < b + 3.4) requestAnimationFrame(step); })(t0); } swingAt = golfS.t; golf(); }; golf();
+
+  // The trick: five stops on a loop
+  scene('sc-trick', W => W < 520 ? 246 : 262, (W, H, t) => {
+    const m = W < 520, L = m ? 10 : 24, g = m ? 6 : 14, cw = (W - 2 * L - 4 * g) / 5, ch = m ? 74 : 104, y = m ? 46 : 38, ny = y + ch + 24, by = H - 30, cyc = t % 10, st = Math.min(4, Math.floor(cyc / 1.6)), back = seg(cyc, 8, 9.8), X_ = i => L + cw / 2 + i * (cw + g), D = { arm: .65, club: 1.14, armRate: 15, wristRate: 22.3 }; let s = '';
+    const S = m ? 16 : 24, sw = (cx, cy, q, o) => body(pose(q, cx, cy, S, D), { k: .55, ...o }), q = T * clamp(((t * .55) % 1.5));
+    ['Film', 'Measure', m ? 'Code' : 'Write code', 'Replay', 'Check'].forEach((n, i) => {
+      const x = X_(i) - cw / 2, cx = X_(i), cy = y + ch * .5, hot = cyc < 8 && i === st; if (hot) s += box(x - 3, y + 4, cw, ch, { f: A, r: 7 }); s += box(x, y, cw, ch, { f: CARD, r: 7 }) + tx(cx, y - 11, n, { a: 'middle', z: m ? 12 : 14, b: 600 });
+      if (i === 0) s += sw(cx, cy, q) + ln(`M${n1(x + 8)} ${y + 14}v-6h6M${n1(x + cw - 8)} ${y + 14}v-6h-6M${n1(x + 8)} ${y + ch - 14}v6h6M${n1(x + cw - 8)} ${y + ch - 14}v6h-6`) + (t % 1 < .6 ? dot(x + cw - 14, y + 15, 2.6, G) : '');
+      if (i === 1) { const p = pose(q, cx, cy, S, D); s += sw(cx, cy, q, { o: .22 }) + ln(poly([p.h, p.p, p.q]), { s: A }) + [p.h, p.p, p.q].map(v => dot(...v, 3.2, CARD, { s: A, w: 1.5 })).join(''); }
+      if (i === 2) [.55, .8, .4, .7, .5].forEach((w, j) => { const u = hot ? clamp((cyc - 3.2) * 4 - j) : 1, x0 = x + 12 + (j % 2) * (m ? 5 : 9); s += u > 0 ? ln(`M${n1(x0)} ${n1(y + 17 + j * (ch - 34) / 4)}h${n1((cw - 30) * w * u)}`, { w: m ? 3 : 4, s: j === 1 ? A : INK }) : ''; });
+      if (i === 3) s += sw(cx - 3, cy + 2, q, { s: SOFT, o: .45 }) + sw(cx, cy, q, { s: A });
+      if (i === 4) s += dim(x + 10, y + ch * .36, x + cw - 10, y + ch * .36, '', INK) + dim(x + 10, y + ch * .58, x + cw - 14, y + ch * .58, '', A) + tx(cx, y + ch - 12, m ? '117?' : '117 mph?', { a: 'middle', z: 11.5, b: 600 });
+      s += ln(`M${n1(cx)} ${y + ch}V${ny}`);
+    });
+    const r = 14, x0 = X_(0), x4 = X_(4), d = `M${n1(x0)} ${ny}H${n1(x4 + (m ? 12 : 24))}a${r} ${r} 0 0 1 ${r} ${r}V${by - r}a${r} ${r} 0 0 1 ${-r} ${r}H${n1(x0 - (m ? 12 : 24))}a${r} ${r} 0 0 1 ${-r} ${-r}V${ny + r}a${r} ${r} 0 0 1 ${r} ${-r}Z`; s += ln(d);
+    const Lx = x0 - (m ? 12 : 24) - r, Rx = x4 + (m ? 12 : 24) + r, h = by - ny, w = Rx - Lx, per = [x4 - (x4 - (Rx - x4)), 0], q1 = Rx - x4, tot = q1 + h + w + h + (x0 - Lx), z = back * tot; let bp;
+    if (cyc < 8) { const f = cyc / 1.6, i = Math.floor(f); bp = [mix(X_(i), X_(Math.min(4, i + 1)), seg(f - i, .62, 1)), ny]; } else bp = z < q1 ? [x4 + z, ny] : z < q1 + h ? [Rx, ny + z - q1] : z < q1 + h + w ? [Rx - (z - q1 - h), by] : z < tot - (x0 - Lx) ? [Lx, by - (z - q1 - h - w)] : [Lx + z - (tot - (x0 - Lx)), ny];
+    [0, 1, 2, 3, 4].forEach(i => s += dot(X_(i), ny, 5, CARD, { s: INK, w: 1.5 })); return s + disc(...bp, m ? 8 : 10, A) + cap(W / 2, by - 12, m ? 'No match? Fix the code, go again' : 'If the replay and the video disagree, fix the code and go again', { a: 'middle', c: SOFT, z: m ? 9.5 : 10.5 });
+  }, { still: 5.5 });
+
+  // Floor plan used by the tour and the error demo
+  const WALL = [[0,0],[340,0],[340,120],[210,120],[210,175],[0,175]], INNER = [[[120,0],[120,175]],[[120,80],[340,80]],[[230,0],[230,80]]], ROOMS = [['Living',0,0,120,175],['Kitchen',120,0,110,80],['Laundry',230,0,110,80],['Hall',120,80,90,95],['Bedroom',210,80,130,40]];
+  scene('sc-tour', W => W < 520 ? 330 : 380, (W, H, t) => {
+    const m = W < 520, k = m ? (W - 40) / 340 : 1.42, ox = m ? 20 : (W - 340 * k) / 2, oy = m ? 250 - 28 : 282, x = v => ox + v * k, y = v => oy - v * k, u = clamp((t % 12) / 9), order = [[0, 'Living', 60, 60], [1, 'Kitchen', 175, 40], [3, 'Hall', 165, 125], [4, 'Bedroom', 275, 100]], f = u * 4, i = Math.min(3, Math.floor(f)); let s = '';
+    ROOMS.forEach(([n, a, b, w, h], j) => { const g = order.findIndex(o => o[0] === j), done = g < 0 ? 0 : clamp(f - g); s += `<rect x="${n1(x(a))}" y="${n1(y(b + h))}" width="${n1(w * k)}" height="${n1(h * k)}" fill="${CARD}"/>`; if (g < 0) { let d = ''; for (let e = 12; e < w + h; e += 12) d += `M${n1(x(a + Math.min(e, w)))} ${n1(y(b + Math.max(0, e - w)))}L${n1(x(a + Math.max(0, e - h)))} ${n1(y(b + Math.min(e, h)))}`; s += ln(d, { s: SOFT, w: 1, o: .55 }); } else for (let e = 0; e < 60; e++) if (hash(e + j * 70) < done) s += dot(x(a + 8 + hash(e * 3 + j) * (w - 16)), y(b + 6 + hash(e * 7 + j * 2) * (h - 12)), 2, A); });
+    s += ln(poly(WALL.map(p => [x(p[0]), y(p[1])])) + 'Z' + INNER.map(l => poly(l.map(p => [x(p[0]), y(p[1])]))).join(''));
+    const lab = (a, b, n, c) => { const w = n.length * (m ? 6.6 : 7.4) + 12; return box(x(a) - w / 2, y(b) - 11, w, 19, { f: CARD, s: 'none', w: 0, r: 4 }) + tx(x(a), y(b) + 3, n, { a: 'middle', z: m ? 11.5 : 13, b: 600, c }); }; s += lab(60, 130, 'Living') + lab(175, 14, 'Kitchen') + lab(165, 160, 'Hall') + lab(m ? 296 : 300, 100, 'Bedroom') + lab(285, 40, m ? 'Not filmed' : 'Laundry: not filmed', SOFT);
+    const o = order[i], nx = order[Math.min(3, i + 1)], v = seg(f - i, .6, 1); s += disc(mix(x(o[2]), x(nx[2]), v), mix(y(o[3]), y(nx[3]), v), m ? 9 : 11, A);
+    const ty = H - 54, tw = W - 2 * (m ? 14 : 30), t0 = m ? 14 : 30; for (let e = 0; e < 16; e++) { const a = e / 16, on = a < u; s += box(t0 + a * tw, ty, tw / 16 - 3, 24, { f: on ? A : CARD, r: 2, w: 1.2 }); } const px = t0 + u * tw, sec = Math.round(u * 480); s += ln(`M${n1(px)} ${ty - 8}v40`, { w: 3 });
+    return s + cap(t0, H - 8, 'The video') + cap(clamp(px, t0 + 90, t0 + tw - 16), H - 8, String(Math.floor(sec / 60)).padStart(2, '0') + ':' + String(sec % 60).padStart(2, '0'), { a: 'middle', c: A }) + (m ? '' : hud(W - 200, 18, 176, [['Rooms with proof', Math.min(4, Math.floor(f + .02)) + ' of 5'], ['Left blank', '1']], Math.min(4, Math.floor(f + .02)) / 5, A));
+  }, { still: 9.8 });
+
+  // A twin is measured, and kept up to date
+  scene('sc-twin', W => W < 520 ? 286 : 320, (W, H, t) => {
+    const m = W < 520, S = m ? 46 : 84, cy = m ? 140 : 168, xs = [m ? 80 : 146, W - (m ? 92 : 176)], c = t % 9, real = seg(c, .8, 1.9) * (1 - seg(c, 8.2, 9)), twin = seg(c, 3.6, 4.9) * (1 - seg(c, 8.2, 9)), an = .72 + .1 * Math.sin(t * .5), P = (cx, X, Y, Z) => [cx + (X * Math.cos(an) - Y * Math.sin(an)) * S, cy + (X * Math.sin(an) + Y * Math.cos(an)) * S * .45 - Z * S * .8]; let s = '';
+    const house = (cx, g, o) => { const f = (q, e = {}) => ln(poly(q.map(p => P(cx, ...p))) + 'Z', { f: o.f, s: o.s, dash: o.dash, ...e }); let r = f([[-1,1,0],[1,1,0],[1,1,.8],[-1,1,.8]]) + f([[1,-1,0],[1,1,0],[1,1,.8],[1,0,1.4],[1,-1,.8]]) + f([[-1,1,.8],[1,1,.8],[1,0,1.4],[-1,0,1.4]], { f: o.roof }) + f([[-.25,1,0],[.2,1,0],[.2,1,.5],[-.25,1,.5]]) + f([[1,.25,.3],[1,-.3,.3],[1,-.3,.55],[1,.25,.55]]); if (g > .01) { const h = .6 * g; r += f([[1,-.8,0],[1.7,-.8,0],[1.7,.5,0],[1,.5,0]], { f: 'none' }) + f([[1,.5,0],[1.7,.5,0],[1.7,.5,h],[1,.5,h]], { f: o.add, fo: o.fo }) + f([[1.7,-.8,0],[1.7,.5,0],[1.7,.5,h],[1.7,-.8,h]], { f: o.add, fo: o.fo }) + f([[1,-.8,h],[1.7,-.8,h],[1.7,.5,h],[1,.5,h]], { f: o.add, fo: o.fo }); } return r; };
+    s += house(xs[0], real, { f: CARD, s: INK, roof: PANEL, add: G }) + house(xs[1], twin, { f: CARD, s: A, roof: PANEL, add: A, fo: .3 });
+    if (!m) for (let i = 0; i < 60; i++) { const a = hash(i), b = hash(i + 90); s += dot(...P(xs[1], mix(-.95, .95, a), 1, .76 * b), 1.7, A, { o: .6 }); }
+    const l = xs[0] + S * 1.8, r = xs[1] - S * 1.45, y = [-26, 0, 26].map(d => cy - (m ? 4 : 10) + d * (m ? .8 : 1)); y.forEach((v, i) => { s += ln(`M${n1(l)} ${n1(v)}H${n1(r)}`, { dash: '2 6', s: SOFT }); const u = seg(c, 1.9 + i * .25, 3.3 + i * .25), idle = ((t * .28 + i * .33) % 1); if (u > 0 && u < 1) s += disc(mix(l, r, u), v, m ? 5 : 7, G); else if (c < 1.8 || c > 4.6) s += dot(mix(l, r, idle), v, 2.6, INK); });
+    const lag = c > .8 && c < 4.2; s += tx(xs[0], 30, 'The real house', { a: 'middle', z: m ? 13 : 15, b: 600 }) + tx(xs[1], 30, 'Its twin', { a: 'middle', z: m ? 13 : 15, b: 600 }) + cap(W / 2, y[0] - 16, m ? 'Measure' : 'Measurements', { a: 'middle', c: SOFT, z: m ? 9 : 10.5 });
+    return s + hud(W / 2 - (m ? 92 : 105), H - (m ? 56 : 60), m ? 184 : 210, [['Twin matches house', lag ? 'no' : 'yes'], ['Stated error', '0.2%']]) + dot(W / 2 + (m ? 48 : 60), H - (m ? 41 : 45), 4, lag ? G : C, { s: INK, w: 1 });
+  }, { still: 3 });
+
+  // House: price of a length error
+  function areaError(sqft, e, perFt) { const extra = sqft * ((1 + e) ** 2 - 1); return { extra, dollars: extra * perFt }; }
+  let scanAt = 0;
+  const houseS = scene('h', W => W < 520 ? 270 : 350, (W, H, t) => {
+    const m = W < 520, e = +$('e').value / 100, sq = +$('s').value, k = Math.min((W - (m ? 56 : 210)) / (340 * 1.1), (H - 96) / (175 * 1.1)), ox = m ? 18 : 118, oy = H - 62, u = seg(t - scanAt, .2, 2.6), g = 1 + e, x = (v, f) => ox + v * k * f, y = (v, f) => oy - v * k * f, ft = Math.sqrt(sq / 52350), r = areaError(sq, e, +$('p').value), pl = f => poly(WALL.map(p => [x(p[0], f), y(p[1], f)])) + 'Z'; let s = '';
+    if (u >= .99 && e > 0) s += `<path d="${pl(g)}${pl(1)}" fill="${A}" fill-opacity=".22" fill-rule="evenodd"/>`; s += ln(pl(1), { f: CARD }) + ln(INNER.map(l => poly(l.map(p => [x(p[0], 1), y(p[1], 1)]))).join(''), { s: SOFT });
+    s += ln(pl(g), { s: A, w: 2.5, dash: `${n1(u * 100)} 100`, x: ' pathLength="100"' }); const seq = [...WALL, WALL[0]], len = seq.slice(1).map((p, i) => Math.hypot(p[0] - seq[i][0], p[1] - seq[i][1])), tot = len.reduce((a, b) => a + b); let d = u * tot, i = 0; while (i < len.length - 1 && d > len[i]) d -= len[i++]; if (u < 1) s += disc(x(mix(seq[i][0], seq[i + 1][0], d / len[i]), g), y(mix(seq[i][1], seq[i + 1][1], d / len[i]), g), 8, A);
+    s += dim(x(0, 1), oy + 14, x(340, 1), oy + 14, '', INK) + dim(x(0, 1), oy + 34, x(340 * (1 + (g - 1) * u), 1), oy + 34, '', A) + tx(x(0, 1), oy + 54, 'True ' + n1(340 * ft) + ' ft', { z: 12, b: 600 }) + tx(x(340, 1), oy + 54, 'Measured ' + n1(340 * ft * g) + ' ft', { z: 12, b: 600, c: A, a: 'end' });
+    return s + hud(W - (m ? 146 : 200), m ? 8 : 16, m ? 138 : 176, [[m ? 'Extra' : 'Extra area', Math.round(r.extra * u).toLocaleString('en-US') + ' sq ft'], ['Costs you', '$' + (Math.round(r.dollars * u / 10) * 10).toLocaleString('en-US')]]);
+  }, { still: 9 });
+  function house(again) {
+    const s = +$('s').value, e = +$('e').value, p = +$('p').value, r = areaError(s, e / 100, p); $('sv').textContent = s.toLocaleString('en-US') + ' sq ft'; $('ev').textContent = e.toFixed(1) + '%'; $('pv').textContent = '$' + p; document.querySelectorAll('[data-e]').forEach(b => b.classList.toggle('on', +b.dataset.e === e));
+    $('hout').textContent = Math.round(r.extra).toLocaleString('en-US') + ' extra sq ft (' + (((1 + e / 100) ** 2 - 1) * 100).toFixed(1) + '%), or $' + (Math.round(r.dollars / 10) * 10).toLocaleString('en-US'); if (again === true && !paused) scanAt = houseS.t; houseS.paint();
+  }
+  ['s','e','p'].forEach(i => $(i).oninput = house); document.querySelectorAll('[data-e]').forEach(b => b.onclick = () => { $('e').value = b.dataset.e; house(true); }); house();
+
+  // JEPA planner: the same search as plan(), on a toy room
+  let room = 5, dreamAuto = !calm;
+  const seeded = s => () => { s |= 0; s = s + 0x6D2B79F5 | 0; let t = Math.imul(s ^ s >>> 15, 1 | s); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+  function dream() {
+    const rounds = +$('k').value, r = seeded(room), normal = () => Math.sqrt(-2 * Math.log(1 - r())) * Math.cos(6.2832 * r()), start = [60, 220], goal = [600, 50 + 200 * r()], gap = 60 + 150 * r();
+    const predict = m => { let [a, b] = start; const p = [[a, b]]; for (let i = 0; i < 6; i++) { let A = clamp(a + clamp(m[2 * i], -130, 130), 12, 668), B = clamp(b + clamp(m[2 * i + 1], -130, 130), 12, 288); if ((a < 340) !== (A < 340)) { const c = b + (340 - a) / (A - a) * (B - b); if (c < gap || c > gap + 70) { A = a < 340 ? 330 : 350; B = c; } } a = A; b = B; p.push([a, b]); } return p; };
+    let mean = Array(12).fill(0), spread = Array(12).fill(70), last;
+    for (let n = 0; n < rounds; n++) {
+      last = Array.from({ length: 800 }, () => { const m = mean.map((v, i) => v + spread[i] * normal()), p = predict(m); return { m, p, miss: Math.hypot(p[6][0] - goal[0], p[6][1] - goal[1]) }; }).sort((a, b) => a.miss - b.miss);
+      const best = last.slice(0, 10); mean = mean.map((_, i) => best.reduce((s, b) => s + b.m[i], 0) / 10); spread = mean.map((v, i) => Math.sqrt(best.reduce((s, b) => s + (b.m[i] - v) ** 2, 0) / 10) + 1);
+    }
+    const p = predict(mean), miss = Math.hypot(p[6][0] - goal[0], p[6][1] - goal[1]), z = $('j').clientWidth < 520 ? 1.75 : 1;
+    $('j').innerHTML = `<svg viewBox="0 0 680 300" style="display:block;width:100%" aria-hidden="true">` + box(1, 1, 678, 298, { f: CARD, r: 8, w: 1.5 * z }) + `<path d="${last.map(q => `M${n1(q.p[6][0])} ${n1(q.p[6][1])}h0`).join('')}" stroke="${J}" stroke-width="${4 * z}" stroke-linecap="round" opacity=".3"/>` + last.slice(0, 10).map(q => ln(poly(q.p), { s: J, w: 1.2 * z, o: .6 })).join('') + ln(`M340 2V${n1(gap)}M340 ${n1(gap + 70)}V298`, { w: 7, cap: 'butt' }) + ln(poly(p), { w: 3.5 * z }) + disc(...goal, 14, CARD) + dot(...goal, 5) + disc(...start, 12, J) + tx(start[0], 262, 'Start', { a: 'middle', z: 14 * z, b: 600 }) + tx(goal[0], goal[1] > 60 ? goal[1] - 24 : goal[1] + 42, 'Goal', { a: 'middle', z: 14 * z, b: 600 }) + '</svg>';
+    $('kv').textContent = rounds + ' of 10'; $('jout').textContent = (rounds * 800).toLocaleString('en-US') + ' futures imagined. The plan ' + (miss < 15 ? 'reaches the goal.' : 'misses by ' + Math.round(miss / 6.8) + '% of the room.') + ' Pictures drawn along the way: 0.';
+  }
+  $('k').oninput = () => { dreamAuto = false; dream(); }; $('more').onclick = () => { dreamAuto = false; $('k').value = $('k').value >= 10 ? 1 : +$('k').value + 1; dream(); }; $('goal').onclick = () => { dreamAuto = false; room++; $('k').value = 1; dream(); }; dream();
+  const dreamD = { el: $('j'), t: 0, until: Infinity, on: false, seen: true, n: 0, size() { dream(); }, paint() { if (!dreamAuto) return; const n = Math.min(10, 1 + Math.floor((this.t % 13) / 1)); if (n !== this.n) { this.n = n; $('k').value = n; dream(); } } }; scenes.push(dreamD); eye.observe(dreamD.el);
+
+  // Three doors: reward + what you would learn
+  const H2 = p => p <= 0 || p >= 1 ? 0 : -p * Math.log(p) - (1 - p) * Math.log(1 - p), odds = [.6, .3, .8]; let wins, losses, opened, just = -1;
+  function learn(a, b) { let W = 0, E = 0; const m = a / (a + b), top = (a - 1) * Math.log(Math.max(m, 1e-9)) + (b - 1) * Math.log(Math.max(1 - m, 1e-9)); for (let i = .5; i < 400; i++) { const p = i / 400, w = Math.exp((a - 1) * Math.log(p) + (b - 1) * Math.log(1 - p) - top); W += w; E += w * H2(p); } return H2(m) - E / W; }
+  const total = i => wins[i] / (wins[i] + losses[i]) + learn(wins[i], losses[i]), pick = () => [0, 1, 2].reduce((b, i) => total(i) > total(b) ? i : b, 0);
+  function doors(msg) {
+    const next = pick(); $('dout').textContent = msg;
+    const DW = Math.max(300, $('doors').clientWidth); $('doors').innerHTML = `<svg viewBox="0 0 ${DW} 196" style="display:block;width:100%" aria-hidden="true">` + [0, 1, 2].map(i => { const dw = Math.min(76, DW / 3 - 46), x = i * DW / 3 + (DW / 3 - dw - 34) / 2, rw = wins[i] / (wins[i] + losses[i]), le = learn(wins[i], losses[i]), h = 120, y = 28, o = i === just; return tx(x, 17, 'Door ' + (i + 1), { b: 600, z: 13 }) + (i === next ? box(x - 3, y + 4, dw, h, { f: X, r: 4 }) : '') + box(x, y, dw, h, { f: o ? PANEL : CARD, r: 4 }) + (o ? ln(`M${x} ${y}l${dw * .6} 12v${h - 2}l${-dw * .6} -10Z`, { f: CARD }) + dot(x + dw * .5, y + h / 2 + 6, 4, INK) : disc(x + dw - 14, y + h / 2, 5, i === next ? X : CARD)) + `<rect x="${x + dw + 14}" y="${y}" width="20" height="${h}" fill="${RULE}"/><rect x="${x + dw + 14}" y="${n1(y + h * (1 - rw))}" width="20" height="${n1(h * rw)}" fill="${INK}"/><rect x="${x + dw + 14}" y="${n1(y + h * Math.max(0, 1 - rw - le))}" width="20" height="${n1(h * Math.min(le, 1 - rw))}" fill="${X}"/>` + tx(x, 167, total(i).toFixed(2), { b: 600, z: 15 }) + tx(x, 184, 'opened ' + opened[i] + (DW < 420 ? '' : opened[i] === 1 ? ' time' : ' times'), { c: SOFT, z: 12 }); }).join('') + '</svg>';
+  }
+  function open3(n) { let i, won; while (n--) { i = pick(); won = Math.random() < odds[i]; won ? wins[i]++ : losses[i]++; opened[i]++; } just = i; return `Opened door ${i + 1} and ${won ? 'won' : 'lost'}. Next it wants door ${pick() + 1}.`; }
+  function restart() { wins = [12, 1, 1]; losses = [8, 1, 1]; opened = [20, 0, 0]; just = -1; doors('It has 20 tries on door 1 and knows nothing about the others. It wants door ' + (pick() + 1) + '.'); }
+  $('one').onclick = () => doors(open3(1)); $('twenty').onclick = () => doors(open3(20)); $('again').onclick = restart; restart(); addEventListener('resize', () => doors($('dout').textContent));
+
+  // Part 12: the same glass, handed to three kinds of AI
+  const desk = (x, y, k, fall = 0, fr = true) => { const a = fall * 1.5, gx = x + (64 + 20 * Math.min(1, fall * 1.6)) * k, gy = y + (40 + 46 * fall * fall) * k; return (fr ? box(x, y, 112 * k, 84 * k, { f: CARD, r: 5 }) : '') + ln(`M${n1(x + 8 * k)} ${n1(y + 44 * k)}H${n1(x + 72 * k)}M${n1(x + 16 * k)} ${n1(y + 44 * k)}v${n1(30 * k)}M${n1(x + 64 * k)} ${n1(y + 44 * k)}v${n1(30 * k)}`) + `<g transform="translate(${n1(gx)} ${n1(Math.min(gy, y + 74 * k))}) rotate(${n1(a * 57)}) scale(${k})"><path d="M-7 -21H7L5 0H-5Z" fill="${WM}" fill-opacity=".35" stroke="${INK}" stroke-width="${n1(1.5 / k)}" stroke-linejoin="round"/></g>`; };
+  function lane(id, fam, draw) {
+    scene(id, W => W < 520 ? 262 : 180, (W, H, t) => {
+      const m = W < 520, k = m ? .86 : 1.06, x = m ? 14 : 24, y = m ? 40 : 44, pw = 112 * k, ph = 84 * k, c = t % 6, mw = m ? 112 : 122, mx = m ? W - 14 - mw : x + pw + 58, my = y + ph / 2, ox = m ? 14 : mx + mw + 58, oy = m ? y + ph + 66 : y, ow = W - (m ? 14 : 24) - ox, oh = m ? H - oy - 16 : ph; let s = '';
+      s += cap(x, y - 14, 'Goes in', { c: SOFT }) + cap(m ? mx + mw : mx, y - 14, 'The model', { c: SOFT, a: m ? 'end' : 'start' }) + cap(ox, oy - 12, 'Comes out', { c: SOFT });
+      s += ln(`M${n1(x + pw)} ${n1(my)}H${n1(mx)}`) + (m ? ln(`M${n1(mx + mw / 2)} ${n1(my + 26)}V${oy - 32}H${n1(ox + 116)}V${oy}`) : ln(`M${n1(mx + mw)} ${n1(my)}H${n1(ox)}`)) + desk(x, y, k, .06) + draw.in(x, y, pw, ph, t);
+      const u = seg(c, .2, 1.1), v = seg(c, 1.7, 2.6); if (u < 1) s += disc(mix(x + pw, mx, u), my, 6, fam); if (v > 0 && v < 1 && !m) s += disc(mix(mx + mw, ox, v), my, 6, fam);
+      s += box(mx - 3, my - 22, mw, 52, { f: c > 1 && c < 1.9 ? INK : fam, r: 8 }) + box(mx, my - 26, mw, 52, { f: CARD, r: 8 }) + draw.name.map((n, i) => tx(mx + mw / 2, my - (draw.name.length > 1 ? 4 : -5) + i * 16, n, { a: 'middle', z: i ? 12 : 14, b: i ? 400 : 600, c: i ? SOFT : INK })).join('') + box(ox, oy, ow, oh, { f: CARD });
+      return s + draw.out(ox, oy, ow, oh, c, t);
+    }, { still: 5 });
+  }
+  lane('sc-l1', INK, { name: ['GPT-6.3 Astra', 'top LLM'], in: (x, y, w, h) => tx(x, y + h + 21, '"Will it fall?"', { b: 600 }), out: (x, y, w, h, c) => { const a = ['Yes. The base is past the', 'edge. Move it left about', '12 centimeters.'], n = Math.floor(clamp((c - 2.5) / 1.8) * 64); let k = n; return a.map((l, i) => { const q = l.slice(0, Math.max(0, k)); k -= l.length; return tx(x + 14, y + h / 2 - 15 + i * 21, q, { z: w < 250 ? 13 : 15 }); }).join('') + (w > 280 ? cap(x + w - 12, y + h - 10, 'Words', { a: 'end', c: SOFT }) : ''); } });
+  lane('sc-l2', 'var(--vla)', { name: ['π0.5', 'VLA'], in: (x, y, w, h) => tx(x, y + h + 21, '"Save the glass"', { b: 600 }), out: (x, y, w, h, c, t) => { const u = seg(c, 2.5, 5), gw = Math.min(w * .5, 170), gx = x + gw - 26 - u * 48, gy = y + h * .6, bx = x + gw + 8; let s = ln(`M${x + 14} ${n1(gy + 14)}H${n1(x + gw - 22)}`), hold = c > 2.9; s += `<path d="M${n1(gx - 8)} ${n1(gy - 9)}h16l-2 22h-12Z" fill="${WM}" fill-opacity=".35" stroke="${INK}" stroke-width="1.5"/>`; const o = hold ? 10 : 17; s += ln(`M${n1(gx)} ${y + 8}v${n1(gy - y - 34)}M${n1(gx - o)} ${n1(gy + 6)}v-26h${2 * o}v26`, { w: 3 }); ['Left', 'Down', 'Grip'].forEach((l, i) => { const v = c < 2.5 ? 0 : .5 + .45 * Math.sin(t * (5 + i * 2) + i), Y = y + h / 2 - 20 + i * 21; s += tx(bx, Y + 4, l, { z: 12, c: SOFT }) + ln(`M${n1(bx + 38)} ${n1(Y)}H${n1(x + w - 14)}`, { s: RULE, w: 6, cap: 'butt' }) + ln(`M${n1(bx + 38)} ${n1(Y)}h${n1(Math.max(.1, (x + w - 14 - bx - 38) * v))}`, { w: 6, cap: 'butt', s: 'var(--vla)' }); }); return s; } });
+  lane('sc-l3', WM, { name: ['Cosmos 3', 'world model'], in: (x, y, w, h) => ln(`M${n1(x + w * .22)} ${n1(y + 31)}h30m-7 -6l7 6l-7 6`, { s: WM, w: 2.5 }) + tx(x, y + h + 21, 'and a nudge', { b: 600 }), out: (x, y, w, h, c) => { const n = 3, g = 8, k = Math.min((w - 24 - g * 2) / 3 / 112, (h - 20) / 84); return [0, 1, 2].map(i => c > 2.5 + i * .6 ? `<g opacity="${n1(10 * seg(c, 2.5 + i * .6, 2.9 + i * .6)) / 10}">${desk(x + 12 + i * (112 * k + g), y + (h - 84 * k) / 2, k, [.12, .55, 1][i])}</g>` : box(x + 12 + i * (112 * k + g), y + (h - 84 * k) / 2, 112 * k, 84 * k, { s: SOFT, dash: '4 5', r: 5 })).join(''); } });
+
+  // Part 12: what each test looks like
+  scene('sc-t1', 150, (W, H, t) => { const c = t % 5, x = W / 2 - 68, on = c < 2.4 ? Math.floor(c / .6) % 4 : 2; let s = box(x, 12, 136, 126, { f: CARD }) + ln(`M${x + 14} 30h92M${x + 14} 42h66`, { w: 4, s: INK }); for (let i = 0; i < 4; i++) { const y = 62 + i * 19, h = i === on; s += (h ? disc : dot)(x + 21, y, 5.5, h ? (c > 2.4 ? C : INK) : CARD, { s: INK, w: 1.5 }) + ln(`M${x + 36} ${y}h${[66, 52, 58, 46][i]}`, { w: 4, s: h ? INK : RULE }); } return s + (c > 2.6 ? tx(x + 122, 106, '&#10003;', { a: 'end', z: 17, b: 700 }) : ''); }, { still: 3.4 });
+  scene('sc-t2', 150, (W, H, t) => { const c = t % 5, cx = W / 2, a = cx - 44, b = cx + 44, go = seg(c, 1, 2.4), up = seg(c, .6, 1) * (1 - seg(c, 2.4, 2.9)), done = c > 2.9, bk = seg(c, 3.2, 4.4), gx = done ? mix(b, a, bk) : mix(a, b, go), gy = 92 - 34 * (done ? Math.min(1, (c - 2.9) * 3) * (1 - seg(c, 4.4, 5)) : up), oy = done ? 104 : gy + 12, ox = done ? b : gx; let s = ln(`M${cx - 78} 122H${cx + 78}`) + disc(ox, oy + (done ? 4 : 0), 9, WM) + ln(`M${b - 22} 98v24h44v-24`, { f: 'none', w: 2 }) + ln(`M${n1(gx)} 14V${n1(gy - 16)}M${n1(gx - 14)} ${n1(gy + 8)}v-24h28v24`, { w: 3 }); return s + ln(`M${cx - 78} 14H${cx + 78}`, { s: SOFT }); }, { still: 1.8 });
+  scene('sc-t3', 150, (W, H, t) => { const c = t % 5, cx = W / 2, u = clamp(c / 2.6), x = cx - 74 + u * 74; let s = ln(`M${cx - 80} 112H${cx + 80}`) + (c < 2.6 ? disc(x, 100, 11, WM) : ''); s += box(cx - 24, 48, 48, 64, { f: CARD }); if (c > 2.6) { const q = seg(c, 2.8, 3.4); s += `<g transform="translate(0 ${n1(-38 * q)})">${box(cx - 24, 48, 48, 64, { f: PANEL, dash: '4 5', s: SOFT })}</g>`; s = s.replace(box(cx - 24, 48, 48, 64, { f: CARD }), ''); if (q > .9) s += tx(cx, 105, '?', { a: 'middle', z: 26, b: 600 }); } return s + cap(cx, 134, c > 3.3 ? 'The ball is gone' : 'A ball rolls behind a card', { a: 'middle', c: SOFT, z: 9.5 }); }, { still: 4 });
+  const grow = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); grow.unobserve(e.target); } }), { threshold: .25 }); document.querySelectorAll('.bars').forEach(b => grow.observe(b));
+</script>
+</body>
+</html>

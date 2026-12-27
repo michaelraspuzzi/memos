@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Turn the video into code, then check the code</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 26px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: -14px 0 28px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figure img { display: block; max-width: 100%; height: auto; filter: grayscale(1); border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula div + div { color: var(--muted); margin-top: 6px; }
+  pre { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .demo { border: 1px solid var(--ink); padding: 18px 20px; margin: 8px 0 24px; }
+  .demo label { display: flex; justify-content: space-between; gap: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; margin: 0 0 6px; }
+  .demo input[type=range] { width: 100%; accent-color: var(--ink); margin: 0 0 14px; }
+  .demo output { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+  /* series additions: scrollable tables, one-blue diagrams, demo pieces */
+  .scroll { overflow-x: auto; }
+  .series { font-size: 13px; color: var(--muted); margin: 0 0 28px; font-family: ui-monospace, "SF Mono", Menlo, monospace; line-height: 1.7; }
+  .series b { color: var(--ink); font-weight: 600; }
+  :root { --blue: #0060ff; }
+  @media (prefers-color-scheme: dark) { :root { --blue: #5b98ff; } }
+  figure svg { display: block; width: 100%; height: auto; }
+  svg text { fill: currentColor; stroke: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .b { stroke: var(--blue); } .bf { fill: var(--blue); stroke: none; } svg text.bt { fill: var(--blue); }
+  .demo canvas { display: block; width: 100%; height: auto; margin: 0 0 14px; }
+  .demo .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .demo button { font: 13px ui-monospace, "SF Mono", Menlo, monospace; padding: 6px 10px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+  .demo button:hover, .demo button:focus-visible { background: var(--ink); color: var(--bg); }
+  .demo h3 { font-size: 15px; margin: 0 0 12px; }
+  table.data td:first-child { min-width: 110px; }
+  pre + figcaption { margin-bottom: 20px; }
+  /* super memo additions */
+  section h3 { font-size: 17px; margin: 26px 0 8px; }
+  .demo h3 { margin-top: 0; }
+  .toc { columns: 2; column-gap: 28px; font-size: 15px; margin: 0 0 14px; } .toc a { display: block; padding: 3px 0; break-inside: avoid; }
+  .small { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+  .steps { padding-left: 22px; margin: 0 0 16px; } .steps li { margin: 0 0 8px; }
+  .chart { overflow-x: auto; } .chart svg { min-width: 540px; } .fit svg { max-width: 560px; }
+  figcaption { margin-bottom: 18px; } .after { margin-top: 0; }
+  table.wide { min-width: 620px; }
+  @media (max-width: 520px) { .toc { columns: 1; } .chart::before { content: 'swipe sideways to see it all'; display: block; position: sticky; left: 0; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · WORLD MODELS · 2 OF 3</p>
+  <h1>Turn the video into code, then check the code</h1>
+  <p class="subtitle">The cheapest way to understand a golf swing or a house walkthrough today is a small program with named numbers in it.</p>
+  <p class="series"><a href="world-models-1-how-they-work.html">1. How they work</a> &nbsp;·&nbsp; <b>2. Video to code</b> &nbsp;·&nbsp; <a href="world-models-3-digital-twins.html">3. Custom digital twins</a></p>
+
+  <div class="point">
+    <h2>TL;DR</h2>
+    <p>GPT-6.3 Astra can watch a video and write code. Ask it for a small program that replays what it saw, with every measurement as a named number. You can open that program, change a number, and see whether it still matches the footage. A paragraph of description can't be tested that way.</p>
+    <p>Leave the measuring to specialist tools. The number to keep is distance per frame: at 30 frames a second, a tour pro's club head moves 1.74 meters between pictures. No model can read what the camera never caught.</p>
+  </div>
+
+  <section>
+    <h2><span class="n">01</span>Write down the sheet music</h2>
+    <p>Hearing a song and having its sheet music are different kinds of knowing. With the sheet, you can play it slower, change one note, or hand it to someone else. You also find mistakes fast, because a wrong note sounds wrong when you play it back.</p>
+    <p>Here the song is the video and the sheet music is the code. The notes are named numbers such as <code>armRate</code> or <code>width_ft</code>. Playing it back means drawing the program over the original footage. A wrong note is any gap between the two.</p>
+    <p>Where the analogy lies: two different scores never sound identical, but two different swings can look identical from one camera. A single view can't fully separate "farther away" from "smaller."</p>
+  </section>
+
+  <section>
+    <h2><span class="n">02</span>The workflow, with one job per tool</h2>
+    <figure>
+      <svg viewBox="0 0 680 150" role="img" aria-label="Five boxes in a row: film, measure, write code, replay, check. A blue arrow loops from check back to write code." fill="none" stroke="currentColor" stroke-width="1.5">
+        <g><rect x="6" y="30" width="108" height="46"/><rect x="146" y="30" width="108" height="46"/><rect x="286" y="30" width="108" height="46"/><rect x="426" y="30" width="108" height="46"/><rect x="566" y="30" width="108" height="46"/></g>
+        <path d="M114 53h30m-7-5 7 5-7 5M254 53h30m-7-5 7 5-7 5M394 53h30m-7-5 7 5-7 5M534 53h30m-7-5 7 5-7 5"/>
+        <path class="b" d="M620 78v34H340V80m-5 8 5-8 5 8"/>
+        <g font-size="14" text-anchor="middle"><text x="60" y="58">film</text><text x="200" y="58">measure</text><text x="340" y="58">write code</text><text x="480" y="58">replay</text><text x="620" y="58">check</text><text class="bt" x="480" y="134">fix whatever doesn't match</text></g>
+      </svg>
+      <figcaption>Astra does the third box and helps with the fourth. The loop is what makes the result trustworthy.</figcaption>
+    </figure>
+    <div class="scroll"><table class="data">
+      <tr><th>Step</th><th>Golf swing</th><th>House walkthrough</th></tr>
+      <tr><td><b>Film</b></td><td>Tripod, side-on, phone slow motion at 240 frames a second. Write down the club length.</td><td>Slow walk, lights on, every corner. Tape-measure two walls.</td></tr>
+      <tr><td><b>Measure</b></td><td>A golf-trained pose model for the body, and a tracker for the club head.</td><td>Atlas, or a phone LiDAR scan, for depth in real units.</td></tr>
+      <tr><td><b>Write code</b></td><td>Astra reads the clip and the measurements, then writes <code>swing.json</code> and a Three.js viewer.</td><td>Astra writes <code>rooms.json</code>, a floor plan, and notes with timestamps.</td></tr>
+      <tr><td><b>Replay</b></td><td>Draw the skeleton and club over the video.</td><td>Draw the walls over the video.</td></tr>
+      <tr><td><b>Check</b></td><td>Compare club speed with a launch monitor.</td><td>Hold back the second taped wall and compare.</td></tr>
+    </table></div>
+    <p>Why split it up? OpenAI's general guide to image input says its models struggle with precise spatial localization and may only approximate counts.<sup><a href="#fn1" id="r1">1</a></sup> Astra is still strong at the joining work. OpenAI's launch demo rebuilt a tennis ball's path in three dimensions from a clip.<sup><a href="#fn2" id="r2">2</a></sup> One developer had it write seven Three.js scenes for $2.08 in total, and five ran untouched.<sup><a href="#fn3" id="r3">3</a></sup></p>
+    <p>The house step got cheap this autumn. In one independent study, World Labs' API turned 20 frames of a news video into camera positions and real-unit depth for 20 cents.<sup><a href="#fn4" id="r4">4</a></sup></p>
+    <p class="implication">Astra writes the score. A pose model, a depth model and a tape measure supply the notes.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">03</span>A golf swing is two levers and a late release</h2>
+    <p>Think of the arms as one lever and the club as a second, joined at the wrists. On the way down the arms turn first while the wrists stay bent, so the club trails behind. Golfers call that <i>lag</i>. Just before impact the wrists let go and the club whips through. Its speed is the two turns added together:</p>
+    <div class="formula">
+      <div>club speed = armRate × (arm + club) + wristRate × club</div>
+      <div>15 × (0.65 + 1.14) + 22.3 × 1.14 = 26.9 + 25.4 = 52.3 m/s = 117 mph</div>
+    </div>
+    <p>That matches the PGA Tour average of 116.9 mph.<sup><a href="#fn5" id="r5">5</a></sup> I picked the two turning rates (in radians per second) to land there, so treat them as an illustration. A real swing also tilts in 3D, and the shaft bends.</p>
+    <p>The surprise is the second term. Almost half the speed comes from the wrists letting go. Slow the wrist rate from 22.3 to 15 and the same arms give 98 mph. That is why "swing harder" is often poor advice, and why a coach wants to see <i>when</i> the wrists release.</p>
+<pre><code>const swing = { arm: 0.65, club: 1.14, armRate: 15, wristRate: 22.3 };
+
+function clubSpeed(s) {
+  return s.armRate * (s.arm + s.club) + s.wristRate * s.club;
+}
+clubSpeed(swing);          // 52.3 m/s, 117 mph
+clubSpeed(swing) / 30;     // 1.74 m between frames at 30 fps</code></pre>
+    <figcaption>JavaScript. This is the whole idea of coded understanding: four named numbers you can argue with.</figcaption>
+    <div class="demo">
+      <h3>Try it: what your camera actually sees</h3>
+      <canvas id="c" width="680" height="430" role="img" aria-label="A two-lever golf swing. Blue dots mark each video frame along the path of the club head."></canvas>
+      <div class="row"><button data-f="30">30 fps video</button><button data-f="60">60 fps</button><button data-f="240">240 fps slow motion</button><button id="play">Replay</button></div>
+      <label for="f"><span>Camera frames per second</span><span id="fv"></span></label>
+      <input id="f" type="range" min="24" max="480" value="30">
+      <label for="a"><span>Arm turning rate at impact (rad/s)</span><span id="av"></span></label>
+      <input id="a" type="range" min="10" max="19" step="0.1" value="15">
+      <label for="r"><span>Wrist release rate at impact (rad/s)</span><span id="rv"></span></label>
+      <input id="r" type="range" min="8" max="29" step="0.1" value="22.3">
+      <output id="out"></output>
+    </div>
+    <p>Blue dots are the frames. The downswing takes 258 milliseconds, the average of seven swings by one professional in a Yale study.<sup><a href="#fn6" id="r6">6</a></sup> At 30 frames a second that is about 8 pictures, with the last gap about the height of a golfer. At 240 it is about 62.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">04</span>A house is a list of rooms with receipts</h2>
+    <p>The same method gives you a file like this for each room:</p>
+<pre><code>{ "room": "Bedroom 2",
+  "length_ft": 12.0, "width_ft": 11.5,
+  "measured_by": "depth model, scaled to taped hallway wall",
+  "seen_at": "03:12",
+  "note": "stain on ceiling, north corner",
+  "status": "needs a person to check" }</code></pre>
+    <figcaption>JSON with made-up values. Every claim carries the second of video it came from.</figcaption>
+    <p>Ordinary code then multiplies and adds the areas, so the language model never does the arithmetic. Someone reviewing the file can jump to 03:12 and look at the stain. The result is a good record of the house. It says nothing about what the house is worth, which takes comparable sales and judgment. <a href="world-models-3-digital-twins.html">Memo 3</a> covers that.</p>
+    <p>Reading the video is cheap until you cross a line. OpenAI bills by the frame, at roughly 404 tokens for a 768 × 432 picture, plus 20 tokens for each second of sound.<sup><a href="#fn7" id="r7">7</a></sup> Above 272,000 input tokens, the price of the whole request doubles from $8 to $16 per million.<sup><a href="#fn8" id="r8">8</a></sup></p>
+    <div class="formula">
+      <div>cost = seconds × (fps × 404 + 20) × price</div>
+      <div>480 × (1 × 404 + 20) = 203,520 tokens × $8 per million = $1.63</div>
+    </div>
+    <div class="demo">
+      <h3>Try it: what one read costs</h3>
+      <label for="m"><span>Length of video</span><span id="mv"></span></label>
+      <input id="m" type="range" min="0.5" max="30" step="0.5" value="8">
+      <label for="g"><span>Frames read per second</span><span id="gv"></span></label>
+      <input id="g" type="range" min="0.5" max="5" step="0.5" value="1">
+      <output id="cost"></output>
+    </div>
+    <p>Doubling the frame rate on an eight-minute video makes it cost 3.9 times as much, because it crosses the line. So read the whole house slowly once, then zoom in on the seconds that matter. Astra can pick those segments itself.<sup><a href="#fn7">7</a></sup> Treat my figures as a floor: they leave out Astra's written answer and any segments it reads twice.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">05</span>A second camera may beat a smarter model</h2>
+    <div class="scroll"><table class="data">
+      <tr><th>Golf setup</th><th>Error against lab motion capture</th><th>Who measured it</th></tr>
+      <tr><td>Four general models, one camera, 2023</td><td>14 to 30 cm per joint<sup><a href="#fn9" id="r9">9</a></sup></td><td>Technical University of Denmark; lead author also at TrackMan</td></tr>
+      <tr><td>Golf-trained model, one camera, 2026</td><td>3 to 7° on hip and torso angles<sup><a href="#fn10" id="r10">10</a></sup></td><td>Onform, on its own product, 36 swings</td></tr>
+      <tr><td>Two synced cameras, 2026</td><td>0.9 cm per joint<sup><a href="#fn11" id="r11">11</a></sup></td><td>Yar et al., The Visual Computer</td></tr>
+    </table></div>
+    <p>These studies used different golfers and different measures, so read the order and ignore the exact ratios. The 2023 authors called one-camera results too erroneous for analyzing movement, even though they <i>looked</i> convincing drawn over the video.<sup><a href="#fn9">9</a></sup> Three years later a golf-trained model is good enough to coach a hip turn.</p>
+    <p class="implication">An overlay that looks right is a first check. It is not a measurement.</p>
+  </section>
+
+  <section>
+    <h2><span class="n">06</span>Where it breaks</h2>
+    <p>Fast, small things disappear between frames. Depth from one view stays a guess until you give it a known length. Astra's video tool can also return only the sound or only the pictures when asked for both, so have the code log what was read.<sup><a href="#fn7">7</a></sup></p>
+    <p>I built and checked the demos here. I have not run the full pipeline on a real swing or a real house, so the workflow is a recommendation from the published evidence.</p>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Start here for almost anything. Film ten swings beside a launch monitor, or three houses you have already taped, and write down the errors. If they are small enough for your decision, you are finished. If they aren't, go to <a href="world-models-3-digital-twins.html">Memo 3</a>.</p>
+  </div>
+
+  <div class="footnotes"><ol>
+    <li id="fn1"><a href="https://developers.openai.com/api/docs/guides/images-vision">Images and vision guide</a>. OpenAI, read December 27, 2026. General to its models; no Astra-specific figure is given. <a href="#r1">↩</a></li>
+    <li id="fn2"><a href="https://openai.com/index/introducing-gpt-6-3-astra/">Introducing GPT-6.3 Astra</a>. OpenAI, December 2026. <a href="#r2">↩</a></li>
+    <li id="fn3"><a href="https://joseamijares.com/blog/gpt-6-3-astra-3d-scenes-builder-notes">GPT-6.3 Astra 3D scenes: builder notes</a>. José Mijares, December 2026. One person's test. <a href="#r3">↩</a></li>
+    <li id="fn4"><a href="https://arxiv.org/abs/2611.10013">From Video to Digital Twin</a>. Somesh Mohapatra, arXiv 2611.10013, November 2026. The author did not check the scale against a survey. <a href="#r4">↩</a></li>
+    <li id="fn5"><a href="https://www.golfmonthly.com/features/what-is-the-average-swing-speed-on-the-pga-tour">What is the average swing speed on the PGA Tour?</a> Golf Monthly, 2026. <a href="#r5">↩</a></li>
+    <li id="fn6"><a href="https://arxiv.org/abs/1001.0761">An Accelerometer Based Instrumentation of the Golf Club</a>. Robert Grober, Yale, 2009. 258 ± 8 ms over seven swings; other players in the paper differ. <a href="#r6">↩</a></li>
+    <li id="fn7"><a href="https://developers.openai.com/api/docs/guides/tools-video-understanding">Video understanding tool</a>. OpenAI, read December 27, 2026. Its example puts four 768 × 432 frames at about 1,616 tokens. <a href="#r7">↩</a></li>
+    <li id="fn8"><a href="https://developers.openai.com/api/docs/models/gpt-6.3-astra">GPT-6.3 Astra model page</a>. OpenAI, read December 27, 2026. Standard rates. <a href="#r8">↩</a></li>
+    <li id="fn9"><a href="https://doi.org/10.7557/18.6793">Evaluating current state of monocular 3D pose models for golf</a>. Ingwersen et al., 2023. 124 swings, 4 golfers; MPJPE of 145 to 301 mm. <a href="#r9">↩</a></li>
+    <li id="fn10"><a href="https://onform.com/wp-content/uploads/2026/04/Onform-3D-Golf-Swing-Pose-Estimation-Model_Apr-13-2026-v2.pdf">3D Golf Swing Pose Estimation Model card</a>. Onform, April 2026. External validation: 2.8° to 6.8°, 4 athletes. It asks for 120 fps or more. <a href="#r10">↩</a></li>
+    <li id="fn11"><a href="https://doi.org/10.1007/s00371-026-04818-y">Multi-view golf swing analysis and correction</a>. Yar et al., The Visual Computer, November 2026. 8.77 ± 1.72 mm; I read the abstract only. <a href="#r11">↩</a></li>
+  </ol></div>
+</main>
+<script>
+
+  const swing = { arm: 0.65, club: 1.14, armRate: 15, wristRate: 22.3 }, T = 0.258, MPH = 2.23694;
+  function clubSpeed(s) { return s.armRate * (s.arm + s.club) + s.wristRate * s.club; }
+  function readCost(sec, fps) { const tokens = sec * (fps * 404 + 20); return { tokens, usd: tokens * (tokens > 272000 ? 16 : 8) / 1e6 }; }
+  const $ = id => document.getElementById(id), cv = $('c'), x = cv.getContext('2d');
+  cv.width *= 2; cv.height *= 2; x.scale(2, 2);
+  // Smooth curve from `from` (at rest) to 0, arriving with speed `rate` after `dur` seconds.
+  function ease(t, from, rate, dur) {
+    const u = Math.max(0, Math.min(1, t / dur));
+    return from * (2*u*u*u - 3*u*u + 1) - rate * dur * (u*u*u - u*u);
+  }
+  // Angles from straight down. The wrists hold their bend for the first 100 ms, then release.
+  function pose(t) {
+    const arm = ease(t, 2.7, swing.armRate, T), cock = ease(t - 0.1, 1.6, swing.wristRate, T - 0.1);
+    const S = 104, hx = 340, hy = 205, a = arm, c = arm + cock;
+    const px = hx - S * swing.arm * Math.sin(a), py = hy + S * swing.arm * Math.cos(a);
+    return { hx, hy, px, py, qx: px - S * swing.club * Math.sin(c), qy: py + S * swing.club * Math.cos(c) };
+  }
+  let now = T;
+  function draw() {
+    const css = getComputedStyle(document.documentElement), ink = css.getPropertyValue('--ink').trim(), blue = css.getPropertyValue('--blue').trim(), line = css.getPropertyValue('--muted').trim();
+    const fps = +$('f').value; swing.armRate = +$('a').value; swing.wristRate = +$('r').value;
+    x.clearRect(0, 0, 680, 430);
+    x.strokeStyle = line; x.lineWidth = 1; x.beginPath();
+    for (let i = 0; i <= 200; i++) { const p = pose(T * i / 200); i ? x.lineTo(p.qx, p.qy) : x.moveTo(p.qx, p.qy); } x.stroke();
+    let n = 0; x.fillStyle = blue;
+    for (let t = T; t >= 0; t -= 1 / fps) { n++; const p = pose(t); x.beginPath(); x.arc(p.qx, p.qy, fps > 150 ? 3 : 5, 0, 7); x.fill(); }
+    const p = pose(now); x.strokeStyle = ink; x.lineCap = 'round';
+    x.lineWidth = 7; x.beginPath(); x.moveTo(p.hx, p.hy); x.lineTo(p.px, p.py); x.stroke();
+    x.lineWidth = 2.5; x.beginPath(); x.moveTo(p.px, p.py); x.lineTo(p.qx, p.qy); x.stroke();
+    x.fillStyle = ink; x.font = '14px ui-monospace, Menlo, monospace';
+    x.beginPath(); x.arc(p.hx, p.hy, 6, 0, 7); x.fill();
+    x.fillText('thick: arms', 12, 24); x.fillText('thin: club', 12, 44); x.fillStyle = blue; x.fillText('dots: video frames', 12, 64);
+    const v = clubSpeed(swing), gap = v / fps;
+    $('fv').textContent = fps; $('av').textContent = swing.armRate.toFixed(1); $('rv').textContent = swing.wristRate.toFixed(1);
+    $('out').textContent = 'Club speed ' + (v * MPH).toFixed(0) + ' mph. ' + (gap >= 1 ? gap.toFixed(2) + ' m' : (gap * 100).toFixed(0) + ' cm') + ' between frames at impact. ' + n + ' frames in the downswing. Wrists supply ' + (100 * swing.wristRate * swing.club / v).toFixed(0) + '% of the speed.';
+  }
+  function play() { const t0 = performance.now(); (function step(t) { now = Math.max(0, Math.min(T, (t - t0) / 1000 / 8)); draw(); if (now < T) requestAnimationFrame(step); })(t0); }
+  function cost() {
+    const min = +$('m').value, fps = +$('g').value, r = readCost(min * 60, fps);
+    $('mv').textContent = min + ' min'; $('gv').textContent = fps;
+    $('cost').textContent = Math.round(r.tokens).toLocaleString('en-US') + ' tokens, $' + r.usd.toFixed(2) + (r.tokens > 922000 ? '. Too long for one request; split it.' : r.tokens > 272000 ? '. Past the 272,000 line, so every token costs double.' : '. Under the 272,000 line.');
+  }
+  ['f','a','r'].forEach(i => $(i).oninput = draw); ['m','g'].forEach(i => $(i).oninput = cost);
+  document.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { $('f').value = b.dataset.f; draw(); });
+  $('play').onclick = play; matchMedia('(prefers-color-scheme: dark)').addEventListener('change', draw); draw(); cost();
+</script>
+</body>
+</html>
