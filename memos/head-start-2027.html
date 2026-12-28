@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Act first, believe later</title>
-<meta name="description" content="The Knowledge Project's 2026 finale on one page: one big idea, five takeaways and three wise takes.">
+<title>Summary: These 80 Minutes Will Give You a Head Start to 2027</title>
+<meta name="description" content="The Knowledge Project's 2026 finale on one page: one main idea, five takeaways and three insights.">
 <style>
   /* Clean ink style, shared with world-models.html. Prints on one US Letter sheet. */
   :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff;
-    --c1: #2f7de1; --c2: #e84e94; --c3: #3f9d4b; --c4: #8b3ff0; --c5: #e08a00; --c6: #00939c; --c7: #d9483b; --c8: #8a9a12;
+    /* one main color, three complements (one per insight) */ --main: #0060ff; --sky: #8fbdff; --coral: #ff7452; --amber: #ffbe3d;
     --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
-  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --rule: #3c3d42; --panel: #222326; --card: #18191a; --c4: #a066f5; } }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --rule: #3c3d42; --panel: #222326; --card: #18191a; --main: #3f86ff; } }
   * { box-sizing: border-box; }
   html { -webkit-text-size-adjust: 100%; }
   body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
@@ -19,10 +19,10 @@
   ol, ul { list-style: none; }
   a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
   .top { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; }
-  .top button, .top a { font: 500 13px var(--sans); letter-spacing: 0; color: var(--muted); background: none; border: 0; padding: 0; margin-left: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
-  .top button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
-  h1 { font-size: 50px; line-height: 1.04; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
-  .subtitle { font-size: 19px; line-height: 1.4; color: var(--muted); margin: 10px 0 22px; }
+  .top a { font: 500 13px var(--sans); letter-spacing: 0; color: var(--muted); background: none; border: 0; padding: 0; margin-left: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  h1 { font-size: 42px; line-height: 1.08; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+  .subtitle { font-size: 19px; line-height: 1.4; color: var(--muted); margin: 10px 0 0; }
   h2 { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -.028em; margin: 40px 0 16px; }
   h3 { font-size: 18.5px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
   .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } svg text { font-family: var(--sans); }
@@ -34,58 +34,60 @@
   .five .n { color: var(--muted); font-weight: 500; margin-right: 9px; } .five p:not(.who) { margin-top: 4px; }
   .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .three li { background: var(--panel); border-radius: 12px; padding: 0 16px 14px; } .three .stage { margin: 0 -16px 4px; } .three h3 { font-size: 16.5px; } .three p:not(.who) { font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
-  .foot { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 24px; }
-  @media (max-width: 620px) { main { padding: 32px 16px 48px; } h1 { font-size: 38px; } .idea, .three { grid-template-columns: 1fr; } .idea { gap: 18px; } .five li { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; } .top { flex-wrap: wrap; } .top span:last-child a { margin-left: 0; } }
+  .foot { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 24px; } .foot + .foot { margin-top: 4px; }
+  @media (max-width: 620px) { main { padding: 32px 16px 48px; } h1 { font-size: 32px; } .idea, .three { grid-template-columns: 1fr; } .idea { gap: 18px; } .five li { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; } .top { flex-wrap: wrap; } .top span:last-child a { margin: 0 14px 0 0; } }
   @media print {
     @page { size: letter; margin: .4in .5in; }
-    :root { --bg: #fff; --ink: #1b1b1d; --muted: #5f5f66; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff; --c4: #8b3ff0; }
+    :root { --bg: #fff; --ink: #1b1b1d; --muted: #5f5f66; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff; --main: #0060ff; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     body { font-size: 11.9px; line-height: 1.38; } main { max-width: none; padding: 0; } .top span:last-child { display: none; } .top { font-size: 10px; margin-bottom: 6px; }
-    h1 { font-size: 37px; } .subtitle { font-size: 14.5px; margin: 3px 0 10px; } h2 { font-size: 18px; margin: 14px 0 8px; } h3 { font-size: 14px; }
+    h1 { font-size: 25px; } .subtitle { font-size: 14px; margin: 3px 0 0; } h2 { font-size: 18px; margin: 14px 0 8px; } h3 { font-size: 14px; }
     .stage svg { width: 100%; height: 100%; } #sc-hero { height: 136px !important; } .five .stage { height: 67px !important; } .three .stage { height: 62px !important; }
     .idea { grid-template-columns: 1fr 236px; gap: 24px; margin-top: 10px; } .idea p:not(.who) { font-size: 12.8px; } blockquote { font-size: 14px; } .who { font-size: 10.5px; margin-top: 3px; } .who u { width: 8px; height: 8px; margin-right: 5px; }
     .five li { grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 7px; break-inside: avoid; } .five li > div:last-child { position: relative; } .five .who { position: absolute; top: 0; right: 0; } .five p:not(.who) { margin-top: 2px; }
     .three { grid-template-columns: repeat(3, 1fr); gap: 10px; } .three li { padding: 0 13px 8px; } .three .stage { margin: 0 -13px 2px; } .three h3 { font-size: 13px; } .three p:not(.who) { font-size: 11.3px; line-height: 1.36; margin-top: 2px; }
-    .foot { font-size: 9.2px; margin-top: 9px; }
+    .foot { font-size: 9.6px; margin-top: 9px; } .foot + .foot { margin-top: 1px; }
   }
 </style>
 </head>
 <body>
 <main>
-  <div class="top"><span>MEMO · THE KNOWLEDGE PROJECT, 2026</span><span><a href="https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf">Letter PDF</a><button id="motion">Pause the drawings</button></span></div>
-  <h1>Act first, believe later</h1>
-  <p class="subtitle">Eight guests, 80 minutes, one page to start 2027.</p>
+  <div class="top"><span>MEMO · THE KNOWLEDGE PROJECT, 2026</span><span><a href="https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf">Letter PDF</a><a href="#transcript">Transcript</a></span></div>
+  <h1>Summary: These 80 Minutes Will Give You a Head Start to 2027</h1>
+  <p class="subtitle">1 main idea, 5 takeaways, and 3 insights</p>
 
+  <h2>Main idea: act first, believe later</h2>
   <div class="stage" id="sc-hero" role="img" aria-label="A loop. You do it, the proof piles up, you believe it, and that makes the next one easier. Eight colored balls, one per guest, roll into the pile."></div>
   <div class="idea">
     <p>Most of us wait to feel ready, and then we start. The best advice in this episode runs the other way. You do the thing. The doing leaves proof. Pile up enough proof and one day you believe it, because you've been watching yourself do it.</p>
-    <div><blockquote>"It doesn't matter what you believe. It just matters what you do."</blockquote><p class="who" style="--c:var(--c4)"><u></u>Gio Valiante · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2570s">42:50</a></p></div>
+    <div><blockquote>"It doesn't matter what you believe. It just matters what you do."</blockquote><p class="who" style="--c:var(--main)"><u></u>Gio Valiante · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2570s">hear it at 42:50</a></p></div>
   </div>
 
-  <h2>Five things to take with you</h2>
+  <h2>Five takeaways</h2>
   <ol class="five">
-    <li style="--c:var(--c1)"><div class="stage" id="sc-gym" role="img" aria-label="A ball rolls into a gym door, stays five minutes, and rolls home. Four dots count the days."></div><div><h3><span class="n">1</span>Show up first. Get good later.</h3><p>Mitch had one gym rule: leave after five minutes. It sounds silly, until you notice he had become a person who goes to the gym. He lost over 100 pounds and has kept it off for more than ten years.</p><p class="who"><u></u>James Clear · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=270s">4:30</a></p></div></li>
-    <li style="--c:var(--c2)"><div class="stage" id="sc-jig" role="img" aria-label="Three bolts drop blind and miss their holes. A guide slides in and the next three land straight."></div><div><h3><span class="n">2</span>Fix it tonight.</h3><p>Tesla's Model X doors had stumped the team for weeks. McNeill walked the line with Elon Musk and saw people bolting them on blind. He suggested a jig to guide the bolts. It was built overnight.</p><p class="who"><u></u>Jon McNeill · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=687s">11:27</a></p></div></li>
-    <li style="--c:var(--c3)"><div class="stage" id="sc-doc" role="img" aria-label="A bold line is written across the top of a document, and two PR cards slide away."></div><div><h3><span class="n">3</span>Say the true thing, even if people leave.</h3><p>Opendoor was months from bankruptcy. Someone undid his edits to a bland CEO announcement, so he wrote across the top that its author no longer worked there. Two PR firms quit. Money saved.</p><p class="who"><u></u>Kaz Nejatian · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1649s">27:29</a></p></div></li>
-    <li style="--c:var(--c4)"><div class="stage" id="sc-podium" role="img" aria-label="A disc on the second step of a podium. Its label flips from lost gold to won silver."></div><div><h3><span class="n">4</span>Read your own scoreboard.</h3><p>Reporters told Michelle Kwan she had lost Olympic gold. She said she had won silver. Same medal. Later that year she was world champion. Losses feel louder than wins, so choose your reading.</p><p class="who"><u></u>Gio Valiante · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2842s">47:22</a></p></div></li>
-    <li style="--c:var(--c5)"><div class="stage" id="sc-notes" role="img" aria-label="A ball travels a long dotted line of about 130 notes. At the end three bars rise: 16, 73 and 33 million dollars."></div><div><h3><span class="n">5</span>Outlast the silence.</h3><p>One prospect got a personal note every other week for five years, and never a pitch. He finally wrote back. Then he bought places for $16M, $73M and $33M.</p><p class="who"><u></u>Ryan Serhant · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3370s">56:10</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-gym" role="img" aria-label="A ball rolls into a gym door, stays five minutes, and rolls home. Four dots count the days."></div><div><h3><span class="n">1</span>Show up first. Get good later.</h3><p>Mitch had one gym rule: leave after five minutes. It sounds silly, until you notice he had become a person who goes to the gym. He lost over 100 pounds and has kept it off for more than ten years.</p><p class="who"><u></u>James Clear · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=270s">hear it at 4:30</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-jig" role="img" aria-label="Three bolts drop blind and miss their holes. A guide slides in and the next three land straight."></div><div><h3><span class="n">2</span>Fix it tonight.</h3><p>Tesla's Model X doors had stumped the team for weeks. McNeill walked the line with Elon Musk and saw people bolting them on blind. He suggested a jig to guide the bolts. It was built overnight.</p><p class="who"><u></u>Jon McNeill · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=687s">hear it at 11:27</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-doc" role="img" aria-label="A bold line is written across the top of a document, and two PR cards slide away."></div><div><h3><span class="n">3</span>Say the true thing, even if people leave.</h3><p>Opendoor was months from bankruptcy. Someone undid his edits to a bland CEO announcement, so he wrote across the top that its author no longer worked there. Two PR firms quit. Money saved.</p><p class="who"><u></u>Kaz Nejatian · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1649s">hear it at 27:29</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-podium" role="img" aria-label="A disc on the second step of a podium. Its label flips from lost gold to won silver."></div><div><h3><span class="n">4</span>Read your own scoreboard.</h3><p>Reporters told Michelle Kwan she had lost Olympic gold. She said she had won silver. Same medal. Later that year she was world champion. Losses feel louder than wins, so choose your reading.</p><p class="who"><u></u>Gio Valiante · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2842s">hear it at 47:22</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-notes" role="img" aria-label="A ball travels a long dotted line of about 130 notes. At the end three bars rise: 16, 73 and 33 million dollars."></div><div><h3><span class="n">5</span>Outlast the silence.</h3><p>One prospect got a personal note every other week for five years, and never a pitch. He finally wrote back. Then he bought places for $16M, $73M and $33M.</p><p class="who"><u></u>Ryan Serhant · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3370s">hear it at 56:10</a></p></div></li>
   </ol>
 
-  <h2>Three quieter ones</h2>
+  <h2>Three insights</h2>
   <ul class="three">
-    <li style="--c:var(--c6)"><div class="stage" id="sc-council" role="img" aria-label="Five discs send their views to one box marked You."></div><h3>Let AI argue. You decide.</h3><p><b>Why:</b> Models can do a month of homework in half an hour. They can't take the blame.</p><p class="who"><u></u>Tobi Lütke · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=4082s">1:08:02</a></p></li>
-    <li style="--c:var(--c7)"><div class="stage" id="sc-line" role="img" aria-label="A ball rides a slowly rising curve from year 0 to year 50."></div><h3>Pick the plan you won’t quit.</h3><p><b>Why:</b> He buys index funds and hopes to hold them for 50 years. Simple is easy to leave alone.</p><p class="who"><u></u>Morgan Housel · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3590s">59:50</a></p></li>
-    <li style="--c:var(--c8)"><div class="stage" id="sc-gut" role="img" aria-label="A ball moves slowly through a winding tube."></div><h3>Start with a vegetable you like.</h3><p><b>Why:</b> Your gut needs time to adjust. Change everything at once and you mostly get bloated.</p><p class="who"><u></u>Giulia Enders · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1177s">19:37</a></p></li>
+    <li style="--c:var(--sky)"><div class="stage" id="sc-council" role="img" aria-label="Five discs send their views to one box marked You."></div><h3>Let AI argue. You decide.</h3><p><b>Why:</b> Models can do a month of homework in half an hour. They can't take the blame.</p><p class="who"><u></u>Tobi Lütke · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=4082s">1:08:02</a></p></li>
+    <li style="--c:var(--coral)"><div class="stage" id="sc-line" role="img" aria-label="A ball rides a slowly rising curve from year 0 to year 50."></div><h3>Pick the plan you won’t quit.</h3><p><b>Why:</b> He buys index funds and hopes to hold them for 50 years. Simple is easy to leave alone.</p><p class="who"><u></u>Morgan Housel · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3590s">59:50</a></p></li>
+    <li style="--c:var(--amber)"><div class="stage" id="sc-gut" role="img" aria-label="A ball moves slowly through a winding tube."></div><h3>Start with a vegetable you like.</h3><p><b>Why:</b> Your gut needs time to adjust. Change everything at once and you mostly get bloated.</p><p class="who"><u></u>Giulia Enders · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1177s">19:37</a></p></li>
   </ul>
 
-  <p class="foot">From <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4">These 80 Minutes Will Give You a Head Start to 2027</a>, The Knowledge Project, December 22, 2026, read through its auto-generated captions. Only the words in quotation marks are verbatim. Times open that moment in the video. The drawings are cartoons, and “about 130 notes” is arithmetic: every other week for five years.</p>
+  <p class="foot">Shane Parrish, “<a href="https://www.youtube.com/watch?v=qYNwSB6BHw4">These 80 Minutes Will Give You a Head Start to 2027</a>,” The Knowledge Project, December 22, 2026.</p>
+  <p class="foot" id="transcript">Transcript: <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4">on YouTube</a> (open the description, then “Show transcript”) or <a href="https://fs.blog/knowledge-project-podcast-transcripts/2026-year-in-review/">on fs.blog</a> for members.</p>
 </main>
 <script>
   const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
   const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
   const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
-  const HUE = ['c1','c2','c3','c4','c5','c6','c7','c8'].map(c => `var(--${c})`);
+  const HUE = ['main','main','main','main','main','sky','coral','amber'].map(c => `var(--${c})`);
 
   // Drawing kit
   const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
@@ -102,7 +104,7 @@
   const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
 
   // Scenes run only while they are on screen
-  const scenes = []; let paused = calm;
+  const scenes = [];
   const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
   function scene(id, height, draw, o = {}) {
     const el = $(id), s = { el, draw, still: o.still ?? 4, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
@@ -111,10 +113,9 @@
     scenes.push(s); s.size(); eye.observe(el); return s;
   }
   let was = 0;
-  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!paused) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!calm) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
   requestAnimationFrame(tick);
   addEventListener('resize', () => scenes.forEach(s => s.size()));
-  $('motion').onclick = () => { paused = !paused; $('motion').textContent = paused ? 'Play the drawings' : 'Pause the drawings'; }; if (calm) $('motion').textContent = 'Play the drawings';
 
 
   addEventListener('beforeprint', () => scenes.forEach(s => { s.keep = s.t; s.t = s.still; s.size(); }));
@@ -153,7 +154,7 @@
     return ln('M20 84H156') + box(34, 62, 36, 22, { f: CARD, r: 0 }) + box(70, 48, 36, 36, { f: CARD, r: 0 }) + box(106, 70, 36, 14, { f: CARD, r: 0 }) + tx(52, 78, '2', { a: 'middle', z: 11, b: 600 }) + tx(88, 71, '1', { a: 'middle', z: 11, b: 600, c: SOFT }) + tx(124, 81, '3', { a: 'middle', z: 11, b: 600, c: SOFT }) + disc(52, 52 - hop, 8, w ? HUE[3] : CARD) + box(16, 9, 74, 22, { f: w ? HUE[3] : CARD, r: 5 }) + ln('M52 31v6') + tx(53, 24, w ? 'Won silver' : 'Lost gold', { a: 'middle', z: 11.5, b: 600, c: w ? '#fff' : INK }); }, 4);
 
   small('sc-notes', t => { const c = t % 9, u = clamp((c - .3) / 4), out = 1 - seg(c, 8.5, 9), hs = [[44, 16], [88, 73], [132, 33]];
-    let s = cap(14, 14, 'Notes sent', { ...z, c: SOFT }) + cap(162, 14, String(Math.round(130 * u)), { ...z, a: 'end' }) + ln('M14 26H162', { dash: '1.5 4', s: SOFT, cap: 'butt', w: 5 }) + (u > 0 ? ln(`M14 26H${n1(14 + 148 * u)}`, { dash: '1.5 4', cap: 'butt', w: 5 }) : '') + disc(14 + 148 * u, 26, 6, HUE[4]) + ln('M14 88H162');
+    let s = cap(14, 14, 'Notes sent', { ...z, c: SOFT }) + cap(162, 14, '~' + Math.round(130 * u), { ...z, a: 'end' }) + ln('M14 26H162', { dash: '1.5 4', s: SOFT, cap: 'butt', w: 5 }) + (u > 0 ? ln(`M14 26H${n1(14 + 148 * u)}`, { dash: '1.5 4', cap: 'butt', w: 5 }) : '') + disc(14 + 148 * u, 26, 6, HUE[4]) + ln('M14 88H162');
     hs.forEach(([x, v], i) => { const g = seg(c, 4.6 + i * .35, 5.4 + i * .35) * out, h = v * .46 * g; if (g > 0) s += box(x - 12, 88 - h, 24, h, { f: HUE[4], r: 1 }) + tx(x, 84 - h, `$${v}M`, { a: 'middle', z: 10, b: 600, x: '' }); }); return s; }, 7);
 
   const mini = (id, draw, still) => scene(id, 74, draw, { still });
