@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary of What to Build in 2027</title>
+<meta name="description" content="Dalton Caldwell, a YC partner for 25 batches, on one page: one main idea, five takeaways and three insights.">
+<style>
+  /* One-page summary, clean ink style. Prints on one US Letter sheet. */
+  :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff;
+    /* one main color, three complements (one per insight) */ --main: #e84e94; --blue: #0060ff; --sky: #8fbdff; --amber: #ffbe3d;
+    --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --rule: #3c3d42; --panel: #222326; --card: #18191a; --blue: #3f86ff; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  p, h1, h2, h3, ol, ul, blockquote { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; }
+  .top a { font: 500 13px var(--sans); letter-spacing: 0; color: var(--muted); background: none; border: 0; padding: 0; margin-left: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  h1 { font-size: 42px; line-height: 1.08; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+  .subtitle { font-size: 19px; line-height: 1.4; color: var(--muted); margin: 10px 0 0; }
+  h2 { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -.028em; margin: 40px 0 16px; }
+  h3 { font-size: 18.5px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
+  .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } svg text { font-family: var(--sans); }
+  .idea { display: grid; grid-template-columns: 1fr 250px; gap: 26px; align-items: start; margin-top: 18px; }
+  .idea p:not(.who) { font-size: 17px; }
+  blockquote { font-size: 18px; line-height: 1.32; font-weight: 500; letter-spacing: -.015em; }
+  .who { font-size: 13px; color: var(--muted); margin-top: 6px; } .who u { text-decoration: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--c); margin-right: 7px; vertical-align: -1px; }
+  .five li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center; margin-bottom: 16px; }
+  .q { font-size: 16px; line-height: 1.38; font-weight: 500; border-left: 2.5px solid var(--c); padding-left: 10px; margin: 6px 0 7px !important; } .three .q { font-size: 14.5px !important; margin: 6px 0 !important; }
+  .five .n { color: var(--muted); font-weight: 500; margin-right: 9px; } .five p:not(.who) { margin-top: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .three li { background: var(--panel); border-radius: 12px; padding: 0 16px 14px; } .three .stage { margin: 0 -16px 4px; } .three h3 { font-size: 16.5px; } .three p:not(.who) { font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+  .foot { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 24px; } .foot + .foot { margin-top: 4px; }
+  @media (max-width: 620px) { main { padding: 32px 16px 48px; } h1 { font-size: 32px; } .idea, .three { grid-template-columns: 1fr; } .idea { gap: 18px; } .five li { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; } .top { flex-wrap: wrap; } .top span:last-child a { margin: 0 14px 0 0; } }
+  @media print {
+    @page { size: letter; margin: .33in .5in; }
+    :root { --bg: #fff; --ink: #1b1b1d; --muted: #5f5f66; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff; --blue: #0060ff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 11.9px; line-height: 1.38; } main { max-width: none; padding: 0; } .top span:last-child { display: none; } .top { font-size: 10px; margin-bottom: 6px; }
+    h1 { font-size: 30px; } .subtitle { font-size: 14px; margin: 3px 0 0; } h2 { font-size: 17.5px; margin: 10px 0 6px; } h3 { font-size: 14px; }
+    .stage svg { width: 100%; height: 100%; } #sc-hero { height: 118px !important; } .five .stage { height: 67px !important; } .three .stage { height: 52px !important; }
+    .idea { grid-template-columns: 1fr 236px; gap: 24px; margin-top: 8px; } .idea p:not(.who) { font-size: 12.8px; } blockquote { font-size: 14px; } .who { font-size: 10.5px; margin-top: 3px; } .who u { width: 8px; height: 8px; margin-right: 5px; }
+    .five li { grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 5px; break-inside: avoid; } .five li > div:last-child { position: relative; } .five .who { position: absolute; top: 0; right: 0; } .five p:not(.who) { margin-top: 2px; }
+    .five .q { font-size: 11.7px; letter-spacing: -.01em; line-height: 1.32; margin: 1px 0 2px !important; padding-left: 7px; border-left-width: 2px; } .three .q { font-size: 11.5px !important; line-height: 1.32; margin: 3px 0 !important; padding-left: 7px; border-left-width: 2px; }
+    .three { grid-template-columns: repeat(3, 1fr); gap: 10px; } .three li { padding: 0 13px 8px; } .three .stage { margin: 0 -13px 2px; } .three h3 { font-size: 13px; } .three p:not(.who) { font-size: 11.3px; line-height: 1.36; margin-top: 2px; }
+    .roomy h2 { margin: 12px 0 7px; } .roomy #sc-hero { height: 136px !important; } .roomy .five li { margin-bottom: 7px; } .roomy .five .stage { height: 71px !important; } .roomy .three .stage { height: 58px !important; }
+    .foot { font-size: 9.6px; margin-top: 9px; } .foot + .foot { margin-top: 1px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <div class="top"><span>DAVID ONDREJ · PODCAST · YOUTUBE · DEC 27, 2026</span><span><a href="https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.pdf">Letter PDF</a></span></div>
+  <h1>Summary of What to Build in 2027</h1>
+  <p class="subtitle">1 main idea, 5 takeaways, and 3 insights</p>
+
+  <h2>Main idea: build where it’s still hard</h2>
+  <div class="stage" id="sc-hero" role="img" aria-label="Two balls set off together. The white one takes the flat road and lands in a crowd of identical balls. The pink one climbs, grows at every step, and stands alone at the top."></div>
+  <div class="idea">
+    <p>Every Mac can make a decent dance track, and the world didn’t fill up with famous DJs. Software just went the same way. Anyone can ship something that works, so working isn’t special. Go where things barely work yet. Your idea may be wrong. What you learn there is yours.</p>
+    <div><blockquote>“Try to find the hardest possible thing that’s on the frontier.”</blockquote><p class="who" style="--c:var(--main)"><u></u>Dalton Caldwell · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=1678s">hear it at 27:58</a></p></div>
+  </div>
+
+  <h2>Five takeaways</h2>
+  <ol class="five">
+    <li style="--c:var(--main)"><div class="stage" id="sc-1" role="img" aria-label="Three new models arrive. Each time, the white bar marked Patches AI shrinks and the pink bar marked Uses AI grows."></div><div><h3><span class="n">1</span>Cheer when AI gets smarter.</h3><p class="q">“Make your startup such that when a new smarter model drops, you are excited and happy.”</p><p>About 1,000 worried founders sat in the room, so Caldwell asked Sam Altman what they were all thinking: how does a startup survive the labs? If launch day scares you, you’re selling a patch. Sell the finished job instead, and each new model does it faster.</p><p class="who"><u></u>Sam Altman, retold by Caldwell · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=514s">hear it at 8:34</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-2" role="img" aria-label="A ball rolls from the Midwest through a door marked Intel to a door marked Google, where a tag pops up: No. 23."></div><div><h3><span class="n">2</span>Take the job that gets you there.</h3><p class="q">“He didn’t network. He just found a way to get to the Bay Area.”</p><p>Paul Buchheit was in the Midwest and knew where he wanted to be. So he took an entry level job at Intel. A couple of years later he applied to Google, became employee 23, and made Gmail.</p><p class="who"><u></u>Dalton Caldwell, on Paul Buchheit · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=2937s">hear it at 48:57</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-3" role="img" aria-label="Idea cards fall away one after another. Each leaves behind the same pink block, and the blocks stack up into PostHog."></div><div><h3><span class="n">3</span>Notice what you keep rebuilding.</h3><p class="q">“The process was not pretty, but it was necessary.”</p><p>PostHog’s founders went through about 20 ideas first. Every one needed analytics, so they kept making the same tool on the side. The ideas died. The tool was the company.</p><p class="who"><u></u>Dalton Caldwell, on PostHog · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=1281s">hear it at 21:21</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-4" role="img" aria-label="A ball rolls along a line of years with a tag that says Social network. After year three the tag flips to Bun."></div><div><h3><span class="n">4</span>Don’t argue a young idea to death.</h3><p class="q">“If we spent a lot of time beating him up about moats, we wouldn’t have funded him.”</p><p>The founder came to YC with a social network. The idea was weak. They believed in him and said yes anyway. Three or four years in, he switched to Bun. Anthropic bought it.</p><p class="who"><u></u>Dalton Caldwell, on Bun · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=1481s">hear it at 24:41</a></p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-5" role="img" aria-label="The same six blocks fall twice. Spread out, they make six low bumps. Stacked, they pass the frontier line."></div><div><h3><span class="n">5</span>Pick one hill.</h3><p class="q">“You also have to pick what hill you want to climb and you’ve got to be right.”</p><p>Caldwell asked people at Anthropic if their lead in coding agents was luck or skill. They had put everything on that one bet while OpenAI chased many. It looks obvious now. It didn’t then.</p><p class="who"><u></u>Dalton Caldwell · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=326s">hear it at 5:26</a></p></div></li>
+  </ol>
+
+  <h2>Three insights</h2>
+  <ul class="three">
+    <li style="--c:var(--blue)"><div class="stage" id="sc-i1" role="img" aria-label="A wall marked The end stands after 2005. It slides back, and Airbnb, Uber and Stripe appear."></div><h3>It always feels too late.</h3><p class="q">“It felt like all the good ideas were taken.”</p><p><b>Why:</b> He means 2005, when he was sure Google would clone anything he made. Airbnb, Uber and Stripe hadn’t started yet.</p><p class="who"><u></u>Dalton Caldwell · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=952s">15:52</a></p></li>
+    <li style="--c:var(--sky)"><div class="stage" id="sc-i2" role="img" aria-label="Five slots hold your top five problems. The ball marked Growth moves down the row and out."></div><h3>Watch what stops worrying you.</h3><p class="q">“Hitting their growth goal that month is not one of those top five problems.”</p><p><b>Why:</b> Every startup is a mess. When growth isn’t part of the mess, people want what you made.</p><p class="who"><u></u>Dalton Caldwell · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=2122s">35:22</a></p></li>
+    <li style="--c:var(--amber)"><div class="stage" id="sc-i3" role="img" aria-label="A copy of a website slides out of the original. The people circling the original don’t follow."></div><h3>Own what a copy can’t.</h3><p class="q">“I could vibe code a complete clone of Airbnb and launch it and that is not valuable.”</p><p><b>Why:</b> The website copies in one go. The hosts and guests stay where they are.</p><p class="who"><u></u>Dalton Caldwell · <a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI&amp;t=789s">13:09</a></p></li>
+  </ul>
+
+  <p class="foot">“<a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI">Ex-YC partner reveals what to build in 2027</a>,” David Ondrej, December 27, 2026.</p>
+  <p class="foot"><a href="https://www.youtube.com/watch?v=Pk8Ix_4xUWI">Transcript on YouTube.</a></p>
+</main>
+<script>
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
+  const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
+  const MAIN = 'var(--main)', BLUE = 'var(--blue)', SKY = 'var(--sky)', AMBER = 'var(--amber)', HUE = [MAIN, MAIN, MAIN, MAIN, MAIN, BLUE, SKY, AMBER];
+
+  // Drawing kit
+  const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
+  const ln = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w || 1.5}" stroke-linecap="${o.cap || 'round'}" stroke-linejoin="round"${at_(o)}/>`;
+  const box = (x, y, w, h, o = {}) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${o.r ?? 6}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w ?? 1.5}"${at_(o)}/>`;
+  const dot = (x, y, r, f = INK, o = {}) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0, r))}" fill="${f}" stroke="${o.s || 'none'}" stroke-width="${o.w || 0}"${at_(o)}/>`;
+  const disc = (x, y, r, f) => { const s = Math.max(1.6, r * .2); return `<circle cx="${n1(x - s * .8)}" cy="${n1(y + s)}" r="${n1(r)}" fill="${INK}" stroke="${INK}" stroke-width="1.5"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`; };
+  const tx = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'start'}" font-size="${o.z || 13}" font-weight="${o.b || 500}" style="fill:${o.c || INK}${o.halo ? `;paint-order:stroke;stroke:${o.halo};stroke-width:4px;stroke-linejoin:round` : ''}"${o.sp ? ` letter-spacing="${o.sp}"` : ''}${at_(o)}>${s}</text>`;
+  const cap = (x, y, s, o = {}) => tx(x, y, s.toUpperCase(), { z: 10.5, b: 600, sp: '.05em', ...o });
+  const dim = (x1, y1, x2, y2, s, c = INK, o = {}) => { const a = Math.atan2(y2 - y1, x2 - x1), k = (x, y, d) => `M${n1(x + 6 * Math.cos(a + d))} ${n1(y + 6 * Math.sin(a + d))}L${n1(x)} ${n1(y)}L${n1(x + 6 * Math.cos(a - d))} ${n1(y + 6 * Math.sin(a - d))}`, t = (x, y) => `M${n1(x - 6 * Math.sin(a))} ${n1(y + 6 * Math.cos(a))}L${n1(x + 6 * Math.sin(a))} ${n1(y - 6 * Math.cos(a))}`;
+    return ln(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}` + (Math.hypot(x2 - x1, y2 - y1) > 16 ? k(x1, y1, .6) + k(x2, y2, Math.PI - .6) : '') + t(x1, y1) + t(x2, y2), { s: c }) + (s ? cap((x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 17), s, { a: o.a || 'middle', c }) : ''); };
+  const hud = (x, y, w, rows, pct, c = INK) => { const h = 12 + rows.length * 17 + (pct == null ? 0 : 11); let s = box(x, y, w, h, { f: CARD, r: 4 }); rows.forEach(([k, v], i) => { const Y = y + 19 + i * 17 + (pct != null && i ? 11 : 0); s += cap(x + 10, Y, k, { z: 9.5, c: SOFT }) + cap(x + w - 10, Y, String(v), { z: 9.5, a: 'end' }); }); if (pct != null) s += ln(`M${x + 10} ${y + 30}H${x + w - 10}`, { s: RULE, w: 3, cap: 'butt' }) + (pct > 0 ? ln(`M${x + 10} ${y + 30}H${n1(x + 10 + (w - 20) * clamp(pct))}`, { s: c, w: 3, cap: 'butt' }) : ''); return s; };
+  const bez = (p, u) => { const v = 1 - u; return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]); }, bezd = p => `M${p[0].map(n1)}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`;
+  const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
+
+  // Scenes run only while they are on screen
+  const scenes = [];
+  const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
+  function scene(id, height, draw, o = {}) {
+    const el = $(id), s = { el, draw, still: o.still ?? 4, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
+    s.size = () => { s.W = el.clientWidth; s.H = typeof height === 'function' ? height(s.W) : height; el.style.height = s.H + 'px'; s.paint(); };
+    s.paint = () => { if (s.W) el.innerHTML = `<svg viewBox="0 0 ${s.W} ${s.H}" width="${s.W}" height="${s.H}" aria-hidden="true">${draw(s.W, s.H, s.t)}</svg>`; };
+    scenes.push(s); s.size(); eye.observe(el); return s;
+  }
+  let was = 0;
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!calm) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => scenes.forEach(s => s.size()));
+
+
+  addEventListener('beforeprint', () => scenes.forEach(s => { s.keep = s.t; s.t = s.still; s.size(); }));
+  addEventListener('afterprint', () => scenes.forEach(s => { s.t = s.keep; s.size(); }));
+
+  // Small scenes are drawn on a 176 x 96 stage, then scaled to fit
+  const small = (id, draw, still) => scene(id, W => W > 260 ? 128 : 100, (W, H, t) => { const k = Math.min(W / 176, H / 96); return `<g transform="translate(${n1((W - 176 * k) / 2)} ${n1((H - 96 * k) / 2)}) scale(${k.toFixed(3)})">${draw(t)}</g>`; }, { still });
+  const z = { z: 9.5 }, mid = { z: 9.5, a: 'middle' };
+  const mini = (id, draw, still) => scene(id, 74, draw, { still });
+
+  scene('sc-hero', W => W < 520 ? 168 : 172, (W, H, t) => {
+    const m = W < 520, gy = H - 38, top = m ? 50 : 52, r = m ? 6 : 7.5, c = t % 11, out = 1 - seg(c, 10.3, 11), xf = W * .17, up = [[xf, gy], [W * .42, gy], [W * .40, top], [W * .68, top]];
+    const crowd = m ? 7 : 11, x0 = W * .665, gap = r * 2.2, at = i => i < crowd ? [x0 + i * gap, gy - r - 1] : [x0 + (i - crowd + .5) * gap, gy - r * 2.95 - 1];
+    let s = ln(`M16 ${gy}H${W - 16}`) + ln(bezd(up) + `H${W - 16}`);
+    // everyone else is already on the flat road, and keeps arriving
+    for (let i = 1; i < crowd * 2 - 1; i++) { const q = at(i); s += disc(q[0], q[1] - Math.max(0, Math.sin(t * 2.2 + i * 2.3) - .86) * 14, r, CARD); }
+    const e = seg(c, .8, 2.9), h = clamp((c - .8) / 6.4), hu = smooth(h), x1 = W * .06, x2 = x1 + r * 2.7;
+    s += `<g opacity="${n1(10 * out) / 10}">${disc(mix(x2, x0, e), gy - r - 1, r, CARD)}</g>`;
+    const steps = [.28, .5, .72], got = steps.reduce((a, v) => a + seg(hu, v - .02, v + .02), 0), R = r + got * (m ? 1.5 : 2.1);
+    steps.forEach(v => { const q = bez(up, v), a = hu >= v ? 0 : 1; if (a) s += dot(q[0], q[1] - r - 2, m ? 3 : 3.8, MAIN, { s: INK, w: 1.2 }); });
+    const u0 = clamp((c - .8) / .9), climb = clamp((hu - .06) / .94), q = c < 1.7 && hu < .06 ? [mix(x1, xf, u0), gy] : bez(up, climb), end = seg(c, 7, 8), px = q[0] + end * W * .135;
+    s += `<g opacity="${n1(10 * out) / 10}">${disc(px, q[1] - R - 1, R, MAIN)}</g>`;
+    const b = { a: 'middle', z: m ? 12.5 : 15.5, b: 600 }, f = { a: 'middle', z: m ? 12 : 14, b: 500, c: SOFT };
+    return s + tx(W * (m ? .34 : .36), gy + 22, 'Easy to build', b) + tx(W * (m ? .27 : .315), top + (m ? -4 : 2), 'Hard to build', b) + tx(W * .815, gy + 22, 'everyone is here', f) + tx(W * .815, top + 18, 'just you', f);
+  }, { still: 9 });
+
+  small('sc-1', t => { const c = t % 8, back = 1 - seg(c, 7.4, 8), k = seg(c, 1, 1.6) + seg(c, 2.8, 3.4) + seg(c, 4.6, 5.2), v = k * back, a = 48 - 16 * v, b = 10 + 13 * v, hit = [1, 2.8, 4.6].some(x => c > x && c < x + .7);
+    return ln('M12 74H164') + box(30, 26, 32, 48, { r: 1, s: SOFT, w: 1.2, x: ' stroke-dasharray="2 4"' }) + (a > .5 ? box(30, 74 - a, 32, a, { f: CARD, r: 1 }) : '') + box(114, 74 - b, 32, b, { f: MAIN, r: 1 }) + cap(88, 16, 'Model ' + (1 + Math.round(v)), { ...mid, c: hit ? INK : SOFT }) + cap(46, 88, 'Patches AI', { ...mid, c: SOFT }) + cap(130, 88, 'Uses AI', mid); }, 6.4);
+
+  small('sc-2', t => { const c = t % 8, back = 1 - seg(c, 7.5, 8), x = c < 7.5 ? 22 + 66 * seg(c, .5, 1.7) + 54 * seg(c, 3.2, 4.4) : 142, p = seg(c, 4.6, 5) * back, hop = Math.sin(clamp((c - 4.6) / .5) * Math.PI) * 5, door = (x, w) => ln(`M${x - w} 72V36H${x + w}V72`, { f: CARD });
+    return ln('M10 72H166') + door(88, 14) + door(142, 18) + `<g opacity="${n1(10 * back) / 10}">${disc(x, 63, 8, MAIN)}</g>` + (p > .05 ? box(120, 10 - hop + 4, 44, 17, { f: MAIN, r: 4 }) + tx(142, 26 - hop, 'No. 23', { a: 'middle', z: 11, b: 600, c: '#1b1b1d' }) : '') + cap(12, 87, 'Midwest', { ...z, c: SOFT }) + cap(88, 87, 'Intel', mid) + cap(142, 87, 'Google', mid); }, 6);
+
+  small('sc-3', t => { const c = t % 9.5, P = 1.25, n = 5, out = 1 - seg(c, 8.9, 9.5), done = seg(c, 6.8, 7.2) * out, X = 116, slot = i => 63 - i * 11; let s = ln('M100 74H164'), k = Math.min(n, Math.floor(c / P) + 1);
+    for (let i = 0; i < n; i++) { const u = (c - i * P) / P; if (u <= 0) continue; const inn = seg(u, 0, .22), go = seg(u, .42, .85), die = seg(u, .5, 1); if (u < 1) s += `<g opacity="${n1(10 * (1 - die)) / 10}" transform="translate(${n1(-8 * die)} ${n1(-10 * (1 - inn) + 12 * die)}) rotate(${n1(-16 * die)} 40 44)">${box(14, 18, 54, 46, { f: CARD, r: 4 })}${cap(41, 32, 'Idea', mid)}${ln('M23 40H59', { s: RULE, w: 3 })}</g>`;
+      s += `<g opacity="${n1(10 * Math.min(inn, out)) / 10}">${box(mix(25, X, go), mix(48, slot(i), go) - Math.sin(go * Math.PI) * 8, 32, 10, { f: MAIN, r: 2 })}</g>`; }
+    return s + cap(12, 88, 'Ideas tried ~' + k * 4, { ...z, c: SOFT }) + (done > .1 ? cap(134, 88, 'PostHog', { ...mid, o: done }) : ''); }, 7.6);
+
+  small('sc-4', t => { const c = t % 8, back = 1 - seg(c, 7.5, 8), u = clamp((c - .5) / 5), x = 20 + 130 * u, on = u > .87, hop = Math.sin(clamp((u - .87) / .09) * Math.PI) * 5, w = on ? 42 : 90, tc = clamp(x, 12 + w / 2, 164 - w / 2), R = 6 + 3 * u;
+    return ln('M12 66H164') + [1, 2, 3, 4].map(i => ln(`M${20 + i * 32.5} 62v8`) + cap(20 + i * 32.5, 86, String(i), mid)).join('') + cap(12, 86, 'Year', { ...z, c: SOFT }) + `<g opacity="${n1(10 * back) / 10}">${box(tc - w / 2, 12 - hop, w, 21, { f: on ? MAIN : CARD, r: 5 })}${ln(`M${n1(x)} ${n1(33 - hop)}V${n1(64 - 2 * R - hop)}`)}${tx(tc, 26.5 - hop, on ? 'Bun' : 'Social network', { a: 'middle', z: 11, b: 600, c: on ? '#1b1b1d' : INK })}${disc(x, 65 - R - hop, R, on ? MAIN : CARD)}</g>`; }, 6.4);
+
+  small('sc-5', t => { const c = t % 7.5, out = 1 - seg(c, 7, 7.5); let s = ln('M12 76H92M112 76H164') + ln('M12 36H164', { s: SOFT, dash: '2 5' });
+    for (let i = 0; i < 6; i++) { const u = clamp((c - .4 - i * .55) / .55), d = u * u; if (u > 0) s += `<g opacity="${n1(10 * Math.min(1, u * 4) * out) / 10}">${box(15 + i * 12.6, mix(8, 67, d), 11, 8.5, { f: CARD, r: 1.5 })}${box(125, mix(8, 67 - i * 9, d), 26, 8.5, { f: MAIN, r: 1.5 })}</g>`; }
+    return s + cap(12, 30, 'The frontier', { ...z, c: SOFT }) + cap(52, 90, 'Every hill', { ...mid, c: SOFT }) + cap(138, 90, 'One hill', mid); }, 5.4);
+
+  mini('sc-i1', (W, H, t) => { const c = t % 7.5, g = seg(c, 1.6, 4.4) * (1 - seg(c, 7, 7.5)), y = 36, wx = mix(94, W - 14, g), X = i => 113 + i * (W - 146) / 2;
+    return ln(`M14 ${y + 8}H${n1(wx)}`) + [0, 1, 2, 3].map(i => disc(24 + i * 17, y, 6.5, CARD)).join('') + ['Airbnb', 'Uber', 'Stripe'].map((n, i) => { const u = clamp((wx - X(i) - 6) / 14); return u > 0 ? disc(X(i), y, 6.5 * u, BLUE) + cap(X(i), 63, n, { ...mid, o: u }) : ''; }).join('') + ln(`M${n1(wx)} 16V54`, { w: 3 }) + cap(wx - 7, 19, 'The end?', { ...z, a: 'end' }) + cap(16, 63, '2005', { ...z, c: SOFT }); }, 5.6);
+  mini('sc-i2', (W, H, t) => { const c = t % 7, p = 5 * seg(c, .8, 4.2), back = 1 - seg(c, 6.5, 7), g = 22, X = k => 26 + k * g, y = 38, end = W - 40, gx = p < 4.2 ? X(p) : mix(X(4.2), end, smooth((p - 4.2) / .8)), hop = -Math.abs(Math.sin(Math.min(p, 5) * Math.PI)) * 5;
+    let s = [0, 1, 2, 3, 4].map(k => box(X(k) - 9.5, y - 10, 19, 20, { f: PANEL, r: 4, s: SOFT, w: 1.2 })).join('');
+    for (let i = 1; i < 6; i++) { const a = i < 5 ? 1 : seg(p, 4.4, 5), sh = seg(p, i - .8, i - .2); s += `<g opacity="${n1(10 * a * back) / 10}">${disc(X(i - (i < 5 ? sh : 1)), y + (i === 5 ? 14 * (1 - a) : 0), 5.5, CARD)}</g>`; }
+    return s + `<g opacity="${n1(10 * back) / 10}">${disc(gx, y + hop, 7, SKY)}${cap(Math.max(38, gx), 18, 'Growth', mid)}</g>` + cap(16, 65, 'Top 5 problems', { ...z, c: SOFT }); }, 5.4);
+  mini('sc-i3', (W, H, t) => { const c = t % 7, g = seg(c, 1, 2.6), o = 1 - seg(c, 6.4, 7), a = 58, b = W - 48, site = x => box(x - 21, 19, 42, 30, { f: CARD, r: 3 }) + ln(`M${n1(x - 21)} 27H${n1(x + 21)}`) + ln(`M${n1(x - 14)} 35H${n1(x + 14)}M${n1(x - 14)} 41H${n1(x + 6)}`, { s: RULE, w: 3 }); let f = '', n = '';
+    for (let i = 0; i < 8; i++) { const v = t * .55 + i * Math.PI / 4, d = disc(a + 38 * Math.cos(v), 34 + 19 * Math.sin(v), 4.3, AMBER); Math.sin(v) < 0 ? f += d : n += d; }
+    return f + `<g opacity="${n1(10 * o) / 10}">${g > 0 ? site(mix(a, b, g)) : ''}</g>` + site(a) + n + cap(a, 70, 'Airbnb', mid) + cap(b, 70, 'The copy', { ...mid, c: SOFT, o: g * o }); }, 4);
+</script>
+</body>
+</html>

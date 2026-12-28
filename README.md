@@ -21,6 +21,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 ## Podcast one-pagers
 
+- [Summary of What to Build in 2027](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.html): Dalton Caldwell, a YC partner for 25 batches, on one page, with animated drawings. One main idea (build where it's still hard), five takeaways with the stories behind them, and three insights, including Sam Altman's test for founders, PostHog's 20 pivots and Paul Buchheit's road to Google. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.pdf). December 2026.
 - [Summary of Head Start to 2027](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.html): The Knowledge Project's 2026 finale on one page, with animated drawings. One main idea (act first, believe later), five takeaways with the stories behind them, and three insights, from eight guests including James Clear, Morgan Housel and Tobi Lütke. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf). December 2026.
 
 ## Diligence
