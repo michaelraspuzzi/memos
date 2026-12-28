@@ -21,7 +21,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 ## Podcast one-pagers
 
-- [Summary: These 80 Minutes Will Give You a Head Start to 2027](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.html): The Knowledge Project's 2026 finale on one page, with animated drawings. One main idea (act first, believe later), five takeaways with the stories behind them, and three insights, from eight guests including James Clear, Morgan Housel and Tobi Lütke. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf). December 2026.
+- [Summary of Head Start to 2027](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.html): The Knowledge Project's 2026 finale on one page, with animated drawings. One main idea (act first, believe later), five takeaways with the stories behind them, and three insights, from eight guests including James Clear, Morgan Housel and Tobi Lütke. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf). December 2026.
 
 ## Diligence
 
