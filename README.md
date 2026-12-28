@@ -24,6 +24,10 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - [Summary of What to Build in 2027](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.html): Dalton Caldwell, a YC partner for 25 batches, on one page, with animated drawings. One main idea (build where it's still hard), five takeaways with the stories behind them, and three insights, including Sam Altman's test for founders, PostHog's 20 pivots and Paul Buchheit's road to Google. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.pdf). December 2026.
 - [Summary of Head Start to 2027](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.html): The Knowledge Project's 2026 finale on one page, with animated drawings. One main idea (act first, believe later), five takeaways with the stories behind them, and three insights, from eight guests including James Clear, Morgan Housel and Tobi Lütke. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf). December 2026.
 
+## Article one-pagers
+
+- [Summary of How to Do Great Work](https://michaelraspuzzi.github.io/memos/memos/how-to-do-great-work.html): Paul Graham's essay on one page: let curiosity pick the work, with 5 takeaways and 3 insights in his own words. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/how-to-do-great-work.pdf). December 2026.
+
 ## Diligence
 
 - [TrainLoop](memos/trainloop.md): a YC W25 post-training lab for biopharma and finance. Traction, founder pedigree, durability, and why someone would (or wouldn't) work there. October 2026.
