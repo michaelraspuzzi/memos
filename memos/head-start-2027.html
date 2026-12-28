@@ -3,234 +3,167 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A head start to 2027 | Memos</title>
+<title>Act first, believe later</title>
+<meta name="description" content="The Knowledge Project's 2026 finale on one page: one big idea, five takeaways and three wise takes.">
 <style>
-  :root { color-scheme: light; }
+  /* Clean ink style, shared with world-models.html. Prints on one US Letter sheet. */
+  :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff;
+    --c1: #2f7de1; --c2: #e84e94; --c3: #3f9d4b; --c4: #8b3ff0; --c5: #e08a00; --c6: #00939c; --c7: #d9483b; --c8: #8a9a12;
+    --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --rule: #3c3d42; --panel: #222326; --card: #18191a; --c4: #a066f5; } }
   * { box-sizing: border-box; }
-  html { background: #ffffff; }
-  body {
-    background: #ffffff;
-    color: #111111;
-    font-family: "Times New Roman", Times, serif;
-    font-size: 18px;
-    line-height: 1.55;
-    margin: 0;
-  }
-  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
-
-  .bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    align-items: center;
-    padding-bottom: 0.9rem;
-    margin-bottom: 1.6rem;
-    border-bottom: 1px solid #cccccc;
-  }
-  .bar .home {
-    font-size: 0.85rem;
-    margin-right: auto;
-    color: #555555;
-  }
-  button.act {
-    font-family: "Times New Roman", Times, serif;
-    font-size: 0.85rem;
-    background: #f4f4f2;
-    color: #111111;
-    border: 1px solid #999999;
-    border-radius: 2px;
-    padding: 0.32rem 0.8rem;
-    cursor: pointer;
-  }
-  button.act:hover { background: #e8e8e4; }
-  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
-  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
-
-  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
-  h1 { font-size: 2rem; line-height: 1.15; }
-  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
-  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
-  p { margin: 0.75rem 0 0; }
-  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
-  li { margin-bottom: 0.4rem; }
-  a { color: #111111; }
-  a:hover { color: #7a1c14; }
-  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
-  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
-  code {
-    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
-    font-size: 0.88em;
-    background: #f4f4f2;
-    padding: 0.05em 0.3em;
-    border-radius: 2px;
-  }
-  pre {
-    margin: 1rem 0 0;
-    padding: 1rem;
-    overflow-x: auto;
-    background: #f4f4f2;
-    border: 1px solid #cccccc;
-    line-height: 1.45;
-  }
-  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
-  blockquote {
-    margin: 1rem 0 0;
-    padding: 0.1rem 0 0.1rem 1rem;
-    border-left: 3px solid #999999;
-  }
-  blockquote p { margin-top: 0.4rem; }
-  blockquote p:first-child { margin-top: 0; }
-  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
-
-  figure { margin: 1.35rem 0 0; }
-  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
-  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
-
-  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
-  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
-  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
-  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
-  tbody tr:last-child td { border-bottom: 0; }
-
-  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
-  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
-  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
-  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
-  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
-  ol.footnotes li:target { background: #f4f4f2; }
-
-  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
-
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  p, h1, h2, h3, ol, ul, blockquote { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; }
+  .top button, .top a { font: 500 13px var(--sans); letter-spacing: 0; color: var(--muted); background: none; border: 0; padding: 0; margin-left: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .top button:focus-visible, a:focus-visible { outline: 2px solid var(--c1); outline-offset: 2px; }
+  h1 { font-size: 50px; line-height: 1.04; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+  .subtitle { font-size: 19px; line-height: 1.4; color: var(--muted); margin: 10px 0 22px; }
+  h2 { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -.028em; margin: 40px 0 16px; }
+  h3 { font-size: 18.5px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
+  .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } svg text { font-family: var(--sans); }
+  .idea { display: grid; grid-template-columns: 1fr 250px; gap: 26px; align-items: start; margin-top: 18px; }
+  .idea p:not(.who) { font-size: 17px; }
+  blockquote { font-size: 18px; line-height: 1.32; font-weight: 500; letter-spacing: -.015em; }
+  .who { font-size: 13px; color: var(--muted); margin-top: 6px; } .who u { text-decoration: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--c); margin-right: 7px; vertical-align: -1px; }
+  .five li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center; margin-bottom: 16px; }
+  .five .n { color: var(--muted); font-weight: 500; margin-right: 9px; } .five p:not(.who) { margin-top: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .three li { background: var(--panel); border-radius: 12px; padding: 0 16px 14px; } .three .stage { margin: 0 -16px 4px; } .three h3 { font-size: 16.5px; } .three p:not(.who) { font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+  .foot { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 24px; }
+  @media (max-width: 620px) { main { padding: 32px 16px 48px; } h1 { font-size: 38px; } .idea, .three { grid-template-columns: 1fr; } .idea { gap: 18px; } .five li { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; } .top { flex-wrap: wrap; } .top span:last-child a { margin-left: 0; } }
   @media print {
-    @page { size: letter; margin: 0.4in 0.6in; }
-    body { font-size: 9.3pt; line-height: 1.24; }
-    .page { max-width: none; padding: 0; }
-    .bar { display: none; }
-    h1 { font-size: 17pt; }
-    h2 { font-size: 11.5pt; margin-top: 0.5rem; padding-top: 0.22rem; border-top-width: 1px; }
-    p, ul, ol { margin-top: 0.3rem; }
-    li { margin-bottom: 0.1rem; }
-    .tablewrap { margin-top: 0.4rem; }
-    table { font-size: 8.8pt; }
-    th, td { padding: 0.14rem 0.5rem; }
-    ol.footnotes { font-size: 7.6pt; line-height: 1.2; margin-top: 0.3rem; }
-    ol.footnotes li { margin-bottom: 0.1rem; }
-    .foot { margin-top: 0.5rem; padding-top: 0.3rem; font-size: 7.6pt; }
-  }
-
-  @media print {
-    @page { size: letter; margin: 0.6in 0.8in; }
-    body { font-size: 12.25pt; line-height: 1.36; }
-    h1 { font-size: 26pt; }
-    h2 { font-size: 15pt; margin-top: 1rem; padding-top: 0.45rem; }
-    blockquote { margin-top: 0.6rem; }
-    blockquote + p { margin-top: 0.7rem; }
-    li { margin-bottom: 0.4rem; }
-    .foot { margin-top: 0.8rem; font-size: 8.5pt; }
+    @page { size: letter; margin: .4in .5in; }
+    :root { --bg: #fff; --ink: #1b1b1d; --muted: #5f5f66; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff; --c4: #8b3ff0; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 11.9px; line-height: 1.38; } main { max-width: none; padding: 0; } .top span:last-child { display: none; } .top { font-size: 10px; margin-bottom: 6px; }
+    h1 { font-size: 37px; } .subtitle { font-size: 14.5px; margin: 3px 0 10px; } h2 { font-size: 18px; margin: 14px 0 8px; } h3 { font-size: 14px; }
+    .stage svg { width: 100%; height: 100%; } #sc-hero { height: 136px !important; } .five .stage { height: 67px !important; } .three .stage { height: 62px !important; }
+    .idea { grid-template-columns: 1fr 236px; gap: 24px; margin-top: 10px; } .idea p:not(.who) { font-size: 12.8px; } blockquote { font-size: 14px; } .who { font-size: 10.5px; margin-top: 3px; } .who u { width: 8px; height: 8px; margin-right: 5px; }
+    .five li { grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 7px; break-inside: avoid; } .five li > div:last-child { position: relative; } .five .who { position: absolute; top: 0; right: 0; } .five p:not(.who) { margin-top: 2px; }
+    .three { grid-template-columns: repeat(3, 1fr); gap: 10px; } .three li { padding: 0 13px 8px; } .three .stage { margin: 0 -13px 2px; } .three h3 { font-size: 13px; } .three p:not(.who) { font-size: 11.3px; line-height: 1.36; margin-top: 2px; }
+    .foot { font-size: 9.2px; margin-top: 9px; }
   }
 </style>
 </head>
-<body data-slug="head-start-2027">
-<div class="page">
-  <div class="bar">
-    <span class="home"><a href="../index.html">Memos</a></span>
-    <button class="act" id="btn-copy" type="button">Copy for agents</button>
-    <button class="act" id="btn-download" type="button">Download .md</button>
+<body>
+<main>
+  <div class="top"><span>MEMO · THE KNOWLEDGE PROJECT, 2026</span><span><a href="https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf">Letter PDF</a><button id="motion">Pause the drawings</button></span></div>
+  <h1>Act first, believe later</h1>
+  <p class="subtitle">Eight guests, 80 minutes, one page to start 2027.</p>
+
+  <div class="stage" id="sc-hero" role="img" aria-label="A loop. You do it, the proof piles up, you believe it, and that makes the next one easier. Eight colored balls, one per guest, roll into the pile."></div>
+  <div class="idea">
+    <p>Most of us wait to feel ready, and then we start. The best advice in this episode runs the other way. You do the thing. The doing leaves proof. Pile up enough proof and one day you believe it, because you've been watching yourself do it.</p>
+    <div><blockquote>"It doesn't matter what you believe. It just matters what you do."</blockquote><p class="who" style="--c:var(--c4)"><u></u>Gio Valiante · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2570s">42:50</a></p></div>
   </div>
-<h1>Act First, Believe Later</h1>
-<p><em>A one-page summary of The Knowledge Project's 2026 finale: eight guests, 80 minutes</em></p>
-<h2>The big idea: you act your way into who you become</h2>
-<blockquote>
-<p>"It doesn't matter what you believe. It just matters what you do."</p>
-<p><em class="attrib">Gio Valiante, performance psychologist, at <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2570s">42:50</a></em></p>
-</blockquote>
-<p>Eight guests circle one lesson: repeated action comes first, and belief follows. You don't need to feel like a runner, a leader or a closer to start. You start, and the evidence piles up until you are one.</p>
-<h2>Top 5 takeaways</h2>
-<ol><li><strong>Show up before you optimize.</strong> James Clear's reader Mitch wouldn't let himself stay at the gym longer than five minutes. It looked silly, but he became someone who goes. He lost over 100 pounds and has kept it off for more than a decade. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=270s">4:30</a></li><li><strong>Speed is an advantage you can choose.</strong> Jon McNeill's first meeting with Elon Musk turned into a two-hour walk of the Model X line. Workers were bolting the falcon-wing doors on blind. McNeill suggested a jig to guide them, and it was built overnight. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=687s">11:27</a></li><li><strong>Put truth ahead of feelings.</strong> Kaz Nejatian took over Opendoor months from bankruptcy, and his wife shipped a mattress to the office. When his CEO announcement kept getting softened, he wrote on top of the doc that its author no longer worked there. Two PR firms quit. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1541s">25:41</a></li><li><strong>Confidence is how you read your record.</strong> Told she had lost Olympic gold, Michelle Kwan answered that she had won silver. She was world champion later that year. Valiante's point: failure hurts more than success feels good, so choose the reading on purpose. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2842s">47:22</a></li><li><strong>Keep following up after everyone else quits.</strong> Ryan Serhant sent one prospect a personal note every other week for five years and never asked for anything. The man finally replied, then bought places for $16M, $73M and $33M. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3370s">56:10</a></li></ol>
-<h2>3 more wise takes</h2>
-<ul><li><strong>Let AI argue, but make the call yourself (Tobi Lütke).</strong> Why: a council of models can do a month of analysis in half an hour, but a machine can't take responsibility. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=4082s">1:08:02</a></li><li><strong>Pick the plan you can hold for 50 years (Morgan Housel).</strong> Why: endurance builds wealth, and simple index funds are easier to stick with than a clever machine. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3590s">59:50</a></li><li><strong>Start with the healthy foods you already like (Giulia Enders).</strong> Why: your gut adapts slowly, so a sudden overhaul backfires. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1177s">19:37</a></li></ul>
-<div class="foot">Compiled December 27, 2026, from the auto-generated captions of <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4">These 80 Minutes Will Give You a Head Start to 2027</a>, The Knowledge Project, December 22, 2026. Only the words in quotation marks are verbatim. Timestamps open that moment in the video. <a href="https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf">Letter-size PDF</a>.</div>
-</div>
-<script type="text/plain" id="memo-src">IyBBY3QgRmlyc3QsIEJlbGlldmUgTGF0ZXIKCipBIG9uZS1wYWdlIHN1bW1hcnkgb2YgVGhlIEtub3dsZWRnZSBQcm9qZWN0J3MgMjAyNiBmaW5hbGU6IGVpZ2h0IGd1ZXN0cywgODAgbWludXRlcyoKCiMjIFRoZSBiaWcgaWRlYTogeW91IGFjdCB5b3VyIHdheSBpbnRvIHdobyB5b3UgYmVjb21lCgo+ICJJdCBkb2Vzbid0IG1hdHRlciB3aGF0IHlvdSBiZWxpZXZlLiBJdCBqdXN0IG1hdHRlcnMgd2hhdCB5b3UgZG8uIgo+ICpHaW8gVmFsaWFudGUsIHBlcmZvcm1hbmNlIHBzeWNob2xvZ2lzdCwgYXQgWzQyOjUwXShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0JnQ9MjU3MHMpKgoKRWlnaHQgZ3Vlc3RzIGNpcmNsZSBvbmUgbGVzc29uOiByZXBlYXRlZCBhY3Rpb24gY29tZXMgZmlyc3QsIGFuZCBiZWxpZWYgZm9sbG93cy4gWW91IGRvbid0IG5lZWQgdG8gZmVlbCBsaWtlIGEgcnVubmVyLCBhIGxlYWRlciBvciBhIGNsb3NlciB0byBzdGFydC4gWW91IHN0YXJ0LCBhbmQgdGhlIGV2aWRlbmNlIHBpbGVzIHVwIHVudGlsIHlvdSBhcmUgb25lLgoKIyMgVG9wIDUgdGFrZWF3YXlzCgoxLiAqKlNob3cgdXAgYmVmb3JlIHlvdSBvcHRpbWl6ZS4qKiBKYW1lcyBDbGVhcidzIHJlYWRlciBNaXRjaCB3b3VsZG4ndCBsZXQgaGltc2VsZiBzdGF5IGF0IHRoZSBneW0gbG9uZ2VyIHRoYW4gZml2ZSBtaW51dGVzLiBJdCBsb29rZWQgc2lsbHksIGJ1dCBoZSBiZWNhbWUgc29tZW9uZSB3aG8gZ29lcy4gSGUgbG9zdCBvdmVyIDEwMCBwb3VuZHMgYW5kIGhhcyBrZXB0IGl0IG9mZiBmb3IgbW9yZSB0aGFuIGEgZGVjYWRlLiBbNDozMF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTI3MHMpCjIuICoqU3BlZWQgaXMgYW4gYWR2YW50YWdlIHlvdSBjYW4gY2hvb3NlLioqIEpvbiBNY05laWxsJ3MgZmlyc3QgbWVldGluZyB3aXRoIEVsb24gTXVzayB0dXJuZWQgaW50byBhIHR3by1ob3VyIHdhbGsgb2YgdGhlIE1vZGVsIFggbGluZS4gV29ya2VycyB3ZXJlIGJvbHRpbmcgdGhlIGZhbGNvbi13aW5nIGRvb3JzIG9uIGJsaW5kLiBNY05laWxsIHN1Z2dlc3RlZCBhIGppZyB0byBndWlkZSB0aGVtLCBhbmQgaXQgd2FzIGJ1aWx0IG92ZXJuaWdodC4gWzExOjI3XShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0JnQ9Njg3cykKMy4gKipQdXQgdHJ1dGggYWhlYWQgb2YgZmVlbGluZ3MuKiogS2F6IE5lamF0aWFuIHRvb2sgb3ZlciBPcGVuZG9vciBtb250aHMgZnJvbSBiYW5rcnVwdGN5LCBhbmQgaGlzIHdpZmUgc2hpcHBlZCBhIG1hdHRyZXNzIHRvIHRoZSBvZmZpY2UuIFdoZW4gaGlzIENFTyBhbm5vdW5jZW1lbnQga2VwdCBnZXR0aW5nIHNvZnRlbmVkLCBoZSB3cm90ZSBvbiB0b3Agb2YgdGhlIGRvYyB0aGF0IGl0cyBhdXRob3Igbm8gbG9uZ2VyIHdvcmtlZCB0aGVyZS4gVHdvIFBSIGZpcm1zIHF1aXQuIFsyNTo0MV0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTE1NDFzKQo0LiAqKkNvbmZpZGVuY2UgaXMgaG93IHlvdSByZWFkIHlvdXIgcmVjb3JkLioqIFRvbGQgc2hlIGhhZCBsb3N0IE9seW1waWMgZ29sZCwgTWljaGVsbGUgS3dhbiBhbnN3ZXJlZCB0aGF0IHNoZSBoYWQgd29uIHNpbHZlci4gU2hlIHdhcyB3b3JsZCBjaGFtcGlvbiBsYXRlciB0aGF0IHllYXIuIFZhbGlhbnRlJ3MgcG9pbnQ6IGZhaWx1cmUgaHVydHMgbW9yZSB0aGFuIHN1Y2Nlc3MgZmVlbHMgZ29vZCwgc28gY2hvb3NlIHRoZSByZWFkaW5nIG9uIHB1cnBvc2UuIFs0NzoyMl0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTI4NDJzKQo1LiAqKktlZXAgZm9sbG93aW5nIHVwIGFmdGVyIGV2ZXJ5b25lIGVsc2UgcXVpdHMuKiogUnlhbiBTZXJoYW50IHNlbnQgb25lIHByb3NwZWN0IGEgcGVyc29uYWwgbm90ZSBldmVyeSBvdGhlciB3ZWVrIGZvciBmaXZlIHllYXJzIGFuZCBuZXZlciBhc2tlZCBmb3IgYW55dGhpbmcuIFRoZSBtYW4gZmluYWxseSByZXBsaWVkLCB0aGVuIGJvdWdodCBwbGFjZXMgZm9yICQxNk0sICQ3M00gYW5kICQzM00uIFs1NjoxMF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTMzNzBzKQoKIyMgMyBtb3JlIHdpc2UgdGFrZXMKCi0gKipMZXQgQUkgYXJndWUsIGJ1dCBtYWtlIHRoZSBjYWxsIHlvdXJzZWxmIChUb2JpIEzDvHRrZSkuKiogV2h5OiBhIGNvdW5jaWwgb2YgbW9kZWxzIGNhbiBkbyBhIG1vbnRoIG9mIGFuYWx5c2lzIGluIGhhbGYgYW4gaG91ciwgYnV0IGEgbWFjaGluZSBjYW4ndCB0YWtlIHJlc3BvbnNpYmlsaXR5LiBbMTowODowMl0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTQwODJzKQotICoqUGljayB0aGUgcGxhbiB5b3UgY2FuIGhvbGQgZm9yIDUwIHllYXJzIChNb3JnYW4gSG91c2VsKS4qKiBXaHk6IGVuZHVyYW5jZSBidWlsZHMgd2VhbHRoLCBhbmQgc2ltcGxlIGluZGV4IGZ1bmRzIGFyZSBlYXNpZXIgdG8gc3RpY2sgd2l0aCB0aGFuIGEgY2xldmVyIG1hY2hpbmUuIFs1OTo1MF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTM1OTBzKQotICoqU3RhcnQgd2l0aCB0aGUgaGVhbHRoeSBmb29kcyB5b3UgYWxyZWFkeSBsaWtlIChHaXVsaWEgRW5kZXJzKS4qKiBXaHk6IHlvdXIgZ3V0IGFkYXB0cyBzbG93bHksIHNvIGEgc3VkZGVuIG92ZXJoYXVsIGJhY2tmaXJlcy4gWzE5OjM3XShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0JnQ9MTE3N3MpCgo8Zm9vdGVyPkNvbXBpbGVkIERlY2VtYmVyIDI3LCAyMDI2LCBmcm9tIHRoZSBhdXRvLWdlbmVyYXRlZCBjYXB0aW9ucyBvZiBbVGhlc2UgODAgTWludXRlcyBXaWxsIEdpdmUgWW91IGEgSGVhZCBTdGFydCB0byAyMDI3XShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0KSwgVGhlIEtub3dsZWRnZSBQcm9qZWN0LCBEZWNlbWJlciAyMiwgMjAyNi4gT25seSB0aGUgd29yZHMgaW4gcXVvdGF0aW9uIG1hcmtzIGFyZSB2ZXJiYXRpbS4gVGltZXN0YW1wcyBvcGVuIHRoYXQgbW9tZW50IGluIHRoZSB2aWRlby4gW0xldHRlci1zaXplIFBERl0oaHR0cHM6Ly9taWNoYWVscmFzcHV6emkuZ2l0aHViLmlvL21lbW9zL21lbW9zL2hlYWQtc3RhcnQtMjAyNy5wZGYpLjwvZm9vdGVyPgo=</script>
+
+  <h2>Five things to take with you</h2>
+  <ol class="five">
+    <li style="--c:var(--c1)"><div class="stage" id="sc-gym" role="img" aria-label="A ball rolls into a gym door, stays five minutes, and rolls home. Four dots count the days."></div><div><h3><span class="n">1</span>Show up first. Get good later.</h3><p>Mitch had one gym rule: leave after five minutes. It sounds silly, until you notice he had become a person who goes to the gym. He lost over 100 pounds and has kept it off for more than ten years.</p><p class="who"><u></u>James Clear · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=270s">4:30</a></p></div></li>
+    <li style="--c:var(--c2)"><div class="stage" id="sc-jig" role="img" aria-label="Three bolts drop blind and miss their holes. A guide slides in and the next three land straight."></div><div><h3><span class="n">2</span>Fix it tonight.</h3><p>Tesla's Model X doors had stumped the team for weeks. McNeill walked the line with Elon Musk and saw people bolting them on blind. He suggested a jig to guide the bolts. It was built overnight.</p><p class="who"><u></u>Jon McNeill · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=687s">11:27</a></p></div></li>
+    <li style="--c:var(--c3)"><div class="stage" id="sc-doc" role="img" aria-label="A bold line is written across the top of a document, and two PR cards slide away."></div><div><h3><span class="n">3</span>Say the true thing, even if people leave.</h3><p>Opendoor was months from bankruptcy. Someone undid his edits to a bland CEO announcement, so he wrote across the top that its author no longer worked there. Two PR firms quit. Money saved.</p><p class="who"><u></u>Kaz Nejatian · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1649s">27:29</a></p></div></li>
+    <li style="--c:var(--c4)"><div class="stage" id="sc-podium" role="img" aria-label="A disc on the second step of a podium. Its label flips from lost gold to won silver."></div><div><h3><span class="n">4</span>Read your own scoreboard.</h3><p>Reporters told Michelle Kwan she had lost Olympic gold. She said she had won silver. Same medal. Later that year she was world champion. Losses feel louder than wins, so choose your reading.</p><p class="who"><u></u>Gio Valiante · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2842s">47:22</a></p></div></li>
+    <li style="--c:var(--c5)"><div class="stage" id="sc-notes" role="img" aria-label="A ball travels a long dotted line of about 130 notes. At the end three bars rise: 16, 73 and 33 million dollars."></div><div><h3><span class="n">5</span>Outlast the silence.</h3><p>One prospect got a personal note every other week for five years, and never a pitch. He finally wrote back. Then he bought places for $16M, $73M and $33M.</p><p class="who"><u></u>Ryan Serhant · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3370s">56:10</a></p></div></li>
+  </ol>
+
+  <h2>Three quieter ones</h2>
+  <ul class="three">
+    <li style="--c:var(--c6)"><div class="stage" id="sc-council" role="img" aria-label="Five discs send their views to one box marked You."></div><h3>Let AI argue. You decide.</h3><p><b>Why:</b> Models can do a month of homework in half an hour. They can't take the blame.</p><p class="who"><u></u>Tobi Lütke · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=4082s">1:08:02</a></p></li>
+    <li style="--c:var(--c7)"><div class="stage" id="sc-line" role="img" aria-label="A ball rides a slowly rising curve from year 0 to year 50."></div><h3>Pick the plan you won’t quit.</h3><p><b>Why:</b> He buys index funds and hopes to hold them for 50 years. Simple is easy to leave alone.</p><p class="who"><u></u>Morgan Housel · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3590s">59:50</a></p></li>
+    <li style="--c:var(--c8)"><div class="stage" id="sc-gut" role="img" aria-label="A ball moves slowly through a winding tube."></div><h3>Start with a vegetable you like.</h3><p><b>Why:</b> Your gut needs time to adjust. Change everything at once and you mostly get bloated.</p><p class="who"><u></u>Giulia Enders · <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1177s">19:37</a></p></li>
+  </ul>
+
+  <p class="foot">From <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4">These 80 Minutes Will Give You a Head Start to 2027</a>, The Knowledge Project, December 22, 2026, read through its auto-generated captions. Only the words in quotation marks are verbatim. Times open that moment in the video. The drawings are cartoons, and “about 130 notes” is arithmetic: every other week for five years.</p>
+</main>
 <script>
-  (function () {
-    var src = document.getElementById('memo-src');
-    var raw = '';
-    try {
-      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
-      var bytes = new Uint8Array(bin.length);
-      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
-      raw = new TextDecoder('utf-8').decode(bytes);
-    } catch (e) { raw = ''; }
-    var name = document.body.getAttribute('data-slug') + '.md';
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
+  const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
+  const HUE = ['c1','c2','c3','c4','c5','c6','c7','c8'].map(c => `var(--${c})`);
 
-    var copy = document.getElementById('btn-copy');
-    copy.addEventListener('click', function () {
-      var done = function () {
-        copy.textContent = 'Copied';
-        copy.classList.add('done');
-        setTimeout(function () {
-          copy.textContent = 'Copy for agents';
-          copy.classList.remove('done');
-        }, 1600);
-      };
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(raw).then(done, fallback);
-      } else {
-        fallback();
-      }
-      function fallback() {
-        var ta = document.createElement('textarea');
-        ta.value = raw;
-        ta.setAttribute('readonly', '');
-        ta.style.position = 'fixed';
-        ta.style.opacity = '0';
-        document.body.appendChild(ta);
-        ta.select();
-        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
-        document.body.removeChild(ta);
-      }
-    });
+  // Drawing kit
+  const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
+  const ln = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w || 1.5}" stroke-linecap="${o.cap || 'round'}" stroke-linejoin="round"${at_(o)}/>`;
+  const box = (x, y, w, h, o = {}) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${o.r ?? 6}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w ?? 1.5}"${at_(o)}/>`;
+  const dot = (x, y, r, f = INK, o = {}) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0, r))}" fill="${f}" stroke="${o.s || 'none'}" stroke-width="${o.w || 0}"${at_(o)}/>`;
+  const disc = (x, y, r, f) => { const s = Math.max(1.6, r * .2); return `<circle cx="${n1(x - s * .8)}" cy="${n1(y + s)}" r="${n1(r)}" fill="${INK}" stroke="${INK}" stroke-width="1.5"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`; };
+  const tx = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'start'}" font-size="${o.z || 13}" font-weight="${o.b || 500}" style="fill:${o.c || INK}${o.halo ? `;paint-order:stroke;stroke:${o.halo};stroke-width:4px;stroke-linejoin:round` : ''}"${o.sp ? ` letter-spacing="${o.sp}"` : ''}${at_(o)}>${s}</text>`;
+  const cap = (x, y, s, o = {}) => tx(x, y, s.toUpperCase(), { z: 10.5, b: 600, sp: '.05em', ...o });
+  const dim = (x1, y1, x2, y2, s, c = INK, o = {}) => { const a = Math.atan2(y2 - y1, x2 - x1), k = (x, y, d) => `M${n1(x + 6 * Math.cos(a + d))} ${n1(y + 6 * Math.sin(a + d))}L${n1(x)} ${n1(y)}L${n1(x + 6 * Math.cos(a - d))} ${n1(y + 6 * Math.sin(a - d))}`, t = (x, y) => `M${n1(x - 6 * Math.sin(a))} ${n1(y + 6 * Math.cos(a))}L${n1(x + 6 * Math.sin(a))} ${n1(y - 6 * Math.cos(a))}`;
+    return ln(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}` + (Math.hypot(x2 - x1, y2 - y1) > 16 ? k(x1, y1, .6) + k(x2, y2, Math.PI - .6) : '') + t(x1, y1) + t(x2, y2), { s: c }) + (s ? cap((x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 17), s, { a: o.a || 'middle', c }) : ''); };
+  const hud = (x, y, w, rows, pct, c = INK) => { const h = 12 + rows.length * 17 + (pct == null ? 0 : 11); let s = box(x, y, w, h, { f: CARD, r: 4 }); rows.forEach(([k, v], i) => { const Y = y + 19 + i * 17 + (pct != null && i ? 11 : 0); s += cap(x + 10, Y, k, { z: 9.5, c: SOFT }) + cap(x + w - 10, Y, String(v), { z: 9.5, a: 'end' }); }); if (pct != null) s += ln(`M${x + 10} ${y + 30}H${x + w - 10}`, { s: RULE, w: 3, cap: 'butt' }) + (pct > 0 ? ln(`M${x + 10} ${y + 30}H${n1(x + 10 + (w - 20) * clamp(pct))}`, { s: c, w: 3, cap: 'butt' }) : ''); return s; };
+  const bez = (p, u) => { const v = 1 - u; return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]); }, bezd = p => `M${p[0].map(n1)}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`;
+  const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
 
-    var dl = document.getElementById('btn-download');
+  // Scenes run only while they are on screen
+  const scenes = []; let paused = calm;
+  const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
+  function scene(id, height, draw, o = {}) {
+    const el = $(id), s = { el, draw, still: o.still ?? 4, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
+    s.size = () => { s.W = el.clientWidth; s.H = typeof height === 'function' ? height(s.W) : height; el.style.height = s.H + 'px'; s.paint(); };
+    s.paint = () => { if (s.W) el.innerHTML = `<svg viewBox="0 0 ${s.W} ${s.H}" width="${s.W}" height="${s.H}" aria-hidden="true">${draw(s.W, s.H, s.t)}</svg>`; };
+    scenes.push(s); s.size(); eye.observe(el); return s;
+  }
+  let was = 0;
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!paused) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => scenes.forEach(s => s.size()));
+  $('motion').onclick = () => { paused = !paused; $('motion').textContent = paused ? 'Play the drawings' : 'Pause the drawings'; }; if (calm) $('motion').textContent = 'Play the drawings';
 
-    function flash(label) {
-      var was = dl.textContent;
-      dl.textContent = label;
-      dl.classList.add('done');
-      setTimeout(function () {
-        dl.textContent = was;
-        dl.classList.remove('done');
-      }, 1600);
-    }
 
-    function blobSave() {
-      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
-      var url = URL.createObjectURL(blob);
-      var a = document.createElement('a');
-      a.href = url;
-      a.download = name;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
-    }
+  addEventListener('beforeprint', () => scenes.forEach(s => { s.keep = s.t; s.t = s.still; s.size(); }));
+  addEventListener('afterprint', () => scenes.forEach(s => { s.t = s.keep; s.size(); }));
 
-    dl.addEventListener('click', function () {
-      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
-      if (window.claude && typeof window.claude.use === 'function') {
-        window.claude.use('downloads').then(function (d) {
-          if (!d) { blobSave(); return; }
-          d.save({ filename: name, data: raw }).then(
-            function () { flash('Saved'); },
-            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
-          );
-        }, blobSave);
-        return;
-      }
-      blobSave();
-    });
-  })();
+  scene('sc-hero', W => W < 520 ? 168 : 172, (W, H, t) => {
+    const m = W < 520, y = 50, x1 = m ? 52 : 112, x2 = W / 2, x3 = W - x1, r = m ? 7 : 9, P = 1.25, c = t % (8 * P + 3.4), end = seg(c, 8 * P + 2.8, 8 * P + 3.4), land = i => i * P + 1.15, n = [...Array(8)].filter((_, i) => c >= land(i)).length;
+    const tw = r * 9.4, slot = i => [x2 + (i % 4 - 1.5) * r * 2.15, y + 17 - r - Math.floor(i / 4) * r * 2.1], lb = H - 20;
+    let s = ln(`M${x1 + 32} ${y}H${n1(x2 - tw / 2 - 8)}M${n1(x2 + tw / 2 + 8)} ${y}H${x3 - 30}`), back = [[x3, y + 72], [x3, lb + 8], [x1, lb + 8], [x1, y + 72]];
+    s += ln(bezd(back), { s: SOFT, dash: `3 6" stroke-dashoffset="${n1(-t * 14)}` }) + ln(`M${x1 - 5} ${y + 79}l5 -8l5 8`, { s: SOFT });
+    s += box(x1 - 32, y - 23, 64, 46, { f: CARD }) + ln(`M${x1 - 22} ${y + 13}H${x1 + 22}`);
+    s += ln(`M${n1(x2 - tw / 2)} ${y - 22}V${y + 19}H${n1(x2 + tw / 2)}V${y - 22}`, { w: 1.5 });
+    for (let i = 7; i >= 0; i--) { const go = i * P, u = clamp((c - go) / 1.15), q = slot(i); if (u >= 1) { s += `<g opacity="${n1(10 * (1 - end)) / 10}">${disc(...q, r, HUE[i])}</g>`; const v = clamp((c - land(i)) / .7); if (v > 0 && v < 1) s += dot(mix(x2 + tw / 2 + 8, x3 - 30, smooth(v)), y, 4, HUE[i]); } else if (u > 0) { const a = clamp(u / .72), b = clamp((u - .72) / .28); s += b ? disc(mix(x2 - tw / 2 - 6, q[0], b), y - 26 * Math.sin(b * Math.PI) * 1.1 + (q[1] - y) * b * b, r, HUE[i]) : disc(mix(x1, x2 - tw / 2 - 6, a * a), y, r, HUE[i]); } }
+    const nx = c < 7 * P ? Math.floor(c / P) + 1 : 0, wait = seg((c / P) % 1, .2, .5); if (c < 7 * P) s += disc(x1, y + 12 - r, r * wait, HUE[nx]); const k = ln(`M${n1(x1 - r - 9 + 5 * Math.sin(clamp((c % P) / .3) * Math.PI))} ${y - 8}v19`, { w: 3 }); s += c < 8 * P ? k : '';
+    const f = n / 8 * (1 - end); s += dot(x3, y, 24, CARD, { s: RULE, w: 6 }) + (f > .01 ? `<path d="M${x3} ${y - 24}A24 24 0 1 1 ${x3 - .01} ${y - 24}" fill="none" stroke="${INK}" stroke-width="6" pathLength="100" stroke-dasharray="${n1(f * 100)} 200"/>` : '') + (f > .99 ? ln(`M${x3 - 8} ${y}l6 7l11 -13`, { w: 2.5 }) : tx(x3, y + 5, n1(f * 8).replace('.0', '') === '0' ? '?' : String(Math.round(f * 8)), { a: 'middle', z: 15, b: 600 }));
+    const l = (x, a, b) => tx(x, y + 45, a, { a: 'middle', z: m ? 13 : 15.5, b: 600 }) + (m ? '' : tx(x, y + 62, b, { a: 'middle', z: 12.5, b: 400, c: SOFT }));
+    return s + l(x1, 'You do it', 'badly is fine') + l(x2, m ? 'Proof piles up' : 'The proof piles up', 'one small thing at a time') + l(x3, 'You believe it', 'last, not first') + box(W / 2 - (m ? 98 : 118), lb - 10, m ? 196 : 236, 22, { f: PANEL, s: 'none', w: 0, r: 0 }) + tx(W / 2, lb + 3, m ? 'and the next one gets easier' : 'and that makes the next one easier', { a: 'middle', z: 13, c: SOFT });
+  }, { still: 6.88 });
+
+  // Small scenes are drawn on a 176 x 96 stage, then scaled to fit
+  const small = (id, draw, still) => scene(id, W => W > 260 ? 128 : 100, (W, H, t) => { const k = Math.min(W / 176, H / 96); return `<g transform="translate(${n1((W - 176 * k) / 2)} ${n1((H - 96 * k) / 2)}) scale(${k.toFixed(3)})">${draw(t)}</g>`; }, { still });
+  const z = { z: 9.5 }, mid = { z: 9.5, a: 'middle' };
+
+  small('sc-gym', t => { const c = t % 5, x = mix(26, 97, seg(c, .3, 1.4) - seg(c, 2.9, 4)), w = clamp((c - 1.4) / 1.5), d = Math.floor(t / 5) % 4 + (c > 1.4 ? 1 : 0);
+    return ln('M10 74H166') + box(80, 26, 34, 48, { f: CARD, r: 3 }) + cap(97, 18, 'Gym', mid) + disc(x, 65, 8, HUE[0]) + dot(145, 40, 13, CARD, { s: INK, w: 1.5 }) + (w > 0 ? `<path d="M145 33.5A6.5 6.5 0 1 1 144.99 33.5" fill="none" stroke="${HUE[0]}" stroke-width="13" pathLength="100" stroke-dasharray="${n1((c > 2.9 ? 1 - seg(c, 2.9, 4) : w) * 100)} 200"/>` + dot(145, 40, 13, 'none', { s: INK, w: 1.5 }) : '') + cap(145, 65, '5 min', mid) + [0, 1, 2, 3].map(i => dot(14 + i * 11, 87, 3.4, i < d ? HUE[0] : CARD, { s: INK, w: 1.2 })).join('') + cap(60, 90, 'days a week', { ...z, c: SOFT }); }, 17.4);
+
+  small('sc-jig', t => { const c = t % 7.5, hs = [46, 88, 130], off = [-15, 13, -12], g = seg(c, 3, 3.8) * (1 - seg(c, 7, 7.5)); let s = box(18, 66, 140, 12, { f: CARD, r: 2 }) + hs.map(x => box(x - 8, 66, 16, 12, { f: PANEL, r: 0 })).join('');
+    if (c < 3.4) hs.forEach((x, i) => { const u = clamp((c - .2 - i * .45) / .7), o = 1 - seg(c, 2.9, 3.4); if (u > 0) s += `<g opacity="${n1(o * 10) / 10}">${disc(x + off[i] * smooth(u), mix(8, 58, u * u), 7, CARD)}</g>`; });
+    if (g > 0) { const y = mix(-14, 44, g); s += hs.map((x, i) => { const u = clamp((c - 4 - i * .45) / .7); return u > 0 ? disc(x, mix(12, 70, u * u), 7, HUE[1]) : ''; }).join('') + [[18, 20], [54, 26], [96, 26], [138, 20]].map(([x, w]) => box(x, y, w, 11, { f: HUE[1], r: 2 })).join(''); }
+    return s + cap(18, 91, c < 3.2 ? 'Blind' : 'With a guide', z) + cap(158, 91, c < 3.2 ? 'Weeks' : 'Overnight', { ...z, a: 'end', c: SOFT }); }, 5.3);
+
+  small('sc-doc', t => { const c = t % 7.5, w = seg(c, .8, 1.7) * (1 - seg(c, 7, 7.5)), a = seg(c, 2.4, 3.8) * (1 - seg(c, 7, 7.5)), pr = (x, d) => `<g transform="translate(${n1(d * a * 11)} ${n1(a * 10)}) rotate(${n1(d * a * 14)} ${x} 50)" opacity="${n1(10 * (1 - a * .55)) / 10}">${box(x - 17, 36, 34, 28, { f: CARD, r: 4 })}${cap(x, 53, 'PR', { a: 'middle' })}</g>`;
+    return ln(`M46 50H56M120 50H130`, { o: 1 - a }) + box(56, 8, 64, 80, { f: CARD, r: 3 }) + [38, 47, 56, 65, 74].map((y, i) => ln(`M65 ${y}H${[111, 106, 111, 98, 104][i]}`, { s: RULE, w: 3 })).join('') + (w > 0 ? ln(`M66 22H${n1(66 + 44 * w)}`, { s: HUE[2], w: 9, cap: 'butt' }) : '') + pr(29, -1) + pr(147, 1); }, 3);
+
+  small('sc-podium', t => { const c = t % 6, v = seg(c, 2.6, 3) * (1 - seg(c, 5.7, 6)), hop = Math.sin(clamp((c - 2.6) / .5) * Math.PI) * 6, w = v > .5;
+    return ln('M20 84H156') + box(34, 62, 36, 22, { f: CARD, r: 0 }) + box(70, 48, 36, 36, { f: CARD, r: 0 }) + box(106, 70, 36, 14, { f: CARD, r: 0 }) + tx(52, 78, '2', { a: 'middle', z: 11, b: 600 }) + tx(88, 71, '1', { a: 'middle', z: 11, b: 600, c: SOFT }) + tx(124, 81, '3', { a: 'middle', z: 11, b: 600, c: SOFT }) + disc(52, 52 - hop, 8, w ? HUE[3] : CARD) + box(16, 9, 74, 22, { f: w ? HUE[3] : CARD, r: 5 }) + ln('M52 31v6') + tx(53, 24, w ? 'Won silver' : 'Lost gold', { a: 'middle', z: 11.5, b: 600, c: w ? '#fff' : INK }); }, 4);
+
+  small('sc-notes', t => { const c = t % 9, u = clamp((c - .3) / 4), out = 1 - seg(c, 8.5, 9), hs = [[44, 16], [88, 73], [132, 33]];
+    let s = cap(14, 14, 'Notes sent', { ...z, c: SOFT }) + cap(162, 14, String(Math.round(130 * u)), { ...z, a: 'end' }) + ln('M14 26H162', { dash: '1.5 4', s: SOFT, cap: 'butt', w: 5 }) + (u > 0 ? ln(`M14 26H${n1(14 + 148 * u)}`, { dash: '1.5 4', cap: 'butt', w: 5 }) : '') + disc(14 + 148 * u, 26, 6, HUE[4]) + ln('M14 88H162');
+    hs.forEach(([x, v], i) => { const g = seg(c, 4.6 + i * .35, 5.4 + i * .35) * out, h = v * .46 * g; if (g > 0) s += box(x - 12, 88 - h, 24, h, { f: HUE[4], r: 1 }) + tx(x, 84 - h, `$${v}M`, { a: 'middle', z: 10, b: 600, x: '' }); }); return s; }, 7);
+
+  const mini = (id, draw, still) => scene(id, 74, draw, { still });
+  mini('sc-council', (W, H, t) => { const c = t % 5, bx = W - 62, y = H / 2 + 2, on = seg(c, 2.6, 3) * (1 - seg(c, 4.7, 5)); let s = '';
+    [0, 1, 2, 3, 4].forEach(i => { const x = 24 + i % 2 * 26, yy = y + (i - 2) * 12.5, p = [[x, yy], [x + 50, yy], [bx - 60, y], [bx, y]], u = clamp((c - .4 - i * .22) / 1.2); s += ln(bezd(p), { s: SOFT, w: 1.2 }) + (u > 0 && u < 1 ? dot(...bez(p, smooth(u)), 3.5, HUE[5]) : ''); });
+    [0, 1, 2, 3, 4].forEach(i => s += disc(24 + i % 2 * 26, y + (i - 2) * 12.5 + Math.sin(t * 4 + i * 1.9) * 1.2, 6, HUE[5])); return s + box(bx, y - 16, 46, 32, { f: on > .5 ? INK : CARD }) + tx(bx + 23, y + 5, 'You', { a: 'middle', z: 13, b: 600, c: on > .5 ? CARD : INK }); }, 3.4);
+  mini('sc-line', (W, H, t) => { const u = clamp((t % 8) / 6.5), x = v => 16 + (W - 34) * v, y = v => H - 12 - (H - 34) * (Math.exp(2.6 * v) - 1) / (Math.exp(2.6) - 1), q = [...Array(41)].map((_, i) => [x(i / 40), y(i / 40)]);
+    return ln(`M16 ${H - 8}H${W - 16}`) + ln(poly(q), { s: SOFT, dash: '2 5' }) + ln(poly([...q.filter((_, i) => i / 40 <= u), [x(u), y(u)]]), { s: HUE[6], w: 2.5 }) + disc(x(u), y(u), 6.5, HUE[6]) + cap(16, 22, `Year ${Math.round(50 * u)}`, { z: 10.5 }); }, 5.6);
+  mini('sc-gut', (W, H, t) => { const a = 16, b = W - 16, r = 10, y = [18, 38, 58], L = b - a - r, d = `M${a} ${y[0]}H${b - r}A${r} ${r} 0 0 1 ${b - r} ${y[1]}H${a + r}A${r} ${r} 0 0 0 ${a + r} ${y[2]}H${b}`, arc = Math.PI * r, seq = [L, arc, L - r, arc, L], T = seq.reduce((p, q) => p + q), at = v => { let e = v * T; if (e < seq[0]) return [a + e, y[0]]; e -= seq[0]; if (e < arc) return [b - r + r * Math.sin(e / r), y[0] + r - r * Math.cos(e / r)]; e -= arc; if (e < seq[2]) return [b - r - e, y[1]]; e -= seq[2]; if (e < arc) return [a + r - r * Math.sin(e / r), y[1] + r - r * Math.cos(e / r)]; return [a + r + e - arc, y[2]]; };
+    return ln(d, { w: 15, cap: 'butt' }) + ln(d, { w: 12, s: CARD, cap: 'butt' }) + [0, 1, 2].map(i => disc(...at((t * .05 + i / 3) % 1), 5, i ? CARD : HUE[7])).join(''); }, 9);
 </script>
 </body>
 </html>

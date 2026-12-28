@@ -21,7 +21,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 ## Podcast one-pagers
 
-- [Act First, Believe Later](memos/head-start-2027.md): a one-page summary of The Knowledge Project's 2026 finale. One big idea, five takeaways with the stories behind them, and three wise takes from eight guests, including James Clear, Morgan Housel and Tobi Lütke. December 2026.
+- [Act first, believe later](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.html): The Knowledge Project's 2026 finale on one page, with animated drawings. One big idea, five takeaways with the stories behind them, and three quieter ones, from eight guests including James Clear, Morgan Housel and Tobi Lütke. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf). December 2026.
 
 ## Diligence
 
