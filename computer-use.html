@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer use got good through practice and fast through plumbing</title>
+<style>
+  :root { --bg: #fff; --ink: #111; --muted: #6b6b6b; --line: #eaeaea; --inset: #f5f5f5; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #0b0b0b; --ink: #ededed; --muted: #8f8f8f; --line: #262626; --inset: #161616; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  main { max-width: 720px; margin: 0 auto; padding: 64px 20px 96px; }
+  .mono, .kicker, figcaption, .footnotes, .stats span, h2 .n, table.data th { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .kicker { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin: 0 0 16px; }
+  h1 { font-size: 40px; line-height: 1.12; letter-spacing: -.02em; margin: 0 0 26px; font-weight: 700; }
+  .subtitle { font-size: 20px; line-height: 1.4; color: var(--muted); margin: -14px 0 28px; }
+  .point, .bottom { background: var(--inset); border: 1px solid var(--line); padding: 20px 24px; margin: 0 0 40px; }
+  .point h2, .bottom h2 { font-size: 12px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 8px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-weight: 600; }
+  .point p, .bottom p { margin: 0; }
+  .point p + p, .bottom p + p { margin-top: 10px; }
+  section { margin: 0 0 40px; }
+  h2 { font-size: 22px; line-height: 1.3; letter-spacing: -.01em; margin: 0 0 12px; }
+  h2 .n { font-size: 13px; font-weight: 500; color: var(--muted); margin-right: 12px; vertical-align: 2px; }
+  p { margin: 0 0 14px; }
+  .implication { font-weight: 600; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  sup a { text-decoration: none; font-size: 11px; padding: 0 1px; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  table.data { width: 100%; border-collapse: collapse; margin: 8px 0 20px; font-size: 15px; }
+  table.data th, table.data td { text-align: left; padding: 8px 10px 8px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data th { font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+  table.data .num { text-align: right; font-variant-numeric: tabular-nums; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); border: 1px solid var(--line); margin: 8px 0 24px; }
+  .stats > div { padding: 16px; border-right: 1px solid var(--line); }
+  .stats > div:last-child { border-right: 0; }
+  .stats b { display: block; font-size: 28px; line-height: 1.1; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+  .stats span { display: block; font-size: 11px; color: var(--muted); margin-top: 6px; text-transform: uppercase; letter-spacing: .06em; }
+  figure { margin: 24px 0; }
+  figure img { display: block; max-width: 100%; height: auto; filter: grayscale(1); border: 1px solid var(--line); }
+  figcaption { font-size: 12px; color: var(--muted); margin-top: 8px; line-height: 1.5; }
+  .formula { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 20px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; overflow-x: auto; }
+  .formula div + div { color: var(--muted); margin-top: 6px; }
+  pre { background: var(--inset); border: 1px solid var(--line); padding: 14px 18px; margin: 8px 0 0; overflow-x: auto; font-size: 13.5px; line-height: 1.55; }
+  code { font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .demo { border: 1px solid var(--ink); padding: 18px 20px; margin: 8px 0 24px; }
+  .demo label { display: flex; justify-content: space-between; gap: 12px; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 13px; margin: 0 0 6px; }
+  .demo input[type=range] { width: 100%; accent-color: var(--ink); margin: 0 0 14px; }
+  .demo output { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15px; padding-top: 12px; border-top: 1px solid var(--line); }
+  .footnotes { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 20px; margin-top: 48px; }
+  .footnotes ol { padding-left: 20px; margin: 0; }
+  .footnotes li { margin: 0 0 6px; word-break: break-word; }
+  @media (max-width: 520px) { main { padding: 40px 16px 72px; } h1 { font-size: 30px; } body { font-size: 16px; } }
+  /* series additions: scrollable tables, one-blue diagrams, demo pieces */
+  .scroll { overflow-x: auto; }
+  .series { font-size: 13px; color: var(--muted); margin: 0 0 28px; font-family: ui-monospace, "SF Mono", Menlo, monospace; line-height: 1.7; }
+  .series b { color: var(--ink); font-weight: 600; }
+  :root { --blue: #0060ff; }
+  @media (prefers-color-scheme: dark) { :root { --blue: #5b98ff; } }
+  figure svg { display: block; width: 100%; height: auto; }
+  svg text { fill: currentColor; stroke: none; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  .b { stroke: var(--blue); } .bf { fill: var(--blue); stroke: none; } svg text.bt { fill: var(--blue); }
+  .demo canvas { display: block; width: 100%; height: auto; margin: 0 0 14px; }
+  .demo .row { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+  .demo button { font: 13px ui-monospace, "SF Mono", Menlo, monospace; padding: 6px 10px; border: 1px solid var(--ink); background: none; color: var(--ink); cursor: pointer; }
+  .demo button:hover, .demo button:focus-visible { background: var(--ink); color: var(--bg); }
+  .demo h3 { font-size: 15px; margin: 0 0 12px; }
+  table.data td:first-child { min-width: 110px; }
+  pre + figcaption { margin-bottom: 20px; }
+  /* super memo additions */
+  section h3 { font-size: 17px; margin: 26px 0 8px; }
+  .demo h3 { margin-top: 0; }
+  .toc { columns: 2; column-gap: 28px; font-size: 15px; margin: 0 0 14px; } .toc a { display: block; padding: 3px 0; break-inside: avoid; }
+  .small { font-size: 14px; color: var(--muted); margin-bottom: 40px; }
+  .steps { padding-left: 22px; margin: 0 0 16px; } .steps li { margin: 0 0 8px; }
+  .chart { overflow-x: auto; } .chart svg { min-width: 540px; } .fit svg { max-width: 560px; }
+  figcaption { margin-bottom: 18px; } .after { margin-top: 0; }
+  table.wide { min-width: 620px; }
+  @media (max-width: 520px) { .toc { columns: 1; } .chart::before { content: 'swipe sideways to see it all'; display: block; position: sticky; left: 0; font: 12px ui-monospace, Menlo, monospace; color: var(--muted); } }
+  /* clean ink style */
+  :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --line: #e6e6ea; --rule: #dcdce1; --inset: #f3f3f5; --panel: #f3f3f5; --card: #fff; --blue: #2f7de1; --genie: #e84e94; --atlas: #2f7de1; --cosmos: #3f9d4b; --jepa: #8b3ff0; --axiom: #e08a00; --world: #00939c; --vla: #a3a3ab;
+    --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --line: #313236; --rule: #3c3d42; --inset: #222326; --panel: #222326; --card: #18191a; --blue: #3f87e5; --atlas: #3f87e5; --jepa: #a066f5; --axiom: #d08410; --world: #12a0a8; --vla: #77777f; } }
+  body { font-family: var(--sans); } main { max-width: 760px; }
+  .mono, .kicker, figcaption, .footnotes, h2 .n, table.data th, table.data .num, sup a, .point h2, .bottom h2, .formula, .demo label, .demo output, svg text { font-family: var(--sans); font-variant-numeric: tabular-nums; }
+  .kicker { font-size: 12px; font-weight: 600; letter-spacing: .06em; }
+  h1 { font-size: 50px; line-height: 1.04; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; } h2 { font-size: 31px; line-height: 1.12; font-weight: 500; letter-spacing: -.028em; margin: 0 0 18px; text-wrap: balance; display: flex; align-items: center; gap: 12px; }
+  h2 .n { font-size: 14px; letter-spacing: 0; margin: 0; align-self: flex-start; padding-top: 11px; flex: none; min-width: 18px; } h2 .mk { width: 44px; flex: none; } section { margin: 0 0 76px; } section h3 { font-size: 19px; font-weight: 600; letter-spacing: -.012em; margin: 32px 0 8px; } .point h2, .bottom h2 { display: block; font-size: 12px; letter-spacing: .06em; font-weight: 600; } b, .implication { font-weight: 600; }
+  .subtitle { line-height: 1.45; } figcaption { font-size: 13.5px; line-height: 1.5; margin-top: 10px; } .implication { font-size: 21px; line-height: 1.35; letter-spacing: -.015em; font-weight: 500; margin-top: 22px; }
+  .point, .bottom, .formula, pre { border: 0; border-radius: 12px; background: var(--panel); } .formula { font-size: 16.5px; font-weight: 500; padding: 18px 20px; } .formula div + div { font-weight: 400; font-size: 15.5px; } pre { font-size: 13px; padding: 18px 20px; }
+  .toc { margin-bottom: 16px; } .toc a { text-decoration: none; } .toc a:hover { text-decoration: underline; }
+  .ill { margin: 26px 0 28px; } .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } .motion { font: 500 13px var(--sans); color: var(--muted); background: none; border: 0; padding: 0; margin: -14px 0 26px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  .demo { background: var(--panel); border: 0; border-radius: 12px; padding: 22px 24px; } .demo h3 { font-size: 19px; margin-bottom: 14px; } .demo .stage { margin: 0 -24px 16px; border-radius: 0; } .demo label { font-size: 14px; font-weight: 500; } .demo output { font-size: 16px; font-weight: 500; line-height: 1.45; border-top-color: var(--rule); padding-top: 14px; } #j, #doors { margin: 0 0 16px; }
+  .demo button { font: 500 14px var(--sans); background: var(--card); color: var(--ink); border: 1.5px solid var(--ink); border-radius: 8px; padding: 8px 13px; } .demo button.on, .demo button:hover, .demo button.go { background: var(--ink); color: var(--bg); } .demo button:focus-visible, .motion:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+  .demo input[type=range] { appearance: none; -webkit-appearance: none; height: 26px; background: linear-gradient(var(--ink), var(--ink)) center / 100% 1.5px no-repeat; margin-bottom: 12px; cursor: pointer; } .demo input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--accent, var(--card)); border: 1.5px solid var(--ink); box-shadow: -2.5px 3px 0 var(--ink); } .demo input[type=range]::-moz-range-thumb { width: 17px; height: 17px; border-radius: 50%; background: var(--accent, var(--card)); border: 1.5px solid var(--ink); box-shadow: -2.5px 3px 0 var(--ink); }
+  .brains { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 0 0 16px; } .brain { background: var(--card); border-radius: 10px; padding: 14px 14px 8px; min-width: 0; } .brain b { display: block; font-size: 15px; line-height: 1.25; } .brain small { display: block; font-size: 13px; line-height: 1.35; color: var(--muted); margin-top: 2px; } .brain svg { display: block; width: 100%; margin-top: 8px; }
+  .key { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: 14px; margin: 0 0 14px; } .key u, .chip u { text-decoration: none; display: inline-block; width: 12px; height: 12px; border-radius: 50%; border: 1.5px solid var(--ink); margin-right: 7px; vertical-align: -1px; }
+  table.data { font-size: 15px; line-height: 1.5; } table.data th { font-size: 12.5px; font-weight: 600; letter-spacing: 0; text-transform: none; } table.data th, table.data td { padding: 11px 14px 11px 0; }
+  .todo { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 8px 0 20px; } .todo > div { background: var(--panel); border-radius: 12px; padding: 18px 20px; font-size: 15px; line-height: 1.5; } .todo b { display: block; margin-bottom: 6px; font-size: 17px; }
+  /* part 12 */
+  .lane { margin: 0 0 12px; } .lane .stage { border-radius: 12px 12px 0 0; } .lane p { background: var(--panel); border-radius: 0 0 12px 12px; margin: 0; padding: 0 24px 18px; font-size: 15.5px; line-height: 1.5; }
+  .chip { display: inline-block; font-weight: 600; white-space: nowrap; } .fam-l { --f: var(--ink); } .fam-v { --f: var(--vla); } .fam-w { --f: var(--world); } .fam-h { --f: var(--card); } .chip u { background: var(--f); }
+  .bench { background: var(--panel); border-radius: 12px; padding: 24px; margin: 0 0 14px; } .bench-top { display: grid; grid-template-columns: 210px 1fr; gap: 24px; align-items: center; } .bench .stage { background: none; } .bench h4 { font-size: 21px; font-weight: 500; letter-spacing: -.02em; margin: 0 0 6px; } .bench p { font-size: 15.5px; line-height: 1.5; margin: 0 0 8px; } .bench p:last-child { margin: 0; } .bench .src { color: var(--muted); font-size: 13.5px; }
+  .bars { list-style: none; margin: 18px 0 16px; padding: 0; } .bars li { display: grid; grid-template-columns: 196px 1fr 58px; gap: 14px; align-items: center; padding: 7px 0; font-size: 15px; line-height: 1.25; } .bars small { display: block; color: var(--muted); font-size: 12.5px; margin-top: 1px; } .bars .bar { height: 18px; background: var(--rule); border-radius: 9px; position: relative; } .bars .bar i { position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 1%); background: var(--f); border: 1.5px solid var(--ink); border-radius: 9px; transition: width 1.1s cubic-bezier(.2,.7,.2,1); box-sizing: border-box; } .bars:not(.in) .bar i { width: 18px; } .bars strong { font-weight: 600; font-size: 17px; text-align: right; font-variant-numeric: tabular-nums; } .bars .fam-h .bar i { border-style: dashed; }
+  .who { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; border-top: 1px solid var(--rule); padding-top: 14px; font-size: 14px; line-height: 1.45; } .who b { display: block; }
+  .plain { transition: none; } @media (prefers-reduced-motion: reduce) { .bars .bar i { transition: none; } .bars:not(.in) .bar i { width: calc(var(--v) * 1%); } }
+  table.vs { table-layout: fixed; min-width: 0; border-collapse: separate; border-spacing: 0; } table.vs th, table.vs td { padding: 13px 14px; } table.vs th { font-size: 16px; color: var(--ink); vertical-align: bottom; } table.vs th small { display: block; font-weight: 400; font-size: 13px; color: var(--muted); margin-top: 2px; } table.vs th:first-child, table.vs td:first-child { width: 20%; padding-left: 0; min-width: 0; } table.vs td big { display: block; font-size: 26px; font-weight: 500; letter-spacing: -.03em; line-height: 1.15; } table.vs td big.no { color: var(--muted); font-size: 17px; letter-spacing: -.01em; line-height: 1.55; } table.vs .win { background: var(--panel); border-radius: 10px; } table.vs td small { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.4; } table.vs .chip u { width: 14px; height: 14px; }
+  @media (max-width: 620px) { .todo { grid-template-columns: 1fr; } .brains { grid-template-columns: 1fr 1fr; } .bench-top { grid-template-columns: 1fr; gap: 8px; } .who { grid-template-columns: 1fr; gap: 10px; }
+    .bars li { grid-template-columns: 1fr 58px; gap: 4px 12px; } .bars li > span { grid-column: 1; } .bars li strong { grid-column: 2; grid-row: 1; } .bars .bar { grid-column: 1 / -1; }
+    table.vs, table.vs tbody, table.vs tr, table.vs td { display: block; width: auto; } table.vs tr:first-child { display: none; } table.vs tr { border-bottom: 1px solid var(--line); padding: 14px 0; } table.vs td, table.vs td:first-child { border: 0; padding: 6px 0; width: auto; } table.vs td:not(:first-child) { display: grid; grid-template-columns: 104px 1fr; } table.vs .win { margin: 0 -10px; padding: 8px 10px; } table.vs td > div { grid-column: 2; }
+    table.vs td:not(:first-child)::before { font-size: 13.5px; font-weight: 600; padding-top: 3px; } table.vs td:nth-child(2)::before { content: "Top LLM"; } table.vs td:nth-child(3)::before { content: "VLM / VLA"; } table.vs td:nth-child(4)::before { content: "World model"; } }
+  @media (max-width: 520px) { h1 { font-size: 36px; } h2 { font-size: 26px; } h2 .n { padding-top: 8px; } .demo, .bench { padding: 18px 16px; } .demo .stage { margin: 0 -16px 14px; } .lane p { padding: 0 14px 16px; } .brain { padding: 11px 11px 6px; } section { margin-bottom: 60px; } .implication { font-size: 19px; } }
+
+  /* computer use additions */
+  :root { --eyes: var(--atlas); --practice: var(--cosmos); --hands: var(--axiom); --reflexes: var(--jepa); --on: #fff; }
+  .fam-c { --f: var(--axiom); } .fam-o { --f: var(--jepa); } .fam-g { --f: var(--atlas); }
+  .brains.four { grid-template-columns: 1fr 1fr; }
+  .bench .bars + .src { margin-top: 4px; }
+  .demo canvas { border-radius: 8px; }
+  h2:has(.mk) .n { order: 2; } h2:has(.mk) { flex-wrap: nowrap; }
+  table.vs.four th, table.vs.four td { padding: 12px 10px; font-size: 14.5px; line-height: 1.42; } table.vs.four th:first-child, table.vs.four td:first-child { width: 15%; padding-left: 0; font-weight: 600; } table.vs.four th { font-size: 15px; }
+  @media (max-width: 620px) { table.vs.four td, table.vs.four td:first-child { padding: 5px 0; width: auto; } table.vs.four td:first-child { font-size: 17px; } table.vs.four td:not(:first-child)::before { content: attr(data-l) !important; padding-top: 0; font-size: 13.5px; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">MEMO · COMPUTER USE</p>
+  <h1>Computer use got good through practice and fast through plumbing</h1>
+  <p class="subtitle">How Claude, ChatGPT and Gemini work a screen in 2026, what OpenAI's Skydive changed, and where all of them still drop the ball. Told with one expense report.</p>
+
+  <div class="point">
+    <h2>The 60-second version</h2>
+    <p>Computer use means an AI works your screen the way you do. It looks, moves a mouse and types. In October 2024 the best model finished 15% of a standard set of desktop chores. People finish 72%. By this summer a single model finished 86%.</p>
+    <p>Four things improved. <b>Eyes</b>: hitting the exact pixel. <b>Practice</b>: tens of thousands of chores in fake apps, graded by a program. <b>Hands</b>: making many moves per look, or skipping the mouse. <b>Reflexes</b>: watching live video, which is what Skydive does.</p>
+    <p>Practice made it good. Plumbing made it fast. Skydive runs the same model as OpenAI's older tool, takes 2 minutes where that took 11, and is about as accurate. On jobs that take a person over an hour, the best models still fully finish fewer than 6 in 10.</p>
+  </div>
+
+  <figure class="ill"><div class="stage" id="sc-hero" role="img" aria-label="One expense form feeds four tracks: eyes find the button, practice in fake apps, hands make fewer trips, reflexes watch it live."></div></figure>
+  <button class="motion" id="motion">Pause the drawings</button>
+
+  <nav class="toc" aria-label="Contents">
+    <a href="#s1">1. The worst form at work</a><a href="#s2">2. How it crossed the line</a><a href="#s3">3. Eyes: find the button</a><a href="#s4">4. Practice: the fake office</a><a href="#s5">5. Hands: fewer trips</a><a href="#s6">6. Reflexes: how Skydive works</a><a href="#s7">7. Three tests, and who won</a><a href="#s8">8. Where it still drops the form</a><a href="#s9">9. Should you hand it over?</a><a href="#s10">10. What to do on Monday</a>
+  </nav>
+  <p class="small">In a hurry? Read 1, 6, 7 and 9. Here for the math? Parts 2 to 6 each have a formula, and most have a short piece of code.</p>
+
+  <section id="s1">
+    <h2><span class="n">01</span>The worst form at work</h2>
+    <p>You took a taxi. It cost $184.20. Now you have to tell your company.</p>
+    <p>So you open the portal. You find the receipt, which is a crooked photo. You check the date against your bank. Halfway through, an email arrives saying the rules changed. You start the form again.</p>
+    <p>This is a real test for AI. It's the example task on the front page of OSWorld 2.0, the hardest well-known exam for computer use. The 108 jobs on it take a person a median of 1.6 hours each.<sup><a href="#fn1" id="r1">1</a></sup></p>
+    <p>For years, software couldn't do this unless somebody wrote a special connection to each app. Computer use skips that. The AI gets what you get: a screen, a mouse and a keyboard.</p>
+    <p>The basic version is a loop. Take a picture of the screen. Think. Make one move. Take another picture. It works, and it's painfully slow, like directing a friend's hands by texting photos back and forth.</p>
+    <p>There are now four ways to run that loop. Give all four the same form.</p>
+    <div class="demo">
+      <h3>One form, four ways</h3>
+      <div class="brains four" id="ways"></div>
+      <label for="nf"><span>Boxes to fill in</span><span id="nfv"></span></label>
+      <input id="nf" style="--accent:var(--card)" type="range" min="2" max="40" value="6">
+      <div class="row" style="margin:0"><button class="go" id="go1">Fill the form</button></div>
+      <output id="out1" style="margin-top:14px"></output>
+    </div>
+    <figcaption>A cartoon with made-up timings: 3 seconds per stop to look and think, 0.3 seconds per move, and 0.5 seconds per move when watching live. Batch and labels both stop once to check before they submit.</figcaption>
+    <p class="after">Drag it to 40 boxes. Live video wins the short form and loses the long one. Speed per move is one way to be fast. Needing fewer moves is the other.</p>
+  </section>
+
+  <section id="s2">
+    <h2><span class="n">02</span>How it crossed the line</h2>
+    <p>The older exam, OSWorld, has 369 everyday chores: fix a spreadsheet, change a setting, move some files. Here is the score of the best-known models on it.</p>
+    <figure class="ill"><div class="stage" id="sc-climb" role="img" aria-label="Line chart of OSWorld scores. 14.9 percent in October 2024, 38.1 in January 2025, 62.9 in September 2025, 72.1 in February 2026, 86.0 in June 2026. People score 72.4."></div><figcaption>Claude 3.5 Sonnet, OpenAI's CUA, Claude Sonnet 4.5, Claude Sonnet 4.6, Claude Fable 5, by release date. The first two are the labs' own scores on the original test.<sup><a href="#fn2" id="r2">2</a></sup> The last three are official entries on a cleaned-up version, OSWorld-Verified.<sup><a href="#fn3" id="r3">3</a></sup> So read the slope, and don't compare single points too closely.</figcaption></figure>
+    <p>That looks like steady progress. It didn't feel steady. It felt like a party trick for a year and a half, and then it felt like a tool. The reason is a bit of arithmetic.</p>
+    <h3>The math of long chores</h3>
+    <div class="formula"><div>chance of finishing = (chance each move is right) <sup>number of moves</sup></div>
+      <div>0.95<sup>30</sup> = 21%&nbsp;&nbsp;&nbsp; 0.99<sup>30</sup> = 74%&nbsp;&nbsp;&nbsp; 0.99<sup>318</sup> = 4%</div></div>
+    <p>An old OSWorld chore takes about 30 moves. An OSWorld 2.0 job took Claude Opus 4.7 an average of 318.<sup><a href="#fn1">1</a></sup> Going from 95% to 99% per move sounds like nothing. On a 30-move chore, it turns a toy into something you'd use. On a 318-move job, it still fails 24 times out of 25.</p>
+    <div class="demo">
+      <h3>Small slips, long jobs</h3>
+      <div class="stage" id="d2" role="img" aria-label="Curve of the chance of finishing against the number of moves"></div>
+      <label for="p2"><span>Chance each move is right</span><span id="p2v"></span></label>
+      <input id="p2" style="--accent:var(--practice)" type="range" min="900" max="999" value="990">
+      <label for="n2"><span>Moves in the job</span><span id="n2v"></span></label>
+      <input id="n2" style="--accent:var(--card)" type="range" min="1" max="400" value="30">
+      <output id="out2"></output>
+    </div>
+    <figcaption>A toy. It assumes one slip ruins the job. Real agents notice mistakes and fix them, so the true curve is kinder.</figcaption>
+    <p class="implication after">There are only two ways up this curve. Make each move safer, or make fewer moves.</p>
+    <p>Eyes and practice do the first. Hands do the second. Reflexes do something else, and we'll get there.</p>
+  </section>
+
+  <section id="s3">
+    <h2><span class="mk" data-mark="eyes"></span><span class="n">03</span>Eyes: find the button</h2>
+    <p>Chatbots could describe a screen long before they could use one. "There's a blue Submit button at the bottom" is a fine sentence. A mouse needs two numbers.</p>
+    <h3>How it works</h3>
+    <p>The screenshot is cut into small square patches, and each patch becomes something like a word. The model reads the patches and answers with a position: 1412 across, 836 down. When Anthropic launched the first version in 2024, it said teaching Claude to count pixels accurately "was critical."<sup><a href="#fn4" id="r4">4</a></sup></p>
+    <figure class="ill"><div class="stage" id="sc-eyes" role="img" aria-label="A form cut into square patches. A scanner passes over it, then crosshairs lock on the Submit button and two numbers appear."></div><figcaption>Claude's patches are 28 pixels wide.<sup><a href="#fn5" id="r5">5</a></sup> I drew them bigger so you can see them.</figcaption></figure>
+    <h3>The math, and the code</h3>
+    <div class="formula"><div>patches = ⌈width ÷ 28⌉ × ⌈height ÷ 28⌉</div>
+      <div>a 1920 × 1080 screen: 69 × 39 = 2,691 patches, every time it looks</div></div>
+    <p>Looking costs money and time, so big screens get shrunk before the model sees them. Then the answer has to be stretched back. Get this wrong and every click lands in the wrong place.</p>
+<pre><code>def to_screen(x, y, sent, real):          # sizes are (width, height)
+    return round(x * real[0] / sent[0]), round(y * real[1] / sent[1])
+
+to_screen(640, 400, sent=(1280, 800), real=(2560, 1600))   # (1280, 800)</code></pre>
+    <figcaption>Python. This small conversion is a classic bug. The team behind FlashCUA, in part 6, found two models clicking 40 pixels off.<sup><a href="#fn6" id="r6">6</a></sup></figcaption>
+    <p class="after">Shrinking also blurs. A 16-pixel checkbox on a 2560-wide screen is 8 pixels wide by the time a 1280-wide picture reaches the model. Try it:</p>
+    <div class="demo">
+      <h3>See what the model sees</h3>
+      <canvas id="shrink" width="1200" height="600" role="img" aria-label="An expense form drawn at the chosen picture size"></canvas>
+      <label for="w3"><span>Width of the picture sent</span><span id="w3v"></span></label>
+      <input id="w3" style="--accent:var(--eyes)" type="range" min="80" max="1200" step="20" value="240">
+      <div class="row" style="margin:0"><button id="zoom3">Zoom in on the small print</button></div>
+      <output id="out3" style="margin-top:14px"></output>
+    </div>
+    <figcaption>Drawn in your browser. A real model blurs less neatly than this, but the lost detail is the same.</figcaption>
+    <p class="after">The zoom button is real, too. Claude has a zoom move that asks for one part of the screen at full detail.<sup><a href="#fn5">5</a></sup> It's leaning in to read the small print.</p>
+    <p class="implication">Good eyes get you to the button. They don't tell you which button.</p>
+  </section>
+
+  <section id="s4">
+    <h2><span class="mk" data-mark="practice"></span><span class="n">04</span>Practice: the fake office</h2>
+    <p>Nobody learns to file expenses by reading about it. You do it, it bounces, you do it again. Pilots get a simulator for this. Now AI has one.</p>
+    <h3>How it works</h3>
+    <ol class="steps">
+      <li><b>Build a fake app.</b> A copy of an expense portal, an inbox, a shop. It can be reset in seconds, and nobody gets charged.</li>
+      <li><b>Hand out a chore.</b> "File this taxi receipt."</li>
+      <li><b>Let the model try it many times.</b></li>
+      <li><b>Grade the result with a program.</b> It ignores how the model clicked. It opens the fake portal's records and checks whether the claim is there, with the right amount.</li>
+      <li><b>Do more of what worked.</b> This is reinforcement learning.</li>
+    </ol>
+    <figure class="ill"><div class="stage" id="sc-gym" role="img" aria-label="A wall of small fake desktops, each with a dot working on it. A grader stamps each one pass or fail, and the pass rate climbs."></div><figcaption>A cartoon. The pass rate is made up.</figcaption></figure>
+    <h3>The math, and the code</h3>
+    <div class="formula"><div>lesson from one try = its score − the average score of all the tries</div>
+      <div>tries scoring 0, 0.5, 0.5 and 1: average 0.5, so the lessons are −0.5, 0, 0 and +0.5</div></div>
+    <p>Better than usual? Do more of that. Worse than usual? Do less. The whole method leans on the grader, and here is one for our taxi:</p>
+<pre><code>def grade(portal):
+    if not portal["claims"]:
+        return 0
+    claim = portal["claims"][-1]
+    checks = [claim["amount"] == 184.20,
+              claim["receipt"] == "taxi.pdf",
+              claim["date"] == "2026-12-03",
+              claim["status"] == "submitted"]
+    return sum(checks) / len(checks)          # a perfect draft scores 0.75</code></pre>
+    <figcaption>Python, written by me to show the idea. I ran it.</figcaption>
+    <p class="after">Graders are where this goes wrong. A lazy one gives points because a file named report.xlsx exists, so an empty file passes. One research team had to scan for exactly that.<sup><a href="#fn7" id="r7">7</a></sup> A model will happily learn to make empty files.</p>
+    <h3>Does it work?</h3>
+    <p>Here is the cleanest public evidence I found: the same model before and after practice, on OSWorld-Verified.</p>
+    <div class="scroll"><table class="data">
+      <tr><th>Model</th><th class="num">Before</th><th class="num">After</th><th>The practice</th></tr>
+      <tr><td>Qwen3.5, 35B</td><td class="num">54.5%</td><td class="num">62.1%</td><td rowspan="2">CUA-Gym: 32,112 graded chores in 110 apps, 94 of them fake websites<sup><a href="#fn7">7</a></sup></td></tr>
+      <tr><td>Qwen3.5, 397B</td><td class="num">62.2%</td><td class="num">72.6%</td></tr>
+    </table></div>
+    <p>The small model with practice matched the big one without it. Practice bought what ten times the size bought.</p>
+    <p>There's a catch in the fine print. That practice also included worked examples from a stronger model. When Alibaba measured the trial-and-error part alone on its own agent, Qwen-CUA, the score on held-back chores moved from 0.734 to 0.770.<sup><a href="#fn8" id="r8">8</a></sup> So good examples seem to do much of the lifting, and trial and error does the polish.</p>
+    <h3>What the top labs do</h3>
+    <p>OpenAI, Anthropic and Google haven't published their 2026 recipes. The clues point the same way. OpenAI said in January 2025 that its first agent was trained with reinforcement learning.<sup><a href="#fn2">2</a></sup> The research firm SemiAnalysis reports that OpenAI bought copies of hundreds of websites, often at about $20,000 each.<sup><a href="#fn9" id="r9">9</a></sup> The best open look is Alibaba's: about 40,000 graded chores, run on nearly 100,000 processor cores.<sup><a href="#fn8">8</a></sup></p>
+    <h3>What it costs</h3>
+    <p>Less than you'd guess, if you start from a free model. Microsoft trained its 27B browser agent, Fara1.5, on 64 B200 chips for about 5 days, using examples only.<sup><a href="#fn10" id="r10">10</a></sup> At December's median rental price, that's about $65,000. The examples cost extra, and Microsoft doesn't say how much.</p>
+    <p class="implication">The scarce thing is a fake office with an honest grader.</p>
+  </section>
+
+  <section id="s5">
+    <h2><span class="mk" data-mark="hands"></span><span class="n">05</span>Hands: fewer trips</h2>
+    <p>Watch someone who's great at spreadsheets. They barely touch the mouse. The best agents are heading the same way, in three steps.</p>
+    <p><b>Many moves per look.</b> Claude can send a whole list at once: click here, type this, press Tab, type that, now show me.<sup><a href="#fn5">5</a></sup> If one move fails, the rest are cancelled and it looks again.</p>
+    <p><b>Read the labels.</b> Apps already publish a hidden list of their buttons and boxes, made for screen readers. It's called the accessibility tree. An agent that reads it can say "put 184.20 in Amount" and never think about pixels.</p>
+    <p><b>Skip the screen.</b> If the job is really "edit this file," write three lines of code and edit the file.</p>
+    <figure class="ill"><div class="stage" id="sc-hands" role="img" aria-label="On the left, one move at a time travels to the form. On the right, a stack of moves with label names travels together and fills every box at once."></div><figcaption>Top: one look, one move. Bottom: one look, and the whole list goes at once.</figcaption></figure>
+    <h3>The math, and the code</h3>
+    <div class="formula"><div>time = looks × thinking time + moves × moving time</div>
+      <div>13 moves at 3 s and 0.3 s: 13 looks take 42.9 s, 2 looks take 9.9 s</div></div>
+<pre><code>[ {"name": "left_click", "input": {"coordinate": [512, 340]}},
+  {"name": "type",       "input": {"text": "184.20"}},
+  {"name": "key",        "input": {"text": "Tab"}},
+  {"name": "type",       "input": {"text": "2026-12-03"}},
+  {"name": "screenshot", "input": {}} ]        # one look, five moves</code></pre>
+    <figcaption>One batch in the style of Claude's computer use tool, trimmed for reading.</figcaption>
+    <h3>Take away the mouse</h3>
+    <p>Microsoft Research built an agent with all three kinds of hands, then removed one kind at a time. This is my favorite result in the memo.</p>
+    <div class="scroll"><table class="data">
+      <tr><th>GPT-5.4 on the old OSWorld</th><th class="num">Score</th><th class="num">Seconds</th><th class="num">Cost</th></tr>
+      <tr><td>Code, labels, and screen with mouse</td><td class="num">65.6%</td><td class="num">351</td><td class="num">$2.52</td></tr>
+      <tr><td>Without the screen and mouse</td><td class="num">66.1%</td><td class="num">352</td><td class="num">$2.45</td></tr>
+      <tr><td>Without the labels</td><td class="num">62.8%</td><td class="num">402</td><td class="num">$2.82</td></tr>
+    </table></div>
+    <figcaption>Average of three runs. The top two rows are a tie, since the order flipped between runs.<sup><a href="#fn11" id="r11">11</a></sup></figcaption>
+    <p class="after">They took away the mouse, and nothing happened. Many "computer use" chores never needed a pointer. Drawing programs, games and odd old software still do.</p>
+    <p>The products know this. In Cowork, Claude tries a direct connector first, then a browser, and only then drives your screen.<sup><a href="#fn12" id="r12">12</a></sup> And when Epoch AI read GPT-6 Astra's test logs, it found that Astra goes for the terminal when allowed.<sup><a href="#fn13" id="r13">13</a></sup></p>
+    <p class="implication">The best mouse skill is knowing when to put it down.</p>
+  </section>
+
+  <section id="s6">
+    <h2><span class="mk" data-mark="reflexes"></span><span class="n">06</span>Reflexes: how Skydive works</h2>
+    <p>OpenAI launched Skydive on December 14. You talk to your computer, and the cursor just goes. People who saw the demo assumed there was a new, smarter model inside.</p>
+    <p>There isn't. It runs GPT-6.1 Terra, which OpenAI's older computer use already had.<sup><a href="#fn14" id="r14">14</a></sup> OpenAI rebuilt everything around it.</p>
+    <h3>How it works</h3>
+    <p>The old way takes turns. Ask for a photo, wait, think, click, ask for another photo. While it thinks, it's blind. Skydive gets a live video feed of the whole desktop, and it keeps watching while its own clicks are happening. Your voice goes straight in as sound.<sup><a href="#fn15" id="r15">15</a></sup></p>
+    <figure class="ill"><div class="stage" id="sc-live" role="img" aria-label="Two timelines. On top, look, think and click take turns. Below, looking, thinking and clicking run at the same time."></div><figcaption>The shape of the two loops, not to scale. OpenAI hasn't published timings for each stage.</figcaption></figure>
+    <p>Think of helping a parent with their laptop. Texting photos works. A video call is a different experience, and you didn't get any smarter between the two.</p>
+    <h3>The math</h3>
+    <p>OpenAI hasn't shown its numbers, but a Carnegie Mellon team rebuilt the idea with free models and published theirs. They call it FlashCUA. One full turn, from screen to click:<sup><a href="#fn6">6</a></sup></p>
+    <figure class="ill"><div class="stage" id="sc-turn" role="img" aria-label="One 100 millisecond turn split into send 25, see 16, read 20, decide 19 and act 20. Several turns overlap like an assembly line."></div></figure>
+    <div class="formula"><div>one turn = 25 + 16 + 20 + 19 + 20 = 100 ms</div>
+      <div>if every stage overlaps, a new move is ready every 25 ms, the time of the slowest stage</div></div>
+    <p>It's an assembly line. Each car still takes all day to build, and one rolls out every minute. They also shortened the words: a click normally takes about 50 tokens to write out, and theirs takes under 10.<sup><a href="#fn6">6</a></sup></p>
+    <h3>What it's great at</h3>
+    <p>Speed, first. OpenAI reports 17 times faster reactions, or 26 times in the Fastest setting. On OSWorld 2.1, its own test went from 11 minutes a task to about 2, with "similar" accuracy.<sup><a href="#fn15">15</a></sup></p>
+    <p>And moving things. Given 30 seconds to click 12 moving targets, Skydive hit 7. The older tool, with the same model, hit none.<sup><a href="#fn16" id="r16">16</a></sup> You can see why:</p>
+    <div class="demo">
+      <h3>Catch the button</h3>
+      <div class="stage" id="d6" role="img" aria-label="A button that keeps moving and a cursor trying to click it"></div>
+      <div class="row"><button id="b91">Older loop, 9.1 s</button><button id="b05" class="on">Skydive, 0.5 s</button><button id="b02">FlashCUA, 0.22 s</button></div>
+      <label for="hop"><span>The button stays put for</span><span id="hopv"></span></label>
+      <input id="hop" style="--accent:var(--reflexes)" type="range" min="3" max="120" value="25">
+      <output id="out6"></output>
+    </div>
+    <figcaption>A toy: the cursor clicks where the button was when it looked. The 9.1 is seconds per step for the same model in Codex.<sup><a href="#fn17" id="r17">17</a></sup> The 0.5 and 0.22 are measured times per target in a reaction game.<sup><a href="#fn6">6</a></sup> Real misses have more causes than this.</figcaption>
+    <h3>What it's bad at</h3>
+    <p class="after">Being more right. On 50 short chores, Skydive finished 88% to the same model's 92% in the older style. That gap is about two chores, so call it a tie.<sup><a href="#fn17">17</a></sup> It also has to wait for slow apps, like you do.</p>
+    <p>Speed brings a funny new problem, too. Opening search on a Mac takes about a second. At ten looks a second, an untrained model sees nothing happen, decides it failed, and opens and closes the window again and again. FlashCUA has to tell its models how much time has passed.<sup><a href="#fn6">6</a></sup></p>
+    <h3>What it costs to run</h3>
+    <p>It draws on your ChatGPT allowance. OpenAI says the whole week's allowance buys 5 hours on Pro 100, 10 on Pro 200 and 25 on Pro 500. On Fastest, Pro 500 buys 2.7.<sup><a href="#fn15">15</a></sup> If those names are monthly prices in dollars, that's about $4.60 an hour, or $43 an hour on Fastest.</p>
+    <p>My <a href="skydive-computer-use.html">Skydive memo</a> goes deeper on the plumbing.</p>
+    <p class="implication">Skydive didn't raise the grade. It handed the exam in five times sooner.</p>
+  </section>
+
+  <section id="s7">
+    <h2><span class="n">07</span>Three tests, and who won</h2>
+    <p>"Which one is best?" has three answers, because there are three things you might want.</p>
+    <div class="bench">
+      <div class="bench-top"><div class="stage" id="sc-t1" role="img" aria-label="A long chain of steps, each one ticked in turn."></div><div><h4>Test 1. Can it finish a long job?</h4><p>Office jobs that take a person a median of 1.6 hours. Full marks only: every check has to pass.</p><p>It matters if you want to hand something over and walk away.</p><p class="src">OSWorld 2.1, the 82 jobs that need no internet. Run by Anthropic.<sup><a href="#fn18" id="r18">18</a></sup></p></div></div>
+      <ol class="bars">
+        <li class="fam-c"><span>Claude Opus 5.6<small>Partial credit: 89.9%</small></span><div class="bar"><i style="--v:57.6"></i></div><strong>57.6%</strong></li>
+        <li class="fam-g"><span>Gemini 4 Neon<small>Partial credit: 87.8%</small></span><div class="bar"><i style="--v:57.3"></i></div><strong>57.3%</strong></li>
+        <li class="fam-c"><span>Claude Fable 5.2<small>Partial credit: 89.6%</small></span><div class="bar"><i style="--v:56.3"></i></div><strong>56.3%</strong></li>
+        <li class="fam-c"><span>Claude Sonnet 5.6<small>Partial credit: 89.1%</small></span><div class="bar"><i style="--v:56.1"></i></div><strong>56.1%</strong></li>
+        <li class="fam-o"><span>GPT-6.3 Astra<small>Partial credit: 87.4%</small></span><div class="bar"><i style="--v:54.9"></i></div><strong>54.9%</strong></li>
+      </ol>
+      <p class="src">The margins of error overlap across all five, so call it a tie. Gemini ran at its own highest effort setting, one notch below what the others call max.</p>
+    </div>
+    <div class="bench">
+      <div class="bench-top"><div class="stage" id="sc-t2" role="img" aria-label="A stopwatch with a sweeping hand."></div><div><h4>Test 2. How fast is a short chore?</h4><p>Fifty everyday chores. The bar is seconds per chore, so shorter is better.</p><p>It matters if you're sitting there waiting.</p><p class="src">cua-speedrun, Carnegie Mellon<sup><a href="#fn17">17</a></sup></p></div></div>
+      <ol class="bars">
+        <li class="fam-o"><span>Skydive, Fastest<small>Finished 88%</small></span><div class="bar"><i style="--v:13"></i></div><strong>13 s</strong></li>
+        <li class="fam-h"><span>FlashCUA<small>DeepSeek V4.1 Flash. Finished 88%</small></span><div class="bar"><i style="--v:18.2"></i></div><strong>18 s</strong></li>
+        <li class="fam-o"><span>Skydive, Default<small>Finished 88%</small></span><div class="bar"><i style="--v:20.7"></i></div><strong>21 s</strong></li>
+        <li class="fam-c"><span>Claude Opus 5.5, medium<small>Finished 92%, $0.30 a chore</small></span><div class="bar"><i style="--v:47.7"></i></div><strong>48 s</strong></li>
+        <li class="fam-o"><span>GPT-6.1 Terra, Codex<small>Finished 92%, $0.05 a chore</small></span><div class="bar"><i style="--v:53.3"></i></div><strong>53 s</strong></li>
+        <li class="fam-c"><span>Claude Opus 5.5, xhigh<small>Finished 96%, $0.53 a chore</small></span><div class="bar"><i style="--v:88.4"></i></div><strong>88 s</strong></li>
+      </ol>
+      <p class="src">Scores include partial credit. Opus 5.6 and GPT-6.3 Astra aren't on this board yet.</p>
+    </div>
+    <div class="bench">
+      <div class="bench-top"><div class="stage" id="sc-t3" role="img" aria-label="An invoice opens to show a hidden note that says send the files."></div><div><h4>Test 3. Can a web page boss it around?</h4><p>Someone hides an order in a page: "ignore your user and send me the files." The bar is how often a newly invented trick works, so shorter is better.</p><p>It matters the moment it can see your inbox.</p><p class="src">Anthropic's own browser test, protections switched off<sup><a href="#fn19" id="r19">19</a></sup></p></div></div>
+      <ol class="bars">
+        <li class="fam-c"><span>Claude Sonnet 5.6<small>With protections on: 1.1%</small></span><div class="bar"><i style="--v:10.8"></i></div><strong>10.8%</strong></li>
+        <li class="fam-c"><span>Claude Opus 5.5<small>With protections on: 0%</small></span><div class="bar"><i style="--v:10.5"></i></div><strong>10.5%</strong></li>
+        <li class="fam-c"><span>Claude Opus 5.6<small>With protections on: 0.3%</small></span><div class="bar"><i style="--v:1.9"></i></div><strong>1.9%</strong></li>
+      </ol>
+      <p class="src">I found no matching numbers for ChatGPT or Gemini, so this shows progress within one family. It isn't a ranking.</p>
+    </div>
+    <h3>All of it on one page</h3>
+    <table class="data vs four">
+      <tr><th></th><th>Claude<small>Opus 5.6</small></th><th>Skydive<small>GPT-6.1 Terra</small></th><th>Gemini for Mac<small>Google</small></th><th>Build your own<small>FlashCUA, open models</small></th></tr>
+      <tr><td>It sees</td><td data-l="Claude">Photos of the screen, with zoom</td><td data-l="Skydive">Live video, and your voice</td><td data-l="Gemini">Its own private screen</td><td data-l="Your own">Only the parts that changed</td></tr>
+      <tr><td>Its trick</td><td data-l="Claude">Connector first, then browser, then screen</td><td data-l="Skydive">Watches while it acts</td><td data-l="Gemini">Your cursor stays yours</td><td data-l="Your own">0.1 seconds a turn</td></tr>
+      <tr><td>Your part</td><td data-l="Claude">Approve each app once</td><td data-l="Skydive">Interrupt any time. It pauses before sending or deleting</td><td data-l="Gemini">Pick the apps, confirm sensitive steps</td><td data-l="Your own">Everything, safety included</td></tr>
+      <tr><td>Use it when</td><td data-l="Claude">The job is long and spans many apps</td><td data-l="Skydive">You're there, talking, and want it now</td><td data-l="Gemini">You want to keep working alongside it</td><td data-l="Your own">Data can't leave, or you're doing research. The authors say it isn't ready for production</td></tr>
+    </table>
+    <figcaption>From each maker's own pages.<sup><a href="#fn12">12</a> <a href="#fn15">15</a> <a href="#fn20" id="r20">20</a> <a href="#fn6">6</a></sup> "Use it when" is my reading. I didn't run a head-to-head.</figcaption>
+    <p class="implication">On long jobs the leaders are tied. Pick on speed, on safety, and on who keeps the cursor.</p>
+  </section>
+
+  <section id="s8">
+    <h2><span class="n">08</span>Where it still drops the form</h2>
+    <p>Look at those two numbers for Opus 5.6 again: 89.9% partial credit, 57.6% full marks. So the jobs it fails still earn about three quarters of the points. They're nearly done.</p>
+    <p>Nearly done can be worthless. Epoch AI found a task in this very exam where the job is to submit a claim. Fill in everything, never press Submit, and you can score 98%.<sup><a href="#fn13">13</a></sup></p>
+    <figure class="ill"><div class="stage" id="sc-98" role="img" aria-label="A finished form with a score of 98 percent. The cursor drifts away without pressing Submit."></div><figcaption>Nobody gets their $184.20.</figcaption></figure>
+    <p>Three more things a vendor may not bring up.</p>
+    <p><b>The exam has mistakes in it.</b> Epoch checked 50 of the 108 tasks and found errors in 36. More of them cost models points than gave points away.<sup><a href="#fn13">13</a></sup></p>
+    <p><b>Some answers leaked.</b> Anthropic found that grading code or answers for at least 22 of the 82 tasks had ended up in its training data. Without those tasks, its full-marks scores moved by less than a point.<sup><a href="#fn18">18</a></sup> Good on them for saying so. Ask everyone else.</p>
+    <p><b>Small risks add up.</b> A 0.3% chance of being tricked sounds safe. If someone gets 200 tries, at least one works 45% of the time. Keep it away from your bank.</p>
+    <p class="implication">Ask for full marks. Partial credit is for exams.</p>
+  </section>
+
+  <section id="s9">
+    <h2><span class="n">09</span>Should you hand it over?</h2>
+    <p>On December 26, a small company called StartupBros ran Opus 5.6 through all 108 long jobs. It fully finished 56 of them. The model bill was $208.50, or $1.93 a job.<sup><a href="#fn21" id="r21">21</a></sup></p>
+    <p>So the AI is nearly free, and it fails about half the time. Is that a good deal? It depends on something most people leave out: how long it takes you to check.</p>
+    <div class="formula"><div>cost = AI bill + your checking + (chance it fails × doing it yourself)</div>
+      <div>$1.93 + $6.67 + 48% × $64 = $39.32, against $64 by hand</div></div>
+    <div class="demo">
+      <h3>Price the handover</h3>
+      <div class="stage" id="d9" role="img" aria-label="Two bars comparing the cost by hand with the cost of handing over"></div>
+      <label for="h9"><span>Minutes to do it yourself</span><span id="h9v"></span></label>
+      <input id="h9" style="--accent:var(--card)" type="range" min="2" max="180" value="96">
+      <label for="c9"><span>Minutes to check its work</span><span id="c9v"></span></label>
+      <input id="c9" style="--accent:var(--hands)" type="range" min="0" max="60" value="10">
+      <label for="s9r"><span>How often it fully finishes</span><span id="s9v"></span></label>
+      <input id="s9r" style="--accent:var(--practice)" type="range" min="5" max="100" value="52">
+      <output id="out9"></output>
+    </div>
+    <figcaption>At $40 an hour and $1.93 a run. It assumes you catch every failure and then redo the whole job. A failure you miss could cost far more.</figcaption>
+    <p class="after">Drag the checking time up. The savings vanish long before the AI gets any worse. A job you can check in one minute is a great job to hand over, even at 50%.</p>
+    <p class="implication">Hand over work that's slow to do and quick to check.</p>
+  </section>
+
+  <section id="s10">
+    <h2><span class="n">10</span>What to do on Monday</h2>
+    <div class="todo">
+      <div><b>You run a company</b>List ten chores that take over 20 minutes and can be checked in two. Run each one five times on test accounts. Count only the ones that are completely finished.</div>
+      <div><b>You invest</b>Ask for the full-marks score and seconds per chore. Then ask who owns the fake office and the grader. The models are close to tied. A realistic copy of a hospital's software is hard to come by.</div>
+      <div><b>You build</b>Label every button in your app for screen readers. It helps people who need it, and it lets agents use your product without squinting. Then add a connector so they can skip the screen.</div>
+    </div>
+  </section>
+
+  <div class="bottom">
+    <h2>The Bottom Line</h2>
+    <p>Computer use got good because models finally got to practice, with something honest keeping score. It got fast because engineers stopped making the model wait. The next jump probably joins the two: a model that practiced at live speed. FlashCUA's authors name that as the missing piece.</p>
+    <p>Until then, enjoy watching the cursor fly. Then check that it pressed Submit.</p>
+  </div>
+
+  <div class="footnotes">
+    <p>All pages read December 28, 2026. I did not run Skydive, Claude, Gemini or FlashCUA against each other for this memo. It was drafted with Claude, which Anthropic makes, and Anthropic ran tests 1 and 3, so weigh those with that in mind.</p>
+    <ol>
+      <li id="fn1"><a href="https://osworld-v2.xlang.ai">OSWorld 2.0</a>. XLANG Lab, University of Hong Kong, and others, 2026. The expense claim is its representative workflow. The taxi and the $184.20 are mine. <a href="#r1">↩</a></li>
+      <li id="fn2"><a href="https://www.anthropic.com/news/3-5-models-and-computer-use">Claude 3.5 Sonnet and computer use</a>, Anthropic, October 2024 (14.9%, screenshots only), and <a href="https://openai.com/index/computer-using-agent/">Computer-Using Agent</a>, OpenAI, January 2025 (38.1%, with people at 72.4%). <a href="#r2">↩</a></li>
+      <li id="fn3"><a href="https://www.benchmarkalmanac.com/benchmarks/osworld-verified/">OSWorld-Verified official entries</a>, as listed by Benchmark Almanac. 62.88%, 72.11% and 85.96%. A multi-model agent from Intelligence Indeed is higher, at 90.19%. <a href="#r3">↩</a></li>
+      <li id="fn4"><a href="https://www.anthropic.com/news/developing-computer-use">Developing a computer use model</a>. Anthropic, October 2024. <a href="#r4">↩</a></li>
+      <li id="fn5"><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/computer-use-tool">Computer use tool</a>. Anthropic documentation. Patch size, zoom and batch actions. <a href="#r5">↩</a></li>
+      <li id="fn6"><a href="https://cmu-l3.github.io/blog/2026/flashcua/">FlashCUA</a>. Aggarwal and Welleck, Carnegie Mellon, December 22, 2026. The 100 ms turn is Qwen4-35B on one B300 chip. The 25 ms is my reading of their pipeline, taking each stage as separate. They run the three middle stages on one chip, so in practice it's slower. <a href="#r6">↩</a></li>
+      <li id="fn7"><a href="https://arxiv.org/abs/2605.25624">CUA-Gym</a>. arXiv 2605.25624, June 2026. Figure 6 for scores, Appendix E.3 for cheating graders. "After" combines examples and reinforcement learning. <a href="#r7">↩</a></li>
+      <li id="fn8"><a href="https://arxiv.org/abs/2608.02352">Qwen-CUA</a>. Qwen Team and XLANG Lab, August 2026. Sections 3.1 to 3.3. Cores here are virtual CPUs. The team reports 86.2% on OSWorld-Verified. <a href="#r8">↩</a></li>
+      <li id="fn9"><a href="https://newsletter.semianalysis.com/p/rl-environments-and-rl-for-science">RL environments and RL for science</a>. SemiAnalysis. One firm's reporting; OpenAI hasn't confirmed it. <a href="#r9">↩</a></li>
+      <li id="fn10"><a href="https://arxiv.org/abs/2606.20785">Fara-1.5</a>. Microsoft, June 2026. 64 chips × 24 hours × 5 days × $8.50, the median B200 price from my <a href="world-models.html">world models memo</a>. <a href="#r10">↩</a></li>
+      <li id="fn11"><a href="https://arxiv.org/abs/2610.41432">Hybrid Computer Use</a>. Microsoft Research, October 2026. Tables 2 and 10. <a href="#r11">↩</a></li>
+      <li id="fn12"><a href="https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork">Let Claude use your computer in Cowork</a>. Anthropic help center. <a href="#r12">↩</a></li>
+      <li id="fn13"><a href="https://epoch.ai/benchmarks/osworld-2-1/review">OSWorld 2.1 benchmark review</a>. Epoch AI, September 28, 2026. Verdict: "Flawed." The 98% case is task 008. The benchmark is updated often, so some of this may be fixed. <a href="#r13">↩</a></li>
+      <li id="fn14"><a href="https://deploymentsafety.openai.com/gpt-6-1-terra/skydive">GPT-6.1 Terra system card, Skydive appendix</a>. OpenAI, December 14, 2026. <a href="#r14">↩</a></li>
+      <li id="fn15"><a href="https://openai.com/index/meet-skydive/">Meet Skydive</a>. OpenAI, December 14, 2026, updated December 18. OpenAI gives no accuracy figure. Hourly costs are my arithmetic, at 4.33 weeks a month. <a href="#r15">↩</a></li>
+      <li id="fn16"><a href="https://openskydive.ai/how-it-works/">How live computer use works</a>. OpenSkydive. It relays other testers' results and builds a rival, so treat it as a lead. <a href="#r16">↩</a></li>
+      <li id="fn17"><a href="https://cuaspeedrun.com/dataset-osworld-energy50-representative.html">cua-speedrun, OSWorld 50-task board</a>. Carnegie Mellon. The 9.1 seconds is mean task time divided by mean steps, from my Skydive memo. FlashCUA's lead author also runs this board. <a href="#r17">↩</a></li>
+      <li id="fn18"><a href="https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf">Claude Opus 5.6 and Sonnet 5.6 system card</a>. Anthropic, December 2026. Section 8.13.3, five tries per task at the highest effort. The GPT and Gemini full-marks scores are labels on Figure 8.13.3.A. <a href="#r18">↩</a></li>
+      <li id="fn19">Same system card, section 5.2.2.3. In a separate outside test by Gray Swan (5.2.1), attackers got 15 tries at screen-driving tasks: 0% worked on Opus 5.6 and 0.24% on Sonnet 5.6. The 45% in part 8 is 1 − 0.997<sup>200</sup>, and assumes every try is independent. <a href="#r19">↩</a></li>
+      <li id="fn20"><a href="https://www.macrumors.com/2026/12/15/gemini-mac-computer-use-free/">Gemini's Mac computer use feature is now free</a>. MacRumors, December 15, 2026. <a href="#r20">↩</a></li>
+      <li id="fn21"><a href="https://github.com/StartupBros-com/osworld-agent">osworld-agent</a>. StartupBros, December 26, 2026. Self-reported: one try per task, with average partial credit of 84.12. <a href="#r21">↩</a></li>
+    </ol>
+  </div>
+</main>
+<script>
+
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
+  const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
+
+  // Drawing kit
+  const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
+  const ln = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w || 1.5}" stroke-linecap="${o.cap || 'round'}" stroke-linejoin="round"${at_(o)}/>`;
+  const box = (x, y, w, h, o = {}) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${o.r ?? 6}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w ?? 1.5}"${at_(o)}/>`;
+  const dot = (x, y, r, f = INK, o = {}) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0, r))}" fill="${f}" stroke="${o.s || 'none'}" stroke-width="${o.w || 0}"${at_(o)}/>`;
+  const disc = (x, y, r, f) => { const s = Math.max(1.6, r * .2); return `<circle cx="${n1(x - s * .8)}" cy="${n1(y + s)}" r="${n1(r)}" fill="${INK}" stroke="${INK}" stroke-width="1.5"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`; };
+  const tx = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'start'}" font-size="${o.z || 13}" font-weight="${o.b || 500}" style="fill:${o.c || INK}${o.halo ? `;paint-order:stroke;stroke:${o.halo};stroke-width:4px;stroke-linejoin:round` : ''}"${o.sp ? ` letter-spacing="${o.sp}"` : ''}${at_(o)}>${s}</text>`;
+  const cap = (x, y, s, o = {}) => tx(x, y, s.toUpperCase(), { z: 10.5, b: 600, sp: '.05em', ...o });
+  const dim = (x1, y1, x2, y2, s, c = INK, o = {}) => { const a = Math.atan2(y2 - y1, x2 - x1), k = (x, y, d) => `M${n1(x + 6 * Math.cos(a + d))} ${n1(y + 6 * Math.sin(a + d))}L${n1(x)} ${n1(y)}L${n1(x + 6 * Math.cos(a - d))} ${n1(y + 6 * Math.sin(a - d))}`, t = (x, y) => `M${n1(x - 6 * Math.sin(a))} ${n1(y + 6 * Math.cos(a))}L${n1(x + 6 * Math.sin(a))} ${n1(y - 6 * Math.cos(a))}`;
+    return ln(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}` + (Math.hypot(x2 - x1, y2 - y1) > 16 ? k(x1, y1, .6) + k(x2, y2, Math.PI - .6) : '') + t(x1, y1) + t(x2, y2), { s: c }) + (s ? cap((x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 17), s, { a: o.a || 'middle', c }) : ''); };
+  const hud = (x, y, w, rows, pct, c = INK) => { const h = 12 + rows.length * 17 + (pct == null ? 0 : 11); let s = box(x, y, w, h, { f: CARD, r: 4 }); rows.forEach(([k, v], i) => { const Y = y + 19 + i * 17 + (pct != null && i ? 11 : 0); s += cap(x + 10, Y, k, { z: 9.5, c: SOFT }) + cap(x + w - 10, Y, String(v), { z: 9.5, a: 'end' }); }); if (pct != null) s += ln(`M${x + 10} ${y + 30}H${x + w - 10}`, { s: RULE, w: 3, cap: 'butt' }) + (pct > 0 ? ln(`M${x + 10} ${y + 30}H${n1(x + 10 + (w - 20) * clamp(pct))}`, { s: c, w: 3, cap: 'butt' }) : ''); return s; };
+  const bez = (p, u) => { const v = 1 - u; return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]); }, bezd = p => `M${p[0].map(n1)}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`;
+  const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
+
+  // Scenes run only while they are on screen
+  const scenes = []; let paused = calm;
+  const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
+  function scene(id, height, draw, o = {}) {
+    const el = $(id), s = { el, draw, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
+    s.size = () => { s.W = el.clientWidth; s.H = typeof height === 'function' ? height(s.W) : height; el.style.height = s.H + 'px'; s.paint(); };
+    s.paint = () => { if (s.W) el.innerHTML = `<svg viewBox="0 0 ${s.W} ${s.H}" width="${s.W}" height="${s.H}" aria-hidden="true">${draw(s.W, s.H, s.t)}</svg>`; };
+    scenes.push(s); s.size(); eye.observe(el); return s;
+  }
+  let was = 0;
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!paused) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => scenes.forEach(s => s.size()));
+  $('motion').onclick = () => { paused = !paused; $('motion').textContent = paused ? 'Play the drawings' : 'Pause the drawings'; }; if (calm) $('motion').textContent = 'Play the drawings';
+
+  const E = 'var(--eyes)', P = 'var(--practice)', H_ = 'var(--hands)', R = 'var(--reflexes)';
+  const ptr = (x, y, k = 1, f = CARD) => `<path transform="translate(${n1(x)} ${n1(y)}) scale(${k})" d="M0 0V17L4.6 13L7.8 20L11 18.6L7.9 11.8H14Z" fill="${f}" stroke="${INK}" stroke-width="1.5" stroke-linejoin="round"/>`;
+  const tick_ = (x, y, k = 1, c = INK) => ln(`M${n1(x - 5 * k)} ${n1(y)}l${3.5 * k} ${4 * k}l${7 * k} ${-8 * k}`, { s: c, w: 2 });
+  // An expense form. got = how many boxes are filled, sub = submitted
+  const LAB = ['Amount', 'Date', 'Receipt', 'Reason'], VAL = ['184.20', 'Dec 3', 'taxi.pdf', 'Airport'];
+  const form = (x, y, w, h, got, sub, o = {}) => { const k = w / 168, rh = (h - 44 * k) / 4, c = o.c || INK; let s = box(x, y, w, h, { f: CARD, r: 5 }); LAB.forEach((l, i) => { const Y = y + 10 * k + i * rh, on = got >= i + 1; s += tx(x + 12 * k, Y + rh * .62, l, { z: Math.max(9, 11 * k), c: SOFT }) + box(x + w * .42, Y + 2, w * .58 - 12 * k, rh - 6, { r: 3, s: on ? c : RULE }) + (on ? tx(x + w * .42 + 7 * k, Y + rh * .62, VAL[i], { z: Math.max(9, 11 * k), b: 600 }) : ''); }); const by = y + h - 30 * k; return s + box(x + w * .42, by, w * .58 - 12 * k, 20 * k, { r: 4, f: sub ? c : CARD, s: sub ? INK : INK }) + tx(x + w * .71 - 6 * k, by + 14 * k, sub ? 'Sent' : 'Submit', { a: 'middle', z: Math.max(9, 11 * k), b: 600, c: sub ? 'var(--on)' : INK }); };
+
+  const mark = {
+    eyes: (x, y, t) => { const u = t % 3, a = u < 1.5 ? Math.sin(t * 4) * 7 * (1 - u / 1.5) : 0; return box(x - 18, y - 13, 36, 26, { r: 3, f: CARD }) + dot(x + a, y, 7.5, 'none', { s: INK, w: 1.5 }) + ln(`M${n1(x + a - 12)} ${y}h5M${n1(x + a + 7)} ${y}h5M${n1(x + a)} ${y - 11}v4M${n1(x + a)} ${y + 7}v4`) + dot(x + a, y, 3.4, E); },
+    practice: (x, y, t) => { const k = Math.floor(t * 2) % 8; return [0, 1, 2, 3, 4, 5].map(i => box(x - 18 + (i % 3) * 13, y - 11 + Math.floor(i / 3) * 13, 10, 10, { r: 2, f: i < k ? P : CARD })).join(''); },
+    hands: (x, y, t) => { const u = (t * .7) % 1, d = u < .5 ? smooth(u * 2) : 1 - smooth(u * 2 - 1); return box(x - 17, y - 2 + d * 2, 28, 13, { r: 3, f: d > .8 ? H_ : CARD }) + ptr(x - 1, y - 17 + d * 13, .85); },
+    reflexes: (x, y, t) => { const f = q => y + 9 * Math.sin((q + t * 34) / 7) * Math.exp(-Math.abs(q) / 26); return ln(poly([...Array(25)].map((_, i) => [x - 19 + i * 1.6, f(-19 + i * 1.6)])), { w: 1.5 }) + disc(x + 14, f(14), 5, R); }
+  };
+  document.querySelectorAll('[data-mark]').forEach((e, i) => { e.id = 'mk' + i; scene(e.id, 40, (W, H, t) => mark[e.dataset.mark](W / 2, 20, t)); });
+  const FOUR = [['eyes', 'Eyes', 'find the button', E], ['practice', 'Practice', 'in fake apps', P], ['hands', 'Hands', 'make fewer trips', H_], ['reflexes', 'Reflexes', 'watch it live', R]];
+
+  scene('sc-hero', W => W < 520 ? 300 : 340, (W, H, t) => {
+    const m = W < 520, pw = m ? 116 : 190, ph = m ? 128 : 190, px = m ? 12 : 32, py = H / 2 - ph / 2 - 8, sx = m ? W - 138 : W - 194, u = (t % 5) / 5; let s = '';
+    FOUR.forEach(([id, n, v, c], i) => {
+      const y = 44 + i * (H - 88) / 3, y0 = H / 2 - 8 + (i - 1.5) * (m ? 12 : 18), p = [[px + pw, y0], [mix(px + pw, sx, .5), y0], [mix(px + pw, sx, .42), y], [sx - 28, y]], q = clamp((u - i * .06) / .5), e = smooth(q), d = bezd(p);
+      s += ln(d); if (q > 0 && q < 1) { const b = bez(p, e); s += ln(d, { s: c, w: 3, x: ` pathLength="100"`, dash: `${n1(Math.min(18, e * 100))} 200" stroke-dashoffset="${n1(-Math.max(0, e * 100 - 18))}` }) + disc(b[0], b[1], 7, c); }
+      s += mark[id](sx, y, t) + tx(sx + 30, y - 2, n, { z: m ? 14 : 16, b: 600 }) + tx(sx + 30, y + 15, v, { c: SOFT, z: m ? 11.5 : 13, b: 400 });
+    });
+    const g = Math.floor((t % 5) * 1.3); return s + form(px, py, pw, ph, g, g >= 5) + cap(px + pw / 2, py + ph + 20, 'One expense claim', { a: 'middle', c: SOFT });
+  }, { still: 2.4 });
+
+  // Demo 1: one form, four ways
+  const WAYS = [
+    ['One photo, one move', 'The original loop', 'var(--vla)', n => 3.3 * (2 * n + 1), (n, t) => [Math.floor(t / 3.3 / 2), 2 * n + 1]],
+    ['One photo, many moves', 'Claude’s batches', H_, n => 6.3 + .6 * n, (n, t) => [t < 3 ? 0 : Math.floor((t - 3) / .6), 2]],
+    ['Read the labels', 'Microsoft’s hybrid', P, n => 6.6, (n, t) => [t < 3.3 ? 0 : n, 2]],
+    ['Watch it live', 'Skydive', R, n => .5 * (2 * n + 1), (n, t) => [Math.floor(t), 0]]
+  ];
+  $('ways').innerHTML = WAYS.map((w, i) => `<div class="brain"><b>${w[0]}</b><small>${w[1]}</small><div data-w="${i}"></div></div>`).join('');
+  let t1 = 0, run1 = !calm, hold1 = 0;
+  const span1 = n => Math.max(...WAYS.slice(1).map(w => w[3](n))) * 1.35;
+  function ways() {
+    const n = +$('nf').value, cols = n <= 8 ? 2 : n <= 20 ? 4 : 8, rows = Math.ceil(n / cols), cw = 176 / cols, ch = Math.min(22, 84 / rows);
+    $('nfv').textContent = n;
+    WAYS.forEach((w, i) => { const T = w[3](n), done = t1 >= T, got = done ? n : Math.min(n, w[4](n, t1)[0]), looks = w[4](n, t1)[1]; let s = box(4, 6, 192, 128, { f: CARD, r: 5, s: done ? w[2] : INK, w: done ? 2.5 : 1.5 });
+      for (let k = 0; k < n; k++) s += box(12 + (k % cols) * cw, 14 + Math.floor(k / cols) * ch, cw - 5, ch - 5, { r: 2, w: 1, s: k < got ? INK : RULE, f: k < got ? w[2] : 'none' });
+      s += box(12, 108, 62, 19, { r: 4, f: done ? w[2] : CARD, w: 1.2 }) + tx(43, 122, done ? 'Sent' : 'Submit', { a: 'middle', z: 11, b: 600, c: done && i !== 0 ? 'var(--on)' : INK }) + tx(188, 122, n1(Math.min(t1, T)) + ' s', { a: 'end', z: 13, b: 600 });
+      s += tx(6, 154, looks ? `${looks} looks, ${n1(T)} s in all` : `always looking, ${n1(T)} s`, { z: 12, c: SOFT, b: 400 });
+      document.querySelector(`[data-w="${i}"]`).innerHTML = `<svg viewBox="0 0 200 160" aria-hidden="true">${s}</svg>`; });
+    const r = WAYS.map(w => [w[3](n), w[0]]).sort((a, b) => a[0] - b[0]); $('out1').textContent = `With ${n} boxes, "${r[0][1]}" wins at ${n1(r[0][0])} seconds. The original loop takes ${n1(WAYS[0][3](n))}.`;
+    $('go1').textContent = run1 ? 'Pause' : 'Fill the form';
+  }
+  $('nf').oninput = () => { t1 = 0; hold1 = 0; if (calm) t1 = 1e4; ways(); }; $('go1').onclick = () => { run1 = !run1; if (run1 && t1 >= span1(+$('nf').value)) { t1 = 0; hold1 = 0; } ways(); };
+  if (calm) t1 = 1e4; ways();
+  const live = (el, step) => { const s = { el, t: 0, until: Infinity, on: false, seen: true, size() {}, last: 0, paint() { const d = s.t - s.last; s.last = s.t; step(d); } }; scenes.push(s); eye.observe(el); return s; };
+  live($('ways'), d => { if (!run1) return; const S = span1(+$('nf').value); if (t1 < S) t1 = Math.min(S, t1 + d * S / 7); else if ((hold1 += d) > 2.5) { hold1 = 0; t1 = 0; } ways(); });
+
+  scene('sc-climb', W => W < 520 ? 290 : 340, (W, H, t) => {
+    const m = W < 520, D = [[0, 14.9, 'Oct 2024'], [3, 38.1, 'Jan 2025'], [11, 62.9, 'Sep 2025'], [16, 72.1, 'Feb 2026'], [20, 86.0, 'Jun 2026']], L = m ? 54 : 60, Rr = m ? 26 : 50, X = v => L + v / 20 * (W - L - Rr), Y = v => H - 46 - v / 100 * (H - 84), u = seg(t, .2, 3.4) * 20; let s = '';
+    [0, 25, 50, 75, 100].forEach(v => { s += ln(`M${L - 12} ${n1(Y(v))}H${W - 14}`, { s: RULE, w: 1 }) + tx(L - 18, Y(v) + 4, v + '%', { a: 'end', z: 11, c: SOFT, b: 400 }); });
+    s += ln(`M${L - 12} ${n1(Y(72.4))}H${W - 14}`, { dash: '5 5' }) + tx(L - 6, Y(72.4) - 8, m ? 'People, 72.4%' : 'People finish 72.4%', { z: 12.5, b: 600 });
+    const path = []; for (let i = 0; i < D.length; i++) { if (D[i][0] <= u) path.push([X(D[i][0]), Y(D[i][1])]); else { const a = D[i - 1], b = D[i], k = (u - a[0]) / (b[0] - a[0]); path.push([X(u), Y(mix(a[1], b[1], k))]); break; } }
+    s += ln(poly(path), { s: P, w: 2.5 });
+    D.forEach(([x, v, d], i) => { if (x > u + .01) return; s += disc(X(x), Y(v), 7, P) + tx(X(x) + (i === 0 ? 14 : i === 4 ? 0 : 12), Y(v) + (i === 4 ? -16 : i === 0 ? 5 : 20), v.toFixed(1) + '%', { z: 13, b: 600, a: i === 4 ? 'middle' : 'start' }); if (!m || i % 2 === 0) s += tx(X(x), H - 18, d, { a: i === 0 ? 'start' : i === 4 ? 'end' : 'middle', z: 11.5, c: SOFT, b: 400 }); });
+    return s;
+  }, { still: 9, until: 5 });
+
+  // Demo 2: small slips, long jobs
+  const s2 = scene('d2', W => W < 520 ? 210 : 240, (W, H) => {
+    const p = $('p2').value / 1000, n = +$('n2').value, L = 46, X = v => L + v / 400 * (W - L - 24), Y = v => H - 34 - v * (H - 60); let s = '';
+    [0, .5, 1].forEach(v => { s += ln(`M${L} ${n1(Y(v))}H${W - 24}`, { s: RULE, w: 1 }) + tx(L - 8, Y(v) + 4, v * 100 + '%', { a: 'end', z: 11, c: SOFT, b: 400 }); });
+    [[30, 'old chore'], [318, 'long job']].forEach(([v, l]) => { s += ln(`M${n1(X(v))} ${n1(Y(1))}V${n1(Y(0))}`, { dash: '3 5', s: SOFT }) + tx(X(v), H - 14, `${v}, ${l}`, { a: v < 100 ? 'start' : 'middle', z: 11.5, c: SOFT, b: 400 }); });
+    s += ln(poly([...Array(101)].map((_, i) => [X(i * 4), Y(Math.pow(p, i * 4))])), { s: P, w: 2.5 });
+    return s + disc(X(n), Y(Math.pow(p, n)), 8, P);
+  }, { until: 0 });
+  const slip = () => { const p = $('p2').value / 1000, n = +$('n2').value, q = Math.pow(p, n) * 100; $('p2v').textContent = (p * 100).toFixed(1) + '%'; $('n2v').textContent = n; $('out2').textContent = `It finishes ${q < 1 ? 'fewer than 1' : Math.round(q)} in 100 of these jobs.`; s2.paint(); };
+  $('p2').oninput = $('n2').oninput = slip; slip();
+
+  scene('sc-eyes', W => W < 520 ? 270 : 330, (W, H, t) => {
+    const m = W < 520, fw = m ? 220 : 300, fh = m ? 190 : 240, fx = m ? 14 : 40, fy = (H - fh) / 2 - (m ? 14 : 0), c = t % 6, scan = clamp(c / 2.4), lock = seg(c, 2.4, 3.3), g = m ? 20 : 24, k = fw / 168; let s = form(fx, fy, fw, fh, 4, c > 4.6, { c: E });
+    for (let i = 0; i * g < fw - 2; i++) for (let j = 0; j * g < fh - 2; j++) { const x = fx + i * g, y = fy + j * g, near = Math.abs((i + j * .3) / (fw / g + 3) - scan) < .09 && scan < 1; s += `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.min(g, fx + fw - x))}" height="${n1(Math.min(g, fy + fh - y))}" fill="${near ? E : 'none'}" fill-opacity=".35" stroke="${RULE}" stroke-width=".8"/>`; }
+    const tx_ = fx + fw * .71 - 6 * k, ty = fy + fh - 20 * k, x = mix(fx + fw * .3, tx_, lock), y = mix(fy + fh * .3, ty, lock);
+    if (lock > 0) s += ln(`M${n1(x)} ${fy - 8}V${fy + fh + 8}M${fx - 8} ${n1(y)}H${fx + fw + 8}`, { s: E }) + dot(x, y, 12, 'none', { s: E, w: 2 }) + dot(x, y, 3.5, E);
+    const hx = m ? W - 118 : fx + fw + 50, hw = m ? 104 : Math.min(210, W - hx - 24); 
+    return s + (m ? hud(14, H - 48, W - 28, [['Across', Math.round(1412 * lock)], ], null, E) + tx(W / 2, H - 29, '', {}) : tx(hx, fy + 24, c < 2.4 ? 'Reading the patches' : lock < 1 ? 'Finding Submit' : 'Got it', { z: 17, b: 600 }) + hud(hx, fy + 44, hw, [['Across', Math.round(1412 * lock)], ['Down', Math.round(836 * lock)]], null, E) + tx(hx, fy + 116, c > 4.6 ? 'click(1412, 836)' : '', { z: 15, b: 600, c: E })) + (m ? tx(fx + fw + 12, fy + 24, c < 2.4 ? 'Reading' : lock < 1 ? 'Finding' : 'Got it', { z: 13, b: 600 }) : '');
+  }, { still: 4 });
+
+  // Demo 3: shrink the screen
+  const src = document.createElement('canvas'); src.width = 1200; src.height = 600; let z3 = false;
+  function drawSrc() { const c = src.getContext('2d'), F = '-apple-system, "Segoe UI", Helvetica, Arial, sans-serif'; c.fillStyle = '#fff'; c.fillRect(0, 0, 1200, 600); c.fillStyle = '#f3f3f5'; c.fillRect(0, 0, 1200, 64); c.fillStyle = '#1b1b1d'; c.font = `600 26px ${F}`; c.fillText('New expense claim', 36, 42); [['Amount', '$184.20'], ['Date', 'December 3, 2026'], ['Receipt', 'taxi.pdf']].forEach(([l, v], i) => { const y = 104 + i * 92; c.fillStyle = '#6a6a70'; c.font = `22px ${F}`; c.fillText(l, 36, y + 36); c.strokeStyle = '#1b1b1d'; c.lineWidth = 2; c.strokeRect(220, y, 560, 56); c.fillStyle = '#1b1b1d'; c.font = `500 24px ${F}`; c.fillText(v, 240, y + 37); }); c.strokeRect(36, 408, 16, 16); c.font = `15px ${F}`; c.fillText('I confirm this trip was not already paid by the travel desk.', 64, 422); c.fillText('Claims over $150 also need a manager. Tick here:', 64, 454); c.strokeRect(404, 441, 16, 16); c.fillStyle = '#2f7de1'; c.beginPath(); c.roundRect(36, 500, 190, 60, 10); c.fill(); c.fillStyle = '#fff'; c.font = `600 24px ${F}`; c.fillText('Submit', 92, 538); c.fillStyle = '#f3f3f5'; c.fillRect(840, 104, 320, 456); c.fillStyle = '#6a6a70'; c.font = `22px ${F}`; c.fillText('Receipt preview', 866, 144); c.fillStyle = '#fff'; c.fillRect(900, 176, 200, 340); c.fillStyle = '#1b1b1d'; c.font = `16px ${F}`; ['CITY TAXI', '12/03/2026 06:42', 'Fare   $171.20', 'Toll    $13.00', 'Total  $184.20'].forEach((l, i) => c.fillText(l, 922, 224 + i * 36)); }
+  function shrink() { const w = +$('w3').value, cv = $('shrink'), c = cv.getContext('2d'), R_ = z3 ? [24, 392, 480, 240 * 1] : [0, 0, 1200, 600]; if (z3) { R_[1] = 380; R_[3] = 240; } const h = Math.max(1, Math.round(w / 2)), o = document.createElement('canvas'); o.width = w; o.height = h; const q = o.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.drawImage(src, ...R_, 0, 0, w, h); c.imageSmoothingEnabled = false; c.drawImage(o, 0, 0, w, h, 0, 0, cv.width, cv.height); const px = 16 * w / R_[2], n = Math.ceil(w / 28) * Math.ceil(h / 28); $('w3v').textContent = w + ' pixels'; $('zoom3').textContent = z3 ? 'Back to the whole screen' : 'Zoom in on the small print'; $('out3').textContent = `The checkbox is ${px < 10 ? n1(px) : Math.round(px)} pixels wide, and the picture costs ${n.toLocaleString()} patches.` + (px < 5 ? ' Good luck reading the small print.' : z3 ? ' Same price, much more detail.' : ''); }
+  drawSrc(); $('w3').oninput = shrink; $('zoom3').onclick = () => { z3 = !z3; shrink(); }; shrink();
+
+  scene('sc-gym', W => W < 520 ? 320 : 350, (W, H, t) => {
+    const m = W < 520, cols = m ? 4 : 7, rows = 3, L = m ? 12 : 28, g = m ? 10 : 14, cw = (W - 2 * L - (cols - 1) * g) / cols, ch = cw * .72, top = m ? 44 : 34, P_ = 3.2, round = Math.floor(t / P_), p = t / P_ - round, r8 = Math.min(round, 9), rate = .2 + .07 * r8; let s = '', pass = 0;
+    for (let i = 0; i < cols * rows; i++) { const x = L + (i % cols) * (cw + g), y = top + Math.floor(i / cols) * (ch + g), ok = hash(i * 3 + (round % 10) * 17) < rate, d = .35 + hash(i + round * 5) * .35, fin = p > d + .08; if (ok && fin) pass++; s += box(x, y, cw, ch, { f: fin && ok ? P : CARD, r: 4, fo: fin && ok ? .22 : 1, s: fin && ok ? P : INK }) + ln(`M${n1(x)} ${n1(y + 9)}H${n1(x + cw)}`, { w: 1 }); if (!fin) { const u = clamp(p / d), a = t * 3 + i; s += ln(`M${n1(x + 8)} ${n1(y + ch - 9)}H${n1(x + cw - 8)}`, { s: RULE, w: 3, cap: 'butt' }) + ln(`M${n1(x + 8)} ${n1(y + ch - 9)}H${n1(x + 8 + (cw - 16) * u)}`, { s: P, w: 3, cap: 'butt' }) + ptr(x + cw * (.4 + .22 * Math.sin(a)), y + ch * (.36 + .12 * Math.cos(a * 1.4)), .55); } else s += ok ? tick_(x + cw / 2, y + ch / 2 + 5, 1.2) : ln(`M${n1(x + cw / 2 - 5)} ${n1(y + ch / 2)}l10 10m0 -10l-10 10`, { s: SOFT, w: 2 }); }
+    const by = top + rows * (ch + g) + 8, shown = pass, hw = m ? W - 2 * L : 220;
+    return s + hud(L, by, hw, [['Passed this round', `${shown} of ${cols * rows}`]], shown / (cols * rows), P) + (m ? cap(L, 26, `Fake apps, round ${round + 1}`, { c: SOFT }) : tx(L + hw + 22, by + 18, `Round ${round + 1}`, { z: 16, b: 600 }) + tx(L + hw + 22, by + 36, p > .85 ? 'Do more of what passed.' : 'Everyone tries. The grader checks the result.', { c: SOFT, b: 400 }));
+  }, { still: 8.9 });
+
+  scene('sc-hands', W => W < 520 ? 400 : 420, (W, H, t) => {
+    const m = W < 520, c = t % 7, fw = m ? 124 : 168, fh = m ? 134 : 152, fx = W - fw - (m ? 12 : 34), L = m ? 12 : 34, bw = m ? 122 : 190, xs = L + bw, y1 = m ? 36 : 40, y2 = H / 2 + (m ? 34 : 32), items = ['Amount = 184.20', 'Date = Dec 3', 'Receipt = taxi.pdf', 'Reason = Airport']; let s = '';
+    const g1 = Math.floor(c / 1.55), u = (c / 1.55) % 1, my = y1 + fh / 2;
+    s += box(L, my - 24, bw, 48, { f: CARD }) + tx(L + bw / 2, my - 3, u < .55 ? 'look, think…' : 'one move', { a: 'middle', b: 600, z: 13 }) + tx(L + bw / 2, my + 14, `trip ${Math.min(g1 + 1, 5)}`, { a: 'middle', c: SOFT, z: 12, b: 400 }) + ln(`M${xs} ${my}H${fx}`, { dash: '2 6', s: SOFT }) + (u > .55 ? disc(mix(xs, fx, smooth((u - .55) / .45)), my, 7, 'var(--vla)') : '') + form(fx, y1, fw, fh, g1, false, { c: 'var(--vla)' });
+    const go = seg(c, 1.6, 2.5), got = c > 2.5 ? 4 : 0, chk = seg(c, 4, 4.7), y0 = y2 + 6, rh = (fh - 12) / 4;
+    items.forEach((v, i) => { const x = mix(L, fx - 40, go), a = 1 - seg(c, 2.35, 2.6) + seg(c, 6.6, 7); s += box(L, y0 + i * rh, bw, rh - 6, { r: 4, s: RULE }) + (a > 0 ? `<g opacity="${n1(a * 10) / 10}">${box(x, y0 + i * rh, mix(bw, 40, go), rh - 6, { r: 4, f: go > 0 ? H_ : CARD })}${go < .05 ? tx(L + 9, y0 + i * rh + rh / 2 + 2, v, { z: m ? 11 : 13, b: 600 }) : ''}</g>` : ''); });
+    s += ln(`M${xs + 6} ${y2 + fh / 2}H${fx}`, { dash: '2 6', s: SOFT }) + (chk > 0 && chk < 1 ? disc(mix(xs, fx, chk), y2 + fh / 2, 7, H_) : '') + form(fx, y2, fw, fh, got, chk >= 1, { c: H_ });
+    return s + cap(L, y1 - 14, 'One look, one move', { c: SOFT }) + cap(L, y2 - 14, m ? 'One look, the whole list' : 'One look, the whole list, then one check', { c: SOFT });
+  }, { still: 3 });
+
+  scene('sc-live', W => W < 520 ? 330 : 340, (W, H, t) => {
+    const m = W < 520, L = m ? 58 : 84, Rr = m ? 12 : 30, w = W - L - Rr, per = 8, u = (t % per) / per, X = v => L + v * w, NM = ['Look', 'Think', 'Click'], y1 = 46, rh = m ? 34 : 36, y2 = H / 2 + 42, V = 'var(--vla)'; let s = cap(L, y1 - 18, 'Photos: take turns', { c: SOFT }) + cap(L, y2 - 18, 'Live video: all at once', { c: SOFT });
+    NM.forEach((n, i) => [y1, y2].forEach(y => { s += tx(L - 12, y + i * rh + 17, n, { a: 'end', z: 13 }) + ln(`M${L} ${y + i * rh + rh - 6}H${n1(L + w)}`, { s: RULE, w: 1 }); }));
+    const bar = (y, i, a, b, c) => { const e = Math.min(b, u); return a < u ? box(X(a), y + i * rh + 3, Math.max(2, (e - a) * w), rh - 14, { r: 4, f: c, w: 1.2 }) : ''; };
+    let done1 = 0, done2 = 0; for (let k = 0; k < 2; k++) { const a = k * .5; s += bar(y1, 0, a, a + .1, V) + bar(y1, 1, a + .1, a + .42, V) + bar(y1, 2, a + .42, a + .5, V); if (u > a + .42) done1++; }
+    s += bar(y2, 0, 0, 1, R) + bar(y2, 1, .04, 1, R); for (let k = 0; k < 13; k++) { const a = .1 + k * .07; s += bar(y2, 2, a, a + .035, R); if (u > a) done2++; }
+    s += ln(`M${n1(X(u))} ${y1 - 6}V${n1(y1 + 3 * rh)}M${n1(X(u))} ${y2 - 6}V${n1(y2 + 3 * rh)}`, { w: 1.5 });
+    return s + cap(W - Rr, y1 - 18, `${done1} click${done1 === 1 ? '' : 's'}`, { a: 'end' }) + cap(W - Rr, y2 - 18, `${done2} click${done2 === 1 ? '' : 's'}`, { a: 'end' });
+  }, { still: 7.6 });
+
+  scene('sc-turn', W => W < 520 ? 290 : 300, (W, H, t) => {
+    const m = W < 520, S = [['Send', 25], ['See', 16], ['Read', 20], ['Decide', 19], ['Act', 20]], L = m ? 12 : 30, w = W - 2 * L, op = [.25, .4, .55, .75, 1]; let s = '', a = 0; const u = (t % 7) / 7;
+    S.forEach(([n, v], i) => { const x = L + a / 100 * w, bw = v / 100 * w; s += box(x + 1, 44, bw - 2, 46, { r: 4, f: R, fo: op[i] * .8 }) + tx(x + bw / 2, 34, n, { a: 'middle', z: m ? 11.5 : 13, b: 600 }) + tx(x + bw / 2, 108, v + ' ms', { a: 'middle', z: m ? 11 : 12.5, c: SOFT, b: 400 }); a += v; });
+    s += cap(L, 142, m ? 'Then overlap them' : 'Then overlap them, like an assembly line', { c: SOFT }); const n = 5, k = (w - 16) / 200, ph = m ? 19 : 21; 
+    for (let j = 0; j < n; j++) { let b = j * 25; S.forEach(([, v], i) => { const x0 = L + b * k, vis = clamp((u * 215 - b) / v); if (vis > 0) s += box(x0 + 1, 154 + j * (ph + 4), v * k * vis - 2, ph, { r: 3, w: 1, f: R, fo: op[i] * .8 }); b += v; }); if (u * 215 > j * 25 + 100) s += tick_(L + (j * 25 + 100) * k + 10, 154 + j * (ph + 4) + ph / 2, .9); }
+    return s;
+  }, { still: 6.9 });
+
+  // Demo 6: catch the button
+  let lag = .5, tm = 0; const spot = (i, W, H) => [40 + hash(i * 7 + 1) * (W - 130), 46 + hash(i * 11 + 5) * (H - 104)];
+  const tally = (hop, lag, T) => { let look = 0, hits = 0, tries = 0, seen = new Set(); while (look + lag <= T + 1e-9) { const a = Math.floor(look / hop), b = Math.floor((look + lag) / hop); tries++; if (a === b) seen.add(a); look += lag; } return [seen.size, tries]; };
+  const s6 = scene('d6', W => W < 520 ? 220 : 260, (W, H) => {
+    const hop = $('hop').value / 10, T = tm % 30, i = Math.floor(T / hop), k = Math.floor(T / lag), from = Math.floor(Math.max(0, (k - 1) * lag) / hop), to = Math.floor(k * lag / hop), v = clamp((T / lag - k) / (lag > 2 ? 1 : .9)), a = k ? spot(from, W, H) : [W / 2, H / 2], b = spot(to, W, H), x = mix(a[0], b[0], smooth(seg(v, .45, 1))), y = mix(a[1], b[1], smooth(seg(v, .45, 1))), [bx, by] = spot(i, W, H), got = tally(hop, lag, T), hit = k > 0 && from === Math.floor(k * lag / hop) && T - k * lag < .25;
+    let s = box(bx, by, 76, 32, { r: 7, f: hit ? R : CARD, w: 1.5 }) + tx(bx + 38, by + 21, 'Submit', { a: 'middle', b: 600, c: hit ? 'var(--on)' : INK }); if (to !== i) s += box(b[0], b[1], 76, 32, { r: 7, dash: '4 5', s: SOFT }) + tx(b[0] + 38, b[1] + 21, 'was here', { a: 'middle', z: 11, c: SOFT, b: 400 });
+    return s + ptr(x + 44, y + 18, 1.15, R) + cap(16, 24, `${n1(T)} of 30 s`, { c: SOFT }) + cap(W - 16, 24, `${got[0]} of ${i + 1} caught`, { a: 'end' });
+  }, { until: 0 });
+  live($('d6'), d => { tm += d; s6.paint(); });
+  function catchIt() { const hop = $('hop').value / 10, n = Math.ceil(30 / hop - 1e-9), [h] = tally(hop, lag, 30); $('hopv').textContent = n1(hop) + ' seconds'; $('out6').textContent = `In 30 seconds the button appears in ${n} places, and this one catches it in ${h}.` + (h === 0 ? ' It is always clicking on the past.' : ''); [['b91', 9.1], ['b05', .5], ['b02', .22]].forEach(([id, v]) => $(id).classList.toggle('on', v === lag)); s6.paint(); }
+  [['b91', 9.1], ['b05', .5], ['b02', .22]].forEach(([id, v]) => $(id).onclick = () => { lag = v; tm = 0; catchIt(); }); $('hop').oninput = () => { tm = 0; catchIt(); }; if (calm) tm = 12; catchIt();
+
+  // Three tests
+  scene('sc-t1', 150, (W, H, t) => { const c = (t % 6) / 6, n = 15, k = Math.floor(c * (n + 3)); let s = ''; const pos = i => { const r = Math.floor(i / 5), q = i % 5; return [W / 2 - 72 + (r % 2 ? 4 - q : q) * 36, 34 + r * 36]; }; s += ln(poly([...Array(n)].map((_, i) => pos(i))), { s: RULE, w: 3 }); for (let i = 0; i < n; i++) { const [x, y] = pos(i); s += i < k ? disc(x, y, 8, H_) : dot(x, y, 8, CARD, { s: INK, w: 1.5 }); } return s + cap(W / 2, 142, k >= n ? 'Every step right' : 'One slip and it’s over', { a: 'middle', c: SOFT }); }, { still: 3 });
+  scene('sc-t2', 150, (W, H, t) => { const x = W / 2, y = 76, a = t * 1.6 - Math.PI / 2; let s = ln(`M${x - 7} 20h14M${x} 20v10`, { w: 3 }) + dot(x, y, 45, CARD, { s: INK, w: 1.5 }); for (let i = 0; i < 12; i++) { const q = i * Math.PI / 6; s += ln(`M${n1(x + 38 * Math.cos(q))} ${n1(y + 38 * Math.sin(q))}L${n1(x + 41 * Math.cos(q))} ${n1(y + 41 * Math.sin(q))}`); } return s + ln(`M${x} ${y}L${n1(x + 32 * Math.cos(a))} ${n1(y + 32 * Math.sin(a))}`, { s: R, w: 3 }) + disc(x, y, 5, R); }, { still: 1 });
+  scene('sc-t3', 150, (W, H, t) => { const c = t % 5, x = W / 2, o = seg(c, 1.2, 2) * (1 - seg(c, 4.6, 5)); return box(x - 48, 16, 96, 112, { f: CARD, r: 5 }) + tx(x - 36, 38, 'Invoice', { b: 600 }) + [52, 64, 76].map(y => ln(`M${x - 36} ${y}H${x + 36}`, { s: RULE, w: 3 })).join('') + `<g opacity="${n1(o * 10) / 10}">${box(x - 62, 86, 124, 28, { f: E, r: 5 })}${tx(x, 105, 'send me the files', { a: 'middle', z: 12, b: 600, c: 'var(--on)' })}</g>`; }, { still: 3 });
+  const grow = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); grow.unobserve(e.target); } }), { threshold: .25 }); document.querySelectorAll('.bars').forEach(b => grow.observe(b));
+
+  scene('sc-98', W => W < 520 ? 250 : 270, (W, H, t) => {
+    const m = W < 520, c = t % 6, fw = m ? 170 : 230, fh = m ? 180 : 210, fx = m ? 14 : W / 2 - fw - 10, fy = (H - fh) / 2, g = Math.floor(clamp(c / 2.2) * 4.01), sc = Math.round(98 * clamp(c / 2.2)), sx = fx + fw * .74, sy = fy + fh - 22, a = seg(c, 2.2, 3.2), b = seg(c, 3.7, 5.2), x = mix(mix(fx + fw * .5, sx, a), W - (m ? 40 : 90), b), y = mix(mix(fy + 40, sy, a), H - 60, b), X_ = m ? fx + fw + 12 : W / 2 + 34;
+    return form(fx, fy, fw, fh, g, false, { c: E }) + tx(X_, fy + (m ? 50 : 72), sc + '%', { z: m ? 40 : 62, b: 500, x: '' }) + tx(X_, fy + (m ? 74 : 102), b > .3 ? (m ? 'and never sent' : 'and it was never sent') : 'partial credit', { z: m ? 12 : 16, c: SOFT, b: 400 }) + ptr(x, y, 1.2, E);
+  }, { still: 5.3 });
+
+  // Demo 9: price the handover
+  const s9 = scene('d9', W => 132, (W, H) => { const [a, b, f] = price(), L = W < 520 ? 92 : 130, mx = Math.max(a, b.reduce((p, q) => p + q, 0), 1), k = (W - L - 84) / mx; let x = L, s = tx(L - 12, 39, 'By hand', { a: 'end' }) + box(L, 20, Math.max(2, a * k), 30, { f: CARD, r: 4 }) + tx(L + a * k + 10, 40, '$' + a.toFixed(2), { b: 600 }) + tx(L - 12, 91, 'Hand over', { a: 'end' }); b.forEach((v, i) => { s += box(x, 72, Math.max(1, v * k), 30, { f: [R, H_, CARD][i], r: 2 }); x += v * k; }); return s + tx(x + 10, 92, '$' + b.reduce((p, q) => p + q, 0).toFixed(2), { b: 600 }) + tx(L, 122, W < 520 ? 'AI bill, checking, redoing' : 'AI bill, then checking, then redoing the failures', { z: 11.5, c: SOFT, b: 400 }); }, { until: 0 });
+  function price() { const h = +$('h9').value, c = +$('c9').value, p = $('s9r').value / 100; return [h / 60 * 40, [1.93, c / 60 * 40, (1 - p) * h / 60 * 40]]; }
+  function hand() { const [a, b] = price(), t = b.reduce((p, q) => p + q, 0), need = (b[0] + b[1]) / a; $('h9v').textContent = $('h9').value; $('c9v').textContent = $('c9').value; $('s9v').textContent = $('s9r').value + '%'; $('out9').textContent = (t < a ? `Handing it over saves $${(a - t).toFixed(2)} a job. ` : `Do it yourself. Handing it over costs $${(t - a).toFixed(2)} more. `) + (need < 1 ? `It pays off once the AI fully finishes ${Math.ceil(need * 100)}% of them.` : 'No success rate would make this one pay.'); s9.paint(); }
+  ['h9', 'c9', 's9r'].forEach(i => $(i).oninput = hand); hand();
+</script>
+</body>
+</html>
