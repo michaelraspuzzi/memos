@@ -44,7 +44,8 @@ MEMOS = [
     ("supercell-explorer", "Supercell Explorer"),
     ("so-arm102", "SO-ARM102 robot arm"),
     # Launch roundups
-    ("waveshare-ai-projects", "100 AI projects on Waveshare ESP32 touch screens"),
+    ("waveshare-ai-projects", "What people build with AI on small Waveshare touch screens"),
+    ("waveshare-ai-projects-full", "100 AI projects on Waveshare ESP32 touch screens"),
     # Visual essays
     ("3d-lab-views", "3D Lab Views"),
     ("grok-bot-ccsf-hack", "Grok Bot at the CCSF robotics hack"),
@@ -57,11 +58,18 @@ PICS = """
   table.pics img { display: block; width: 100%; max-height: 14rem; object-fit: contain; }
   table.pics a:has(img) { display: block; }
   table.pics a:has(img) + br { display: none; }
+  table.grid { table-layout: fixed; }
+  table.grid thead { display: none; }
+  table.grid td, table.grid td:first-child, table.grid td:nth-child(2) { width: auto; border: 0; }
+  table.grid img { margin-bottom: 0.4rem; }
+  table.grid img + br { display: none; }
   @media (max-width: 640px) {
     table.pics { min-width: 0; }
     table.pics thead { display: none; }
     table.pics tr { display: block; padding: 0.8rem 0; border-bottom: 1px solid #cccccc; }
     table.pics td, table.pics td:first-child, table.pics td:nth-child(2) { display: block; width: auto; border: 0; padding: 0.25rem 0.8rem; }
+    table.grid td, table.grid td:first-child, table.grid td:nth-child(2) { display: flow-root; padding: 0.4rem 0.8rem; }
+    table.grid img { float: left; width: 42%; margin: 0 0.8rem 0 0; }
   }
 """
 
@@ -387,7 +395,9 @@ def convert(md):
             while i < n and lines[i].strip().startswith('|'):
                 body.append(cells(lines[i].strip()))
                 i += 1
-            pics = ' class="pics"' if any('![' in c for row in body for c in row) else ''
+            pics = ''
+            if any('![' in c for row in body for c in row):
+                pics = ' class="pics grid"' if not any(head) else ' class="pics"'
             out.append('<div class="tablewrap"><table%s><thead><tr>' % pics +
                        ''.join('<th>%s</th>' % inline(c) for c in head) +
                        '</tr></thead><tbody>')
@@ -494,7 +504,7 @@ def page(title, slug, body_html, raw_md, home_label, home_href):
 <script>%s</script>%s
 </body>
 </html>
-""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else '') + (PICS if 'class="pics"' in body_html else ''), slug, home, body_html, payload, SCRIPT, mermaid)
+""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else '') + (PICS if 'class="pics' in body_html else ''), slug, home, body_html, payload, SCRIPT, mermaid)
 
 
 def main():

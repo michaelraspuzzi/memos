@@ -1,190 +1,101 @@
-# 100 AI projects on Waveshare ESP32 touch screens: research memo
+# What people build with AI on small Waveshare touch screens
 
-*Dec 26, 2026. What people are making with AI on Waveshare's ESP32 touch-screen boards, from GitHub, YouTube, X and the web. Star counts and commit counts are from this week.*
+*Dec 28, 2026. Seven uses, picked from 100 projects on Waveshare's ESP32 touch-screen boards. Each has one lead project and three examples that do something different. Stars are GitHub stars on Dec 26.*
 
-**The short version:** people use these boards for two things. They build small objects with AI coding agents, and they build small bodies for AI, such as a voice puck or a pager for Claude Code. Of the 100 projects here, 77 show evidence that AI helped make them, 57 use or track AI when they run, and 34 do both.
+**The short version:** most of the 100 projects are versions of the same few ideas. The strongest idea is a small screen that tells you when your coding agent needs you. The most useful projects do one job for one person.
 
-## What stands out
+## 1. A pager for your coding agent
 
-1. **Claude is the most visible builder.** It appears in 70 of the 77 projects with evidence of AI help. Part of that is how I looked: Claude Code signs its commits by default, and many other tools leave no trace.
-2. **A screen for your coding agent is now its own kind of object.** Nineteen projects show usage limits, raise an alert when an agent is stuck, or let you approve a step by tapping.
-3. **Voice companions are the biggest group, with 24.** Meta, OpenAI and XiaoZhi publish code that runs on these boards. Individuals have made companions that speak Ukrainian, Tamil, Telugu, Hebrew, Swedish and French.
-4. **Some makers are not programmers.** One built a [campervan monitor](https://github.com/paulastle/Campervan-esphome-build), another a [whole-house music controller](https://github.com/AllGood65/P4-LMS). A 10-year-old built a [Christmas countdown](https://github.com/littlevibecoders/esp32-christmas-countdown) by describing it out loud.
-5. **AI now does work that used to need a specialist.** Examples are [Duke Nukem 3D on a microcontroller](https://github.com/raoulh/esp_duke), a [Macintosh Plus emulator](https://github.com/epatel/esp32_mac) and a [watch with its own drivers and UI library](https://github.com/PopaSpinka/HaloWatch).
+![Clawdmeter, two small white cubes showing Claude Code usage](assets/waveshare-ai-projects/lead-clawdmeter.jpg)
 
-## Which board people pick
+**[Clawdmeter](https://github.com/HermannBjorgvin/Clawdmeter)** · ★2,445 · AMOLED 2.16
 
-| Board | Projects here | Mostly used for |
+It sits on your desk, shows how much of your Claude Code limit is left, and alerts you when a session needs you. It leads because it is the most-starred single-purpose build in the 100. **AI's part:** Claude co-signed 9 of its latest 40 commits.
+
+| | | |
 |---|---|---|
-| Touch AMOLED 1.75 and 1.75C (round) | 21 | Voice companions, radar, watches, pets |
-| Touch AMOLED 1.8 | 14 | Voice assistants, handheld games |
-| Touch AMOLED 2.16 (square) | 9 | Coding-agent displays |
-| ESP32-P4 touch boards (3.4 to 7 inch) | 9 | Wall panels, dashboards, emulators |
-| Touch LCD 3.49 (long bar) | 8 | Desk bars, translators, a head-up display |
-| Touch AMOLED 2.06 (watch) | 6 | Watches and wrist recorders |
-| Touch LCD 4.3 and 4.3B | 6 | Dashboards and boat displays |
+| ![claude-deck held in a hand](assets/waveshare-ai-projects/ex-claude-deck.jpg)<br>**[claude-deck](https://github.com/killianvog/claude-deck)**<br>Tap to allow or deny what an agent wants to run. | ![MCPWatch asking whether to deploy](assets/waveshare-ai-projects/ex-mcpwatch.jpg)<br>**[MCPWatch](https://github.com/suleymangunel/MCPWatch)**<br>The agent asks on your wrist, and you answer there. | ![Claudigotchi, an orange printed creature](assets/waveshare-ai-projects/ex-claudigotchi.jpg)<br>**[Claudigotchi](https://github.com/jsprpalm/claudigotchi)**<br>A pet that feeds on your Claude Code usage. |
 
-A project that supports two boards counts for both. For a first build I would take the round AMOLED 1.75C for something you talk to, and the AMOLED 2.16 for a desk display.
+## 2. A voice assistant with a face
 
-## How to read the list
+![Lumi, a round face in a fabric stand](assets/waveshare-ai-projects/lead-lumi.jpg)
 
-- **Built with** means the author says so, or an AI tool co-signed commits. "Claude 9/40 commits" means 9 of the latest 40 commits carry Claude's signature. The real share may be higher, since the signature can be turned off.
-- **In use** means AI is part of what the device does or shows.
-- **Board** names drop "ESP32-S3-Touch". C6 and P4 mark the boards that use those chips.
-- **Pictures** come from each project's own page, video or article, and clicking one opens the project. Some are the author's renders or mock-ups, not photos. Eleven projects publish no picture that I could find, so those show Waveshare's photo of the same board, marked *Board only*.
-- Each group is sorted by GitHub stars (★, shown from 10 up).
+**[Lumi](https://github.com/mohoel/home-assistant-voice-display)** · ★34 · AMOLED 1.75
 
-## Desk displays for coding agents (19)
+A voice speaker for Home Assistant. The screen shows whether it is listening, thinking or waiting for your answer, which a blinking light can't do. It leads because the screen has a real job. **AI's part:** the maker built it with Claude Code.
 
-| Picture | Project and board | What it does and how AI is used |
+| | | |
 |---|---|---|
-| [![Clawdmeter](assets/waveshare-ai-projects/001-clawdmeter.jpg)](https://github.com/HermannBjorgvin/Clawdmeter) | 1. **[Clawdmeter](https://github.com/HermannBjorgvin/Clawdmeter)** ★2,445<br>AMOLED 2.16 | Desk meter for Claude Code usage limits. The most-starred single-purpose build on this list.<br>**Built with:** Claude 9/40 commits<br>**In use:** Shows Claude Code usage |
-| [![agents-deck](assets/waveshare-ai-projects/002-agents-deck.jpg)](https://github.com/brushknight/agents-deck) | 2. **[agents-deck](https://github.com/brushknight/agents-deck)** ★497<br>LCD 2.1, 2.8C, 4 | Mission control for running agents. On the round screens you turn a ring of agents with a finger.<br>**In use:** Tracks Claude Code, Codex |
-| [![claude-desktop-buddy-esp32](assets/waveshare-ai-projects/003-claude-desktop-buddy-esp32.jpg)](https://github.com/vthinkxie/claude-desktop-buddy-esp32) | 3. **[claude-desktop-buddy-esp32](https://github.com/vthinkxie/claude-desktop-buddy-esp32)** ★300<br>AMOLED 1.75C, 1.8, C6 AMOLED 2.16 | Port of Anthropic's desktop buddy, a small character that sits next to your computer.<br>**Built with:** Claude 15/40 commits<br>**In use:** Linked to Claude Desktop |
-| [![deskhub](assets/waveshare-ai-projects/004-deskhub.jpg)](https://github.com/zacharyinserra/deskhub) | 4. **[deskhub](https://github.com/zacharyinserra/deskhub)** ★256<br>LCD 4.3B | Clock, calendar, PC load, music and Claude Code usage, plus a grid of buttons that run things on the PC.<br>**In use:** Shows Claude Code usage |
-| [![VibePulse](assets/waveshare-ai-projects/005-vibepulse.jpg)](https://github.com/niclasvestlund-YT/vibepulse) | 5. **[VibePulse](https://github.com/niclasvestlund-YT/vibepulse)** ★226<br>AMOLED 2.16 | Quotas, live agent activity and a "needs you" alert you can answer from the screen.<br>**Built with:** Claude 4/40 commits<br>**In use:** Tracks Claude Code, Codex |
-| [![ClawPal](assets/waveshare-ai-projects/006-clawpal.jpg)](https://github.com/Kaayoos/ClawPal) | 6. **[ClawPal](https://github.com/Kaayoos/ClawPal)** ★132<br>LCD 4.3B, 7 | Animated pixel crab with PC stats, a volume mixer, weather, a timer and AI usage.<br>**In use:** Shows Claude Code, Codex usage |
-| [![Agent Buddy](assets/waveshare-ai-projects/007-agent-buddy.jpg)](https://github.com/DanWahlin/agent-buddy) | 7. **[Agent Buddy](https://github.com/DanWahlin/agent-buddy)** ★79<br>AMOLED 1.75, 2.06 | Animated character that reacts to what your coding agents are doing.<br>**Built with:** Copilot 25/40 commits<br>**In use:** Tracks Copilot, Claude Code, Codex and others |
-| [![codex-micro-waveshare](assets/waveshare-ai-projects/008-codex-micro-waveshare.jpg)](https://github.com/Douiuiuiz/codex-micro-waveshare) | 8. **[codex-micro-waveshare](https://github.com/Douiuiuiz/codex-micro-waveshare)** ★19<br>AMOLED 1.75C | Wireless Codex Micro-compatible controller and usage dashboard.<br>**In use:** Controls Codex |
-| [![claudeq](assets/waveshare-ai-projects/009-claudeq.jpg)](https://github.com/Positronico/claudeq) | 9. **[claudeq](https://github.com/Positronico/claudeq)** ★17<br>LCD 3.49 | When Claude asks a question, the options appear on the bar screen and you tap one.<br>**In use:** Answers Claude Code |
-| [![QuotaFrame](assets/waveshare-ai-projects/010-quotaframe.jpg)](https://github.com/eMUQI/QuotaFrame) | 10. **[QuotaFrame](https://github.com/eMUQI/QuotaFrame)** ★14<br>AMOLED 2.16 | Usage percentages and reset countdowns for two AI services, sent over Bluetooth.<br>**In use:** Shows Codex, Claude, Gemini |
-| [![Claudigotchi](assets/waveshare-ai-projects/011-claudigotchi.jpg)](https://github.com/jsprpalm/claudigotchi) | 11. **[Claudigotchi](https://github.com/jsprpalm/claudigotchi)** ★13<br>C6 LCD 1.47 | A Tamagotchi that feeds on your Claude Code usage and starves when you stop.<br>**In use:** Reacts to Claude Code |
-| [![MCPWatch](assets/waveshare-ai-projects/012-mcpwatch.jpg)](https://github.com/suleymangunel/MCPWatch) | 12. **[MCPWatch](https://github.com/suleymangunel/MCPWatch)**<br>AMOLED 2.06 | A smartwatch that is itself an MCP server. Agents ask permission on your wrist.<br>**Built with:** Claude 23/40 commits<br>**In use:** Claude Code, Claude Desktop, Codex |
-| [![Agent Zoo](assets/waveshare-ai-projects/013-agent-zoo.jpg)](https://github.com/anketdhulekar/agent-zoo) | 13. **[Agent Zoo](https://github.com/anketdhulekar/agent-zoo)**<br>AMOLED 2.16 | Each agent is an animal in costume. Tap one to jump to it on the Mac.<br>**In use:** Tracks Claude Code, Codex, Grok |
-| [![herdr-pager](assets/waveshare-ai-projects/014-herdr-pager.jpg)](https://github.com/MaverickHQ/herdr-pager) | 14. **[herdr-pager](https://github.com/MaverickHQ/herdr-pager)**<br>LCD 3.49 | A 1990s-style pager. It beeps when an agent needs approval, with real buttons for yes and no.<br>**Built with:** Claude 7/8 commits<br>**In use:** Tracks agents in herdr |
-| [![claude-deck](assets/waveshare-ai-projects/015-claude-deck.jpg)](https://github.com/killianvog/claude-deck) | 15. **[claude-deck](https://github.com/killianvog/claude-deck)**<br>LCD 4 | Each agent is a pixel robot. The card turns orange when one is waiting.<br>**Built with:** Claude Code (11/11 commits)<br>**In use:** Tracks Claude Code |
-| [![Waveshare board used by claude-remote](assets/waveshare-ai-projects/016-claude-remote.jpg)](https://github.com/rxShri99/claude-remote)<br>*Board only* | 16. **[claude-remote](https://github.com/rxShri99/claude-remote)**<br>LCD 1.46 | Battery-powered remote: talk to Claude from across the room and read replies.<br>**Built with:** Claude (18/18 commits)<br>**In use:** Controls Claude Code |
-| [![vibe-mic](assets/waveshare-ai-projects/017-vibe-mic.jpg)](https://github.com/PunosMor/vibe-mic) | 17. **[vibe-mic](https://github.com/PunosMor/vibe-mic)**<br>LCD 4B | Hold-to-talk desk controller with send and approve keys.<br>**Built with:** Claude 8/8 commits<br>**In use:** Controls Claude Code |
-| [![Cursor-Buddy](assets/waveshare-ai-projects/018-cursor-buddy.jpg)](https://github.com/wcarper-cogsentia/Cursor-Buddy) | 18. **[Cursor-Buddy](https://github.com/wcarper-cogsentia/Cursor-Buddy)**<br>LCD 2.1 | Pager with a buzzer for Cursor agents, over Wi-Fi.<br>**Built with:** Cursor 6/10 commits<br>**In use:** Tracks Cursor |
-| [![Dial Pals](assets/waveshare-ai-projects/019-dial-pals.jpg)](https://github.com/vibecodooor/dial-pals) | 19. **[Dial Pals](https://github.com/vibecodooor/dial-pals)**<br>Knob LCD 1.8 | A red panda and an owl on a rotary knob show what your agents are doing.<br>**Built with:** Claude 15/40, Codex 3/40 commits<br>**In use:** Tracks Claude Code, Codex |
+| ![grok-puck showing a teal face](assets/waveshare-ai-projects/ex-grok-puck.jpg)<br>**[grok-puck](https://github.com/e-roy/grok-puck)**<br>Gives a bot you already use a body on your desk. | ![Chatti, a small grey robot](assets/waveshare-ai-projects/ex-chatti.jpg)<br>**[Chatti](https://github.com/flink2000/chatti)**<br>Talks to a model on your own PC, for about €30. | ![Nuv1 held between two fingers](assets/waveshare-ai-projects/ex-nuv1.jpg)<br>**[Nuv1](https://www.youtube.com/watch?v=1lncGqsPGqI)**<br>A pocket character you can set up with no code. |
 
-## Voice assistants and AI companions (24)
+## 3. A gadget that becomes what you ask for
 
-| Picture | Project and board | What it does and how AI is used |
+![Three Askflash screens: a push-up counter, a dog-feeding reminder and a frog game](assets/waveshare-ai-projects/lead-askflash.jpg)
+
+**[Askflash](https://github.com/TRIIIS-LABS/askflash)** · AMOLED 1.43
+
+Say "did anyone feed the dog today?" and your own AI writes that small program. You try it on your phone, then send it to the round screen. It leads because it is the most original idea here: the AI makes the app after you own the device. **AI's part:** Claude or Codex writes each app.
+
+| | | |
 |---|---|---|
-| [![XiaoZhi](assets/waveshare-ai-projects/020-xiaozhi.jpg)](https://github.com/78/xiaozhi-esp32) | 20. **[XiaoZhi](https://github.com/78/xiaozhi-esp32)** ★35,119<br>Many, incl. AMOLED 1.8 | Open-source real-time voice assistant. EighthDay, below, is built on it.<br>**Built with:** Claude 2/40 commits<br>**In use:** Streams voice to cloud LLMs |
-| [![Muse Gadget SDK](assets/waveshare-ai-projects/021-muse-gadget-sdk.jpg)](https://github.com/meta/muse-gadget-sdk) | 21. **[Muse Gadget SDK](https://github.com/meta/muse-gadget-sdk)** ★3,489<br>LCD 1.85B, 1.85C and others | Meta's open kit for giving its Muse agent a body. See a [30-minute build on the LCD 1.46](https://www.youtube.com/watch?v=-M9ZNfGW8Bk).<br>**In use:** Meta Muse |
-| [![openai-live-esp32](assets/waveshare-ai-projects/022-openai-live-esp32.jpg)](https://github.com/openai/openai-live-esp32) | 22. **[openai-live-esp32](https://github.com/openai/openai-live-esp32)** ★798<br>AMOLED 1.75, 1.8 | Experimental live voice kit with a Waveshare voice app. OpenAI does not officially support it.<br>**In use:** OpenAI Live API |
-| [![zongzhu-bot 宗主](assets/waveshare-ai-projects/023-zongzhu-bot.jpg)](https://github.com/Liu-zhongxian/zongzhu-bot) | 23. **[zongzhu-bot (宗主)](https://github.com/Liu-zhongxian/zongzhu-bot)** ★299<br>AMOLED 1.75C | Desk voice terminal that hands tasks to a bot and plays music on the computer.<br>**Built with:** Claude 37/40 commits<br>**In use:** Grok Bot |
-| [![Waveshare board used by chat-stick](assets/waveshare-ai-projects/024-chat-stick.jpg)](https://github.com/steveruizok/chat-stick)<br>*Board only* | 24. **[chat-stick](https://github.com/steveruizok/chat-stick)** ★195<br>AMOLED 1.8 | Hold the button, talk, release and hear the reply. The model can also call tools.<br>**Built with:** Claude 4/40 commits<br>**In use:** Gemini Live |
-| [![Lumi](assets/waveshare-ai-projects/025-lumi.jpg)](https://github.com/mohoel/home-assistant-voice-display) | 25. **[Lumi](https://github.com/mohoel/home-assistant-voice-display)** ★34<br>AMOLED 1.75 | Home Assistant voice satellite that shows answers on a round screen in place of a blinking LED ring.<br>**Built with:** Claude Code (16/40 commits)<br>**In use:** Home Assistant voice |
-| [![Pana](assets/waveshare-ai-projects/026-pana.jpg)](https://github.com/eriktaveras/pana-companion) | 26. **[Pana](https://github.com/eriktaveras/pana-companion)** ★30<br>AMOLED 1.75, P4 LCD 4C | A face and voice for your own agent. It shows which tool the agent is using.<br>**Built with:** Claude 2/3 commits<br>**In use:** Hermes Agent or any OpenAI-compatible LLM |
-| [![TrailCurrent Fireside](assets/waveshare-ai-projects/027-trailcurrent-fireside.jpg)](https://github.com/trailcurrentoss/TrailCurrentFireside) | 27. **[TrailCurrent Fireside](https://github.com/trailcurrentoss/TrailCurrentFireside)** ★21<br>P4 LCD 7B | Wall display for off-grid setups. [The demo](https://www.youtube.com/watch?v=fYuct7ZjHHE) shows voice AI with no cloud.<br>**In use:** LLM on the local network |
-| [![Waveshare board used by esp32-dot](assets/waveshare-ai-projects/028-esp32-dot.jpg)](https://github.com/rsms/esp32-dot)<br>*Board only* | 28. **[esp32-dot](https://github.com/rsms/esp32-dot)** ★18<br>AMOLED 1.8 | Touch companion for ChatGPT Dot: messages, choices and voice notes.<br>**Built with:** ChatGPT<br>**In use:** ChatGPT Dot |
-| [![JarvisNano](assets/waveshare-ai-projects/029-jarvisnano.jpg)](https://github.com/PascalAI2024/JarvisNano) | 29. **[JarvisNano](https://github.com/PascalAI2024/JarvisNano)** ★12<br>AMOLED 1.75C | Voice desk companion and second screen for Codex, with watch faces and a fish reef.<br>**Built with:** Claude 3/40 commits<br>**In use:** Gemini Live, Codex |
-| [![pi-esp-jarvis](assets/waveshare-ai-projects/030-pi-esp-jarvis.jpg)](https://github.com/nativebreed/pi-esp-jarvis) | 30. **[pi-esp-jarvis](https://github.com/nativebreed/pi-esp-jarvis)**<br>AMOLED 1.8 | Say "Jarvis" to a small screen. A Raspberry Pi 5 does the work.<br>**Built with:** Claude Code<br>**In use:** Claude |
-| [![grok-puck](assets/waveshare-ai-projects/031-grok-puck.jpg)](https://github.com/e-roy/grok-puck) | 31. **[grok-puck](https://github.com/e-roy/grok-puck)**<br>LCD 1.46, AMOLED 1.8 | A desk puck that is one of your Grok Bots. It shows the avatar and speaks replies.<br>**Built with:** Claude 33/40 commits<br>**In use:** Grok Bot |
-| [![Tamagroki](assets/waveshare-ai-projects/032-tamagroki.jpg)](https://github.com/mills-builds/tamagroki) | 32. **[Tamagroki](https://github.com/mills-builds/tamagroki)**<br>AMOLED 2.16 | 3D-printed cube. Say "Yo Grok" and it opens its eyes. You can interrupt it.<br>**In use:** xAI realtime voice |
-| [![Chatti](assets/waveshare-ai-projects/033-chatti.jpg)](https://github.com/flink2000/chatti) | 33. **[Chatti](https://github.com/flink2000/chatti)**<br>LCD 1.83 | A €30 assistant that talks to a model running on your own gaming PC.<br>**In use:** Any LM Studio model |
-| [![Chiki](assets/waveshare-ai-projects/034-chiki.jpg)](https://github.com/Idan707/chiki) | 34. **[Chiki](https://github.com/Idan707/chiki)**<br>AMOLED 1.8 | Hebrew voice companion that suggests small ways to explore the real world.<br>**In use:** ElevenLabs agent |
-| [![esp32-deepgram-voice-agent](assets/waveshare-ai-projects/035-esp32-deepgram-voice-agent.jpg)](https://github.com/dg-edcharbeneau/esp32-deepgram-voice-agent) | 35. **[esp32-deepgram-voice-agent](https://github.com/dg-edcharbeneau/esp32-deepgram-voice-agent)**<br>AMOLED 1.75C | A complete voice agent over a single WebSocket.<br>**Built with:** Claude 36/40 commits<br>**In use:** Deepgram |
-| [![Sheila](assets/waveshare-ai-projects/036-sheila.jpg)](https://github.com/heresgitjohnny/Sheila) | 36. **[Sheila](https://github.com/heresgitjohnny/Sheila)**<br>LCD 3.49 | Push-to-talk assistant with an Australian voice and a choice of models.<br>**Built with:** Claude 1/7 commits<br>**In use:** AWS Bedrock |
-| [![Nova](assets/waveshare-ai-projects/037-nova.jpg)](https://github.com/arnaudroy-lab/nova-esp32) | 37. **[Nova](https://github.com/arnaudroy-lab/nova-esp32)**<br>LCD 1.46 | French desk assistant with an animated face and a "Hey Nova" wake word.<br>**Built with:** Claude 19/24 commits<br>**In use:** Gemini Live |
-| [![r2-z2](assets/waveshare-ai-projects/038-r2-z2.jpg)](https://github.com/zaremy/r2-z2) | 38. **[r2-z2](https://github.com/zaremy/r2-z2)**<br>AMOLED 1.8 | A backpack that gives a Sphero R2-D2 toy a persistent mind after its app was discontinued.<br>**Built with:** Claude 39/40 commits<br>**In use:** LLM plus local behavior |
-| [![Waveshare board used by Grandma speaker](assets/waveshare-ai-projects/039-grandma-speaker.jpg)](https://github.com/yankobogdan/grandma-speaker)<br>*Board only* | 39. **[Grandma speaker](https://github.com/yankobogdan/grandma-speaker)**<br>LCD 1.85C | Tap, speak Ukrainian and hear an answer in Ukrainian.<br>**Built with:** Claude 1/13 commits<br>**In use:** Gemini Live |
-| [![Waveshare board used by Kutty](assets/waveshare-ai-projects/040-kutty.jpg)](https://github.com/sundaresan29/Kutty-AI-companion)<br>*Board only* | 40. **[Kutty](https://github.com/sundaresan29/Kutty-AI-companion)**<br>C6 LCD 1.69 | Tamil-speaking friend with 45 animated faces, in 512 KB of RAM.<br>**In use:** Gemini Live |
-| [![Chitti](assets/waveshare-ai-projects/041-chitti.jpg)](https://github.com/chaitanyaeshwarprasad/Chitti) | 41. **[Chitti](https://github.com/chaitanyaeshwarprasad/Chitti)**<br>AMOLED 1.75C | Speaks Telugu with English subtitles and a personality you choose.<br>**In use:** Claude, Sarvam |
-| [![Waveshare board used by NOVA-OS](assets/waveshare-ai-projects/042-nova-os.jpg)](https://github.com/belovai84/NOVA-OS)<br>*Board only* | 42. **[NOVA-OS](https://github.com/belovai84/NOVA-OS)**<br>C6 LCD 1.54 | Swedish voice assistant with an animated face and a local wake word.<br>**In use:** Gemini Live (optional) |
-| [![Nuv1](assets/waveshare-ai-projects/043-nuv1.jpg)](https://www.youtube.com/watch?v=1lncGqsPGqI) | 43. **[Nuv1](https://www.youtube.com/watch?v=1lncGqsPGqI)**<br>AMOLED 1.75C | Pocket companion with a character drawn live on the chip. Free firmware and iOS app. Video, 64k views.<br>**In use:** A tiny neural network on the device |
+| ![A picture book seen through the story camera](assets/waveshare-ai-projects/ex-story-camera.jpg)<br>**[Story camera](https://github.com/JerryXcn/esp32-story-camera)**<br>Point it at a picture book and it tells a story. | ![A bus countdown in orange dots](assets/waveshare-ai-projects/ex-travel-bar.jpg)<br>**[travel-bar](https://github.com/MaverickHQ/llm-bar)**<br>Says when to leave for the bus. AI reads the notices. | ![A desk microphone sending text to a Mac](assets/waveshare-ai-projects/ex-yaha-desk.jpg)<br>**[Yaha Desk](https://github.com/May-Yaha/yahamic)**<br>A desk mic that types what you say, offline. |
 
-## AI tools: recorders, translators, storytellers, tiny models (14)
+## 4. A watch you program yourself
 
-| Picture | Project and board | What it does and how AI is used |
+![Three HaloWatch screens: clock, weather and music](assets/waveshare-ai-projects/lead-halowatch.jpg)
+
+**[HaloWatch](https://github.com/PopaSpinka/HaloWatch)** · ★76 · AMOLED 1.75C
+
+A round watch that looks and moves like Wear OS, with its own screen driver and drawing code. It leads because this used to be specialist work, and it reportedly took [two evenings](https://www.youtube.com/watch?v=q8winwaIZzs). **AI's part:** Claude co-signed all 4 commits.
+
+| | | |
 |---|---|---|
-| [![Polymo](assets/waveshare-ai-projects/044-polymo.jpg)](https://github.com/brenpoly/polymo) | 44. **[Polymo](https://github.com/brenpoly/polymo)** ★57<br>AMOLED 1.8 | Palm-sized creature that gets hungry and bored. An Android phone does the thinking offline.<br>**Built with:** Claude 9/9 commits<br>**In use:** Models on the phone |
-| [![EighthDay 星期八](assets/waveshare-ai-projects/045-eighthday.jpg)](https://github.com/happydamon/eighthday-ai-companion) | 45. **[EighthDay (星期八)](https://github.com/happydamon/eighthday-ai-companion)** ★28<br>AMOLED 2.16 | Desk companion for children: writing practice, activity cards, reminders and music.<br>**In use:** Built on XiaoZhi |
-| [![Waveshare board used by Story maker LLM](assets/waveshare-ai-projects/046-story-maker-llm.jpg)](https://github.com/harmansingh4163-ai/ESP-32-s3-Story-maker-LLM)<br>*Board only* | 46. **[Story maker LLM](https://github.com/harmansingh4163-ai/ESP-32-s3-Story-maker-LLM)** ★17<br>LCD 5 | One small language model split across two ESP32-S3 boards joined by three wires.<br>**Built with:** Claude<br>**In use:** 15M and 42M-parameter Llama on the chips |
-| [![ws-ESP32-C6 projects](assets/waveshare-ai-projects/047-ws-esp32-c6-projects.jpg)](https://github.com/chayuto/ws-ESP32-C6-Touch-AMOLED-1.8) | 47. **[ws-ESP32-C6 projects](https://github.com/chayuto/ws-ESP32-C6-Touch-AMOLED-1.8)**<br>C6 AMOLED 1.8 | Set of small builds: baby-cry detector, MCP drawing canvas, music synth and virtual pet.<br>**Built with:** Claude Code (1/40 commits)<br>**In use:** MCP canvas |
-| [![Danke 蛋壳](assets/waveshare-ai-projects/048-danke.jpg)](https://github.com/FreakStudioCN/danke_ai) | 48. **[Danke (蛋壳)](https://github.com/FreakStudioCN/danke_ai)**<br>LCD 2 | Voice pet that changes with every conversation. Written in MicroPython.<br>**In use:** DeepSeek, iFlytek |
-| [![Beecord](assets/waveshare-ai-projects/049-beecord.jpg)](https://github.com/scottli139/beecord) | 49. **[Beecord](https://github.com/scottli139/beecord)**<br>AMOLED 2.06, 2.16 | Local-first voice recorder with a Mac app for playback and transcripts.<br>**In use:** Speech-to-text |
-| [![Yaha Desk](assets/waveshare-ai-projects/050-yaha-desk.jpg)](https://github.com/May-Yaha/yahamic) | 50. **[Yaha Desk](https://github.com/May-Yaha/yahamic)**<br>AMOLED 2.16 | Wireless desk microphone for offline voice typing and live captions on a Mac.<br>**Built with:** Claude 40/40 commits<br>**In use:** Qwen3-ASR on the Mac |
-| [![Askflash](assets/waveshare-ai-projects/051-askflash.jpg)](https://github.com/TRIIIS-LABS/askflash) | 51. **[Askflash](https://github.com/TRIIIS-LABS/askflash)**<br>AMOLED 1.43 | Say what the screen on the back of your phone should be. Your AI writes that small program and sends it over.<br>**Built with:** Claude 7/8 commits<br>**In use:** Claude or Codex writes the apps |
-| [![Waveshare board used by vtts](assets/waveshare-ai-projects/052-vtts.jpg)](https://github.com/anhtannguyen1999/vtts)<br>*Board only* | 52. **[vtts](https://github.com/anhtannguyen1999/vtts)**<br>LCD 2.8 | Multilingual text-to-speech that runs fully on the chip, with no cloud.<br>**Built with:** Claude Code (40/40 commits)<br>**In use:** On-device speech model |
-| [![esp32-story-camera](assets/waveshare-ai-projects/053-esp32-story-camera.jpg)](https://github.com/JerryXcn/esp32-story-camera) | 53. **[esp32-story-camera](https://github.com/JerryXcn/esp32-story-camera)**<br>P4 LCD 3.5 | Point it at a picture-book page and a fox tells a story about it.<br>**In use:** Vision LLM, text-to-speech |
-| [![Waveshare board used by TranslateOS](assets/waveshare-ai-projects/054-translateos.jpg)](https://github.com/Natlab3d/TranslateOS)<br>*Board only* | 54. **[TranslateOS](https://github.com/Natlab3d/TranslateOS)**<br>LCD 3.49 | Push-to-talk pocket translator.<br>**In use:** Gemini, Google text-to-speech |
-| [![lumo-notes](assets/waveshare-ai-projects/055-lumo-notes.jpg)](https://github.com/lumosmaximus/waveshare_esp32_s3_349_display) | 55. **[lumo-notes](https://github.com/lumosmaximus/waveshare_esp32_s3_349_display)**<br>LCD 3.49 | Pocket recorder with a puppy in it. Say "remind me tomorrow at three" and it barks at three.<br>**Built with:** Claude 20/22 commits<br>**In use:** Whisper on a laptop |
-| [![C6 Smart Clock](assets/waveshare-ai-projects/056-c6-smart-clock.jpg)](https://github.com/JasonHEngineering/waveshare_ESP32-C6_Touch_AMOLED) | 56. **[C6 Smart Clock](https://github.com/JasonHEngineering/waveshare_ESP32-C6_Touch_AMOLED)**<br>C6 AMOLED 2.16 | Bus arrivals, markets, Ask AI, a translator and nine two-player games. [Video](https://www.youtube.com/watch?v=B1vTcjYBCDA).<br>**Built with:** Claude Code<br>**In use:** Claude, ChatGPT |
-| [![travel-bar](assets/waveshare-ai-projects/057-travel-bar.jpg)](https://github.com/MaverickHQ/llm-bar) | 57. **[travel-bar](https://github.com/MaverickHQ/llm-bar)**<br>LCD 3.49B | A bar by the door that says when to leave for your bus. The LLM reads the notices, and plain code does the sums.<br>**Built with:** Claude 3/7 commits<br>**In use:** LLM reads transit notices |
+| ![The Badge showing a round app menu](assets/waveshare-ai-projects/ex-the-badge.jpg)<br>**[The Badge](https://github.com/curisama/The-Badge)**<br>A round badge that also works as an air mouse. | ![A watch showing boat position and depth](assets/waveshare-ai-projects/ex-skippers-watch.jpg)<br>**[Skipper's Watch](https://github.com/mkvesala/ESP32-Waveshare-SkippersWatch)**<br>Boat speed, depth and position on your wrist. | ![A small desktop with app icons](assets/waveshare-ai-projects/ex-esp32-os.jpg)<br>**[ESP32-OS](https://github.com/TheUnkn0wnC0DE/ESP32-OS)**<br>A whole desktop with a browser on a 5-inch screen. |
 
-## Watches and small operating systems (8)
+## 5. A toy made for someone you know
 
-| Picture | Project and board | What it does and how AI is used |
+![Porthole, a round game console in a blue and orange case](assets/waveshare-ai-projects/lead-porthole.jpg)
+
+**[Porthole](https://github.com/dreamiurg/porthole)** · LCD 2.1
+
+A parent built this round console for their kids, with a printed case and two steering wheels. No game punishes a child for being away. It leads because it has a clear audience, and you can [play the games in a browser](https://porthole.games/#play) before building one. **AI's part:** Claude co-signed 36 of the latest 40 commits.
+
+| | | |
 |---|---|---|
-| [![HaloWatch](assets/waveshare-ai-projects/058-halowatch.jpg)](https://github.com/PopaSpinka/HaloWatch) | 58. **[HaloWatch](https://github.com/PopaSpinka/HaloWatch)** ★76<br>AMOLED 1.75C | Wear OS-style watch at 60 fps with drivers and UI library written from scratch. It [spread on X](https://x.com/RetroChainer/status/2124205345606103149).<br>**Built with:** Claude 4/4 commits |
-| [![The Badge](assets/waveshare-ai-projects/059-the-badge.jpg)](https://github.com/curisama/The-Badge) | 59. **[The Badge](https://github.com/curisama/The-Badge)** ★74<br>AMOLED 1.75C | Wearable round badge: trackpad and air mouse, recorder, games and fidgets.<br>**Built with:** Claude 39/40 commits |
-| [![ESP32-OS](assets/waveshare-ai-projects/060-esp32-os.jpg)](https://github.com/TheUnkn0wnC0DE/ESP32-OS) | 60. **[ESP32-OS](https://github.com/TheUnkn0wnC0DE/ESP32-OS)** ★62<br>P4 LCD 5 | KolibriOS-compatible desktop with a web browser, games and everyday programs.<br>**Built with:** Claude Code (40/40 commits) |
-| [![AmoledOS](assets/waveshare-ai-projects/061-amoledos.jpg)](https://github.com/charliejgallo/ESP32S3_AmoledOS) | 61. **[AmoledOS](https://github.com/charliejgallo/ESP32S3_AmoledOS)** ★36<br>AMOLED 1.8 | Watch firmware with 52 faces and apps loaded from an SD card.<br>**Built with:** Claude 36/40 commits |
-| [![Skipper's Watch](assets/waveshare-ai-projects/062-skipper-s-watch.jpg)](https://github.com/mkvesala/ESP32-Waveshare-SkippersWatch) | 62. **[Skipper's Watch](https://github.com/mkvesala/ESP32-Waveshare-SkippersWatch)** ★12<br>AMOLED 2.06 | Boat data on the wrist. The author says it is not for navigation.<br>**Built with:** Claude 26/40 commits |
-| [![SpawnWear](assets/waveshare-ai-projects/063-spawnwear.jpg)](https://github.com/LostBeard/SpawnWear) | 63. **[SpawnWear](https://github.com/LostBeard/SpawnWear)** ★10<br>AMOLED 2.06 | A small wearable OS written in C#, with a web companion app.<br>**Built with:** Claude 37/40 commits |
-| [![P4OS](assets/waveshare-ai-projects/064-p4os.jpg)](https://github.com/charliejgallo/P4OS) | 64. **[P4OS](https://github.com/charliejgallo/P4OS)**<br>P4 LCD 5 | iPhone-style system with built-in and SD-card apps and a web portal.<br>**Built with:** Claude 40/40 commits |
-| [![Astronomical Watch](assets/waveshare-ai-projects/065-astronomical-watch.jpg)](https://github.com/huseyinkozan/astronomical-watch) | 65. **[Astronomical Watch](https://github.com/huseyinkozan/astronomical-watch)**<br>AMOLED 2.06 | Works out the sky on the watch from time and place, with no internet.<br>**Built with:** Claude 40/40 commits |
+| ![TamaPoke on a round screen](assets/waveshare-ai-projects/ex-tamapoke.jpg)<br>**[TamaPoke](https://github.com/socquique/TamaPoke)** ★458<br>A virtual pet with 151 creatures to raise. | ![A tiny Macintosh](assets/waveshare-ai-projects/ex-esp32-mac.jpg)<br>**[esp32_mac](https://github.com/epatel/esp32_mac)**<br>A working Macintosh Plus the size of a clock. | ![Duke Nukem 3D on a small screen](assets/waveshare-ai-projects/ex-esp-duke.jpg)<br>**[esp_duke](https://github.com/raoulh/esp_duke)**<br>Duke Nukem 3D running on a microcontroller. |
 
-## Games, pets and emulators (10)
+## 6. A live gauge for something that moves
 
-| Picture | Project and board | What it does and how AI is used |
+![Capsule Radar showing a plane, its photo and its route](assets/waveshare-ai-projects/lead-capsule-radar.jpg)
+
+**[Capsule Radar](https://github.com/socquique/capsule-radar)** · ★152 · AMOLED 1.75
+
+It shows the planes over your home, with each one's route and photo. It leads because it needs no wiring: the board, Wi-Fi and a free data feed are enough. **AI's part:** Claude co-signed 21 of the latest 40 commits.
+
+| | | |
 |---|---|---|
-| [![TamaPoke](assets/waveshare-ai-projects/066-tamapoke.jpg)](https://github.com/socquique/TamaPoke) | 66. **[TamaPoke](https://github.com/socquique/TamaPoke)** ★458<br>AMOLED 1.75 | Raise any of 151 creatures on a round screen. Installs from a web page.<br>**Built with:** Claude 18/40 commits |
-| [![Tilt-a-tron](assets/waveshare-ai-projects/067-tilt-a-tron.jpg)](https://github.com/PartiallyFrozen/tilt-a-tron) | 67. **[Tilt-a-tron](https://github.com/PartiallyFrozen/tilt-a-tron)** ★46<br>AMOLED 1.75 | Pocket-watch game console you tilt, turn and tap.<br>**Built with:** Claude 40/40 commits |
-| [![TamaNest](assets/waveshare-ai-projects/068-tamanest.jpg)](https://github.com/WavieGotchi/TamaNest) | 68. **[TamaNest](https://github.com/WavieGotchi/TamaNest)** ★37<br>AMOLED 2.16 | Tamagotchi emulator that runs firmware from toys you own.<br>**Built with:** Claude Code |
-| [![esp32_mac](assets/waveshare-ai-projects/069-esp32-mac.jpg)](https://github.com/epatel/esp32_mac) | 69. **[esp32_mac](https://github.com/epatel/esp32_mac)** ★28<br>LCD 2.8B | A working Macintosh Plus inside a Mac-shaped desk clock.<br>**Built with:** Claude (18/22 commits) |
-| [![pixelcat](assets/waveshare-ai-projects/070-pixelcat.jpg)](https://github.com/toddsherman/pixelcat)<br>*Background art* | 70. **[pixelcat](https://github.com/toddsherman/pixelcat)** ★12<br>AMOLED 1.8 | Pixel cat that purrs when petted and hisses when shaken.<br>**Built with:** Claude 40/40 commits |
-| [![esp32-gameos](assets/waveshare-ai-projects/071-esp32-gameos.jpg)](https://github.com/MikeWilson/esp32-gameos) | 71. **[esp32-gameos](https://github.com/MikeWilson/esp32-gameos)**<br>AMOLED 1.8 | Handheld game system with six generated games, in plain C.<br>**Built with:** Claude Code (3/4 commits) |
-| [![TamaAnimal](assets/waveshare-ai-projects/072-tamaanimal.jpg)](https://github.com/botero50/TamaAnimal) | 72. **[TamaAnimal](https://github.com/botero50/TamaAnimal)**<br>AMOLED 1.75 | Hatch and raise 325 real animals.<br>**Built with:** Claude 40/40 commits |
-| [![Porthole](assets/waveshare-ai-projects/073-porthole.jpg)](https://github.com/dreamiurg/porthole) | 73. **[Porthole](https://github.com/dreamiurg/porthole)**<br>LCD 2.1 | Round console with a 3D-printed case and steering wheels, made by a parent for their kids.<br>**Built with:** Claude 36/40 commits |
-| [![esp_duke](assets/waveshare-ai-projects/074-esp-duke.jpg)](https://github.com/raoulh/esp_duke) | 74. **[esp_duke](https://github.com/raoulh/esp_duke)**<br>P4 LCD 7 | Duke Nukem 3D running on a 360 MHz microcontroller.<br>**Built with:** Claude Code (30/40 commits) |
-| [![Waveshare board used by SFES](assets/waveshare-ai-projects/075-sfes.jpg)](https://github.com/aedile/SFES)<br>*Board only* | 75. **[SFES](https://github.com/aedile/SFES)**<br>LCD 1.85 | SNES emulator on a round screen.<br>**Built with:** Claude Code (10/10 commits) |
+| ![A round bike computer on a blue frame](assets/waveshare-ai-projects/ex-syncrider.jpg)<br>**[SyncRider](https://github.com/DocHansman/SyncRider)**<br>A bike computer that lets the phone do the work. | ![Six round car gauges](assets/waveshare-ai-projects/ex-el-camino-dash.jpg)<br>**[el-camino-dash](https://github.com/roblesterjr04/el-camino-dash)**<br>New digital gauges for a classic car. | ![Engine readings for a boat](assets/waveshare-ai-projects/ex-nmea-display.jpg)<br>**[$50 boat display](https://panbo.com/50-and-four-hours-an-ai-built-nmea-2000-display/)**<br>Engine and chart data, built in about four hours. |
 
-## Planes, cars, bikes and boats (12)
+## 7. A control panel for your home or workshop
 
-| Picture | Project and board | What it does and how AI is used |
+![A Tessera living room page with heating, curtains, weather and music](assets/waveshare-ai-projects/lead-tessera.jpg)
+
+**[Tessera](https://github.com/MaxGramser/homeassistant_espscreen)** · ★1,922 · LCD 4.3 and 7
+
+Touch panels for Home Assistant that you lay out by dragging, one screen per room. It leads because many people can use it as it is, with no code. **AI's part:** Claude co-signed 31 of the latest 40 commits.
+
+| | | |
 |---|---|---|
-| [![Capsule Radar](assets/waveshare-ai-projects/076-capsule-radar.jpg)](https://github.com/socquique/capsule-radar) | 76. **[Capsule Radar](https://github.com/socquique/capsule-radar)** ★152<br>AMOLED 1.75 | Live aircraft radar with route and photo for each plane. [Video with a custom stand](https://www.youtube.com/watch?v=cKLuNtGlpXc).<br>**Built with:** Claude 21/40 commits |
-| [![AirESP32ace](assets/waveshare-ai-projects/077-airesp32ace.jpg)](https://github.com/vmalis/AirESP32ace) | 77. **[AirESP32ace](https://github.com/vmalis/AirESP32ace)** ★63<br>AMOLED 1.75C | Round flight display with a Mac companion, made over four evenings.<br>**Built with:** AI (tool not named) |
-| [![AURA](assets/waveshare-ai-projects/078-aura.jpg)](https://github.com/erdemerciyas/ESP32-S3-OBD2) | 78. **[AURA](https://github.com/erdemerciyas/ESP32-S3-OBD2)** ★28<br>LCD 2.1 | In-car display that reads speed, RPM, temperatures and fault codes from the car's diagnostic port.<br>**Built with:** Cursor 13/29, Claude 11/29 commits |
-| [![SyncRider](assets/waveshare-ai-projects/079-syncrider.jpg)](https://github.com/DocHansman/SyncRider) | 79. **[SyncRider](https://github.com/DocHansman/SyncRider)** ★25<br>AMOLED 1.75 | Bike computer. The phone does the work and the round screen shows it.<br>**Built with:** Claude (39/40 commits) |
-| [![el-camino-dash](assets/waveshare-ai-projects/080-el-camino-dash.jpg)](https://github.com/roblesterjr04/el-camino-dash) | 80. **[el-camino-dash](https://github.com/roblesterjr04/el-camino-dash)** ★18<br>P4 LCD 3.4C, 4C | Digital instrument cluster for a classic El Camino, with 1960s-style faces.<br>**Built with:** Claude 33/40 commits |
-| [![VAG head-up display](assets/waveshare-ai-projects/081-vag-head-up-display.jpg)](https://github.com/WARMW00D/HUD-VAG-MQB-MLB_Evo-CAN_bus-ESP32-S3-with_Touch-with_Navigation) | 81. **[VAG head-up display](https://github.com/WARMW00D/HUD-VAG-MQB-MLB_Evo-CAN_bus-ESP32-S3-with_Touch-with_Navigation)** ★16<br>LCD 3.49 | Head-up display for Volkswagen Group cars: speed, lane assist, signs and navigation arrows.<br>**Built with:** Claude (24/40 commits) |
-| [![Capsule Radar AIS](assets/waveshare-ai-projects/082-capsule-radar-ais.jpg)](https://github.com/socquique/capsule-radar-ais) | 82. **[Capsule Radar AIS](https://github.com/socquique/capsule-radar-ais)** ★12<br>AMOLED 1.75 | The same radar for ships near your harbor.<br>**Built with:** Claude 33/35 commits |
-| [![Round Flight Instruments](assets/waveshare-ai-projects/083-round-flight-instruments.jpg)](https://github.com/scottnortman/round-flight-instruments) | 83. **[Round Flight Instruments](https://github.com/scottnortman/round-flight-instruments)**<br>LCD 2.8C | USB cockpit instrument for Microsoft Flight Simulator and DCS World.<br>**Built with:** ChatGPT and Codex |
-| [![AirRadar](assets/waveshare-ai-projects/084-airradar.jpg)](https://github.com/MrRonco/AirRadar) | 84. **[AirRadar](https://github.com/MrRonco/AirRadar)**<br>LCD 7 | Seven-inch air-traffic radar with an on-device map and browser install.<br>**Built with:** Claude Code (40/40 commits) |
-| [![NauticPinnace](assets/waveshare-ai-projects/085-nauticpinnace.jpg)](https://github.com/Ranman86/NauticPinnace) | 85. **[NauticPinnace](https://github.com/Ranman86/NauticPinnace)**<br>LCD 4, 7B | NMEA 2000 sailing instruments across three touch boards.<br>**Built with:** AI assistant (vibe-coded) (Claude 6/6 commits) |
-| [![ebike-live-display](assets/waveshare-ai-projects/086-ebike-live-display.jpg)](https://github.com/ItsYouTubeTime/ebike-live-display) | 86. **[ebike-live-display](https://github.com/ItsYouTubeTime/ebike-live-display)**<br>AMOLED 2.41 | 17 live values from Bosch smart-system e-bikes.<br>**Built with:** Claude |
-| [![$50 NMEA 2000 display](assets/waveshare-ai-projects/087-50-nmea-2000-display.jpg)](https://panbo.com/50-and-four-hours-an-ai-built-nmea-2000-display/) | 87. **[$50 NMEA 2000 display](https://panbo.com/50-and-four-hours-an-ai-built-nmea-2000-display/)**<br>LCD 4.3B | A marine writer's boat display, ready to try on the water in about four hours. The article covers the certification risk.<br>**Built with:** Claude Code |
+| ![Project Aura air monitor](assets/waveshare-ai-projects/ex-project-aura.jpg)<br>**[Project Aura](https://github.com/21cncstudio/project_aura)** ★839<br>An air-quality monitor in a printed case. | ![Open Deck printer dashboard](assets/waveshare-ai-projects/ex-open-deck.jpg)<br>**[Open Deck](https://github.com/mateomodar/Open-Deck)**<br>One screen for several brands of 3D printer. | ![A black box with a small timer screen](assets/waveshare-ai-projects/ex-lockbox.jpg)<br>**[lockbox](https://github.com/emah-maker/lockbox)**<br>Locks your phone away until the timer ends. |
 
-## Home, workshop and one-offs (13)
+## If you want to build one
 
-| Picture | Project and board | What it does and how AI is used |
-|---|---|---|
-| [![Tessera](assets/waveshare-ai-projects/088-tessera.jpg)](https://github.com/MaxGramser/homeassistant_espscreen) | 88. **[Tessera](https://github.com/MaxGramser/homeassistant_espscreen)** ★1,922<br>LCD 4.3, 7 | Drag-and-drop touch panels for Home Assistant, one screen per room.<br>**Built with:** Claude 31/40 commits |
-| [![Project Aura](assets/waveshare-ai-projects/089-project-aura.jpg)](https://github.com/21cncstudio/project_aura) | 89. **[Project Aura](https://github.com/21cncstudio/project_aura)** ★839<br>LCD 4.3, 7 | Air-quality station with a printed case.<br>**Built with:** Codex (Claude 2/40 commits) |
-| [![Phosphor](assets/waveshare-ai-projects/090-phosphor.jpg)](https://github.com/melihkoray/phosphor) | 90. **[Phosphor](https://github.com/melihkoray/phosphor)** ★316<br>LCD 3.49 | Retro clock, radio, weather and games, each page drawn in four vintage styles. [Write-up](https://melihkoray.com/blog/waveshare-esp32-s3-touch-lcd-3-49).<br>**Built with:** Claude Code (38/40 commits) |
-| [![Open Deck](assets/waveshare-ai-projects/091-open-deck.jpg)](https://github.com/mateomodar/Open-Deck) | 91. **[Open Deck](https://github.com/mateomodar/Open-Deck)** ★31<br>LCD 7, 7B | One dashboard for 3D printers from Bambu Lab, Creality, Prusa and others.<br>**Built with:** Claude (1/9 commits) |
-| [![Waveshare board used by Campervan monitor](assets/waveshare-ai-projects/092-campervan-monitor.jpg)](https://github.com/paulastle/Campervan-esphome-build)<br>*Board only* | 92. **[Campervan monitor](https://github.com/paulastle/Campervan-esphome-build)** ★21<br>AMOLED 1.75, LCD 1.46B | Van power monitor by someone who says they are not a programmer.<br>**Built with:** Claude Code (34/34 commits) |
-| [![QMXPan](assets/waveshare-ai-projects/093-qmxpan.jpg)](https://github.com/sozden/QMXPan) | 93. **[QMXPan](https://github.com/sozden/QMXPan)** ★11<br>LCD 4.3 | Low-cost spectrum display for a QRP Labs ham radio.<br>**Built with:** Claude 39/39 commits |
-| [![esp32-klipper-screen](assets/waveshare-ai-projects/094-esp32-klipper-screen.jpg)](https://github.com/supercrossed/esp32-klipper-screen) | 94. **[esp32-klipper-screen](https://github.com/supercrossed/esp32-klipper-screen)**<br>P4 LCD 5 | Wireless controller for several Klipper printers. AI also made the docs and the case design.<br>**Built with:** Claude (34/40 commits) |
-| [![P4-LMS](assets/waveshare-ai-projects/095-p4-lms.jpg)](https://github.com/AllGood65/P4-LMS) | 95. **[P4-LMS](https://github.com/AllGood65/P4-LMS)**<br>P4 LCD 7B | Whole-house music controller by a hardware hobbyist who doesn't code.<br>**Built with:** Claude (34/40 commits) |
-| [![Music Assistant dial](assets/waveshare-ai-projects/096-music-assistant-dial.jpg)](https://github.com/sygad/music-assistant-smart-dial) | 96. **[Music Assistant dial](https://github.com/sygad/music-assistant-smart-dial)**<br>Knob LCD 1.8 | Bathroom-wall dial that browses and plays a whole music library.<br>**Built with:** Claude 29/30 commits |
-| [![transit-display](assets/waveshare-ai-projects/097-transit-display.jpg)](https://github.com/Decappi/transit-display) | 97. **[transit-display](https://github.com/Decappi/transit-display)**<br>AMOLED 1.8 | Mini Metro-style live map of Berlin transit. The author says no human wrote a line of it.<br>**Built with:** Windsurf and OpenCode |
-| [![lockbox](assets/waveshare-ai-projects/098-lockbox.jpg)](https://github.com/emah-maker/lockbox) | 98. **[lockbox](https://github.com/emah-maker/lockbox)**<br>LCD 1.47 | A real servo lock for your phone, because an app limit takes two taps to disable.<br>**Built with:** Claude Code (13/40 commits) |
-| [![Christmas countdown](assets/waveshare-ai-projects/099-christmas-countdown.jpg)](https://github.com/littlevibecoders/esp32-christmas-countdown) | 99. **[Christmas countdown](https://github.com/littlevibecoders/esp32-christmas-countdown)**<br>AMOLED 1.43 | Built by a 10-year-old who described it out loud. Shake it for a blizzard.<br>**Built with:** AI, by voice |
-| [![R2-D2 logic displays](assets/waveshare-ai-projects/100-r2-d2-logic-displays.jpg)](https://www.youtube.com/watch?v=NY-pGAPM7xA) | 100. **[R2-D2 logic displays](https://www.youtube.com/watch?v=NY-pGAPM7xA)**<br>AMOLED 1.64 | A droid builder's animated panels, with two boards in sync over radio. Video.<br>**Built with:** Claude Code |
-## Videos worth watching
+- **Something you talk to:** the round AMOLED 1.75C. The 1.75 family is the most used, in 21 of the 100 projects.
+- **A desk display:** the square AMOLED 2.16, which Clawdmeter uses.
+- **A wall or workshop panel:** the LCD 4.3 or 7.
 
-- [Build Your Own Meta Muse Charm](https://www.youtube.com/watch?v=-jhPfd8qHs8) (Smart Alex, 18k views): which board to buy and how to install the Muse Gadget firmware.
-- [Nuv1 pocket companion](https://www.youtube.com/watch?v=1lncGqsPGqI) (Massimo Di Leo, 64k views): the most-watched build I found.
-- [Capsule Radar with a custom stand](https://www.youtube.com/watch?v=cKLuNtGlpXc) (iHayri1, 13k views): someone else's build of an open project.
-- [Cue Watch](https://www.youtube.com/watch?v=RMQNhnPt9Mk) (CueHub, 2k views): a parent and son build a voice-recording watch on the AMOLED 2.06.
-- [A $40 smartwatch, built in two evenings with Claude](https://www.youtube.com/watch?v=q8winwaIZzs) (Arswika): the story of HaloWatch.
-- [MCPWatch](https://www.youtube.com/watch?v=Jnl0J1e2EKo) (SG): Claude asks, and you answer on your wrist.
+> **Bottom line:** don't build another usage meter, since those are well covered. Pick one person and one moment, such as leaving for the bus or feeding the dog, and build the screen for that.
 
-## How the list was made, and its limits
+## Sources and limits
 
-I collected about 1,060 GitHub repositories and 226 YouTube videos, then checked each pick for two things: a named Waveshare ESP32 touch board, and evidence of AI.
-
-- **X coverage is thin.** X's own search failed with an error on every try, so I found posts through web search. Good builds that exist only on X are probably missing.
-- **I did not run any of these projects.** Descriptions come from each author's README, video or article.
-- **Stars measure attention, not quality.** Many projects are weeks old and have none.
-- **Some projects support other brands too.** Each one here names at least one Waveshare touch board.
-- **Left out:** boards without touch, other makers' boards such as LilyGo, M5Stack and Elecrow, and projects where the only sign of AI was a settings file.
-
-> **Bottom line:** the easy, crowded idea is a usage meter for a coding agent. The more interesting ones solve one person's problem: a [speaker for a grandmother in Ukrainian](https://github.com/yankobogdan/grandma-speaker), a [bar that says when to leave for the bus](https://github.com/MaverickHQ/llm-bar), or a [box that locks your phone away](https://github.com/emah-maker/lockbox).
+I picked these from [all 100 projects](waveshare-ai-projects-full.md), which lists the board and the AI evidence for each one. The choice of leads is my judgment. I did not run any of the projects, and some pictures are the maker's renders or simulator screens. X's search was failing when I looked, so builds shared only there are probably missing.
