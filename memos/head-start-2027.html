@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A head start to 2027 | Memos</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #cccccc;
+  }
+  .bar .home {
+    font-size: 0.85rem;
+    margin-right: auto;
+    color: #555555;
+  }
+  button.act {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.85rem;
+    background: #f4f4f2;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  button.act:hover { background: #e8e8e4; }
+  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
+
+  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; }
+  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
+  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p { margin: 0.75rem 0 0; }
+  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: #111111; }
+  a:hover { color: #7a1c14; }
+  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f4f4f2;
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+  }
+  pre {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f4f4f2;
+    border: 1px solid #cccccc;
+    line-height: 1.45;
+  }
+  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
+  blockquote {
+    margin: 1rem 0 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid #999999;
+  }
+  blockquote p { margin-top: 0.4rem; }
+  blockquote p:first-child { margin-top: 0; }
+  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
+
+  figure { margin: 1.35rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
+  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
+  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
+  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
+  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
+  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
+  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
+  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
+  ol.footnotes li:target { background: #f4f4f2; }
+
+  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+
+  @media print {
+    @page { size: letter; margin: 0.4in 0.6in; }
+    body { font-size: 9.3pt; line-height: 1.24; }
+    .page { max-width: none; padding: 0; }
+    .bar { display: none; }
+    h1 { font-size: 17pt; }
+    h2 { font-size: 11.5pt; margin-top: 0.5rem; padding-top: 0.22rem; border-top-width: 1px; }
+    p, ul, ol { margin-top: 0.3rem; }
+    li { margin-bottom: 0.1rem; }
+    .tablewrap { margin-top: 0.4rem; }
+    table { font-size: 8.8pt; }
+    th, td { padding: 0.14rem 0.5rem; }
+    ol.footnotes { font-size: 7.6pt; line-height: 1.2; margin-top: 0.3rem; }
+    ol.footnotes li { margin-bottom: 0.1rem; }
+    .foot { margin-top: 0.5rem; padding-top: 0.3rem; font-size: 7.6pt; }
+  }
+
+  @media print {
+    @page { size: letter; margin: 0.6in 0.8in; }
+    body { font-size: 12.25pt; line-height: 1.36; }
+    h1 { font-size: 26pt; }
+    h2 { font-size: 15pt; margin-top: 1rem; padding-top: 0.45rem; }
+    blockquote { margin-top: 0.6rem; }
+    blockquote + p { margin-top: 0.7rem; }
+    li { margin-bottom: 0.4rem; }
+    .foot { margin-top: 0.8rem; font-size: 8.5pt; }
+  }
+</style>
+</head>
+<body data-slug="head-start-2027">
+<div class="page">
+  <div class="bar">
+    <span class="home"><a href="../index.html">Memos</a></span>
+    <button class="act" id="btn-copy" type="button">Copy for agents</button>
+    <button class="act" id="btn-download" type="button">Download .md</button>
+  </div>
+<h1>Act First, Believe Later</h1>
+<p><em>A one-page summary of The Knowledge Project's 2026 finale: eight guests, 80 minutes</em></p>
+<h2>The big idea: you act your way into who you become</h2>
+<blockquote>
+<p>"It doesn't matter what you believe. It just matters what you do."</p>
+<p><em class="attrib">Gio Valiante, performance psychologist, at <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2570s">42:50</a></em></p>
+</blockquote>
+<p>Eight guests circle one lesson: repeated action comes first, and belief follows. You don't need to feel like a runner, a leader or a closer to start. You start, and the evidence piles up until you are one.</p>
+<h2>Top 5 takeaways</h2>
+<ol><li><strong>Show up before you optimize.</strong> James Clear's reader Mitch wouldn't let himself stay at the gym longer than five minutes. It looked silly, but he became someone who goes. He lost over 100 pounds and has kept it off for more than a decade. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=270s">4:30</a></li><li><strong>Speed is an advantage you can choose.</strong> Jon McNeill's first meeting with Elon Musk turned into a two-hour walk of the Model X line. Workers were bolting the falcon-wing doors on blind. McNeill suggested a jig to guide them, and it was built overnight. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=687s">11:27</a></li><li><strong>Put truth ahead of feelings.</strong> Kaz Nejatian took over Opendoor months from bankruptcy, and his wife shipped a mattress to the office. When his CEO announcement kept getting softened, he wrote on top of the doc that its author no longer worked there. Two PR firms quit. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1541s">25:41</a></li><li><strong>Confidence is how you read your record.</strong> Told she had lost Olympic gold, Michelle Kwan answered that she had won silver. She was world champion later that year. Valiante's point: failure hurts more than success feels good, so choose the reading on purpose. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=2842s">47:22</a></li><li><strong>Keep following up after everyone else quits.</strong> Ryan Serhant sent one prospect a personal note every other week for five years and never asked for anything. The man finally replied, then bought places for $16M, $73M and $33M. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3370s">56:10</a></li></ol>
+<h2>3 more wise takes</h2>
+<ul><li><strong>Let AI argue, but make the call yourself (Tobi Lütke).</strong> Why: a council of models can do a month of analysis in half an hour, but a machine can't take responsibility. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=4082s">1:08:02</a></li><li><strong>Pick the plan you can hold for 50 years (Morgan Housel).</strong> Why: endurance builds wealth, and simple index funds are easier to stick with than a clever machine. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=3590s">59:50</a></li><li><strong>Start with the healthy foods you already like (Giulia Enders).</strong> Why: your gut adapts slowly, so a sudden overhaul backfires. <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4&amp;t=1177s">19:37</a></li></ul>
+<div class="foot">Compiled December 27, 2026, from the auto-generated captions of <a href="https://www.youtube.com/watch?v=qYNwSB6BHw4">These 80 Minutes Will Give You a Head Start to 2027</a>, The Knowledge Project, December 22, 2026. Only the words in quotation marks are verbatim. Timestamps open that moment in the video. <a href="https://michaelraspuzzi.github.io/memos/memos/head-start-2027.pdf">Letter-size PDF</a>.</div>
+</div>
+<script type="text/plain" id="memo-src">IyBBY3QgRmlyc3QsIEJlbGlldmUgTGF0ZXIKCipBIG9uZS1wYWdlIHN1bW1hcnkgb2YgVGhlIEtub3dsZWRnZSBQcm9qZWN0J3MgMjAyNiBmaW5hbGU6IGVpZ2h0IGd1ZXN0cywgODAgbWludXRlcyoKCiMjIFRoZSBiaWcgaWRlYTogeW91IGFjdCB5b3VyIHdheSBpbnRvIHdobyB5b3UgYmVjb21lCgo+ICJJdCBkb2Vzbid0IG1hdHRlciB3aGF0IHlvdSBiZWxpZXZlLiBJdCBqdXN0IG1hdHRlcnMgd2hhdCB5b3UgZG8uIgo+ICpHaW8gVmFsaWFudGUsIHBlcmZvcm1hbmNlIHBzeWNob2xvZ2lzdCwgYXQgWzQyOjUwXShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0JnQ9MjU3MHMpKgoKRWlnaHQgZ3Vlc3RzIGNpcmNsZSBvbmUgbGVzc29uOiByZXBlYXRlZCBhY3Rpb24gY29tZXMgZmlyc3QsIGFuZCBiZWxpZWYgZm9sbG93cy4gWW91IGRvbid0IG5lZWQgdG8gZmVlbCBsaWtlIGEgcnVubmVyLCBhIGxlYWRlciBvciBhIGNsb3NlciB0byBzdGFydC4gWW91IHN0YXJ0LCBhbmQgdGhlIGV2aWRlbmNlIHBpbGVzIHVwIHVudGlsIHlvdSBhcmUgb25lLgoKIyMgVG9wIDUgdGFrZWF3YXlzCgoxLiAqKlNob3cgdXAgYmVmb3JlIHlvdSBvcHRpbWl6ZS4qKiBKYW1lcyBDbGVhcidzIHJlYWRlciBNaXRjaCB3b3VsZG4ndCBsZXQgaGltc2VsZiBzdGF5IGF0IHRoZSBneW0gbG9uZ2VyIHRoYW4gZml2ZSBtaW51dGVzLiBJdCBsb29rZWQgc2lsbHksIGJ1dCBoZSBiZWNhbWUgc29tZW9uZSB3aG8gZ29lcy4gSGUgbG9zdCBvdmVyIDEwMCBwb3VuZHMgYW5kIGhhcyBrZXB0IGl0IG9mZiBmb3IgbW9yZSB0aGFuIGEgZGVjYWRlLiBbNDozMF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTI3MHMpCjIuICoqU3BlZWQgaXMgYW4gYWR2YW50YWdlIHlvdSBjYW4gY2hvb3NlLioqIEpvbiBNY05laWxsJ3MgZmlyc3QgbWVldGluZyB3aXRoIEVsb24gTXVzayB0dXJuZWQgaW50byBhIHR3by1ob3VyIHdhbGsgb2YgdGhlIE1vZGVsIFggbGluZS4gV29ya2VycyB3ZXJlIGJvbHRpbmcgdGhlIGZhbGNvbi13aW5nIGRvb3JzIG9uIGJsaW5kLiBNY05laWxsIHN1Z2dlc3RlZCBhIGppZyB0byBndWlkZSB0aGVtLCBhbmQgaXQgd2FzIGJ1aWx0IG92ZXJuaWdodC4gWzExOjI3XShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0JnQ9Njg3cykKMy4gKipQdXQgdHJ1dGggYWhlYWQgb2YgZmVlbGluZ3MuKiogS2F6IE5lamF0aWFuIHRvb2sgb3ZlciBPcGVuZG9vciBtb250aHMgZnJvbSBiYW5rcnVwdGN5LCBhbmQgaGlzIHdpZmUgc2hpcHBlZCBhIG1hdHRyZXNzIHRvIHRoZSBvZmZpY2UuIFdoZW4gaGlzIENFTyBhbm5vdW5jZW1lbnQga2VwdCBnZXR0aW5nIHNvZnRlbmVkLCBoZSB3cm90ZSBvbiB0b3Agb2YgdGhlIGRvYyB0aGF0IGl0cyBhdXRob3Igbm8gbG9uZ2VyIHdvcmtlZCB0aGVyZS4gVHdvIFBSIGZpcm1zIHF1aXQuIFsyNTo0MV0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTE1NDFzKQo0LiAqKkNvbmZpZGVuY2UgaXMgaG93IHlvdSByZWFkIHlvdXIgcmVjb3JkLioqIFRvbGQgc2hlIGhhZCBsb3N0IE9seW1waWMgZ29sZCwgTWljaGVsbGUgS3dhbiBhbnN3ZXJlZCB0aGF0IHNoZSBoYWQgd29uIHNpbHZlci4gU2hlIHdhcyB3b3JsZCBjaGFtcGlvbiBsYXRlciB0aGF0IHllYXIuIFZhbGlhbnRlJ3MgcG9pbnQ6IGZhaWx1cmUgaHVydHMgbW9yZSB0aGFuIHN1Y2Nlc3MgZmVlbHMgZ29vZCwgc28gY2hvb3NlIHRoZSByZWFkaW5nIG9uIHB1cnBvc2UuIFs0NzoyMl0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTI4NDJzKQo1LiAqKktlZXAgZm9sbG93aW5nIHVwIGFmdGVyIGV2ZXJ5b25lIGVsc2UgcXVpdHMuKiogUnlhbiBTZXJoYW50IHNlbnQgb25lIHByb3NwZWN0IGEgcGVyc29uYWwgbm90ZSBldmVyeSBvdGhlciB3ZWVrIGZvciBmaXZlIHllYXJzIGFuZCBuZXZlciBhc2tlZCBmb3IgYW55dGhpbmcuIFRoZSBtYW4gZmluYWxseSByZXBsaWVkLCB0aGVuIGJvdWdodCBwbGFjZXMgZm9yICQxNk0sICQ3M00gYW5kICQzM00uIFs1NjoxMF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTMzNzBzKQoKIyMgMyBtb3JlIHdpc2UgdGFrZXMKCi0gKipMZXQgQUkgYXJndWUsIGJ1dCBtYWtlIHRoZSBjYWxsIHlvdXJzZWxmIChUb2JpIEzDvHRrZSkuKiogV2h5OiBhIGNvdW5jaWwgb2YgbW9kZWxzIGNhbiBkbyBhIG1vbnRoIG9mIGFuYWx5c2lzIGluIGhhbGYgYW4gaG91ciwgYnV0IGEgbWFjaGluZSBjYW4ndCB0YWtlIHJlc3BvbnNpYmlsaXR5LiBbMTowODowMl0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTQwODJzKQotICoqUGljayB0aGUgcGxhbiB5b3UgY2FuIGhvbGQgZm9yIDUwIHllYXJzIChNb3JnYW4gSG91c2VsKS4qKiBXaHk6IGVuZHVyYW5jZSBidWlsZHMgd2VhbHRoLCBhbmQgc2ltcGxlIGluZGV4IGZ1bmRzIGFyZSBlYXNpZXIgdG8gc3RpY2sgd2l0aCB0aGFuIGEgY2xldmVyIG1hY2hpbmUuIFs1OTo1MF0oaHR0cHM6Ly93d3cueW91dHViZS5jb20vd2F0Y2g/dj1xWU53U0I2Qkh3NCZ0PTM1OTBzKQotICoqU3RhcnQgd2l0aCB0aGUgaGVhbHRoeSBmb29kcyB5b3UgYWxyZWFkeSBsaWtlIChHaXVsaWEgRW5kZXJzKS4qKiBXaHk6IHlvdXIgZ3V0IGFkYXB0cyBzbG93bHksIHNvIGEgc3VkZGVuIG92ZXJoYXVsIGJhY2tmaXJlcy4gWzE5OjM3XShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0JnQ9MTE3N3MpCgo8Zm9vdGVyPkNvbXBpbGVkIERlY2VtYmVyIDI3LCAyMDI2LCBmcm9tIHRoZSBhdXRvLWdlbmVyYXRlZCBjYXB0aW9ucyBvZiBbVGhlc2UgODAgTWludXRlcyBXaWxsIEdpdmUgWW91IGEgSGVhZCBTdGFydCB0byAyMDI3XShodHRwczovL3d3dy55b3V0dWJlLmNvbS93YXRjaD92PXFZTndTQjZCSHc0KSwgVGhlIEtub3dsZWRnZSBQcm9qZWN0LCBEZWNlbWJlciAyMiwgMjAyNi4gT25seSB0aGUgd29yZHMgaW4gcXVvdGF0aW9uIG1hcmtzIGFyZSB2ZXJiYXRpbS4gVGltZXN0YW1wcyBvcGVuIHRoYXQgbW9tZW50IGluIHRoZSB2aWRlby4gW0xldHRlci1zaXplIFBERl0oaHR0cHM6Ly9taWNoYWVscmFzcHV6emkuZ2l0aHViLmlvL21lbW9zL21lbW9zL2hlYWQtc3RhcnQtMjAyNy5wZGYpLjwvZm9vdGVyPgo=</script>
+<script>
+  (function () {
+    var src = document.getElementById('memo-src');
+    var raw = '';
+    try {
+      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+      raw = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { raw = ''; }
+    var name = document.body.getAttribute('data-slug') + '.md';
+
+    var copy = document.getElementById('btn-copy');
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.textContent = 'Copied';
+        copy.classList.add('done');
+        setTimeout(function () {
+          copy.textContent = 'Copy for agents';
+          copy.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        document.body.removeChild(ta);
+      }
+    });
+
+    var dl = document.getElementById('btn-download');
+
+    function flash(label) {
+      var was = dl.textContent;
+      dl.textContent = label;
+      dl.classList.add('done');
+      setTimeout(function () {
+        dl.textContent = was;
+        dl.classList.remove('done');
+      }, 1600);
+    }
+
+    function blobSave() {
+      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    dl.addEventListener('click', function () {
+      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
+      if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then(function (d) {
+          if (!d) { blobSave(); return; }
+          d.save({ filename: name, data: raw }).then(
+            function () { flash('Saved'); },
+            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
+          );
+        }, blobSave);
+        return;
+      }
+      blobSave();
+    });
+  })();
+</script>
+</body>
+</html>

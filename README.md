@@ -19,6 +19,10 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - [IRONMAN](memos/ironman.md): a one-page look at a sport where the athlete is the customer. Entry fees, sponsors and host cities, and why owning races beat licensing the name. December 2026.
 - [Formula 1](memos/formula-1.md): a one-page look at a $3.87 billion show sold wholesale to broadcasters, promoters and sponsors, with a side-by-side against IRONMAN. December 2026.
 
+## Podcast one-pagers
+
+- [Act First, Believe Later](memos/head-start-2027.md): a one-page summary of The Knowledge Project's 2026 finale. One big idea, five takeaways with the stories behind them, and three wise takes from eight guests, including James Clear, Morgan Housel and Tobi Lütke. December 2026.
+
 ## Diligence
 
 - [TrainLoop](memos/trainloop.md): a YC W25 post-training lab for biopharma and finance. Traction, founder pedigree, durability, and why someone would (or wouldn't) work there. October 2026.

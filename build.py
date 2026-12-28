@@ -37,6 +37,8 @@ MEMOS = [
     # Case studies
     ("ironman", "IRONMAN"),
     ("formula-1", "Formula 1"),
+    # Podcast one-pagers
+    ("head-start-2027", "A head start to 2027"),
     # Diligence
     ("trainloop", "TrainLoop"),
     ("supercell-explorer", "Supercell Explorer"),
@@ -63,8 +65,11 @@ PICS = """
   }
 """
 
-# Case studies that should print on a single sheet.
-ONE_PAGERS = {"ironman", "formula-1"}
+# Memos that should print on a single US Letter sheet.
+ONE_PAGERS = {"ironman", "formula-1", "head-start-2027"}
+
+# One-pagers short enough to fill the sheet at a comfortable reading size.
+ROOMY = {"head-start-2027"}
 
 MEMO_SLUGS = {slug for slug, _ in MEMOS}
 
@@ -182,6 +187,19 @@ ONE_PAGE_PRINT = """
     ol.footnotes { font-size: 7.6pt; line-height: 1.2; margin-top: 0.3rem; }
     ol.footnotes li { margin-bottom: 0.1rem; }
     .foot { margin-top: 0.5rem; padding-top: 0.3rem; font-size: 7.6pt; }
+  }
+"""
+
+ROOMY_PRINT = """
+  @media print {
+    @page { size: letter; margin: 0.6in 0.8in; }
+    body { font-size: 12.25pt; line-height: 1.36; }
+    h1 { font-size: 26pt; }
+    h2 { font-size: 15pt; margin-top: 1rem; padding-top: 0.45rem; }
+    blockquote { margin-top: 0.6rem; }
+    blockquote + p { margin-top: 0.7rem; }
+    li { margin-bottom: 0.4rem; }
+    .foot { margin-top: 0.8rem; font-size: 8.5pt; }
   }
 """
 
@@ -492,7 +510,7 @@ def page(title, slug, body_html, raw_md, home_label, home_href):
 <script>%s</script>%s
 </body>
 </html>
-""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else '') + (PICS if 'class="pics"' in body_html else ''), slug, home, body_html, payload, SCRIPT, mermaid)
+""" % (html.escape(title), STYLE + (ONE_PAGE_PRINT if slug in ONE_PAGERS else '') + (ROOMY_PRINT if slug in ROOMY else '') + (PICS if 'class="pics"' in body_html else ''), slug, home, body_html, payload, SCRIPT, mermaid)
 
 
 def main():
