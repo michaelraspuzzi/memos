@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agents are still waiting for their jukebox | Memos</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #cccccc;
+  }
+  .bar .home {
+    font-size: 0.85rem;
+    margin-right: auto;
+    color: #555555;
+  }
+  button.act {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.85rem;
+    background: #f4f4f2;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  button.act:hover { background: #e8e8e4; }
+  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
+
+  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; }
+  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
+  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p { margin: 0.75rem 0 0; }
+  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: #111111; }
+  a:hover { color: #7a1c14; }
+  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f4f4f2;
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+  }
+  pre {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f4f4f2;
+    border: 1px solid #cccccc;
+    line-height: 1.45;
+  }
+  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
+  blockquote {
+    margin: 1rem 0 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid #999999;
+  }
+  blockquote p { margin-top: 0.4rem; }
+  blockquote p:first-child { margin-top: 0; }
+  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
+
+  figure { margin: 1.35rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
+  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
+  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
+  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
+  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
+  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
+  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
+  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
+  ol.footnotes li:target { background: #f4f4f2; }
+
+  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+</style>
+</head>
+<body data-slug="agents-jukebox">
+<div class="page">
+  <div class="bar">
+    <span class="home"><a href="../index.html">Memos</a></span>
+    <button class="act" id="btn-copy" type="button">Copy for agents</button>
+    <button class="act" id="btn-download" type="button">Download .md</button>
+  </div>
+<h1>Agents Are Still Waiting for Their Jukebox</h1>
+<p><em>Research memo: what the first 25 years of the phonograph say about AI, and where the comparison fails</em></p>
+<p><strong>A popular comparison says AI agents are in their "testing 123" phase: a flood of novelty before the real art arrives. The history mostly backs it up. But the phonograph's turning point came from a nickel slot in a San Francisco saloon, 12 years before Caruso recorded in Milan. The thing to look for in AI is the use people keep paying for after the novelty is gone.</strong></p>
+<figure><img src="assets/agents-jukebox/timeline.svg" alt="Timeline of the phonograph from the 1877 demo to the 1889 jukebox, Caruso in 1902 and the microphone in 1925"></figure>
+<h2>The claim</h2>
+<p>It comes from a Hacker News comment on December 26, 2026, under a post titled "Everyone is building something and no one is using anything."<sup class="fnref"><a href="#fn-1">1</a></sup></p>
+<blockquote>
+<p>The first few years of early phonograph recordings are mostly people saying 'testing 123' or similar into a microphone because the novelty was in a device that let you hear your own voice. [...] It took a while to realise that people wanted high quality recordings of leading artists.</p>
+<p>Agents let us express our own imagination. That's pretty cool but we're still very much at the 'testing 123' phase.</p>
+<p><em class="attrib">AnotherGoodName, Hacker News</em></p>
+</blockquote>
+<p>Another commenter called this completely false, because early recording material was too scarce to waste.<sup class="fnref"><a href="#fn-2">2</a></sup> The 1878 shows suggest otherwise.</p>
+<h2>What happened</h2>
+<p><strong>The demo.</strong> In 1878 people paid to watch the machine talk.<sup class="fnref"><a href="#fn-3">3</a></sup> It greeted the room, then played back recitations, songs and random noises. Some audience members got to speak into it and went home with a torn strip of the foil.<sup class="fnref"><a href="#fn-4">4</a></sup> The foil wore out after a few plays.<sup class="fnref"><a href="#fn-5">5</a></sup></p>
+<blockquote>
+<p>The phonograph presents its compliments to the audience.</p>
+<p><em class="attrib">The machine's opening line at the 1878 shows</em></p>
+</blockquote>
+<p><strong>The wrong guess.</strong> Edison thought he had built an office machine. He did predict music, but well down his list, after letters, dictation, books and education.<sup class="fnref"><a href="#fn-6">6</a></sup></p>
+<blockquote>
+<p>The main utility of the phonograph, however, being for the purpose of letter-writing and other forms of dictation, the design is made with a view to its utility for that purpose.</p>
+<p><em class="attrib">Thomas Edison, 1878</em></p>
+</blockquote>
+<p>Dictation sold poorly, and he dropped the phonograph until 1888.<sup class="fnref"><a href="#fn-3">3</a></sup> A second company then leased improved machines to offices, and by 1890 the trade was learning that entertainment paid better.<sup class="fnref"><a href="#fn-7">7</a></sup></p>
+<p><strong>The jukebox.</strong> On November 23, 1889, Louis Glass put a coin-operated phonograph in the Palais Royal Saloon on Sutter Street. It played one cylinder, through ear tubes, for up to four people. By the following May there were 15 machines around the Bay, and Glass reported just over $4,000 in nickels.<sup class="fnref"><a href="#fn-8">8</a></sup> He also told the industry what to measure.</p>
+<blockquote>
+<p>...where you furnish interesting material, the receipts do not materially drop off.</p>
+<p><em class="attrib">Louis Glass to the phonograph companies, 1890</em></p>
+</blockquote>
+<p><strong>The star.</strong> For years, singers had to repeat a song all day to fill an order, because each performance made only a few cylinders. Edison's molding process largely fixed that in 1902.<sup class="fnref"><a href="#fn-9">9</a></sup> That April, Caruso recorded ten titles in Milan for £100, and they became best-sellers.<sup class="fnref"><a href="#fn-10">10</a></sup> The microphone in the quote arrived last, in 1925.<sup class="fnref"><a href="#fn-11">11</a></sup></p>
+<h2>Where the comparison holds, and where it breaks</h2>
+<div class="tablewrap"><table><thead><tr><th></th><th>Phonograph</th><th>AI agents</th><th>Verdict</th></tr></thead><tbody>
+<tr><td>Novelty comes first</td><td>Hearing your own voice</td><td>Showing what you built</td><td>Holds</td></tr>
+<tr><td>Inventors misread the use</td><td>Dictation before music</td><td>Nobody knows yet</td><td>Probably holds</td></tr>
+<tr><td>What held it back</td><td>Foil wore out, copies were hard</td><td>Copies are free, attention is scarce</td><td>Breaks</td></tr>
+<tr><td>Early usefulness</td><td>Almost none</td><td>Already in daily use</td><td>Breaks</td></tr>
+<tr><td>Who makes things</td><td>Fewer makers over time</td><td>Possibly more</td><td>Open</td></tr>
+</tbody></table></div>
+<p><strong>Taste was only part of the delay.</strong> The quote says it took a while to realize people wanted great artists. Edison wrote in 1878 that the phonograph would be "liberally devoted to music."<sup class="fnref"><a href="#fn-6">6</a></sup> Wanting it was the easy part. He lacked a record that lasted and a way to copy it. AI has the reverse problem, since anything made can be copied at no cost and the shortage is people willing to try it.</p>
+<p><strong>Much of AI is already past novelty.</strong> A study of ChatGPT use through July 2025 found that practical guidance, looking things up and writing made up nearly 80% of conversations. Self-expression was a small share.<sup class="fnref"><a href="#fn-12">12</a></sup> That covers chat, not agents. For coding agents the evidence is weaker: METR's early 2026 estimate had returning developers finishing tasks in 18% less time, but the range ran from 38% less to 9% more, and METR calls the data unreliable.<sup class="fnref"><a href="#fn-13">13</a></sup></p>
+<p><strong>The star may never come.</strong> Records turned a machine for hearing yourself into a business of hearing others. One reply in the thread asks why anyone would buy someone else's record when they own a machine that makes any record they want.<sup class="fnref"><a href="#fn-14">14</a></sup> Another answers that most listeners don't want to make their own music.<sup class="fnref"><a href="#fn-15">15</a></sup> Both can be right. Songs are shared culture, while a tool that fixes one person's annoyance needs no audience.</p>
+<figure><img src="assets/agents-jukebox/makers.svg" alt="Tinfoil: everyone records themselves. Records: one star with many listeners. Agents: many makers, with an open question in the middle"></figure>
+<h2>The bottom line</h2>
+<p>The comparison is strong for AI as a creative medium and weak for AI as a tool. In both cases, Glass is a better guide than Caruso. He didn't invent the machine or make the music. He put it where people already gathered, charged a nickel, and watched whether they came back. For anything built with agents, the number to watch is how many people use it again in week four, including the person who made it.</p>
+<h2>Sources</h2>
+<ol class="footnotes">
+<li id="fn-1"><span class="fnnum">1.</span> Hacker News, <a href="https://news.ycombinator.com/item?id=51062885"><em>comment by AnotherGoodName</em></a>, December 26, 2026, in <a href="https://news.ycombinator.com/item?id=51061881"><em>Everyone is building something and no one is using anything</em></a>. Shortened here.</li>
+<li id="fn-2"><span class="fnnum">2.</span> Hacker News, <a href="https://news.ycombinator.com/item?id=51066724"><em>reply by reaperducer</em></a>.</li>
+<li id="fn-3"><span class="fnnum">3.</span> Smithsonian National Museum of American History, <a href="https://amhistory.si.edu/documentsgallery/exhibitions/hear-my-voice/4.html"><em>Hear My Voice</em></a>.</li>
+<li id="fn-4"><span class="fnnum">4.</span> Matthew Rubery, <a href="https://www.cabinetmagazine.org/kiosk/rubery_matthew_16_march_2021.php"><em>Bottled Authors</em></a>, Cabinet, 2021. Reconstructed from press reports, since none of the shows were recorded. The opening line is quoted there.</li>
+<li id="fn-5"><span class="fnnum">5.</span> UC Santa Barbara Cylinder Audio Archive, <a href="https://cylinders.library.ucsb.edu/history-tinfoil.php"><em>Tinfoil Recordings</em></a>.</li>
+<li id="fn-6"><span class="fnnum">6.</span> Thomas Edison, <a href="https://ocw.mit.edu/courses/cms-407-media-and-methods-sound-fall-2012/2cb35e072d826299e504d63e9b12d228_MITCMS_407F12_Edison.pdf"><em>The Phonograph and Its Future</em></a>, North American Review, 1878.</li>
+<li id="fn-7"><span class="fnnum">7.</span> Wikipedia, <a href="https://en.wikipedia.org/wiki/North_American_Phonograph_Company"><em>North American Phonograph Company</em></a>.</li>
+<li id="fn-8"><span class="fnnum">8.</span> Mark Athitakis, <a href="https://sites.google.com/site/thomasshieldsclarke/home/correspondences/louis-t-glass"><em>Jukebox Hero, Louis T. Glass</em></a>, SF Weekly, December 1999, with phonograph historian Allen Koenigsberg. Source of the Glass quote. Other accounts give $1,000 for one machine in six months.</li>
+<li id="fn-9"><span class="fnnum">9.</span> UC Santa Barbara Cylinder Audio Archive, <a href="https://cylinders.library.ucsb.edu/history-goldmoulded.php"><em>Edison Gold-Moulded Cylinders</em></a>. Rougher copying methods existed before 1902.</li>
+<li id="fn-10"><span class="fnnum">10.</span> Wikipedia, <a href="https://en.wikipedia.org/wiki/Enrico_Caruso"><em>Enrico Caruso</em></a>. Session date matches the <a href="https://adp.library.ucsb.edu/index.php/date/browse/1902-04-11">Discography of American Historical Recordings</a>. Caruso recorded on discs for the Gramophone Company, a separate format from Edison's cylinders.</li>
+<li id="fn-11"><span class="fnnum">11.</span> Discography of American Historical Recordings, <a href="https://adp.library.ucsb.edu/index.php/resources/detail/114"><em>Columbia Corporate History: Electrical Recording</em></a>.</li>
+<li id="fn-12"><span class="fnnum">12.</span> Chatterji and others, <a href="https://www.nber.org/papers/w34255"><em>How People Use ChatGPT</em></a>, NBER Working Paper 34255, September 2025. Several authors work at OpenAI.</li>
+<li id="fn-13"><span class="fnnum">13.</span> METR, <a href="https://metr.org/blog/2026-02-24-uplift-update/"><em>Uplift update</em></a>, February 24, 2026. METR says developers who refuse to work without AI skew the sample, so the true gain could be higher.</li>
+<li id="fn-14"><span class="fnnum">14.</span> Hacker News, <a href="https://news.ycombinator.com/item?id=51063366"><em>reply by abejfehr</em></a>.</li>
+<li id="fn-15"><span class="fnnum">15.</span> Hacker News, <a href="https://news.ycombinator.com/item?id=51063667"><em>reply by mjr00</em></a>.</li>
+</ol>
+<div class="foot">Compiled December 28, 2026. The verdicts in the table and the bottom line are our reading, not a finding from any one source.</div>
+</div>
+<script type="text/plain" id="memo-src">IyBBZ2VudHMgQXJlIFN0aWxsIFdhaXRpbmcgZm9yIFRoZWlyIEp1a2Vib3gKCipSZXNlYXJjaCBtZW1vOiB3aGF0IHRoZSBmaXJzdCAyNSB5ZWFycyBvZiB0aGUgcGhvbm9ncmFwaCBzYXkgYWJvdXQgQUksIGFuZCB3aGVyZSB0aGUgY29tcGFyaXNvbiBmYWlscyoKCioqQSBwb3B1bGFyIGNvbXBhcmlzb24gc2F5cyBBSSBhZ2VudHMgYXJlIGluIHRoZWlyICJ0ZXN0aW5nIDEyMyIgcGhhc2U6IGEgZmxvb2Qgb2Ygbm92ZWx0eSBiZWZvcmUgdGhlIHJlYWwgYXJ0IGFycml2ZXMuIFRoZSBoaXN0b3J5IG1vc3RseSBiYWNrcyBpdCB1cC4gQnV0IHRoZSBwaG9ub2dyYXBoJ3MgdHVybmluZyBwb2ludCBjYW1lIGZyb20gYSBuaWNrZWwgc2xvdCBpbiBhIFNhbiBGcmFuY2lzY28gc2Fsb29uLCAxMiB5ZWFycyBiZWZvcmUgQ2FydXNvIHJlY29yZGVkIGluIE1pbGFuLiBUaGUgdGhpbmcgdG8gbG9vayBmb3IgaW4gQUkgaXMgdGhlIHVzZSBwZW9wbGUga2VlcCBwYXlpbmcgZm9yIGFmdGVyIHRoZSBub3ZlbHR5IGlzIGdvbmUuKioKCiFbVGltZWxpbmUgb2YgdGhlIHBob25vZ3JhcGggZnJvbSB0aGUgMTg3NyBkZW1vIHRvIHRoZSAxODg5IGp1a2Vib3gsIENhcnVzbyBpbiAxOTAyIGFuZCB0aGUgbWljcm9waG9uZSBpbiAxOTI1XShhc3NldHMvYWdlbnRzLWp1a2Vib3gvdGltZWxpbmUuc3ZnKQoKIyMgVGhlIGNsYWltCgpJdCBjb21lcyBmcm9tIGEgSGFja2VyIE5ld3MgY29tbWVudCBvbiBEZWNlbWJlciAyNiwgMjAyNiwgdW5kZXIgYSBwb3N0IHRpdGxlZCAiRXZlcnlvbmUgaXMgYnVpbGRpbmcgc29tZXRoaW5nIGFuZCBubyBvbmUgaXMgdXNpbmcgYW55dGhpbmcuIlteMV0KCj4gVGhlIGZpcnN0IGZldyB5ZWFycyBvZiBlYXJseSBwaG9ub2dyYXBoIHJlY29yZGluZ3MgYXJlIG1vc3RseSBwZW9wbGUgc2F5aW5nICd0ZXN0aW5nIDEyMycgb3Igc2ltaWxhciBpbnRvIGEgbWljcm9waG9uZSBiZWNhdXNlIHRoZSBub3ZlbHR5IHdhcyBpbiBhIGRldmljZSB0aGF0IGxldCB5b3UgaGVhciB5b3VyIG93biB2b2ljZS4gWy4uLl0gSXQgdG9vayBhIHdoaWxlIHRvIHJlYWxpc2UgdGhhdCBwZW9wbGUgd2FudGVkIGhpZ2ggcXVhbGl0eSByZWNvcmRpbmdzIG9mIGxlYWRpbmcgYXJ0aXN0cy4KPgo+IEFnZW50cyBsZXQgdXMgZXhwcmVzcyBvdXIgb3duIGltYWdpbmF0aW9uLiBUaGF0J3MgcHJldHR5IGNvb2wgYnV0IHdlJ3JlIHN0aWxsIHZlcnkgbXVjaCBhdCB0aGUgJ3Rlc3RpbmcgMTIzJyBwaGFzZS4KPgo+ICpBbm90aGVyR29vZE5hbWUsIEhhY2tlciBOZXdzKgoKQW5vdGhlciBjb21tZW50ZXIgY2FsbGVkIHRoaXMgY29tcGxldGVseSBmYWxzZSwgYmVjYXVzZSBlYXJseSByZWNvcmRpbmcgbWF0ZXJpYWwgd2FzIHRvbyBzY2FyY2UgdG8gd2FzdGUuW14yXSBUaGUgMTg3OCBzaG93cyBzdWdnZXN0IG90aGVyd2lzZS4KCiMjIFdoYXQgaGFwcGVuZWQKCioqVGhlIGRlbW8uKiogSW4gMTg3OCBwZW9wbGUgcGFpZCB0byB3YXRjaCB0aGUgbWFjaGluZSB0YWxrLlteM10gSXQgZ3JlZXRlZCB0aGUgcm9vbSwgdGhlbiBwbGF5ZWQgYmFjayByZWNpdGF0aW9ucywgc29uZ3MgYW5kIHJhbmRvbSBub2lzZXMuIFNvbWUgYXVkaWVuY2UgbWVtYmVycyBnb3QgdG8gc3BlYWsgaW50byBpdCBhbmQgd2VudCBob21lIHdpdGggYSB0b3JuIHN0cmlwIG9mIHRoZSBmb2lsLlteNF0gVGhlIGZvaWwgd29yZSBvdXQgYWZ0ZXIgYSBmZXcgcGxheXMuW141XQoKPiBUaGUgcGhvbm9ncmFwaCBwcmVzZW50cyBpdHMgY29tcGxpbWVudHMgdG8gdGhlIGF1ZGllbmNlLgo+Cj4gKlRoZSBtYWNoaW5lJ3Mgb3BlbmluZyBsaW5lIGF0IHRoZSAxODc4IHNob3dzKgoKKipUaGUgd3JvbmcgZ3Vlc3MuKiogRWRpc29uIHRob3VnaHQgaGUgaGFkIGJ1aWx0IGFuIG9mZmljZSBtYWNoaW5lLiBIZSBkaWQgcHJlZGljdCBtdXNpYywgYnV0IHdlbGwgZG93biBoaXMgbGlzdCwgYWZ0ZXIgbGV0dGVycywgZGljdGF0aW9uLCBib29rcyBhbmQgZWR1Y2F0aW9uLlteNl0KCj4gVGhlIG1haW4gdXRpbGl0eSBvZiB0aGUgcGhvbm9ncmFwaCwgaG93ZXZlciwgYmVpbmcgZm9yIHRoZSBwdXJwb3NlIG9mIGxldHRlci13cml0aW5nIGFuZCBvdGhlciBmb3JtcyBvZiBkaWN0YXRpb24sIHRoZSBkZXNpZ24gaXMgbWFkZSB3aXRoIGEgdmlldyB0byBpdHMgdXRpbGl0eSBmb3IgdGhhdCBwdXJwb3NlLgo+Cj4gKlRob21hcyBFZGlzb24sIDE4NzgqCgpEaWN0YXRpb24gc29sZCBwb29ybHksIGFuZCBoZSBkcm9wcGVkIHRoZSBwaG9ub2dyYXBoIHVudGlsIDE4ODguW14zXSBBIHNlY29uZCBjb21wYW55IHRoZW4gbGVhc2VkIGltcHJvdmVkIG1hY2hpbmVzIHRvIG9mZmljZXMsIGFuZCBieSAxODkwIHRoZSB0cmFkZSB3YXMgbGVhcm5pbmcgdGhhdCBlbnRlcnRhaW5tZW50IHBhaWQgYmV0dGVyLlteN10KCioqVGhlIGp1a2Vib3guKiogT24gTm92ZW1iZXIgMjMsIDE4ODksIExvdWlzIEdsYXNzIHB1dCBhIGNvaW4tb3BlcmF0ZWQgcGhvbm9ncmFwaCBpbiB0aGUgUGFsYWlzIFJveWFsIFNhbG9vbiBvbiBTdXR0ZXIgU3RyZWV0LiBJdCBwbGF5ZWQgb25lIGN5bGluZGVyLCB0aHJvdWdoIGVhciB0dWJlcywgZm9yIHVwIHRvIGZvdXIgcGVvcGxlLiBCeSB0aGUgZm9sbG93aW5nIE1heSB0aGVyZSB3ZXJlIDE1IG1hY2hpbmVzIGFyb3VuZCB0aGUgQmF5LCBhbmQgR2xhc3MgcmVwb3J0ZWQganVzdCBvdmVyICQ0LDAwMCBpbiBuaWNrZWxzLlteOF0gSGUgYWxzbyB0b2xkIHRoZSBpbmR1c3RyeSB3aGF0IHRvIG1lYXN1cmUuCgo+IC4uLndoZXJlIHlvdSBmdXJuaXNoIGludGVyZXN0aW5nIG1hdGVyaWFsLCB0aGUgcmVjZWlwdHMgZG8gbm90IG1hdGVyaWFsbHkgZHJvcCBvZmYuCj4KPiAqTG91aXMgR2xhc3MgdG8gdGhlIHBob25vZ3JhcGggY29tcGFuaWVzLCAxODkwKgoKKipUaGUgc3Rhci4qKiBGb3IgeWVhcnMsIHNpbmdlcnMgaGFkIHRvIHJlcGVhdCBhIHNvbmcgYWxsIGRheSB0byBmaWxsIGFuIG9yZGVyLCBiZWNhdXNlIGVhY2ggcGVyZm9ybWFuY2UgbWFkZSBvbmx5IGEgZmV3IGN5bGluZGVycy4gRWRpc29uJ3MgbW9sZGluZyBwcm9jZXNzIGxhcmdlbHkgZml4ZWQgdGhhdCBpbiAxOTAyLlteOV0gVGhhdCBBcHJpbCwgQ2FydXNvIHJlY29yZGVkIHRlbiB0aXRsZXMgaW4gTWlsYW4gZm9yIMKjMTAwLCBhbmQgdGhleSBiZWNhbWUgYmVzdC1zZWxsZXJzLlteMTBdIFRoZSBtaWNyb3Bob25lIGluIHRoZSBxdW90ZSBhcnJpdmVkIGxhc3QsIGluIDE5MjUuW14xMV0KCiMjIFdoZXJlIHRoZSBjb21wYXJpc29uIGhvbGRzLCBhbmQgd2hlcmUgaXQgYnJlYWtzCgp8IHwgUGhvbm9ncmFwaCB8IEFJIGFnZW50cyB8IFZlcmRpY3QgfAp8IC0tLSB8IC0tLSB8IC0tLSB8IC0tLSB8CnwgTm92ZWx0eSBjb21lcyBmaXJzdCB8IEhlYXJpbmcgeW91ciBvd24gdm9pY2UgfCBTaG93aW5nIHdoYXQgeW91IGJ1aWx0IHwgSG9sZHMgfAp8IEludmVudG9ycyBtaXNyZWFkIHRoZSB1c2UgfCBEaWN0YXRpb24gYmVmb3JlIG11c2ljIHwgTm9ib2R5IGtub3dzIHlldCB8IFByb2JhYmx5IGhvbGRzIHwKfCBXaGF0IGhlbGQgaXQgYmFjayB8IEZvaWwgd29yZSBvdXQsIGNvcGllcyB3ZXJlIGhhcmQgfCBDb3BpZXMgYXJlIGZyZWUsIGF0dGVudGlvbiBpcyBzY2FyY2UgfCBCcmVha3MgfAp8IEVhcmx5IHVzZWZ1bG5lc3MgfCBBbG1vc3Qgbm9uZSB8IEFscmVhZHkgaW4gZGFpbHkgdXNlIHwgQnJlYWtzIHwKfCBXaG8gbWFrZXMgdGhpbmdzIHwgRmV3ZXIgbWFrZXJzIG92ZXIgdGltZSB8IFBvc3NpYmx5IG1vcmUgfCBPcGVuIHwKCioqVGFzdGUgd2FzIG9ubHkgcGFydCBvZiB0aGUgZGVsYXkuKiogVGhlIHF1b3RlIHNheXMgaXQgdG9vayBhIHdoaWxlIHRvIHJlYWxpemUgcGVvcGxlIHdhbnRlZCBncmVhdCBhcnRpc3RzLiBFZGlzb24gd3JvdGUgaW4gMTg3OCB0aGF0IHRoZSBwaG9ub2dyYXBoIHdvdWxkIGJlICJsaWJlcmFsbHkgZGV2b3RlZCB0byBtdXNpYy4iW142XSBXYW50aW5nIGl0IHdhcyB0aGUgZWFzeSBwYXJ0LiBIZSBsYWNrZWQgYSByZWNvcmQgdGhhdCBsYXN0ZWQgYW5kIGEgd2F5IHRvIGNvcHkgaXQuIEFJIGhhcyB0aGUgcmV2ZXJzZSBwcm9ibGVtLCBzaW5jZSBhbnl0aGluZyBtYWRlIGNhbiBiZSBjb3BpZWQgYXQgbm8gY29zdCBhbmQgdGhlIHNob3J0YWdlIGlzIHBlb3BsZSB3aWxsaW5nIHRvIHRyeSBpdC4KCioqTXVjaCBvZiBBSSBpcyBhbHJlYWR5IHBhc3Qgbm92ZWx0eS4qKiBBIHN0dWR5IG9mIENoYXRHUFQgdXNlIHRocm91Z2ggSnVseSAyMDI1IGZvdW5kIHRoYXQgcHJhY3RpY2FsIGd1aWRhbmNlLCBsb29raW5nIHRoaW5ncyB1cCBhbmQgd3JpdGluZyBtYWRlIHVwIG5lYXJseSA4MCUgb2YgY29udmVyc2F0aW9ucy4gU2VsZi1leHByZXNzaW9uIHdhcyBhIHNtYWxsIHNoYXJlLlteMTJdIFRoYXQgY292ZXJzIGNoYXQsIG5vdCBhZ2VudHMuIEZvciBjb2RpbmcgYWdlbnRzIHRoZSBldmlkZW5jZSBpcyB3ZWFrZXI6IE1FVFIncyBlYXJseSAyMDI2IGVzdGltYXRlIGhhZCByZXR1cm5pbmcgZGV2ZWxvcGVycyBmaW5pc2hpbmcgdGFza3MgaW4gMTglIGxlc3MgdGltZSwgYnV0IHRoZSByYW5nZSByYW4gZnJvbSAzOCUgbGVzcyB0byA5JSBtb3JlLCBhbmQgTUVUUiBjYWxscyB0aGUgZGF0YSB1bnJlbGlhYmxlLlteMTNdCgoqKlRoZSBzdGFyIG1heSBuZXZlciBjb21lLioqIFJlY29yZHMgdHVybmVkIGEgbWFjaGluZSBmb3IgaGVhcmluZyB5b3Vyc2VsZiBpbnRvIGEgYnVzaW5lc3Mgb2YgaGVhcmluZyBvdGhlcnMuIE9uZSByZXBseSBpbiB0aGUgdGhyZWFkIGFza3Mgd2h5IGFueW9uZSB3b3VsZCBidXkgc29tZW9uZSBlbHNlJ3MgcmVjb3JkIHdoZW4gdGhleSBvd24gYSBtYWNoaW5lIHRoYXQgbWFrZXMgYW55IHJlY29yZCB0aGV5IHdhbnQuW14xNF0gQW5vdGhlciBhbnN3ZXJzIHRoYXQgbW9zdCBsaXN0ZW5lcnMgZG9uJ3Qgd2FudCB0byBtYWtlIHRoZWlyIG93biBtdXNpYy5bXjE1XSBCb3RoIGNhbiBiZSByaWdodC4gU29uZ3MgYXJlIHNoYXJlZCBjdWx0dXJlLCB3aGlsZSBhIHRvb2wgdGhhdCBmaXhlcyBvbmUgcGVyc29uJ3MgYW5ub3lhbmNlIG5lZWRzIG5vIGF1ZGllbmNlLgoKIVtUaW5mb2lsOiBldmVyeW9uZSByZWNvcmRzIHRoZW1zZWx2ZXMuIFJlY29yZHM6IG9uZSBzdGFyIHdpdGggbWFueSBsaXN0ZW5lcnMuIEFnZW50czogbWFueSBtYWtlcnMsIHdpdGggYW4gb3BlbiBxdWVzdGlvbiBpbiB0aGUgbWlkZGxlXShhc3NldHMvYWdlbnRzLWp1a2Vib3gvbWFrZXJzLnN2ZykKCiMjIFRoZSBib3R0b20gbGluZQoKVGhlIGNvbXBhcmlzb24gaXMgc3Ryb25nIGZvciBBSSBhcyBhIGNyZWF0aXZlIG1lZGl1bSBhbmQgd2VhayBmb3IgQUkgYXMgYSB0b29sLiBJbiBib3RoIGNhc2VzLCBHbGFzcyBpcyBhIGJldHRlciBndWlkZSB0aGFuIENhcnVzby4gSGUgZGlkbid0IGludmVudCB0aGUgbWFjaGluZSBvciBtYWtlIHRoZSBtdXNpYy4gSGUgcHV0IGl0IHdoZXJlIHBlb3BsZSBhbHJlYWR5IGdhdGhlcmVkLCBjaGFyZ2VkIGEgbmlja2VsLCBhbmQgd2F0Y2hlZCB3aGV0aGVyIHRoZXkgY2FtZSBiYWNrLiBGb3IgYW55dGhpbmcgYnVpbHQgd2l0aCBhZ2VudHMsIHRoZSBudW1iZXIgdG8gd2F0Y2ggaXMgaG93IG1hbnkgcGVvcGxlIHVzZSBpdCBhZ2FpbiBpbiB3ZWVrIGZvdXIsIGluY2x1ZGluZyB0aGUgcGVyc29uIHdobyBtYWRlIGl0LgoKIyMgU291cmNlcwoKW14xXTogSGFja2VyIE5ld3MsIFsqY29tbWVudCBieSBBbm90aGVyR29vZE5hbWUqXShodHRwczovL25ld3MueWNvbWJpbmF0b3IuY29tL2l0ZW0/aWQ9NTEwNjI4ODUpLCBEZWNlbWJlciAyNiwgMjAyNiwgaW4gWypFdmVyeW9uZSBpcyBidWlsZGluZyBzb21ldGhpbmcgYW5kIG5vIG9uZSBpcyB1c2luZyBhbnl0aGluZypdKGh0dHBzOi8vbmV3cy55Y29tYmluYXRvci5jb20vaXRlbT9pZD01MTA2MTg4MSkuIFNob3J0ZW5lZCBoZXJlLgpbXjJdOiBIYWNrZXIgTmV3cywgWypyZXBseSBieSByZWFwZXJkdWNlcipdKGh0dHBzOi8vbmV3cy55Y29tYmluYXRvci5jb20vaXRlbT9pZD01MTA2NjcyNCkuClteM106IFNtaXRoc29uaWFuIE5hdGlvbmFsIE11c2V1bSBvZiBBbWVyaWNhbiBIaXN0b3J5LCBbKkhlYXIgTXkgVm9pY2UqXShodHRwczovL2FtaGlzdG9yeS5zaS5lZHUvZG9jdW1lbnRzZ2FsbGVyeS9leGhpYml0aW9ucy9oZWFyLW15LXZvaWNlLzQuaHRtbCkuClteNF06IE1hdHRoZXcgUnViZXJ5LCBbKkJvdHRsZWQgQXV0aG9ycypdKGh0dHBzOi8vd3d3LmNhYmluZXRtYWdhemluZS5vcmcva2lvc2svcnViZXJ5X21hdHRoZXdfMTZfbWFyY2hfMjAyMS5waHApLCBDYWJpbmV0LCAyMDIxLiBSZWNvbnN0cnVjdGVkIGZyb20gcHJlc3MgcmVwb3J0cywgc2luY2Ugbm9uZSBvZiB0aGUgc2hvd3Mgd2VyZSByZWNvcmRlZC4gVGhlIG9wZW5pbmcgbGluZSBpcyBxdW90ZWQgdGhlcmUuClteNV06IFVDIFNhbnRhIEJhcmJhcmEgQ3lsaW5kZXIgQXVkaW8gQXJjaGl2ZSwgWypUaW5mb2lsIFJlY29yZGluZ3MqXShodHRwczovL2N5bGluZGVycy5saWJyYXJ5LnVjc2IuZWR1L2hpc3RvcnktdGluZm9pbC5waHApLgpbXjZdOiBUaG9tYXMgRWRpc29uLCBbKlRoZSBQaG9ub2dyYXBoIGFuZCBJdHMgRnV0dXJlKl0oaHR0cHM6Ly9vY3cubWl0LmVkdS9jb3Vyc2VzL2Ntcy00MDctbWVkaWEtYW5kLW1ldGhvZHMtc291bmQtZmFsbC0yMDEyLzJjYjM1ZTA3MmQ4MjYyOTllNTA0ZDYzZTliMTJkMjI4X01JVENNU180MDdGMTJfRWRpc29uLnBkZiksIE5vcnRoIEFtZXJpY2FuIFJldmlldywgMTg3OC4KW143XTogV2lraXBlZGlhLCBbKk5vcnRoIEFtZXJpY2FuIFBob25vZ3JhcGggQ29tcGFueSpdKGh0dHBzOi8vZW4ud2lraXBlZGlhLm9yZy93aWtpL05vcnRoX0FtZXJpY2FuX1Bob25vZ3JhcGhfQ29tcGFueSkuClteOF06IE1hcmsgQXRoaXRha2lzLCBbKkp1a2Vib3ggSGVybywgTG91aXMgVC4gR2xhc3MqXShodHRwczovL3NpdGVzLmdvb2dsZS5jb20vc2l0ZS90aG9tYXNzaGllbGRzY2xhcmtlL2hvbWUvY29ycmVzcG9uZGVuY2VzL2xvdWlzLXQtZ2xhc3MpLCBTRiBXZWVrbHksIERlY2VtYmVyIDE5OTksIHdpdGggcGhvbm9ncmFwaCBoaXN0b3JpYW4gQWxsZW4gS29lbmlnc2JlcmcuIFNvdXJjZSBvZiB0aGUgR2xhc3MgcXVvdGUuIE90aGVyIGFjY291bnRzIGdpdmUgJDEsMDAwIGZvciBvbmUgbWFjaGluZSBpbiBzaXggbW9udGhzLgpbXjldOiBVQyBTYW50YSBCYXJiYXJhIEN5bGluZGVyIEF1ZGlvIEFyY2hpdmUsIFsqRWRpc29uIEdvbGQtTW91bGRlZCBDeWxpbmRlcnMqXShodHRwczovL2N5bGluZGVycy5saWJyYXJ5LnVjc2IuZWR1L2hpc3RvcnktZ29sZG1vdWxkZWQucGhwKS4gUm91Z2hlciBjb3B5aW5nIG1ldGhvZHMgZXhpc3RlZCBiZWZvcmUgMTkwMi4KW14xMF06IFdpa2lwZWRpYSwgWypFbnJpY28gQ2FydXNvKl0oaHR0cHM6Ly9lbi53aWtpcGVkaWEub3JnL3dpa2kvRW5yaWNvX0NhcnVzbykuIFNlc3Npb24gZGF0ZSBtYXRjaGVzIHRoZSBbRGlzY29ncmFwaHkgb2YgQW1lcmljYW4gSGlzdG9yaWNhbCBSZWNvcmRpbmdzXShodHRwczovL2FkcC5saWJyYXJ5LnVjc2IuZWR1L2luZGV4LnBocC9kYXRlL2Jyb3dzZS8xOTAyLTA0LTExKS4gQ2FydXNvIHJlY29yZGVkIG9uIGRpc2NzIGZvciB0aGUgR3JhbW9waG9uZSBDb21wYW55LCBhIHNlcGFyYXRlIGZvcm1hdCBmcm9tIEVkaXNvbidzIGN5bGluZGVycy4KW14xMV06IERpc2NvZ3JhcGh5IG9mIEFtZXJpY2FuIEhpc3RvcmljYWwgUmVjb3JkaW5ncywgWypDb2x1bWJpYSBDb3Jwb3JhdGUgSGlzdG9yeTogRWxlY3RyaWNhbCBSZWNvcmRpbmcqXShodHRwczovL2FkcC5saWJyYXJ5LnVjc2IuZWR1L2luZGV4LnBocC9yZXNvdXJjZXMvZGV0YWlsLzExNCkuClteMTJdOiBDaGF0dGVyamkgYW5kIG90aGVycywgWypIb3cgUGVvcGxlIFVzZSBDaGF0R1BUKl0oaHR0cHM6Ly93d3cubmJlci5vcmcvcGFwZXJzL3czNDI1NSksIE5CRVIgV29ya2luZyBQYXBlciAzNDI1NSwgU2VwdGVtYmVyIDIwMjUuIFNldmVyYWwgYXV0aG9ycyB3b3JrIGF0IE9wZW5BSS4KW14xM106IE1FVFIsIFsqVXBsaWZ0IHVwZGF0ZSpdKGh0dHBzOi8vbWV0ci5vcmcvYmxvZy8yMDI2LTAyLTI0LXVwbGlmdC11cGRhdGUvKSwgRmVicnVhcnkgMjQsIDIwMjYuIE1FVFIgc2F5cyBkZXZlbG9wZXJzIHdobyByZWZ1c2UgdG8gd29yayB3aXRob3V0IEFJIHNrZXcgdGhlIHNhbXBsZSwgc28gdGhlIHRydWUgZ2FpbiBjb3VsZCBiZSBoaWdoZXIuClteMTRdOiBIYWNrZXIgTmV3cywgWypyZXBseSBieSBhYmVqZmVocipdKGh0dHBzOi8vbmV3cy55Y29tYmluYXRvci5jb20vaXRlbT9pZD01MTA2MzM2NikuClteMTVdOiBIYWNrZXIgTmV3cywgWypyZXBseSBieSBtanIwMCpdKGh0dHBzOi8vbmV3cy55Y29tYmluYXRvci5jb20vaXRlbT9pZD01MTA2MzY2NykuCgo8Zm9vdGVyPkNvbXBpbGVkIERlY2VtYmVyIDI4LCAyMDI2LiBUaGUgdmVyZGljdHMgaW4gdGhlIHRhYmxlIGFuZCB0aGUgYm90dG9tIGxpbmUgYXJlIG91ciByZWFkaW5nLCBub3QgYSBmaW5kaW5nIGZyb20gYW55IG9uZSBzb3VyY2UuPC9mb290ZXI+Cg==</script>
+<script>
+  (function () {
+    var src = document.getElementById('memo-src');
+    var raw = '';
+    try {
+      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+      raw = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { raw = ''; }
+    var name = document.body.getAttribute('data-slug') + '.md';
+
+    var copy = document.getElementById('btn-copy');
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.textContent = 'Copied';
+        copy.classList.add('done');
+        setTimeout(function () {
+          copy.textContent = 'Copy for agents';
+          copy.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        document.body.removeChild(ta);
+      }
+    });
+
+    var dl = document.getElementById('btn-download');
+
+    function flash(label) {
+      var was = dl.textContent;
+      dl.textContent = label;
+      dl.classList.add('done');
+      setTimeout(function () {
+        dl.textContent = was;
+        dl.classList.remove('done');
+      }, 1600);
+    }
+
+    function blobSave() {
+      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    dl.addEventListener('click', function () {
+      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
+      if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then(function (d) {
+          if (!d) { blobSave(); return; }
+          d.save({ filename: name, data: raw }).then(
+            function () { flash('Saved'); },
+            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
+          );
+        }, blobSave);
+        return;
+      }
+      blobSave();
+    });
+  })();
+</script>
+</body>
+</html>

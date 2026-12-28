@@ -19,6 +19,10 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 - [IRONMAN](memos/ironman.md): a one-page look at a sport where the athlete is the customer. Entry fees, sponsors and host cities, and why owning races beat licensing the name. December 2026.
 - [Formula 1](memos/formula-1.md): a one-page look at a $3.87 billion show sold wholesale to broadcasters, promoters and sponsors, with a side-by-side against IRONMAN. December 2026.
 
+## Technology and history
+
+- [Agents are still waiting for their jukebox](memos/agents-jukebox.md): what the first 25 years of the phonograph say about AI, and where the comparison fails. The 1878 tinfoil shows, Edison's wrong guess about dictation, the 1889 nickel slot in a San Francisco saloon, and a five-row table of what holds and what breaks, with two diagrams and original snippets. December 2026.
+
 ## Podcast one-pagers
 
 - [Summary of What to Build in 2027](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.html): Dalton Caldwell, a YC partner for 25 batches, on one page, with animated drawings. One main idea (build where it's still hard), five takeaways with the stories behind them, and three insights, including Sam Altman's test for founders, PostHog's 20 pivots and Paul Buchheit's road to Google. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.pdf). December 2026.

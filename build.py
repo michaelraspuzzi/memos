@@ -37,6 +37,8 @@ MEMOS = [
     # Case studies
     ("ironman", "IRONMAN"),
     ("formula-1", "Formula 1"),
+    # Ideas
+    ("agents-jukebox", "Agents are still waiting for their jukebox"),
     # Diligence
     ("trainloop", "TrainLoop"),
     ("supercell-explorer", "Supercell Explorer"),
