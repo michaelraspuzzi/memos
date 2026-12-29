@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Why there is no Cognition for hardware | Memos</title>
+<style>
+  :root { color-scheme: light; }
+  * { box-sizing: border-box; }
+  html { background: #ffffff; }
+  body {
+    background: #ffffff;
+    color: #111111;
+    font-family: "Times New Roman", Times, serif;
+    font-size: 18px;
+    line-height: 1.55;
+    margin: 0;
+  }
+  .page { max-width: 46em; margin: 0 auto; padding: 2rem 1.5rem 5rem; }
+
+  .bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    padding-bottom: 0.9rem;
+    margin-bottom: 1.6rem;
+    border-bottom: 1px solid #cccccc;
+  }
+  .bar .home {
+    font-size: 0.85rem;
+    margin-right: auto;
+    color: #555555;
+  }
+  button.act {
+    font-family: "Times New Roman", Times, serif;
+    font-size: 0.85rem;
+    background: #f4f4f2;
+    color: #111111;
+    border: 1px solid #999999;
+    border-radius: 2px;
+    padding: 0.32rem 0.8rem;
+    cursor: pointer;
+  }
+  button.act:hover { background: #e8e8e4; }
+  button.act:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  button.act.done { background: #e6efe6; border-color: #4a7a4a; }
+
+  h1, h2, h3, h4 { font-weight: bold; margin: 0; }
+  h1 { font-size: 2rem; line-height: 1.15; }
+  h2 { font-size: 1.4rem; line-height: 1.2; margin-top: 2.4rem; padding-top: 0.9rem; border-top: 2px solid #111111; }
+  h3 { font-size: 1.1rem; margin-top: 1.6rem; }
+  p { margin: 0.75rem 0 0; }
+  ul, ol { margin: 0.7rem 0 0; padding-left: 1.5rem; }
+  li { margin-bottom: 0.4rem; }
+  a { color: #111111; }
+  a:hover { color: #7a1c14; }
+  a:focus-visible { outline: 2px solid #7a1c14; outline-offset: 2px; }
+  hr { border: 0; border-top: 1px solid #cccccc; margin: 2rem 0 0; }
+  code {
+    font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font-size: 0.88em;
+    background: #f4f4f2;
+    padding: 0.05em 0.3em;
+    border-radius: 2px;
+  }
+  pre {
+    margin: 1rem 0 0;
+    padding: 1rem;
+    overflow-x: auto;
+    background: #f4f4f2;
+    border: 1px solid #cccccc;
+    line-height: 1.45;
+  }
+  pre code { padding: 0; background: transparent; font-size: 0.78rem; }
+  blockquote {
+    margin: 1rem 0 0;
+    padding: 0.1rem 0 0.1rem 1rem;
+    border-left: 3px solid #999999;
+  }
+  blockquote p { margin-top: 0.4rem; }
+  blockquote p:first-child { margin-top: 0; }
+  blockquote em.attrib { font-style: normal; font-size: 0.85rem; color: #555555; }
+
+  figure { margin: 1.35rem 0 0; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid #cccccc; }
+  figcaption { margin-top: 0.45rem; color: #555555; font-size: 0.82rem; line-height: 1.35; }
+
+  .tablewrap { overflow-x: auto; margin-top: 1.1rem; border: 1px solid #cccccc; }
+  table { border-collapse: collapse; width: 100%; min-width: 34em; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 0.5rem 0.7rem; border-bottom: 1px solid #cccccc; vertical-align: top; }
+  thead th { background: #f4f4f2; border-bottom: 1px solid #111111; }
+  tbody tr:last-child td { border-bottom: 0; }
+
+  sup.fnref { font-size: 0.68em; line-height: 0; vertical-align: super; }
+  sup.fnref a { text-decoration: none; padding: 0 0.06em; }
+  ol.footnotes { list-style: none; padding-left: 0; margin-top: 1.1rem; font-size: 0.92rem; }
+  ol.footnotes li { position: relative; padding-left: 2.3em; margin-bottom: 0.75rem; }
+  ol.footnotes li .fnnum { position: absolute; left: 0; width: 2em; text-align: right; color: #555555; }
+  ol.footnotes li:target { background: #f4f4f2; }
+
+  .foot { margin-top: 3rem; padding-top: 0.9rem; border-top: 3px double #111111; font-size: 0.85rem; color: #555555; }
+</style>
+</head>
+<body data-slug="hardware-cognition">
+<div class="page">
+  <div class="bar">
+    <span class="home"><a href="../index.html">Memos</a></span>
+    <button class="act" id="btn-copy" type="button">Copy for agents</button>
+    <button class="act" id="btn-download" type="button">Download .md</button>
+  </div>
+<h1>Why There Is No Cognition for Hardware</h1>
+<p><em>Founder memo: where to start, who buys first, and what the first 18 months look like. The summary comes first, then all 21 slides.</em></p>
+<p><strong>AI agents can draft hardware, but they can't yet prove it works without a person, a lab or a factory. The best way in is a narrow job with a built-in answer key: replacing a discontinued part on a circuit board that already works.</strong></p>
+<p>"Cognition for hardware" here means an AI engineer you hand a ticket to, that works on its own for hours and comes back with finished, checked work.</p>
+<h2>Summary</h2>
+<p><strong>Why is it missing?</strong> The check is missing. The same agents scored 37 to 58 points lower fixing chip code than fixing software. After seeing one test log, Claude Code went from 38.6% to 84.0% (<a href="https://arxiv.org/abs/2605.15226">Phoenix-bench</a>). That log came from the grading tests, so 84% is a ceiling. Only 13 of 600 agent-designed machines passed every engineering check (<a href="https://arxiv.org/abs/2612.26367">WatchYourSTEP</a>).</p>
+<p><strong>What would need to be true?</strong> Six things, and none is fully true yet:</p>
+<ol><li>The agent can run the check itself.</li><li>It follows design rules.</li><li>It can drive the real design tools.</li><li>Software can order a build and get the results back.</li><li>Someone stands behind a failed build.</li><li>An engineer can approve the work quickly.</li></ol>
+<p><strong>Which three areas go first?</strong></p>
+<div class="tablewrap"><table><thead><tr><th>Area</th><th>Why</th><th>What holds it back</th></tr></thead><tbody>
+<tr><td>1. Chip verification</td><td>The work is already code. Only 5% of chip projects worked on the first try in 2026, down from 14% in 2024</td><td>The big tool makers are launching their own agents</td></tr>
+<tr><td>2. Circuit boards</td><td>Agents route small boards well, and rule checks are instant</td><td>Only 4 of 10 larger boards came out clean</td></tr>
+<tr><td>3. Machined parts</td><td>Single parts can be simulated and cut quickly</td><td>Whole machines are still out of reach</td></tr>
+</tbody></table></div>
+<p><strong>Why start with boards if chips rank first?</strong> Boards have more open tools and more room for a newcomer, and a part swap can be tested against the old board. AI schematic review alone already sells for $0 to $99.</p>
+<p><strong>The plan</strong></p>
+<div class="tablewrap"><table><thead><tr><th></th><th>Our answer</th></tr></thead><tbody>
+<tr><td>First product</td><td>Swap a discontinued part and return the updated design with proof</td></tr>
+<tr><td>First customers</td><td>Makers of industrial and test equipment, then contract manufacturers as a sales channel</td></tr>
+<tr><td>Price</td><td>About $5,000 per accepted change, roughly half our estimate of the in-house cost</td></tr>
+<tr><td>Margin</td><td>24% at month 6 and 81% at month 18, if engineer review falls from 20 hours to 5</td></tr>
+<tr><td>Month 18 target</td><td>12 customers and 24 changes a month, about $1.4M a year</td></tr>
+<tr><td>Team pay</td><td>About $1.7M over 18 months, before tools, sample boards and sales costs</td></tr>
+</tbody></table></div>
+<p><strong>What could be wrong</strong></p>
+<ul><li><strong>Demand is the biggest unknown.</strong> The plan assumes an equipment maker needs about one swap a month. We found no data on that, so the first 30 days are 20 customer calls and five swaps done by hand.</li><li><strong>Redo costs could break the pricing.</strong> We assumed $4,750 per redo. At the $44,000 in a 2018 survey, each month-6 change would lose about $2,700.</li><li><strong>Prices, scores, customer order, market size and plan targets are our estimates.</strong> None has been tested with buyers.</li><li><strong>Two figures come from search summaries of vendor pages:</strong> 621,909 parts discontinued in 2025, and three weeks of engineering time per forced redesign.</li></ul>
+<h2>The slides</h2>
+<figure><img src="assets/hardware-cognition/01-cover.png" alt="Slide 1: Why there is no Cognition for hardware"></figure>
+<figure><img src="assets/hardware-cognition/02-summary.png" alt="Slide 2: Start by replacing discontinued parts on boards, paid per accepted change"></figure>
+<h3>Why it is missing, and what would need to be true</h3>
+<figure><img src="assets/hardware-cognition/03-gaps.png" alt="Slide 3: Four gaps explain the absence, and the first one drives the rest"></figure>
+<figure><img src="assets/hardware-cognition/04-drop.png" alt="Slide 4: The same agents fall sharply on hardware code, then recover once they can see a test result"></figure>
+<figure><img src="assets/hardware-cognition/05-assemblies.png" alt="Slide 5: Agents design machines that work on screen but often can’t be put together"></figure>
+<figure><img src="assets/hardware-cognition/06-conditions.png" alt="Slide 6: Six things would need to be true, and none is fully true yet"></figure>
+<h3>Where to start and what to sell</h3>
+<figure><img src="assets/hardware-cognition/07-ranking.png" alt="Slide 7: Chip verification, circuit boards and machined parts come out on top"></figure>
+<figure><img src="assets/hardware-cognition/08-wedge.png" alt="Slide 8: Swap a part first, because the working board is the answer key"></figure>
+<figure><img src="assets/hardware-cognition/09-product.png" alt="Slide 9: Version one: from a discontinued part to an approved change"></figure>
+<figure><img src="assets/hardware-cognition/10-trust.png" alt="Slide 10: Fix false alarms first: AI reviewers reject too much good work"></figure>
+<h3>First customers, pricing and plan</h3>
+<figure><img src="assets/hardware-cognition/11-customers.png" alt="Slide 11: Sell first to makers of long-lived equipment with small board teams"></figure>
+<figure><img src="assets/hardware-cognition/12-pricing.png" alt="Slide 12: At $5,000 a change, the business works only if review hours fall"></figure>
+<figure><img src="assets/hardware-cognition/13-plan.png" alt="Slide 13: The 18-month plan: prove the checker, get paid, repeat it, then widen"></figure>
+<figure><img src="assets/hardware-cognition/14-month1.png" alt="Slide 14: The first 30 days test demand before building much software"></figure>
+<h3>Other notes</h3>
+<figure><img src="assets/hardware-cognition/15-notes.png" alt="Slide 15: Other notes: what could break this, and how early we would know"></figure>
+<h3>Backup</h3>
+<figure><img src="assets/hardware-cognition/16-chips.png" alt="Slide 16: 1. Chip verification: the work is code, and results are getting worse"></figure>
+<figure><img src="assets/hardware-cognition/17-boards.png" alt="Slide 17: 2. Circuit boards: agents route small boards well, larger ones are open"></figure>
+<figure><img src="assets/hardware-cognition/18-parts.png" alt="Slide 18: 3. Machined parts: single parts are within reach, so start there and stop before assemblies"></figure>
+<figure><img src="assets/hardware-cognition/19-retries.png" alt="Slide 19: Each physical retry costs days to months, so an agent gets few chances to learn from a mistake"></figure>
+<figure><img src="assets/hardware-cognition/20-sizing.png" alt="Slide 20: The three areas add up to about $2.6B a year in the US, before counting avoided rebuilds"></figure>
+<figure><img src="assets/hardware-cognition/21-sources.png" alt="Slide 21: Sources, and how much weight each can carry"></figure>
+<h2>Sources</h2>
+<p>Research done on December 28, 2026.</p>
+<div class="tablewrap"><table><thead><tr><th>Topic</th><th>Sources</th><th>Quality</th></tr></thead><tbody>
+<tr><td>Agent benchmarks</td><td><a href="https://arxiv.org/abs/2605.15226">Phoenix-bench</a>, <a href="https://arxiv.org/abs/2612.26367">WatchYourSTEP</a>, <a href="https://arxiv.org/abs/2612.06015">CADAgentBench</a>, <a href="https://arxiv.org/abs/2611.08175">PCBRouteAgent</a>, <a href="https://arxiv.org/abs/2603.25768">UCAgent</a></td><td>Research papers; most are preprints</td></tr>
+<tr><td>Chip projects</td><td><a href="https://blogs.sw.siemens.com/verificationhorizons/2026/09/08/the-2026-functional-verification-study/">Siemens and Wilson 2026</a>, <a href="https://verificationacademy.com/topics/planning-measurement-and-analysis/wrg-industry-data-and-trends/2024-siemens-eda-and-wilson-research-group-ic-asic-functional-verification-trend-report/">2024 report</a>, <a href="https://semiengineering.com/first-time-silicon-success-plummets/">Semiconductor Engineering</a></td><td>Large survey, run by a tool vendor</td></tr>
+<tr><td>Jobs, pay and tool spend</td><td><a href="https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm">BLS electrical</a>, <a href="https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm">BLS mechanical</a>, <a href="https://www.prnewswire.co.uk/news-releases/electronic-system-design-industry-posts-5-7-billion-in-revenue-in-q2-2026--esd-alliance-reports-302912160.html">ESD Alliance Q2 2026</a></td><td>Official statistics and trade body</td></tr>
+<tr><td>Part swaps, review and pricing</td><td><a href="https://www.z2data.com/insights/components-are-going-eol-without-product-change-notifications-at-alarming-rates/">Z2Data</a>, <a href="https://arxiv.org/abs/2603.18102">HWE-Bench</a>, <a href="https://arxiv.org/abs/2611.21678">RTLReviewBench</a>, <a href="https://pcbsignoff.com/">PCBSignoff</a>, <a href="https://www.nextpcb.com/blog/nextpcb-ai-schematic-validator-intro">NextPCB</a>, <a href="https://accuristech.com/blog/blog-pcb-redesign-component-shortage-cost/">Accuris</a>, <a href="https://www.rapidcircuitry.com/resources/pcb-design-cost-guide">Rapid Circuitry</a>, <a href="https://devin.ai/customers/nubank">Nubank story</a></td><td>Two papers; the rest are vendors, some read only as search summaries</td></tr>
+<tr><td>Redo cost, boards, machining</td><td><a href="https://www.cadstrom.io/resources/the-hidden-cost-of-pcb-respins-why-90-of-first-prototypes-fail">Cadstrom</a>, <a href="https://idostudio.ai/insight/2026-10-07-calculating-the-true-cost-of-a-hardware-respin">Ido Studio</a>, <a href="https://www.quilter.ai/blog/the-fastest-pcb-turnaround-in-2026-from-idea-to-fab-in-hours-with-ai">Quilter</a>, <a href="https://5-axis.org/5-Sided-CNC-Machining/ai-5-axis-programming/">5-Axis.org</a></td><td>Vendor sources; weakest evidence here</td></tr>
+</tbody></table></div>
+</div>
+<script type="text/plain" id="memo-src">IyBXaHkgVGhlcmUgSXMgTm8gQ29nbml0aW9uIGZvciBIYXJkd2FyZQoKKkZvdW5kZXIgbWVtbzogd2hlcmUgdG8gc3RhcnQsIHdobyBidXlzIGZpcnN0LCBhbmQgd2hhdCB0aGUgZmlyc3QgMTggbW9udGhzIGxvb2sgbGlrZS4gVGhlIHN1bW1hcnkgY29tZXMgZmlyc3QsIHRoZW4gYWxsIDIxIHNsaWRlcy4qCgoqKkFJIGFnZW50cyBjYW4gZHJhZnQgaGFyZHdhcmUsIGJ1dCB0aGV5IGNhbid0IHlldCBwcm92ZSBpdCB3b3JrcyB3aXRob3V0IGEgcGVyc29uLCBhIGxhYiBvciBhIGZhY3RvcnkuIFRoZSBiZXN0IHdheSBpbiBpcyBhIG5hcnJvdyBqb2Igd2l0aCBhIGJ1aWx0LWluIGFuc3dlciBrZXk6IHJlcGxhY2luZyBhIGRpc2NvbnRpbnVlZCBwYXJ0IG9uIGEgY2lyY3VpdCBib2FyZCB0aGF0IGFscmVhZHkgd29ya3MuKioKCiJDb2duaXRpb24gZm9yIGhhcmR3YXJlIiBoZXJlIG1lYW5zIGFuIEFJIGVuZ2luZWVyIHlvdSBoYW5kIGEgdGlja2V0IHRvLCB0aGF0IHdvcmtzIG9uIGl0cyBvd24gZm9yIGhvdXJzIGFuZCBjb21lcyBiYWNrIHdpdGggZmluaXNoZWQsIGNoZWNrZWQgd29yay4KCiMjIFN1bW1hcnkKCioqV2h5IGlzIGl0IG1pc3Npbmc/KiogVGhlIGNoZWNrIGlzIG1pc3NpbmcuIFRoZSBzYW1lIGFnZW50cyBzY29yZWQgMzcgdG8gNTggcG9pbnRzIGxvd2VyIGZpeGluZyBjaGlwIGNvZGUgdGhhbiBmaXhpbmcgc29mdHdhcmUuIEFmdGVyIHNlZWluZyBvbmUgdGVzdCBsb2csIENsYXVkZSBDb2RlIHdlbnQgZnJvbSAzOC42JSB0byA4NC4wJSAoW1Bob2VuaXgtYmVuY2hdKGh0dHBzOi8vYXJ4aXYub3JnL2Ficy8yNjA1LjE1MjI2KSkuIFRoYXQgbG9nIGNhbWUgZnJvbSB0aGUgZ3JhZGluZyB0ZXN0cywgc28gODQlIGlzIGEgY2VpbGluZy4gT25seSAxMyBvZiA2MDAgYWdlbnQtZGVzaWduZWQgbWFjaGluZXMgcGFzc2VkIGV2ZXJ5IGVuZ2luZWVyaW5nIGNoZWNrIChbV2F0Y2hZb3VyU1RFUF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MTIuMjYzNjcpKS4KCioqV2hhdCB3b3VsZCBuZWVkIHRvIGJlIHRydWU/KiogU2l4IHRoaW5ncywgYW5kIG5vbmUgaXMgZnVsbHkgdHJ1ZSB5ZXQ6CgoxLiBUaGUgYWdlbnQgY2FuIHJ1biB0aGUgY2hlY2sgaXRzZWxmLgoyLiBJdCBmb2xsb3dzIGRlc2lnbiBydWxlcy4KMy4gSXQgY2FuIGRyaXZlIHRoZSByZWFsIGRlc2lnbiB0b29scy4KNC4gU29mdHdhcmUgY2FuIG9yZGVyIGEgYnVpbGQgYW5kIGdldCB0aGUgcmVzdWx0cyBiYWNrLgo1LiBTb21lb25lIHN0YW5kcyBiZWhpbmQgYSBmYWlsZWQgYnVpbGQuCjYuIEFuIGVuZ2luZWVyIGNhbiBhcHByb3ZlIHRoZSB3b3JrIHF1aWNrbHkuCgoqKldoaWNoIHRocmVlIGFyZWFzIGdvIGZpcnN0PyoqCgp8IEFyZWEgfCBXaHkgfCBXaGF0IGhvbGRzIGl0IGJhY2sgfAp8IC0tLSB8IC0tLSB8IC0tLSB8CnwgMS4gQ2hpcCB2ZXJpZmljYXRpb24gfCBUaGUgd29yayBpcyBhbHJlYWR5IGNvZGUuIE9ubHkgNSUgb2YgY2hpcCBwcm9qZWN0cyB3b3JrZWQgb24gdGhlIGZpcnN0IHRyeSBpbiAyMDI2LCBkb3duIGZyb20gMTQlIGluIDIwMjQgfCBUaGUgYmlnIHRvb2wgbWFrZXJzIGFyZSBsYXVuY2hpbmcgdGhlaXIgb3duIGFnZW50cyB8CnwgMi4gQ2lyY3VpdCBib2FyZHMgfCBBZ2VudHMgcm91dGUgc21hbGwgYm9hcmRzIHdlbGwsIGFuZCBydWxlIGNoZWNrcyBhcmUgaW5zdGFudCB8IE9ubHkgNCBvZiAxMCBsYXJnZXIgYm9hcmRzIGNhbWUgb3V0IGNsZWFuIHwKfCAzLiBNYWNoaW5lZCBwYXJ0cyB8IFNpbmdsZSBwYXJ0cyBjYW4gYmUgc2ltdWxhdGVkIGFuZCBjdXQgcXVpY2tseSB8IFdob2xlIG1hY2hpbmVzIGFyZSBzdGlsbCBvdXQgb2YgcmVhY2ggfAoKKipXaHkgc3RhcnQgd2l0aCBib2FyZHMgaWYgY2hpcHMgcmFuayBmaXJzdD8qKiBCb2FyZHMgaGF2ZSBtb3JlIG9wZW4gdG9vbHMgYW5kIG1vcmUgcm9vbSBmb3IgYSBuZXdjb21lciwgYW5kIGEgcGFydCBzd2FwIGNhbiBiZSB0ZXN0ZWQgYWdhaW5zdCB0aGUgb2xkIGJvYXJkLiBBSSBzY2hlbWF0aWMgcmV2aWV3IGFsb25lIGFscmVhZHkgc2VsbHMgZm9yICQwIHRvICQ5OS4KCioqVGhlIHBsYW4qKgoKfCB8IE91ciBhbnN3ZXIgfAp8IC0tLSB8IC0tLSB8CnwgRmlyc3QgcHJvZHVjdCB8IFN3YXAgYSBkaXNjb250aW51ZWQgcGFydCBhbmQgcmV0dXJuIHRoZSB1cGRhdGVkIGRlc2lnbiB3aXRoIHByb29mIHwKfCBGaXJzdCBjdXN0b21lcnMgfCBNYWtlcnMgb2YgaW5kdXN0cmlhbCBhbmQgdGVzdCBlcXVpcG1lbnQsIHRoZW4gY29udHJhY3QgbWFudWZhY3R1cmVycyBhcyBhIHNhbGVzIGNoYW5uZWwgfAp8IFByaWNlIHwgQWJvdXQgJDUsMDAwIHBlciBhY2NlcHRlZCBjaGFuZ2UsIHJvdWdobHkgaGFsZiBvdXIgZXN0aW1hdGUgb2YgdGhlIGluLWhvdXNlIGNvc3QgfAp8IE1hcmdpbiB8IDI0JSBhdCBtb250aCA2IGFuZCA4MSUgYXQgbW9udGggMTgsIGlmIGVuZ2luZWVyIHJldmlldyBmYWxscyBmcm9tIDIwIGhvdXJzIHRvIDUgfAp8IE1vbnRoIDE4IHRhcmdldCB8IDEyIGN1c3RvbWVycyBhbmQgMjQgY2hhbmdlcyBhIG1vbnRoLCBhYm91dCAkMS40TSBhIHllYXIgfAp8IFRlYW0gcGF5IHwgQWJvdXQgJDEuN00gb3ZlciAxOCBtb250aHMsIGJlZm9yZSB0b29scywgc2FtcGxlIGJvYXJkcyBhbmQgc2FsZXMgY29zdHMgfAoKKipXaGF0IGNvdWxkIGJlIHdyb25nKioKCi0gKipEZW1hbmQgaXMgdGhlIGJpZ2dlc3QgdW5rbm93bi4qKiBUaGUgcGxhbiBhc3N1bWVzIGFuIGVxdWlwbWVudCBtYWtlciBuZWVkcyBhYm91dCBvbmUgc3dhcCBhIG1vbnRoLiBXZSBmb3VuZCBubyBkYXRhIG9uIHRoYXQsIHNvIHRoZSBmaXJzdCAzMCBkYXlzIGFyZSAyMCBjdXN0b21lciBjYWxscyBhbmQgZml2ZSBzd2FwcyBkb25lIGJ5IGhhbmQuCi0gKipSZWRvIGNvc3RzIGNvdWxkIGJyZWFrIHRoZSBwcmljaW5nLioqIFdlIGFzc3VtZWQgJDQsNzUwIHBlciByZWRvLiBBdCB0aGUgJDQ0LDAwMCBpbiBhIDIwMTggc3VydmV5LCBlYWNoIG1vbnRoLTYgY2hhbmdlIHdvdWxkIGxvc2UgYWJvdXQgJDIsNzAwLgotICoqUHJpY2VzLCBzY29yZXMsIGN1c3RvbWVyIG9yZGVyLCBtYXJrZXQgc2l6ZSBhbmQgcGxhbiB0YXJnZXRzIGFyZSBvdXIgZXN0aW1hdGVzLioqIE5vbmUgaGFzIGJlZW4gdGVzdGVkIHdpdGggYnV5ZXJzLgotICoqVHdvIGZpZ3VyZXMgY29tZSBmcm9tIHNlYXJjaCBzdW1tYXJpZXMgb2YgdmVuZG9yIHBhZ2VzOioqIDYyMSw5MDkgcGFydHMgZGlzY29udGludWVkIGluIDIwMjUsIGFuZCB0aHJlZSB3ZWVrcyBvZiBlbmdpbmVlcmluZyB0aW1lIHBlciBmb3JjZWQgcmVkZXNpZ24uCgojIyBUaGUgc2xpZGVzCgohW1NsaWRlIDE6IFdoeSB0aGVyZSBpcyBubyBDb2duaXRpb24gZm9yIGhhcmR3YXJlXShhc3NldHMvaGFyZHdhcmUtY29nbml0aW9uLzAxLWNvdmVyLnBuZykKCiFbU2xpZGUgMjogU3RhcnQgYnkgcmVwbGFjaW5nIGRpc2NvbnRpbnVlZCBwYXJ0cyBvbiBib2FyZHMsIHBhaWQgcGVyIGFjY2VwdGVkIGNoYW5nZV0oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8wMi1zdW1tYXJ5LnBuZykKCiMjIyBXaHkgaXQgaXMgbWlzc2luZywgYW5kIHdoYXQgd291bGQgbmVlZCB0byBiZSB0cnVlCgohW1NsaWRlIDM6IEZvdXIgZ2FwcyBleHBsYWluIHRoZSBhYnNlbmNlLCBhbmQgdGhlIGZpcnN0IG9uZSBkcml2ZXMgdGhlIHJlc3RdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMDMtZ2Fwcy5wbmcpCgohW1NsaWRlIDQ6IFRoZSBzYW1lIGFnZW50cyBmYWxsIHNoYXJwbHkgb24gaGFyZHdhcmUgY29kZSwgdGhlbiByZWNvdmVyIG9uY2UgdGhleSBjYW4gc2VlIGEgdGVzdCByZXN1bHRdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMDQtZHJvcC5wbmcpCgohW1NsaWRlIDU6IEFnZW50cyBkZXNpZ24gbWFjaGluZXMgdGhhdCB3b3JrIG9uIHNjcmVlbiBidXQgb2Z0ZW4gY2Fu4oCZdCBiZSBwdXQgdG9nZXRoZXJdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMDUtYXNzZW1ibGllcy5wbmcpCgohW1NsaWRlIDY6IFNpeCB0aGluZ3Mgd291bGQgbmVlZCB0byBiZSB0cnVlLCBhbmQgbm9uZSBpcyBmdWxseSB0cnVlIHlldF0oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8wNi1jb25kaXRpb25zLnBuZykKCiMjIyBXaGVyZSB0byBzdGFydCBhbmQgd2hhdCB0byBzZWxsCgohW1NsaWRlIDc6IENoaXAgdmVyaWZpY2F0aW9uLCBjaXJjdWl0IGJvYXJkcyBhbmQgbWFjaGluZWQgcGFydHMgY29tZSBvdXQgb24gdG9wXShhc3NldHMvaGFyZHdhcmUtY29nbml0aW9uLzA3LXJhbmtpbmcucG5nKQoKIVtTbGlkZSA4OiBTd2FwIGEgcGFydCBmaXJzdCwgYmVjYXVzZSB0aGUgd29ya2luZyBib2FyZCBpcyB0aGUgYW5zd2VyIGtleV0oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8wOC13ZWRnZS5wbmcpCgohW1NsaWRlIDk6IFZlcnNpb24gb25lOiBmcm9tIGEgZGlzY29udGludWVkIHBhcnQgdG8gYW4gYXBwcm92ZWQgY2hhbmdlXShhc3NldHMvaGFyZHdhcmUtY29nbml0aW9uLzA5LXByb2R1Y3QucG5nKQoKIVtTbGlkZSAxMDogRml4IGZhbHNlIGFsYXJtcyBmaXJzdDogQUkgcmV2aWV3ZXJzIHJlamVjdCB0b28gbXVjaCBnb29kIHdvcmtdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMTAtdHJ1c3QucG5nKQoKIyMjIEZpcnN0IGN1c3RvbWVycywgcHJpY2luZyBhbmQgcGxhbgoKIVtTbGlkZSAxMTogU2VsbCBmaXJzdCB0byBtYWtlcnMgb2YgbG9uZy1saXZlZCBlcXVpcG1lbnQgd2l0aCBzbWFsbCBib2FyZCB0ZWFtc10oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8xMS1jdXN0b21lcnMucG5nKQoKIVtTbGlkZSAxMjogQXQgJDUsMDAwIGEgY2hhbmdlLCB0aGUgYnVzaW5lc3Mgd29ya3Mgb25seSBpZiByZXZpZXcgaG91cnMgZmFsbF0oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8xMi1wcmljaW5nLnBuZykKCiFbU2xpZGUgMTM6IFRoZSAxOC1tb250aCBwbGFuOiBwcm92ZSB0aGUgY2hlY2tlciwgZ2V0IHBhaWQsIHJlcGVhdCBpdCwgdGhlbiB3aWRlbl0oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8xMy1wbGFuLnBuZykKCiFbU2xpZGUgMTQ6IFRoZSBmaXJzdCAzMCBkYXlzIHRlc3QgZGVtYW5kIGJlZm9yZSBidWlsZGluZyBtdWNoIHNvZnR3YXJlXShhc3NldHMvaGFyZHdhcmUtY29nbml0aW9uLzE0LW1vbnRoMS5wbmcpCgojIyMgT3RoZXIgbm90ZXMKCiFbU2xpZGUgMTU6IE90aGVyIG5vdGVzOiB3aGF0IGNvdWxkIGJyZWFrIHRoaXMsIGFuZCBob3cgZWFybHkgd2Ugd291bGQga25vd10oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8xNS1ub3Rlcy5wbmcpCgojIyMgQmFja3VwCgohW1NsaWRlIDE2OiAxLiBDaGlwIHZlcmlmaWNhdGlvbjogdGhlIHdvcmsgaXMgY29kZSwgYW5kIHJlc3VsdHMgYXJlIGdldHRpbmcgd29yc2VdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMTYtY2hpcHMucG5nKQoKIVtTbGlkZSAxNzogMi4gQ2lyY3VpdCBib2FyZHM6IGFnZW50cyByb3V0ZSBzbWFsbCBib2FyZHMgd2VsbCwgbGFyZ2VyIG9uZXMgYXJlIG9wZW5dKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMTctYm9hcmRzLnBuZykKCiFbU2xpZGUgMTg6IDMuIE1hY2hpbmVkIHBhcnRzOiBzaW5nbGUgcGFydHMgYXJlIHdpdGhpbiByZWFjaCwgc28gc3RhcnQgdGhlcmUgYW5kIHN0b3AgYmVmb3JlIGFzc2VtYmxpZXNdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMTgtcGFydHMucG5nKQoKIVtTbGlkZSAxOTogRWFjaCBwaHlzaWNhbCByZXRyeSBjb3N0cyBkYXlzIHRvIG1vbnRocywgc28gYW4gYWdlbnQgZ2V0cyBmZXcgY2hhbmNlcyB0byBsZWFybiBmcm9tIGEgbWlzdGFrZV0oYXNzZXRzL2hhcmR3YXJlLWNvZ25pdGlvbi8xOS1yZXRyaWVzLnBuZykKCiFbU2xpZGUgMjA6IFRoZSB0aHJlZSBhcmVhcyBhZGQgdXAgdG8gYWJvdXQgJDIuNkIgYSB5ZWFyIGluIHRoZSBVUywgYmVmb3JlIGNvdW50aW5nIGF2b2lkZWQgcmVidWlsZHNdKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMjAtc2l6aW5nLnBuZykKCiFbU2xpZGUgMjE6IFNvdXJjZXMsIGFuZCBob3cgbXVjaCB3ZWlnaHQgZWFjaCBjYW4gY2FycnldKGFzc2V0cy9oYXJkd2FyZS1jb2duaXRpb24vMjEtc291cmNlcy5wbmcpCgojIyBTb3VyY2VzCgpSZXNlYXJjaCBkb25lIG9uIERlY2VtYmVyIDI4LCAyMDI2LgoKfCBUb3BpYyB8IFNvdXJjZXMgfCBRdWFsaXR5IHwKfCAtLS0gfCAtLS0gfCAtLS0gfAp8IEFnZW50IGJlbmNobWFya3MgfCBbUGhvZW5peC1iZW5jaF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MDUuMTUyMjYpLCBbV2F0Y2hZb3VyU1RFUF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MTIuMjYzNjcpLCBbQ0FEQWdlbnRCZW5jaF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MTIuMDYwMTUpLCBbUENCUm91dGVBZ2VudF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MTEuMDgxNzUpLCBbVUNBZ2VudF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MDMuMjU3NjgpIHwgUmVzZWFyY2ggcGFwZXJzOyBtb3N0IGFyZSBwcmVwcmludHMgfAp8IENoaXAgcHJvamVjdHMgfCBbU2llbWVucyBhbmQgV2lsc29uIDIwMjZdKGh0dHBzOi8vYmxvZ3Muc3cuc2llbWVucy5jb20vdmVyaWZpY2F0aW9uaG9yaXpvbnMvMjAyNi8wOS8wOC90aGUtMjAyNi1mdW5jdGlvbmFsLXZlcmlmaWNhdGlvbi1zdHVkeS8pLCBbMjAyNCByZXBvcnRdKGh0dHBzOi8vdmVyaWZpY2F0aW9uYWNhZGVteS5jb20vdG9waWNzL3BsYW5uaW5nLW1lYXN1cmVtZW50LWFuZC1hbmFseXNpcy93cmctaW5kdXN0cnktZGF0YS1hbmQtdHJlbmRzLzIwMjQtc2llbWVucy1lZGEtYW5kLXdpbHNvbi1yZXNlYXJjaC1ncm91cC1pYy1hc2ljLWZ1bmN0aW9uYWwtdmVyaWZpY2F0aW9uLXRyZW5kLXJlcG9ydC8pLCBbU2VtaWNvbmR1Y3RvciBFbmdpbmVlcmluZ10oaHR0cHM6Ly9zZW1pZW5naW5lZXJpbmcuY29tL2ZpcnN0LXRpbWUtc2lsaWNvbi1zdWNjZXNzLXBsdW1tZXRzLykgfCBMYXJnZSBzdXJ2ZXksIHJ1biBieSBhIHRvb2wgdmVuZG9yIHwKfCBKb2JzLCBwYXkgYW5kIHRvb2wgc3BlbmQgfCBbQkxTIGVsZWN0cmljYWxdKGh0dHBzOi8vd3d3LmJscy5nb3Yvb29oL2FyY2hpdGVjdHVyZS1hbmQtZW5naW5lZXJpbmcvZWxlY3RyaWNhbC1hbmQtZWxlY3Ryb25pY3MtZW5naW5lZXJzLmh0bSksIFtCTFMgbWVjaGFuaWNhbF0oaHR0cHM6Ly93d3cuYmxzLmdvdi9vb2gvYXJjaGl0ZWN0dXJlLWFuZC1lbmdpbmVlcmluZy9tZWNoYW5pY2FsLWVuZ2luZWVycy5odG0pLCBbRVNEIEFsbGlhbmNlIFEyIDIwMjZdKGh0dHBzOi8vd3d3LnBybmV3c3dpcmUuY28udWsvbmV3cy1yZWxlYXNlcy9lbGVjdHJvbmljLXN5c3RlbS1kZXNpZ24taW5kdXN0cnktcG9zdHMtNS03LWJpbGxpb24taW4tcmV2ZW51ZS1pbi1xMi0yMDI2LS1lc2QtYWxsaWFuY2UtcmVwb3J0cy0zMDI5MTIxNjAuaHRtbCkgfCBPZmZpY2lhbCBzdGF0aXN0aWNzIGFuZCB0cmFkZSBib2R5IHwKfCBQYXJ0IHN3YXBzLCByZXZpZXcgYW5kIHByaWNpbmcgfCBbWjJEYXRhXShodHRwczovL3d3dy56MmRhdGEuY29tL2luc2lnaHRzL2NvbXBvbmVudHMtYXJlLWdvaW5nLWVvbC13aXRob3V0LXByb2R1Y3QtY2hhbmdlLW5vdGlmaWNhdGlvbnMtYXQtYWxhcm1pbmctcmF0ZXMvKSwgW0hXRS1CZW5jaF0oaHR0cHM6Ly9hcnhpdi5vcmcvYWJzLzI2MDMuMTgxMDIpLCBbUlRMUmV2aWV3QmVuY2hdKGh0dHBzOi8vYXJ4aXYub3JnL2Ficy8yNjExLjIxNjc4KSwgW1BDQlNpZ25vZmZdKGh0dHBzOi8vcGNic2lnbm9mZi5jb20vKSwgW05leHRQQ0JdKGh0dHBzOi8vd3d3Lm5leHRwY2IuY29tL2Jsb2cvbmV4dHBjYi1haS1zY2hlbWF0aWMtdmFsaWRhdG9yLWludHJvKSwgW0FjY3VyaXNdKGh0dHBzOi8vYWNjdXJpc3RlY2guY29tL2Jsb2cvYmxvZy1wY2ItcmVkZXNpZ24tY29tcG9uZW50LXNob3J0YWdlLWNvc3QvKSwgW1JhcGlkIENpcmN1aXRyeV0oaHR0cHM6Ly93d3cucmFwaWRjaXJjdWl0cnkuY29tL3Jlc291cmNlcy9wY2ItZGVzaWduLWNvc3QtZ3VpZGUpLCBbTnViYW5rIHN0b3J5XShodHRwczovL2RldmluLmFpL2N1c3RvbWVycy9udWJhbmspIHwgVHdvIHBhcGVyczsgdGhlIHJlc3QgYXJlIHZlbmRvcnMsIHNvbWUgcmVhZCBvbmx5IGFzIHNlYXJjaCBzdW1tYXJpZXMgfAp8IFJlZG8gY29zdCwgYm9hcmRzLCBtYWNoaW5pbmcgfCBbQ2Fkc3Ryb21dKGh0dHBzOi8vd3d3LmNhZHN0cm9tLmlvL3Jlc291cmNlcy90aGUtaGlkZGVuLWNvc3Qtb2YtcGNiLXJlc3BpbnMtd2h5LTkwLW9mLWZpcnN0LXByb3RvdHlwZXMtZmFpbCksIFtJZG8gU3R1ZGlvXShodHRwczovL2lkb3N0dWRpby5haS9pbnNpZ2h0LzIwMjYtMTAtMDctY2FsY3VsYXRpbmctdGhlLXRydWUtY29zdC1vZi1hLWhhcmR3YXJlLXJlc3BpbiksIFtRdWlsdGVyXShodHRwczovL3d3dy5xdWlsdGVyLmFpL2Jsb2cvdGhlLWZhc3Rlc3QtcGNiLXR1cm5hcm91bmQtaW4tMjAyNi1mcm9tLWlkZWEtdG8tZmFiLWluLWhvdXJzLXdpdGgtYWkpLCBbNS1BeGlzLm9yZ10oaHR0cHM6Ly81LWF4aXMub3JnLzUtU2lkZWQtQ05DLU1hY2hpbmluZy9haS01LWF4aXMtcHJvZ3JhbW1pbmcvKSB8IFZlbmRvciBzb3VyY2VzOyB3ZWFrZXN0IGV2aWRlbmNlIGhlcmUgfAo=</script>
+<script>
+  (function () {
+    var src = document.getElementById('memo-src');
+    var raw = '';
+    try {
+      var bin = atob((src.textContent || '').replace(/\s+/g, ''));
+      var bytes = new Uint8Array(bin.length);
+      for (var k = 0; k < bin.length; k++) { bytes[k] = bin.charCodeAt(k); }
+      raw = new TextDecoder('utf-8').decode(bytes);
+    } catch (e) { raw = ''; }
+    var name = document.body.getAttribute('data-slug') + '.md';
+
+    var copy = document.getElementById('btn-copy');
+    copy.addEventListener('click', function () {
+      var done = function () {
+        copy.textContent = 'Copied';
+        copy.classList.add('done');
+        setTimeout(function () {
+          copy.textContent = 'Copy for agents';
+          copy.classList.remove('done');
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(raw).then(done, fallback);
+      } else {
+        fallback();
+      }
+      function fallback() {
+        var ta = document.createElement('textarea');
+        ta.value = raw;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); done(); } catch (e) { /* no-op */ }
+        document.body.removeChild(ta);
+      }
+    });
+
+    var dl = document.getElementById('btn-download');
+
+    function flash(label) {
+      var was = dl.textContent;
+      dl.textContent = label;
+      dl.classList.add('done');
+      setTimeout(function () {
+        dl.textContent = was;
+        dl.classList.remove('done');
+      }, 1600);
+    }
+
+    function blobSave() {
+      var blob = new Blob([raw], { type: 'text/markdown;charset=utf-8' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 2000);
+    }
+
+    dl.addEventListener('click', function () {
+      // On claude.ai the host mediates saves; on GitHub Pages a blob link works.
+      if (window.claude && typeof window.claude.use === 'function') {
+        window.claude.use('downloads').then(function (d) {
+          if (!d) { blobSave(); return; }
+          d.save({ filename: name, data: raw }).then(
+            function () { flash('Saved'); },
+            function (e) { if (!e || e.code !== 'declined') { blobSave(); } }
+          );
+        }, blobSave);
+        return;
+      }
+      blobSave();
+    });
+  })();
+</script>
+</body>
+</html>

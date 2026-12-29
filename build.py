@@ -39,6 +39,7 @@ MEMOS = [
     ("formula-1", "Formula 1"),
     # Ideas
     ("agents-jukebox", "Agents are still waiting for their jukebox"),
+    ("hardware-cognition", "Why there is no Cognition for hardware"),
     # Diligence
     ("trainloop", "TrainLoop"),
     ("supercell-explorer", "Supercell Explorer"),

@@ -23,6 +23,10 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 - [Agents are still waiting for their jukebox](memos/agents-jukebox.md): what the first 25 years of the phonograph say about AI, and where the comparison fails. The 1878 tinfoil shows, Edison's wrong guess about dictation, the 1889 nickel slot in a San Francisco saloon, and a five-row table of what holds and what breaks, with two diagrams and original snippets. December 2026.
 
+## Startup ideas
+
+- [Why there is no Cognition for hardware](memos/hardware-cognition.md): a founder memo with all 21 slides. Agents can draft hardware but can't prove it works. What would need to be true, the three areas to go first (chip verification, circuit boards, machined parts), and an 18-month plan that starts with swapping discontinued parts on circuit boards. December 2026.
+
 ## Podcast one-pagers
 
 - [Summary of What to Build in 2027](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.html): Dalton Caldwell, a YC partner for 25 batches, on one page, with animated drawings. One main idea (build where it's still hard), five takeaways with the stories behind them, and three insights, including Sam Altman's test for founders, PostHog's 20 pivots and Paul Buchheit's road to Google. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/what-to-build-2027.pdf). December 2026.
