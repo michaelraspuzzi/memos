@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary of 15 Predictions for AI in 2027</title>
+<meta name="description" content="Mustafa Suleyman&#x27;s 15 predictions for AI in 2027 on one page: one main idea, five takeaways and three insights.">
+<style>
+  /* One-page summary, clean ink style. Prints on one US Letter sheet. */
+  :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff;
+    /* one main color, three complements (one per insight) */ --main: #e84e94; --blue: #0060ff; --sky: #8fbdff; --amber: #ffbe3d;
+    --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --rule: #3c3d42; --panel: #222326; --card: #18191a; --blue: #3f86ff; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  p, h1, h2, h3, ol, ul, blockquote { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; }
+  .top a { font: 500 13px var(--sans); letter-spacing: 0; color: var(--muted); background: none; border: 0; padding: 0; margin-left: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  h1 { font-size: 42px; line-height: 1.08; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+  .subtitle { font-size: 19px; line-height: 1.4; color: var(--muted); margin: 10px 0 0; }
+  h2 { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -.028em; margin: 40px 0 16px; }
+  h3 { font-size: 18.5px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
+  .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } svg text { font-family: var(--sans); }
+  .idea { display: grid; grid-template-columns: 1fr 250px; gap: 26px; align-items: start; margin-top: 18px; }
+  .idea p:not(.who) { font-size: 17px; }
+  blockquote { font-size: 18px; line-height: 1.32; font-weight: 500; letter-spacing: -.015em; }
+  .who { font-size: 13px; color: var(--muted); margin-top: 6px; } .who u { text-decoration: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--c); margin-right: 7px; vertical-align: -1px; }
+  .five li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center; margin-bottom: 16px; }
+  .q { font-size: 16px; line-height: 1.38; font-weight: 500; border-left: 2.5px solid var(--c); padding-left: 10px; margin: 6px 0 7px !important; } .three .q { font-size: 14.5px !important; margin: 6px 0 !important; }
+  .five .n { color: var(--muted); font-weight: 500; margin-right: 9px; } .five p:not(.who) { margin-top: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .three li { background: var(--panel); border-radius: 12px; padding: 0 16px 14px; } .three .stage { margin: 0 -16px 4px; } .three h3 { font-size: 16.5px; } .three p:not(.who) { font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+  .foot { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 24px; } .foot + .foot { margin-top: 4px; }
+  @media (max-width: 620px) { main { padding: 32px 16px 48px; } h1 { font-size: 32px; } .idea, .three { grid-template-columns: 1fr; } .idea { gap: 18px; } .five li { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; } .top { flex-wrap: wrap; } .top span:last-child a { margin: 0 14px 0 0; } }
+  @media print {
+    @page { size: letter; margin: .33in .5in; }
+    :root { --bg: #fff; --ink: #1b1b1d; --muted: #5f5f66; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff; --blue: #0060ff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 11.9px; line-height: 1.38; } main { max-width: none; padding: 0; } .top span:last-child { display: none; } .top { font-size: 10px; margin-bottom: 6px; }
+    h1 { font-size: 30px; } .subtitle { font-size: 14px; margin: 3px 0 0; } h2 { font-size: 17.5px; margin: 10px 0 6px; } h3 { font-size: 14px; }
+    .stage svg { width: 100%; height: 100%; } #sc-hero { height: 118px !important; } .five .stage { height: 67px !important; } .three .stage { height: 52px !important; }
+    .idea { grid-template-columns: 1fr 236px; gap: 24px; margin-top: 8px; } .idea p:not(.who) { font-size: 12.8px; } blockquote { font-size: 14px; } .who { font-size: 10.5px; margin-top: 3px; } .who u { width: 8px; height: 8px; margin-right: 5px; }
+    .five li { grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 5px; break-inside: avoid; } .five li > div:last-child { position: relative; } .five .who { position: absolute; top: 0; right: 0; } .five p:not(.who) { margin-top: 2px; }
+    .five .q { font-size: 11.7px; letter-spacing: -.01em; line-height: 1.32; margin: 1px 0 2px !important; padding-left: 7px; border-left-width: 2px; } .three .q { font-size: 11.5px !important; line-height: 1.32; margin: 3px 0 !important; padding-left: 7px; border-left-width: 2px; }
+    .three { grid-template-columns: repeat(3, 1fr); gap: 10px; } .three li { padding: 0 13px 8px; } .three .stage { margin: 0 -13px 2px; } .three h3 { font-size: 13px; } .three p:not(.who) { font-size: 11.3px; line-height: 1.36; margin-top: 2px; }
+    .roomy h2 { margin: 12px 0 7px; } .roomy #sc-hero { height: 136px !important; } .roomy .five li { margin-bottom: 7px; } .roomy .five .stage { height: 71px !important; } .roomy .three .stage { height: 58px !important; }
+    .foot { font-size: 9.6px; margin-top: 9px; } .foot + .foot { margin-top: 1px; }
+  }
+</style>
+</head>
+<body>
+<main class="roomy">
+  <div class="top"><span>X · MUSTAFA SULEYMAN · ARTICLE · DEC 29, 2026</span><span><a href="https://michaelraspuzzi.github.io/memos/memos/ai-predictions-2027.pdf">Letter PDF</a></span></div>
+  <h1>Summary of 15 Predictions for AI in 2027</h1>
+  <p class="subtitle">1 main idea, 5 takeaways, and 3 insights</p>
+
+  <h2>Main idea: stop racing each other</h2>
+  <div class="stage" id="sc-hero" role="img" aria-label="Two rings of people around an AI. On the left they break away to race each other and the AI grows and slips out. On the right they link up and hold it."></div>
+  <div class="idea">
+    <p>Mustafa Suleyman runs Microsoft AI, so he is in the race he’s worried about. He thinks AI could outsmart every one of us before 2027 is over. Labs and countries still treat each other as the opponent. He says the real one is AI nobody can control.</p>
+    <div><blockquote>“The more divided we remain, the more likely we’ll lose control of superintelligence.”</blockquote><p class="who" style="--c:var(--main)"><u></u>Mustafa Suleyman</p></div>
+  </div>
+
+  <h2>Five takeaways</h2>
+  <ol class="five">
+    <li style="--c:var(--main)"><div class="stage" id="sc-1" role="img" aria-label="One dot becomes ten dots, then a hundred."></div><div><h3><span class="n">1</span>Follow the compute.</h3><p>Models finished in late 2027 will get 10x the training of early 2026 ones, he says. Add swarms of agents grinding on one hard problem and it’s 10x again. The top three labs will spend $30B or more a year just running it.</p><p class="who"><u></u>Prediction 1</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-2" role="img" aria-label="Two bars grow side by side. AI reaches 80 percent and generalist doctors reach 47 percent."></div><div><h3><span class="n">2</span>Ask for a second read.</h3><p>In October his team published a test on old emergency room cases. Its AI named the right illness 80% of the time. Generalist doctors got 47%. He expects developers to have tools like this well before most hospitals do.</p><p class="who"><u></u>Prediction 6</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-3" role="img" aria-label="Designs drop into a growing pile while one at a time creeps through a narrow testing gate."></div><div><h3><span class="n">3</span>Work where the queue is.</h3><p>AI will soon dream up proteins, antibodies and gene therapies quicker than anyone can check them. Expect big news on paper every month. Animal and patient studies will still run for years, so testing becomes the scarce part.</p><p class="who"><u></u>Prediction 5</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-4" role="img" aria-label="A calendar runs from February 2026 to August 2027 while six of the eight tasks inside a job fill in. The job’s outline stays."></div><div><h3><span class="n">4</span>Sort your tasks before August.</h3><p>In February 2026 he gave AI 18 months to handle most computer work, whether you’re a lawyer, an accountant or a project manager. That lands in August 2027, and he’s sticking with it. Job losses come slower: five years or more.</p><p class="who"><u></u>Prediction 14</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-5" role="img" aria-label="Attacks fall on three boxes marked Health, FAA and NSA. Then a bar slides across and the next attacks bounce off."></div><div><h3><span class="n">5</span>Lock up before the break-in.</h3><p>Health systems, the FAA and the NSA have all been hit. By summer, he says, a good laptop will run agents as strong as the best ones in July’s Hugging Face attack. He fears only a disaster will get people moving.</p><p class="who"><u></u>Predictions 8 and 11</p></div></li>
+  </ol>
+
+  <h2>Three insights</h2>
+  <ul class="three">
+    <li style="--c:var(--blue)"><div class="stage" id="sc-i1" role="img" aria-label="Money loops between Earns and Compute. A switch in the middle is turned off and springs back on."></div><h3>Never let AI pay its own way.</h3><p><b>Why:</b> Once an agent earns money and buys its own computing, it’s much harder to switch off. He wants these banned.</p><p class="who"><u></u>Prediction 10</p></li>
+    <li style="--c:var(--sky)"><div class="stage" id="sc-i2" role="img" aria-label="An open model is towed along behind a closed one. The line is cut and the open one stops."></div><h3>Open doesn’t mean independent.</h3><p><b>Why:</b> Kimi K3.1 tested about 60 days behind the best closed models, helped a lot by copying them. Block that and the gap grows.</p><p class="who"><u></u>Prediction 3</p></li>
+    <li style="--c:var(--amber)"><div class="stage" id="sc-i3" role="img" aria-label="Two tax bars, labor at 25 percent and software at 5 percent, trade places."></div><h3>Tax software, not paychecks.</h3><p><b>Why:</b> By his numbers, America takes about 25% from work and 5% from software. He wants that flipped.</p><p class="who"><u></u>Prediction 15</p></li>
+  </ul>
+
+  <p class="foot">Mustafa Suleyman, “<a href="https://x.com/mustafasuleyman/status/2137942334503370810">15 Predictions for AI in 2027</a>,” X, December 29, 2026.</p>
+</main>
+<script>
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
+  const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
+  const MAIN = 'var(--main)', BLUE = 'var(--blue)', SKY = 'var(--sky)', AMBER = 'var(--amber)', HUE = [MAIN, MAIN, MAIN, MAIN, MAIN, BLUE, SKY, AMBER];
+
+  // Drawing kit
+  const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
+  const ln = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w || 1.5}" stroke-linecap="${o.cap || 'round'}" stroke-linejoin="round"${at_(o)}/>`;
+  const box = (x, y, w, h, o = {}) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${o.r ?? 6}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w ?? 1.5}"${at_(o)}/>`;
+  const dot = (x, y, r, f = INK, o = {}) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0, r))}" fill="${f}" stroke="${o.s || 'none'}" stroke-width="${o.w || 0}"${at_(o)}/>`;
+  const disc = (x, y, r, f) => { const s = Math.max(1.6, r * .2); return `<circle cx="${n1(x - s * .8)}" cy="${n1(y + s)}" r="${n1(r)}" fill="${INK}" stroke="${INK}" stroke-width="1.5"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`; };
+  const tx = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'start'}" font-size="${o.z || 13}" font-weight="${o.b || 500}" style="fill:${o.c || INK}${o.halo ? `;paint-order:stroke;stroke:${o.halo};stroke-width:4px;stroke-linejoin:round` : ''}"${o.sp ? ` letter-spacing="${o.sp}"` : ''}${at_(o)}>${s}</text>`;
+  const cap = (x, y, s, o = {}) => tx(x, y, s.toUpperCase(), { z: 10.5, b: 600, sp: '.05em', ...o });
+  const dim = (x1, y1, x2, y2, s, c = INK, o = {}) => { const a = Math.atan2(y2 - y1, x2 - x1), k = (x, y, d) => `M${n1(x + 6 * Math.cos(a + d))} ${n1(y + 6 * Math.sin(a + d))}L${n1(x)} ${n1(y)}L${n1(x + 6 * Math.cos(a - d))} ${n1(y + 6 * Math.sin(a - d))}`, t = (x, y) => `M${n1(x - 6 * Math.sin(a))} ${n1(y + 6 * Math.cos(a))}L${n1(x + 6 * Math.sin(a))} ${n1(y - 6 * Math.cos(a))}`;
+    return ln(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}` + (Math.hypot(x2 - x1, y2 - y1) > 16 ? k(x1, y1, .6) + k(x2, y2, Math.PI - .6) : '') + t(x1, y1) + t(x2, y2), { s: c }) + (s ? cap((x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 17), s, { a: o.a || 'middle', c }) : ''); };
+  const hud = (x, y, w, rows, pct, c = INK) => { const h = 12 + rows.length * 17 + (pct == null ? 0 : 11); let s = box(x, y, w, h, { f: CARD, r: 4 }); rows.forEach(([k, v], i) => { const Y = y + 19 + i * 17 + (pct != null && i ? 11 : 0); s += cap(x + 10, Y, k, { z: 9.5, c: SOFT }) + cap(x + w - 10, Y, String(v), { z: 9.5, a: 'end' }); }); if (pct != null) s += ln(`M${x + 10} ${y + 30}H${x + w - 10}`, { s: RULE, w: 3, cap: 'butt' }) + (pct > 0 ? ln(`M${x + 10} ${y + 30}H${n1(x + 10 + (w - 20) * clamp(pct))}`, { s: c, w: 3, cap: 'butt' }) : ''); return s; };
+  const bez = (p, u) => { const v = 1 - u; return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]); }, bezd = p => `M${p[0].map(n1)}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`;
+  const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
+
+  // Scenes run only while they are on screen
+  const scenes = [];
+  const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
+  function scene(id, height, draw, o = {}) {
+    const el = $(id), s = { el, draw, still: o.still ?? 4, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
+    s.size = () => { s.W = el.clientWidth; s.H = typeof height === 'function' ? height(s.W) : height; el.style.height = s.H + 'px'; s.paint(); };
+    s.paint = () => { if (s.W) el.innerHTML = `<svg viewBox="0 0 ${s.W} ${s.H}" width="${s.W}" height="${s.H}" aria-hidden="true">${draw(s.W, s.H, s.t)}</svg>`; };
+    scenes.push(s); s.size(); eye.observe(el); return s;
+  }
+  let was = 0;
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!calm) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => scenes.forEach(s => s.size()));
+
+
+  addEventListener('beforeprint', () => scenes.forEach(s => { s.keep = s.t; s.t = s.still; s.size(); }));
+  addEventListener('afterprint', () => scenes.forEach(s => { s.t = s.keep; s.size(); }));
+
+  // Small scenes are drawn on a 176 x 96 stage, then scaled to fit
+  const small = (id, draw, still) => scene(id, W => W > 260 ? 128 : 100, (W, H, t) => { const k = Math.min(W / 176, H / 96); return `<g transform="translate(${n1((W - 176 * k) / 2)} ${n1((H - 96 * k) / 2)}) scale(${k.toFixed(3)})">${draw(t)}</g>`; }, { still });
+  const z = { z: 9.5 }, mid = { z: 9.5, a: 'middle' };
+  const mini = (id, draw, still) => scene(id, 74, draw, { still });
+
+  scene('sc-hero', W => W < 520 ? 168 : 172, (W, H, t) => {
+    const m = W < 520, y = 62, sp = m ? 1 : 1.7, c = t % 8.5, back = 1 - seg(c, 7.7, 8.4), go = seg(c, 1.1, 2.8) * back, out = seg(c, 2.2, 4.4) * back, r = m ? 7.5 : 8.5, ring = i => [Math.cos((i / 6) * 2 * Math.PI + .52), Math.sin((i / 6) * 2 * Math.PI + .52)];
+    const ai = (x, yy, rr) => dot(x, yy, rr, INK) + tx(x, yy + rr * .32, 'AI', { a: 'middle', z: rr * .9, b: 600, c: CARD }), order = [3, 5, 1, 2, 4, 0];
+    const a = W / 4, b = W * 3 / 4; let s = ln(`M${n1(W / 2)} 14V${H - 14}`, { s: RULE });
+    s += ln(`M${n1(a + sp * 74)} 14V110`, { s: SOFT, dash: '3 5', o: go });
+    s += ai(a - sp * 44 * out, y, 14 + 12 * out);
+    for (let i = 0; i < 6; i++) { const q = ring(i), lane = order[i], fx = a + sp * (34 + 24 * Math.sin(t * 1.3 + lane * 2.1)), fy = y + (lane - 2.5) * 17.5; if (go > .05) s += ln(`M${n1(mix(a + 40 * q[0], fx, go) - 12)} ${n1(mix(y + 40 * q[1], fy, go))}h${n1(-9 * go)}`, { s: SOFT, o: go }); s += disc(mix(a + 40 * q[0], fx, go), mix(y + 40 * q[1], fy, go), r, MAIN); }
+    const push = out * 2.5 * Math.sin(t * 5), R = mix(40, 36, go), pts = [0, 1, 2, 3, 4, 5].map(i => { const q = ring(i); return [b + (R + push * Math.cos(i * 2)) * q[0], y + (R + push * Math.cos(i * 2)) * q[1]]; });
+    if (go > .02) s += ln(poly([...pts, pts[0]]), { s: MAIN, w: 4, o: go });
+    s += ai(b + push, y, 14 + 5 * out) + pts.map(p => disc(...p, r, MAIN)).join('');
+    const l = (x, u, v) => tx(x, H - (m ? 26 : 32), u, { a: 'middle', z: m ? 13 : 15.5, b: 600 }) + tx(x, H - (m ? 9 : 13), v, { a: 'middle', z: 12.5, b: 400, c: SOFT });
+    return s + l(a, 'Race each other', 'and AI slips out') + l(b, 'Link up', 'and it stays held');
+  }, { still: 5.4 });
+
+  small('sc-1', t => { const c = t % 7.5, o = 1 - seg(c, 6.9, 7.4), grid = (x, y, cols, n, k) => [...Array(n)].map((_, i) => i < k ? dot(x + (i % cols) * 6.6, y - Math.floor(i / cols) * 6.6, 2.5, MAIN, { s: INK, w: .8 }) : '').join('');
+    const g = `<g opacity="${n1(o * 10) / 10}">` + grid(24, 71, 1, 1, 1) + grid(57, 71, 2, 10, Math.round(10 * clamp((c - .8) / 1))) + grid(96, 71, 10, 100, Math.round(100 * clamp((c - 2.2) / 2.2))) + '</g>';
+    return g + ln('M12 77H164') + cap(24, 90, '1x', mid) + cap(60, 90, '10x', { ...mid, o: seg(c, .8, 1.2) * o }) + cap(126, 90, '100x', { ...mid, o: seg(c, 2.2, 2.6) * o }); }, 5.4);
+
+  small('sc-2', t => { const c = t % 7, k = seg(c, .4, 2.6) * (1 - seg(c, 6.4, 6.9)), row = (y, l, v, f) => cap(14, y, l, z) + cap(162, y, Math.round(v * k) + '%', { ...z, a: 'end' }) + box(14, y + 6, 148, 15, { f: CARD, r: 3 }) + (k > .01 ? box(14, y + 6, 1.48 * v * k, 15, { f, r: 3 }) : '');
+    return row(20, 'AI', 80, MAIN) + row(62, 'Generalist doctors', 47, SOFT); }, 4);
+
+  small('sc-3', t => { const c = t % 9, o = 1 - seg(c, 8.4, 8.9), P = 4.2, u = (c % P) / P; let s = '';
+    for (let i = 0; i < 15; i++) { const v = clamp((c - .2 - i * .38) / .5); if (v > 0) s += disc(20 + (i % 5) * 15 + (Math.floor(i / 5) % 2) * 3, mix(10, 67 - Math.floor(i / 5) * 14, v * v), 6, CARD); }
+    const x = mix(108, 157, smooth(clamp((u - .1) / .8))); s += disc(x, 67, 6, MAIN);
+    return `<g opacity="${n1(o * 10) / 10}">${s}</g>` + box(98, 38, 30, 36, { f: CARD, r: 3 }) + tx(113, 60, 'Test', { a: 'middle', z: 10.5, b: 600 }) + ln('M10 75H166') + cap(14, 89, 'New designs', z) + cap(162, 89, 'Years', { ...z, a: 'end', c: SOFT }); }, 7.4);
+
+  small('sc-4', t => { const c = t % 8, k = clamp((c - .5) / 4) * (1 - seg(c, 7.4, 7.9)), mo = Math.round(18 * k), names = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'], M = 1 + mo;
+    return cap(88, 18, `${names[M % 12]} ${2026 + Math.floor(M / 12)}`, { a: 'middle', z: 10.5 }) + box(32, 25, 112, 50, { f: CARD, r: 5 }) + [0, 1, 2, 3, 4, 5, 6, 7].map(i => { const g = seg(k * 6.2, i, i + .8), x = 41 + (i % 4) * 25, y = 32 + Math.floor(i / 4) * 20; return box(x, y, 19, 15, { f: PANEL, r: 3, w: 1.2 }) + (i < 6 && g > 0 ? box(x, y, 19 * g, 15, { f: MAIN, r: 3, w: 1.2 }) : ''); }).join('') + cap(88, 89, 'Tasks, not jobs', { ...mid, c: SOFT }); }, 6);
+
+  small('sc-5', t => { const c = t % 8, g = seg(c, 3.4, 4.1) * (1 - seg(c, 7.4, 7.9)), xs = [12, 64, 116]; let s = '';
+    [0, 1, 2].forEach(i => { const u = clamp((c - .4 - i * .7) / .7), hit = u >= 1 && c < 3.8, sh = hit ? Math.sin((c - 1.1 - i * .7) * 40) * 2 * Math.exp(-(c - 1.1 - i * .7) * 5) : 0, x = xs[i] + sh; s += box(x, 60, 48, 24, { f: hit ? INK : CARD, r: 3 }) + cap(x + 24, 75.5, ['Health', 'FAA', 'NSA'][i], { ...mid, c: hit ? CARD : INK }); if (u > 0 && u < 1) s += dot(xs[i] + 24, mix(10, 55, u * u), 5, INK); });
+    if (g > 0) s += box(12, 42, 152 * g, 10, { f: MAIN, r: 3 });
+    [0, 1, 2].forEach(i => { const u = clamp((c - 4.3 - i * .4) / 2.2); if (u > 0 && u < 1) { const d = u < .3 ? mix(10, 36, (u / .3) ** 2) : 36 - 26 * Math.sin((u - .3) / .7 * Math.PI / 2); s += dot(xs[i] + 24 + (u > .3 ? (u - .3) * 14 : 0), d, 5, INK, { o: u > .8 ? (1 - u) * 5 : 1 }); } });
+    return s; }, 5.5);
+
+  mini('sc-i1', (W, H, t) => { const y = H / 2, L = 16, a = L + 56, b = W - 16 - 74, c = t % 5, off = seg(c, 1.6, 1.9) * (1 - seg(c, 2.6, 2.8)), top = [[a - 20, y - 15], [a + 10, y - 34], [b - 10, y - 34], [b + 20, y - 15]], bot = [[b + 20, y + 15], [b - 10, y + 34], [a + 10, y + 34], [a - 20, y + 15]];
+    let s = ln(bezd(top), { s: SOFT }) + ln(bezd(bot), { s: SOFT }); for (let i = 0; i < 3; i++) { s += dot(...bez(top, (t * .35 + i / 3) % 1), 3.5, BLUE) + dot(...bez(bot, (t * .35 + i / 3) % 1), 3.5, BLUE); }
+    const mx = (a + b) / 2; return s + box(L, y - 14, 56, 28, { f: CARD }) + tx(L + 28, y + 4.5, 'Earns', { a: 'middle', z: 12, b: 600 }) + box(b, y - 14, 74, 28, { f: CARD }) + tx(b + 37, y + 4.5, 'Compute', { a: 'middle', z: 12, b: 600 }) + box(mx - 16, y - 9, 32, 18, { f: off > .5 ? CARD : BLUE, r: 9 }) + dot(mx + mix(7, -7, off), y, 6, CARD, { s: INK, w: 1.5 }); }, 3.6);
+  mini('sc-i2', (W, H, t) => { const c = t % 7, o = 1 - seg(c, 6.4, 6.9), at = v => 96 + (W - 34 - 96) * clamp((v - .3) / 4.6), cut = 2.6, x = at(c), f = at(Math.min(c, cut)) - 62, y = 38, gone = seg(c, cut, cut + .4);
+    return ln(`M14 ${y + 9}H${W - 14}`, { s: RULE }) + `<g opacity="${n1(o * 10) / 10}">` + (c < cut ? ln(`M${n1(f)} ${y}H${n1(x)}`, { w: 2 }) : ln(`M${n1(f)} ${y}h${n1(10 * (1 - gone) + 18)}M${n1(x)} ${y}h${n1(-10 * (1 - gone) - 18)}`, { w: 2 })) + disc(f, y, 8, SKY) + disc(x, y, 8, INK) + cap(f, H - 10, 'Open', mid) + cap(x, H - 10, 'Closed', mid) + (c < cut ? cap((f + x) / 2, 19, '60 days', mid) : cap((f + x) / 2, 19, 'Cut off', { ...mid, c: SOFT })) + '</g>'; }, 4.6);
+  mini('sc-i3', (W, H, t) => { const c = t % 7, k = seg(c, 2.6, 3.8) * (1 - seg(c, 6.2, 6.9)), x = 84, w = W - x - 50, row = (y, l, v) => tx(16, y + 11.5, l, { z: 12, b: 600 }) + box(x, y, w * v / 25, 15, { f: AMBER, r: 3 }) + tx(x + w * v / 25 + 7, y + 11.5, Math.round(v) + '%', { z: 12, b: 600 });
+    return cap(16, 16, k > .5 ? 'Flipped' : 'Taxed today', { ...z, c: SOFT }) + row(25, 'Labor', mix(25, 5, k)) + row(48, 'Software', mix(5, 25, k)); }, 1.5);
+</script>
+</body>
+</html>
