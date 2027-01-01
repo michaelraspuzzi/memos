@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summary of AI 10X in 2027</title>
+<meta name="description" content="Elad Gil&#x27;s AI predictions for 2027 on one page: one main idea, five takeaways and three insights.">
+<style>
+  /* One-page summary, clean ink style. Prints on one US Letter sheet. */
+  :root { --bg: #fff; --ink: #1b1b1d; --muted: #6a6a70; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff;
+    /* one main color, three complements (one per insight) */ --main: #e84e94; --blue: #0060ff; --sky: #8fbdff; --amber: #ffbe3d;
+    --sans: "Geist", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; }
+  @media (prefers-color-scheme: dark) { :root { --bg: #18191a; --ink: #f1f1f3; --muted: #a0a0a7; --rule: #3c3d42; --panel: #222326; --card: #18191a; --blue: #3f86ff; } }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 15.5px/1.5 var(--sans); font-variant-numeric: tabular-nums; }
+  main { max-width: 760px; margin: 0 auto; padding: 48px 20px 64px; }
+  p, h1, h2, h3, ol, ul, blockquote { margin: 0; padding: 0; }
+  ol, ul { list-style: none; }
+  a { color: inherit; text-decoration-color: var(--muted); text-underline-offset: 2px; }
+  .top { display: flex; justify-content: space-between; gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: .06em; color: var(--muted); margin-bottom: 14px; }
+  .top a { font: 500 13px var(--sans); letter-spacing: 0; color: var(--muted); background: none; border: 0; padding: 0; margin-left: 14px; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+  a:focus-visible { outline: 2px solid var(--main); outline-offset: 2px; }
+  h1 { font-size: 42px; line-height: 1.08; font-weight: 500; letter-spacing: -.035em; text-wrap: balance; }
+  .subtitle { font-size: 19px; line-height: 1.4; color: var(--muted); margin: 10px 0 0; }
+  h2 { font-size: 26px; line-height: 1.15; font-weight: 500; letter-spacing: -.028em; margin: 40px 0 16px; }
+  h3 { font-size: 18.5px; line-height: 1.25; font-weight: 600; letter-spacing: -.012em; }
+  .stage { background: var(--panel); border-radius: 12px; overflow: hidden; } .stage svg { display: block; } svg text { font-family: var(--sans); }
+  .idea { display: grid; grid-template-columns: 1fr 250px; gap: 26px; align-items: start; margin-top: 18px; }
+  .idea p:not(.who) { font-size: 17px; }
+  blockquote { font-size: 18px; line-height: 1.32; font-weight: 500; letter-spacing: -.015em; }
+  .who { font-size: 13px; color: var(--muted); margin-top: 6px; } .who u { text-decoration: none; display: inline-block; width: 10px; height: 10px; border-radius: 50%; border: 1.5px solid var(--ink); background: var(--c); margin-right: 7px; vertical-align: -1px; }
+  .five li { display: grid; grid-template-columns: 190px 1fr; gap: 20px; align-items: center; margin-bottom: 16px; }
+  .q { font-size: 16px; line-height: 1.38; font-weight: 500; border-left: 2.5px solid var(--c); padding-left: 10px; margin: 6px 0 7px !important; } .three .q { font-size: 14.5px !important; margin: 6px 0 !important; }
+  .five .n { color: var(--muted); font-weight: 500; margin-right: 9px; } .five p:not(.who) { margin-top: 4px; }
+  .three { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .three li { background: var(--panel); border-radius: 12px; padding: 0 16px 14px; } .three .stage { margin: 0 -16px 4px; } .three h3 { font-size: 16.5px; } .three p:not(.who) { font-size: 14.5px; line-height: 1.45; margin-top: 4px; }
+  .foot { font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 24px; } .foot + .foot { margin-top: 4px; }
+  @media (max-width: 620px) { main { padding: 32px 16px 48px; } h1 { font-size: 32px; } .idea, .three { grid-template-columns: 1fr; } .idea { gap: 18px; } .five li { grid-template-columns: 1fr; gap: 10px; margin-bottom: 28px; } .top { flex-wrap: wrap; } .top span:last-child a { margin: 0 14px 0 0; } }
+  @media print {
+    @page { size: letter; margin: .33in .5in; }
+    :root { --bg: #fff; --ink: #1b1b1d; --muted: #5f5f66; --rule: #dcdce1; --panel: #f3f3f5; --card: #fff; --blue: #0060ff; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { font-size: 11.9px; line-height: 1.38; } main { max-width: none; padding: 0; } .top span:last-child { display: none; } .top { font-size: 10px; margin-bottom: 6px; }
+    h1 { font-size: 30px; } .subtitle { font-size: 14px; margin: 3px 0 0; } h2 { font-size: 17.5px; margin: 10px 0 6px; } h3 { font-size: 14px; }
+    .stage svg { width: 100%; height: 100%; } #sc-hero { height: 118px !important; } .five .stage { height: 67px !important; } .three .stage { height: 52px !important; }
+    .idea { grid-template-columns: 1fr 236px; gap: 24px; margin-top: 8px; } .idea p:not(.who) { font-size: 12.8px; } blockquote { font-size: 14px; } .who { font-size: 10.5px; margin-top: 3px; } .who u { width: 8px; height: 8px; margin-right: 5px; }
+    .five li { grid-template-columns: 150px 1fr; gap: 16px; margin-bottom: 5px; break-inside: avoid; } .five li > div:last-child { position: relative; } .five .who { position: absolute; top: 0; right: 0; } .five p:not(.who) { margin-top: 2px; }
+    .five .q { font-size: 11.7px; letter-spacing: -.01em; line-height: 1.32; margin: 1px 0 2px !important; padding-left: 7px; border-left-width: 2px; } .three .q { font-size: 11.5px !important; line-height: 1.32; margin: 3px 0 !important; padding-left: 7px; border-left-width: 2px; }
+    .three { grid-template-columns: repeat(3, 1fr); gap: 10px; } .three li { padding: 0 13px 8px; } .three .stage { margin: 0 -13px 2px; } .three h3 { font-size: 13px; } .three p:not(.who) { font-size: 11.3px; line-height: 1.36; margin-top: 2px; }
+    .roomy h2 { margin: 12px 0 7px; } .roomy #sc-hero { height: 136px !important; } .roomy .five li { margin-bottom: 7px; } .roomy .five .stage { height: 71px !important; } .roomy .three .stage { height: 58px !important; }
+    .foot { font-size: 9.6px; margin-top: 9px; } .foot + .foot { margin-top: 1px; }
+  }
+</style>
+</head>
+<body>
+<main class="roomy">
+  <div class="top"><span>ELAD BLOG · BLOG POST · DEC 17, 2026</span><span><a href="https://michaelraspuzzi.github.io/memos/memos/ai-10x-2027.pdf">Letter PDF</a></span></div>
+  <h1>Summary of AI 10X in 2027</h1>
+  <p class="subtitle">1 main idea, 5 takeaways, and 3 insights</p>
+
+  <h2>Main idea: get on the curve now</h2>
+  <div class="stage" id="sc-hero" role="img" aria-label="Two balls start together. One rides a curve that shoots up, marked the 1 percent. The other rides a slow straight line, marked the 99 percent, and ends about 2 years behind."></div>
+  <div class="idea">
+    <p>AI improves on a curve. Word of it, and real use of it, spread in a straight line. By Elad Gil’s count the labs sit ~2 years ahead of most people. Use what works today and you close that gap. He admits many of his guesses will be wrong.</p>
+    <div><blockquote>“It is impossible for linear institutions or individuals to compete with exponential ones.”</blockquote><p class="who" style="--c:var(--main)"><u></u>Elad Gil</p></div>
+  </div>
+
+  <h2>Five takeaways</h2>
+  <ol class="five">
+    <li style="--c:var(--main)"><div class="stage" id="sc-1" role="img" aria-label="A pink level rises. As it passes each box, math, then builds, then biology, the box lights up."></div><div><h3><span class="n">1</span>Retry what failed last year.</h3><p>For weeks Gil has been hearing the same surprise from people in different fields: the model suddenly works. Math already flipped. He expects more fields to go the same way in 2027, and whoever notices first to win them.</p><p class="who"><u></u>Suddenly everything works</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-2" role="img" aria-label="Four machines sit scattered under a power line. They slide into a row beneath it, connect and light up."></div><div><h3><span class="n">2</span>Move the machines, not just the plug.</h3><p>When factories got electricity, they had to rearrange the floor around the power lines. Gil says AI is the new power line, and most companies haven’t moved a thing. Long Lake buys companies and does the rearranging itself.</p><p class="who"><u></u>Agentic Age</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-3" role="img" aria-label="One ball marked You sends out a few dots, then a whole field of them, as a counter climbs to 10,000."></div><div><h3><span class="n">3</span>Learn to run a department.</h3><p>OpenAI put roughly 10,000 agents on Navier-Stokes, a famous math problem about how fluids move. Gil thinks that becomes normal. You stop chatting with one clever intern and start running whole teams you can spin up and shut down.</p><p class="who"><u></u>Agentic Swarms</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-4" role="img" aria-label="Two companies carry the same price. One grows along a curve and reaches it. The other grows in a line and never gets close."></div><div><h3><span class="n">4</span>Don’t pay curve prices for a line.</h3><p>Chris Emanuel at GIC has a rule: pay up only when growth compounds. In 2020 and 2021 COVID pulled sales forward, steady companies got priced like rockets, and it ended badly. Gil sees a lot of that again now.</p><p class="who"><u></u>Exponential vs Linear</p></div></li>
+    <li style="--c:var(--main)"><div class="stage" id="sc-5" role="img" aria-label="A ball rolls along a flat track, stops, hops to a new track and climbs."></div><div><h3><span class="n">5</span>Quit sooner.</h3><p>Founders love the tale of grinding for years until it works. Gil never bought it, and buys it less now. Markets are so open that a good AI startup should take off quickly. If yours hasn’t, go find the next idea.</p><p class="who"><u></u>Give up faster</p></div></li>
+  </ol>
+
+  <h2>Three insights</h2>
+  <ul class="three">
+    <li style="--c:var(--blue)"><div class="stage" id="sc-i1" role="img" aria-label="A crowd of dots marked A country feeds one ball marked One person until it is just as big."></div><h3>Pay your security debt.</h3><p><b>Why:</b> Software spent 30 years treating safety as an extra. Now one person can attack like a country could a few years back.</p><p class="who"><u></u>Cyber</p></li>
+    <li style="--c:var(--sky)"><div class="stage" id="sc-i2" role="img" aria-label="Balls wait in line for a trial. One leaves the line and goes around to its own drug."></div><h3>Patients won’t wait.</h3><p><b>Why:</b> GitLab’s Sid Sijbrandij is taking on his own bone cancer using AI and made-to-order drugs. Gil expects many more to try.</p><p class="who"><u></u>Advanced biohacking</p></li>
+    <li style="--c:var(--amber)"><div class="stage" id="sc-i3" role="img" aria-label="An agent looks at two boxes, Your favorite and Easy for AI, and picks the second."></div><h3>Be the tool agents pick.</h3><p><b>Why:</b> AI will choose more of our databases and trips for us. It may not like what you like.</p><p class="who"><u></u>AI Taste</p></li>
+  </ul>
+
+  <p class="foot">Elad Gil, “<a href="https://blog.eladgil.com/p/ai-10x-in-2027">AI 10X in 2027</a>,” Elad Blog, December 17, 2026.</p>
+</main>
+<script>
+  const $ = id => document.getElementById(id), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v)), smooth = u => u * u * (3 - 2 * u), seg = (t, a, b) => smooth(clamp((t - a) / (b - a))), mix = (a, b, u) => a + (b - a) * u, n1 = v => (+v).toFixed(1);
+  const hash = i => { const s = Math.sin(i * 127.1 + 11.7) * 43758.5453; return s - Math.floor(s); };
+  const INK = 'var(--ink)', PANEL = 'var(--panel)', CARD = 'var(--card)', SOFT = 'var(--muted)', RULE = 'var(--rule)';
+  const MAIN = 'var(--main)', BLUE = 'var(--blue)', SKY = 'var(--sky)', AMBER = 'var(--amber)', HUE = [MAIN, MAIN, MAIN, MAIN, MAIN, BLUE, SKY, AMBER];
+
+  // Drawing kit
+  const at_ = o => `${o.dash ? ` stroke-dasharray="${o.dash}"` : ''}${o.o != null ? ` opacity="${n1(o.o * 100) / 100}"` : ''}${o.fo != null ? ` fill-opacity="${o.fo}"` : ''}${o.x || ''}`;
+  const ln = (d, o = {}) => `<path d="${d}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w || 1.5}" stroke-linecap="${o.cap || 'round'}" stroke-linejoin="round"${at_(o)}/>`;
+  const box = (x, y, w, h, o = {}) => `<rect x="${n1(x)}" y="${n1(y)}" width="${n1(Math.max(0, w))}" height="${n1(Math.max(0, h))}" rx="${o.r ?? 6}" fill="${o.f || 'none'}" stroke="${o.s || INK}" stroke-width="${o.w ?? 1.5}"${at_(o)}/>`;
+  const dot = (x, y, r, f = INK, o = {}) => `<circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(Math.max(0, r))}" fill="${f}" stroke="${o.s || 'none'}" stroke-width="${o.w || 0}"${at_(o)}/>`;
+  const disc = (x, y, r, f) => { const s = Math.max(1.6, r * .2); return `<circle cx="${n1(x - s * .8)}" cy="${n1(y + s)}" r="${n1(r)}" fill="${INK}" stroke="${INK}" stroke-width="1.5"/><circle cx="${n1(x)}" cy="${n1(y)}" r="${n1(r)}" fill="${f}" stroke="${INK}" stroke-width="1.5"/>`; };
+  const tx = (x, y, s, o = {}) => `<text x="${n1(x)}" y="${n1(y)}" text-anchor="${o.a || 'start'}" font-size="${o.z || 13}" font-weight="${o.b || 500}" style="fill:${o.c || INK}${o.halo ? `;paint-order:stroke;stroke:${o.halo};stroke-width:4px;stroke-linejoin:round` : ''}"${o.sp ? ` letter-spacing="${o.sp}"` : ''}${at_(o)}>${s}</text>`;
+  const cap = (x, y, s, o = {}) => tx(x, y, s.toUpperCase(), { z: 10.5, b: 600, sp: '.05em', ...o });
+  const dim = (x1, y1, x2, y2, s, c = INK, o = {}) => { const a = Math.atan2(y2 - y1, x2 - x1), k = (x, y, d) => `M${n1(x + 6 * Math.cos(a + d))} ${n1(y + 6 * Math.sin(a + d))}L${n1(x)} ${n1(y)}L${n1(x + 6 * Math.cos(a - d))} ${n1(y + 6 * Math.sin(a - d))}`, t = (x, y) => `M${n1(x - 6 * Math.sin(a))} ${n1(y + 6 * Math.cos(a))}L${n1(x + 6 * Math.sin(a))} ${n1(y - 6 * Math.cos(a))}`;
+    return ln(`M${n1(x1)} ${n1(y1)}L${n1(x2)} ${n1(y2)}` + (Math.hypot(x2 - x1, y2 - y1) > 16 ? k(x1, y1, .6) + k(x2, y2, Math.PI - .6) : '') + t(x1, y1) + t(x2, y2), { s: c }) + (s ? cap((x1 + x2) / 2 + (o.dx || 0), (y1 + y2) / 2 + (o.dy || 17), s, { a: o.a || 'middle', c }) : ''); };
+  const hud = (x, y, w, rows, pct, c = INK) => { const h = 12 + rows.length * 17 + (pct == null ? 0 : 11); let s = box(x, y, w, h, { f: CARD, r: 4 }); rows.forEach(([k, v], i) => { const Y = y + 19 + i * 17 + (pct != null && i ? 11 : 0); s += cap(x + 10, Y, k, { z: 9.5, c: SOFT }) + cap(x + w - 10, Y, String(v), { z: 9.5, a: 'end' }); }); if (pct != null) s += ln(`M${x + 10} ${y + 30}H${x + w - 10}`, { s: RULE, w: 3, cap: 'butt' }) + (pct > 0 ? ln(`M${x + 10} ${y + 30}H${n1(x + 10 + (w - 20) * clamp(pct))}`, { s: c, w: 3, cap: 'butt' }) : ''); return s; };
+  const bez = (p, u) => { const v = 1 - u; return [0, 1].map(i => v * v * v * p[0][i] + 3 * v * v * u * p[1][i] + 3 * v * u * u * p[2][i] + u * u * u * p[3][i]); }, bezd = p => `M${p[0].map(n1)}C${p[1].map(n1)} ${p[2].map(n1)} ${p[3].map(n1)}`;
+  const poly = q => 'M' + q.map(p => n1(p[0]) + ' ' + n1(p[1])).join('L');
+
+  // Scenes run only while they are on screen
+  const scenes = [];
+  const eye = new IntersectionObserver(es => es.forEach(e => { const s = scenes.find(s => s.el === e.target); if (e.isIntersecting && !s.seen) { s.seen = true; if (!calm) s.t = 0; } s.on = e.isIntersecting; }), { threshold: .08 });
+  function scene(id, height, draw, o = {}) {
+    const el = $(id), s = { el, draw, still: o.still ?? 4, t: o.still ?? 4, until: o.until ?? Infinity, on: false };
+    s.size = () => { s.W = el.clientWidth; s.H = typeof height === 'function' ? height(s.W) : height; el.style.height = s.H + 'px'; s.paint(); };
+    s.paint = () => { if (s.W) el.innerHTML = `<svg viewBox="0 0 ${s.W} ${s.H}" width="${s.W}" height="${s.H}" aria-hidden="true">${draw(s.W, s.H, s.t)}</svg>`; };
+    scenes.push(s); s.size(); eye.observe(el); return s;
+  }
+  let was = 0;
+  function tick(now) { const d = Math.min(.05, (now - was) / 1000); if (now - was > 14) { was = now; if (!calm) for (const s of scenes) if (s.on && s.t < s.until) { s.t += d; s.paint(); } } requestAnimationFrame(tick); }
+  requestAnimationFrame(tick);
+  addEventListener('resize', () => scenes.forEach(s => s.size()));
+
+
+  addEventListener('beforeprint', () => scenes.forEach(s => { s.keep = s.t; s.t = s.still; s.size(); }));
+  addEventListener('afterprint', () => scenes.forEach(s => { s.t = s.keep; s.size(); }));
+
+  // Small scenes are drawn on a 176 x 96 stage, then scaled to fit
+  const small = (id, draw, still) => scene(id, W => W > 260 ? 128 : 100, (W, H, t) => { const k = Math.min(W / 176, H / 96); return `<g transform="translate(${n1((W - 176 * k) / 2)} ${n1((H - 96 * k) / 2)}) scale(${k.toFixed(3)})">${draw(t)}</g>`; }, { still });
+  const z = { z: 9.5 }, mid = { z: 9.5, a: 'middle' };
+  const mini = (id, draw, still) => scene(id, 74, draw, { still });
+
+  scene('sc-hero', W => W < 520 ? 176 : 180, (W, H, t) => {
+    const m = W < 520, c = t % 8.5, o = 1 - seg(c, 7.7, 8.3), v = clamp((c - .4) / 4), base = H - 32, top = 26, A = base - top, x0 = m ? 20 : 60, x1 = W - (m ? 24 : 70), K = 2.7, E = Math.exp(K) - 1;
+    const X = u => mix(x0, x1, u), f = u => base - 9 - (A - 9) * (Math.exp(K * u) - 1) / E, g = u => base - 9 - (A - 9) * K / E * u, curve = (fn, e) => poly([...Array(41)].map((_, i) => [X(e * i / 40), fn(e * i / 40)]));
+    const q = seg(c, 4.5, 5.2), back = Math.log(1 + K) / K, gy = g(1), r = m ? 8 : 9;
+    let s = ln(`M${x0 - 8} ${base}H${x1 + 10}`) + `<g opacity="${n1(o * 10) / 10}">` + ln(curve(g, v), { s: SOFT, w: 2 }) + ln(curve(f, v), { s: MAIN, w: 3 });
+    if (q > 0) s += ln(`M${n1(X(1) - r - 4)} ${n1(gy)}H${n1(mix(X(1) - r - 4, X(back), q))}`, { dash: '3 5' }) + dot(X(back), gy, 3.5 * q, INK) + tx(X(1) - r - 8, gy - 8, m ? '~2 years' : '~2 years behind', { a: 'end', z: 13, b: 600, o: q });
+    s += disc(X(v), g(v), r, CARD) + disc(X(v), f(v), r, MAIN);
+    const two = (x, y, a, b) => tx(x, y, `<tspan font-weight="600" style="fill:${INK}">${a}</tspan> ${b}`, { a: 'end', z: m ? 12.5 : 14, c: SOFT, b: 400 });
+    return s + '</g>' + two(X(1) - 24, top + 2, 'The 1%', 'use what works today') + two(X(1) + 8, H - 11, 'The 99%', 'use last year’s AI');
+  }, { still: 6.4 });
+
+  small('sc-1', t => { const c = t % 7.5, y = mix(78, 13, seg(c, .5, 5)) + 65 * seg(c, 6.8, 7.4), it = [['Math', 13, 56], ['Builds', 65, 38], ['Biology', 117, 20]];
+    return box(10, y, 156, 78 - y, { f: MAIN, s: 'none', w: 0, r: 0, o: .22 }) + ln(`M10 ${n1(y)}H166`, { s: MAIN, w: 2.5 }) + it.map(([l, x, b]) => { const on = y < b; return box(x, b, 46, 17, { f: on ? MAIN : CARD, r: 3 }) + tx(x + 23, b + 12.3, l, { a: 'middle', z: 10.5, b: 600, c: on ? '#1b1b1d' : INK }); }).join('') + ln('M10 78H166') + cap(88, 90, 'What AI can do', { ...mid, c: SOFT }); }, 5.8);
+
+  small('sc-2', t => { const c = t % 7.5, k = seg(c, 1.8, 3.2) * (1 - seg(c, 6.8, 7.4)), from = [[14, 56], [52, 38], [88, 58], [128, 44]], on = seg(c, 3.1, 3.6) * (1 - seg(c, 6.6, 6.9)); let s = ln('M10 16H166', { w: 3, s: MAIN });
+    from.forEach(([x, y], i) => { const X = mix(x, 17 + i * 38, k), Y = mix(y, 42, k); if (on > 0) s += ln(`M${n1(X + 14)} 16V${n1(mix(16, Y, on))}`, { s: MAIN, w: 2.5 }); s += box(X, Y, 28, 20, { f: on > .6 ? MAIN : CARD, r: 3 }) + dot(X + 14, Y + 10, 4, CARD, { s: INK, w: 1.5 }); });
+    for (let i = 0; i < 3; i++) s += dot(10 + ((t * 30 + i * 52) % 156), 16, 3.2, CARD, { s: INK, w: 1.2 });
+    return s + cap(88, 88, k > .5 ? 'Built around it' : 'Same old floor', { ...mid, c: k > .5 ? INK : SOFT }); }, 5);
+
+  small('sc-3', t => { const c = t % 7, u = seg(c, .6, 4), o = 1 - seg(c, 6.4, 6.9), n = Math.round(Math.pow(10, 4 * u)), N = 66; let s = '';
+    const ord = i => hash(i + 3); for (let i = 0; i < N; i++) { const a = clamp((c - .5 - ord(i) * 3) / .5); if (a > 0) { const x = 62 + (i % 11) * 9.8, y = 24 + Math.floor(i / 11) * 9.8; s += dot(mix(26, x, smooth(a)), mix(48, y, smooth(a)), 3, MAIN, { s: INK, w: .8 }); } }
+    return `<g opacity="${n1(o * 10) / 10}">${s}</g>` + disc(26, 48, 10, INK) + cap(26, 74, 'You', mid) + cap(160, 90, n > 1 && o > .5 ? `${n.toLocaleString('en-US')} agents` : '1 agent', { ...z, a: 'end' }); }, 5);
+
+  small('sc-4', t => { const c = t % 7, u = clamp((c - .5) / 3.2), o = 1 - seg(c, 6.3, 6.8), side = (x, fn, l, f) => ln(`M${x} 76H${x + 66}`) + ln(`M${x} 25H${x + 66}`, { dash: '3 4', s: SOFT }) + cap(x, 18, 'Price', { ...z, c: SOFT }) + `<g opacity="${n1(o * 10) / 10}">` + (u > 0 ? ln(poly([...Array(25)].map((_, i) => [x + 58 * u * i / 24, 73 - fn(u * i / 24)])), { w: 2.5, s: f === MAIN ? MAIN : SOFT }) : '') + disc(x + 58 * u, 73 - fn(u) - 3, 5.5, f) + '</g>' + cap(x + 33, 89, l, mid);
+    return side(13, v => 45 * (Math.exp(2.6 * v) - 1) / (Math.exp(2.6) - 1), 'Curve', MAIN) + side(97, v => 14 * v, 'Line', CARD); }, 4.6);
+
+  small('sc-5', t => { const c = t % 7, o = 1 - seg(c, 6.3, 6.8), p = [[96, 72], [122, 72], [146, 56], [156, 24]], roll = mix(18, 66, 1 - (1 - clamp((c - .2) / 2)) ** 2), h = clamp((c - 2.9) / .7), up = seg(c, 3.7, 5.3); let q;
+    if (h <= 0) q = [roll, 64]; else if (h < 1) q = [mix(66, 96, h), 64 - 24 * Math.sin(h * Math.PI)]; else { q = bez(p, up); q = [q[0] - 5 * up, q[1] - 8 + 3 * up]; }
+    return ln('M10 72H78') + ln(bezd(p), { s: MAIN, w: 3 }) + `<g opacity="${n1(o * 10) / 10}">${disc(...q, 7, h > .5 ? MAIN : CARD)}</g>` + cap(44, 88, 'Flat', { ...mid, c: SOFT }) + cap(126, 88, 'Next idea', mid); }, 5.5);
+
+  mini('sc-i1', (W, H, t) => { const c = t % 6.5, k = seg(c, .5, 3.6) * (1 - seg(c, 5.8, 6.4)), a = W * .27, b = W * .74, y = 31; let s = '';
+    for (let i = 0; i < 18; i++) s += dot(a - 27.5 + (i % 6) * 11, y - 11 + Math.floor(i / 6) * 11, 3.8, INK);
+    for (let i = 0; i < 4; i++) { const u = clamp((c - .4 - i * .6) / 1.1); if (u > 0 && u < 1) s += dot(mix(a + 38, b - 10, smooth(u)), y, 3.2, BLUE); }
+    return s + disc(b, y, mix(5, 17, k), BLUE) + cap(a, H - 8, 'A country', mid) + cap(b, H - 8, 'One person', mid); }, 4.6);
+  mini('sc-i2', (W, H, t) => { const c = t % 7, o = 1 - seg(c, 6.3, 6.8), bx = W - 90, p = [[68, 20], [70, 62], [90, 56], [bx - 12, 56]], u = seg(c, 1.4, 3.8), q = bez(p, u), w = Math.sin(t * 2) * .8;
+    return ln(bezd(p), { s: SOFT, dash: '2 5' }) + disc(24 + w, 20, 7, CARD) + disc(46 + w, 20, 7, CARD) + box(88, 8, 54, 24, { f: CARD }) + tx(115, 24.3, 'Trial', { a: 'middle', z: 12, b: 600 }) + box(bx, 42, 76, 26, { f: u > .97 && o > .5 ? SKY : CARD }) + tx(bx + 38, 59.3, 'Own drug', { a: 'middle', z: 12, b: 600, c: u > .97 && o > .5 ? '#1b1b1d' : INK }) + `<g opacity="${n1(o * 10) / 10}">${disc(...q, 7, SKY)}</g>`; }, 2.9);
+  mini('sc-i3', (W, H, t) => { const c = t % 6, bx = W - 112, y = 30, on = seg(c, 3, 3.4) * (1 - seg(c, 5.5, 5.9)), ps = [20, 54].map(Y => [[46, y], [46 + (bx - 46) * .5, y], [46 + (bx - 46) * .5, Y], [bx, Y]]); let s = ps.map((p, i) => ln(bezd(p), { s: i && on > .5 ? AMBER : SOFT, w: i && on > .5 ? 3 : 1.5 })).join('');
+    const a = clamp((c - .3) / 1), b = clamp((c - 1.8) / 1); if (a > 0 && a < 1) s += dot(...bez(ps[0], Math.sin(a * Math.PI)), 3.5, AMBER); if (b > 0 && b < 1) s += dot(...bez(ps[1], smooth(b)), 3.5, AMBER);
+    return s + disc(34, y, 11, AMBER) + cap(34, y + 28, 'Agent', mid) + box(bx, 8, 98, 24, { f: CARD }) + tx(bx + 49, 24.3, 'Your favorite', { a: 'middle', z: 12, b: 600 }) + box(bx, 42, 98, 24, { f: on > .5 ? AMBER : CARD }) + tx(bx + 49, 58.3, 'Easy for AI', { a: 'middle', z: 12, b: 600, c: on > .5 ? '#1b1b1d' : INK }); }, 4.2);
+</script>
+</body>
+</html>

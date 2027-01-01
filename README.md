@@ -35,6 +35,7 @@ Start with the [overview](memos/closing-the-source.md): the pattern across all s
 
 ## Article one-pagers
 
+- [Summary of AI 10X in 2027](https://michaelraspuzzi.github.io/memos/memos/ai-10x-2027.html): Elad Gil on why AI climbs a curve while most people and companies move in a line: get on the curve now, with 5 takeaways and 3 insights on retrying what failed, rebuilding companies around AI, running 10,000 agents and quitting sooner. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/ai-10x-2027.pdf). December 2026.
 - [Summary of 15 Predictions for AI in 2027](https://michaelraspuzzi.github.io/memos/memos/ai-predictions-2027.html): Mustafa Suleyman, who runs Microsoft AI, on what the next 12 months hold: stop racing each other, with 5 takeaways and 3 insights on compute, diagnosis, lab testing, office tasks, cyber attacks and self-funding agents. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/ai-predictions-2027.pdf). December 2026.
 - [Summary of How to Do Great Work](https://michaelraspuzzi.github.io/memos/memos/how-to-do-great-work.html): Paul Graham's essay on one page: let curiosity pick the work, with 5 takeaways and 3 insights in his own words. [Letter PDF](https://michaelraspuzzi.github.io/memos/memos/how-to-do-great-work.pdf). December 2026.
 
